@@ -24,8 +24,8 @@ skjemaet om ny tilbakemelding i stedet for å sende. Presiseringer og bilder
 lagres ikke i nettleserlagringen. Kopieringsmodus har ingen korrigeringssamtale.
 
 Støtten ligger i ctm-libs `972cae3` (ctm-libs#64) og er av som standard. Siden
-bruker den ordinære, pinnede ctm-assessment-pakken (`8a779d4`,
-ctm-assessment#94):
+bruker den ordinære, pinnede ctm-assessment-pakken (`8540124`,
+ctm-assessment#95):
 
 ```sh
 python scripts/setup.py
