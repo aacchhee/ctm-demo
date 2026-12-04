@@ -1,7 +1,8 @@
-// Live AI demos for the talk page (lund.qmd), independent of CTM's AI feedback.
-// The page has its own connection (API base URL and key, saved in this browser),
-// its own model choice per demo, and calls the OpenAI-compatible
-// /chat/completions endpoint directly. Prompts live here, out of sight, until
+// Live AI demos for the talk pages (lund.qmd, ctm2026.qmd), independent of CTM's
+// AI feedback. The page has its own connection (API base URL and key, saved in
+// this browser), its own model choice per demo, and calls the OpenAI-compatible
+// /chat/completions endpoint directly, or Anthropic's Messages API when the base
+// URL is on api.anthropic.com (Claude). Prompts live here, out of sight, until
 // the presenter opens "Behind the scenes".
 //
 //   #lund-connection   API base URL, key, "Fetch models"
@@ -9,6 +10,7 @@
 //   #lund-two-models   1c: the rectangle or two lines in space, on a small and a large model
 //   #lund-html-monster 3a: the page's own HTML for the course exercise in part 5
 //   #lund-fill-*       4a: fill correct or incorrect answers into the examples
+//   #ctm-fill-*        ctm2026.qmd: the same for its exercises
 (function () {
   'use strict';
 
@@ -24,10 +26,12 @@
 
   // Preselected models, tuned per demo. Each entry lists choices in order of
   // preference; the first one that is available is selected.
+  // Claude ids come last: they are chosen only when the connection is Claude.
   const PRESETS = {
-    frames: [['openai/gpt-oss-120b', 'mistralai/Mistral-Medium-3.5-128B', 'moonshotai/Kimi-K2.6']],
-    models: [['NbAiLab/borealis-27b', 'norallm/normistral-11b-thinking', 'NorwAI/NorwAI-Magistral-24B-reasoning'],
-             ['openai/gpt-oss-120b', 'moonshotai/Kimi-K2.6', 'Inferact/GLM-5.3-NVFP4']]
+    frames: [['openai/gpt-oss-120b', 'mistralai/Mistral-Medium-3.5-128B', 'moonshotai/Kimi-K2.6',
+              'claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5']],
+    models: [['NbAiLab/borealis-27b', 'norallm/normistral-11b-thinking', 'NorwAI/NorwAI-Magistral-24B-reasoning', 'claude-haiku-5-5'],
+             ['openai/gpt-oss-120b', 'moonshotai/Kimi-K2.6', 'Inferact/GLM-5.3-NVFP4', 'claude-opus-5-5', 'claude-sonnet-5-5']]
   };
 
   // Answer length and waiting time per demo.
@@ -214,15 +218,26 @@
   const modelListeners = [];
   let openConnection = () => {};
 
-  function base() { return connection.baseUrl.trim().replace(/\/+$/, ''); }
+  // Claude: a base URL on api.anthropic.com uses Anthropic's Messages API
+  // (/v1/messages) instead of chat/completions, which browsers cannot call there.
+  function anthropic() { return /(^|\.)anthropic\.com$/i.test(hostOf(connection.baseUrl)); }
+  function hostOf(url) { try { return new URL(url.trim()).hostname; } catch { return ''; } }
+  function base() {
+    const url = connection.baseUrl.trim().replace(/\/+$/, '');
+    return url && anthropic() && !/\/v1$/.test(url) ? url + '/v1' : url;
+  }
   function headers() {
     const h = {'Content-Type': 'application/json'};
-    if (connection.apiKey) h.Authorization = 'Bearer ' + connection.apiKey;
+    if (anthropic()) {
+      if (connection.apiKey) h['x-api-key'] = connection.apiKey;
+      h['anthropic-version'] = '2023-06-01';
+      h['anthropic-dangerous-direct-browser-access'] = 'true';
+    } else if (connection.apiKey) h.Authorization = 'Bearer ' + connection.apiKey;
     return h;
   }
 
   async function fetchModels() {
-    const response = await fetch(base() + '/models', {headers: headers(), signal: AbortSignal.timeout(15000)});
+    const response = await fetch(base() + '/models' + (anthropic() ? '?limit=100' : ''), {headers: headers(), signal: AbortSignal.timeout(15000)});
     if (!response.ok) throw new Error('API ' + response.status);
     const ids = ((await response.json()).data || []).map(m => m.id).filter(id => !/embed|ocr|clef/i.test(id)).sort();
     if (!ids.length) throw new Error('the API returned no chat models');
@@ -237,22 +252,36 @@
     if (!base()) throw new Error('Set the API base URL under "AI connection" first.');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const claude = anthropic();
+    // The Messages API takes the system prompt apart from the conversation.
+    const body = claude
+      ? {model, max_tokens: maxTokens,
+         system: messages.filter(m => m.role === 'system').map(m => m.content).join('\n\n') || undefined,
+         messages: messages.filter(m => m.role !== 'system')}
+      : {model, messages, max_tokens: maxTokens};
     try {
-      const response = await fetch(base() + '/chat/completions', {
-        method: 'POST', headers: headers(), signal: controller.signal,
-        body: JSON.stringify({model, messages, max_tokens: maxTokens})
+      const response = await fetch(base() + (claude ? '/messages' : '/chat/completions'), {
+        method: 'POST', headers: headers(), signal: controller.signal, body: JSON.stringify(body)
       });
       if (!response.ok) {
         const error = new Error('API ' + response.status + ': ' + (await response.text().catch(() => '')).slice(0, 300));
         if (response.status === 429) error.retryAfter = Number(response.headers.get('Retry-After')) || 30;
         throw error;
       }
-      const choice = (await response.json())?.choices?.[0];
-      let text = choice?.message?.content;
-      if (Array.isArray(text)) text = text.filter(p => p.type === 'text').map(p => p.text).join('');
+      const data = await response.json();
+      let text, cut;
+      if (claude) {
+        text = (data?.content || []).filter(p => p.type === 'text').map(p => p.text).join('');
+        cut = data?.stop_reason === 'max_tokens';
+      } else {
+        const choice = data?.choices?.[0];
+        text = choice?.message?.content;
+        if (Array.isArray(text)) text = text.filter(p => p.type === 'text').map(p => p.text).join('');
+        cut = choice?.finish_reason === 'length';
+      }
       text = String(text || '').replace(/<(think|analysis|reasoning)(?:\s[^>]*)?>[\s\S]*?<\/\1\s*>/gi, '').trim();
-      if (!text) throw new Error(choice?.finish_reason === 'length' ? 'The answer was cut off (token limit).' : 'The model returned no answer.');
-      return {text, truncated: choice?.finish_reason === 'length'};
+      if (!text) throw new Error(cut ? 'The answer was cut off (token limit).' : 'The model returned no answer.');
+      return {text, truncated: cut};
     } catch (error) {
       if (controller.signal.aborted) throw new Error('No answer within ' + Math.round(timeoutMs / 1000) + ' s.');
       throw error;
@@ -263,7 +292,7 @@
     const panel = el('details', 'lund-connection');
     const summary = el('summary');
     const url = el('input', 'form-control');
-    url.type = 'url'; url.placeholder = 'https://…/v1'; url.value = connection.baseUrl;
+    url.type = 'url'; url.placeholder = 'https://…/v1 or https://api.anthropic.com/v1'; url.value = connection.baseUrl;
     const key = el('input', 'form-control');
     key.type = 'password'; key.autocomplete = 'off'; key.placeholder = 'API key'; key.value = connection.apiKey;
     const saveButton = button('Save', 'btn-primary btn-sm');
@@ -557,6 +586,13 @@
       kind: 'math', label: 'lund-chain-rule',
       correct: ['2*x*cos(x^2)'],
       wrong: [['cos(x^2)'], ['2*x*cos(x)'], ['cos(2*x)']]  // inner derivative missing; x^2 lost; derivative taken inside
+    },
+    // ctm2026.qmd, part 3: exam V24 problem 3b, typed. Wrong answers: inner
+    // derivative missing (student 9), common factor left, a wrong rule (student 7).
+    'ctm-fill-3b': {
+      kind: 'math', label: 'v24-3b-svar',
+      correct: ['(1-2x^2)/(x-x^3)'],
+      wrong: [['1/(4x^2-4x^4)'], ['(2x-4x^3)/(2x^2-2x^4)'], ['2-4x^2']]
     },
     'lund-fill-python': {
       kind: 'python', label: 'lund-python-area',
