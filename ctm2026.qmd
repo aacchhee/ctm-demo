@@ -138,7 +138,7 @@ once, as plain text; the website, the tutor and the printed notes all follow fro
 [How the librarian works: the next talk (Tobias Reiakvam).
 Writing courses as plain text with Quarto, many lecturers on one course: Tuesday afternoon.]{.lund-small}
 
-## AI feedback on typed answers {#typed .lund-part data-part="3"}
+## Assessment: the check and the AI {#assessment .lund-part data-part="3a"}
 
 ::: {.lund-big}
 The check decides. The AI helps with the way there.
@@ -146,7 +146,7 @@ The check decides. The AI helps with the way there.
 
 ::: {.lund-cols}
 ::: {.lund-card .lund-inside}
-### The check
+### The check: deterministic
 
 Computer algebra decides whether the answer is right, and recognises typical
 slips: a missing inner derivative, a common factor left in the fraction.
@@ -154,7 +154,7 @@ The same answer gives the same result, every time.
 :::
 
 ::: {.lund-card .lund-outside}
-### The AI tutor
+### The AI: stochastic
 
 Reads the task, the student's answer and what the teacher wrote,
 then suggests the next step. It can vary, and it can be wrong.
@@ -162,40 +162,15 @@ It never sets the score.
 :::
 :::
 
-A problem from a written mathematics exam (V24, problem 3b):
+A problem from a written mathematics exam (V24, problem 3b). Fill in an answer,
+choose **Check**, then **Feedback**:
 
 ::: {#ctm-fill-3b}
 :::
 
 {{< include _includes/ctm2026/log-3b.md >}}
 
-### The teacher writes down how to help
-
-::::: {.lund-steps}
-::: {.lund-step}
-**1. Find the mistake**\
-point to it, do not correct it
-:::
-::: {.lund-step}
-**2. Explain**\
-which rule applies, no answer
-:::
-::: {.lund-step}
-**3. Method**\
-the steps, stop before the result
-:::
-::: {.lund-step}
-**4. Worked solution**\
-last, and only on request
-:::
-:::::
-
-::: {.lund-question}
-Each click gives a little more help; the solution comes last.
-The struggle stays constructive.
-:::
-
-## AI feedback on written work {#written .lund-part data-part="4"}
+## Paper and typed {#paper .lund-part .lund-sub data-part="3b"}
 
 ::: {.lund-big}
 Students think on paper. The check only sees what is typed.
@@ -234,34 +209,57 @@ The AI can misread handwriting. **The AI misunderstood my work** lets the
 student point to the line it got wrong; the hints start again from there.
 :::
 
-### The teacher writes down what to know
-
-::: {.lund-cols}
-::: {.lund-card}
-#### The reference solution
-
-$\ln b^2 = 2\ln b$ and $\ln\sqrt b=\tfrac12\ln b$, so the common factor
-$(a-2)\ln b$ cancels and the expression equals $2$.
-:::
-
-::: {.lund-card}
-#### Typical mistakes
-
-- the fraction split term by term
-- $a\ln b$ written as $\ln(ab)$
-- stopping at an equal but unsimplified form
-:::
-:::
-
-::: {.lund-question}
-Teachers always knew this. Now it has to be **written down**,
-and it becomes part of the course.
-:::
-
 [The whole exam page, with all nine students:
 [Freehand AI assessment](https://aacchhee.github.io/freehand_ai_assessment/pages/logarithms-corrections.html).]{.lund-small}
 
-## More practice, on request {#practice .lund-part data-part="5"}
+## With AI, the teacher has to be explicit {#prompts .lund-part .lund-sub data-part="3c"}
+
+::: {.lund-cols}
+::: {.lund-card}
+#### How to help (every problem)
+
+1. **Find the mistake:** point to it, do not correct it.
+2. **Explain:** which rule applies; no answer.
+3. **Method:** the steps; stop before the result.
+4. **Worked solution:** last.
+
+Each click on **Feedback** goes one step up the ladder,
+so the struggle stays constructive.
+:::
+
+::: {.lund-card}
+#### What to know (problem 1b)
+
+**Reference:** $\ln b^2 = 2\ln b$ and $\ln\sqrt b=\tfrac12\ln b$, so the common
+factor $(a-2)\ln b$ cancels and the expression equals $2$.
+
+**Typical mistakes:** the fraction split term by term; $a\ln b$ written as
+$\ln(ab)$; stopping at an equal but unsimplified form.
+:::
+:::
+
+[Shortened from the prompt files of the logarithms problems, written in plain words by the teacher.]{.lund-small}
+
+::: {.lund-big}
+Teachers always knew this. Now it has to be **written down**.
+:::
+
+::::: {.lund-steps}
+::: {.lund-step}
+**The task**\
+what the student sees
+:::
+::: {.lund-step}
+**The check**\
+decides whether the answer is right
+:::
+::: {.lund-step .lund-step-key}
+**The prompt**\
+the teacher's knowledge, written into the course
+:::
+:::::
+
+## More practice, on request {#practice .lund-part data-part="4"}
 
 ::: {.lund-big}
 Easier, similar, harder: the AI writes new problems.
@@ -297,10 +295,10 @@ Whether "harder" for the AI is harder for **this** student is still an open ques
 ::: {.lund-takeaways}
 - [1]{.lund-num} **The course** decides what a good answer is, and the AI has to be told.
 - [2]{.lund-num} **Universities own the tutor**: the models, the servers and the course; nothing leaves the university.
-- [3]{.lund-num} **The check decides, the AI helps**: feedback on the way, never the score.
-- [4]{.lund-num} **Paper counts again**: the AI reads the working, not only the number, and the student can correct it.
-- [5]{.lund-num} **More practice**, checked by the same checker, and never graded.
-- [3–4]{.lund-num} What teachers know has to be **written down**.
+- [3a]{.lund-num} **The check decides, the AI helps**: feedback on the way, never the score.
+- [3b]{.lund-num} **Paper counts again**: the AI reads the working, not only the number, and the student can correct it.
+- [3c]{.lund-num} What teachers know has to be **written down**.
+- [4]{.lund-num} **More practice**, checked by the same checker, and never graded.
 :::
 
 ::: {.lund-big}
