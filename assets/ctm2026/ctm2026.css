@@ -1,0 +1,3 @@
+/* ctm2026.qmd: the Lund talk styles (assets/lund/lund.css), without the Halloween decorations. */
+.lund-pumpkin-peek { display: none !important; }
+.ctm-paper img { max-height: 26rem; width: auto; }

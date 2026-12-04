@@ -4,6 +4,7 @@ project:
     - index.qmd
     # Standalone talk page, deliberately not in the sidebar.
     - lund.qmd
+    - ctm2026.qmd
     - pages/experiments.qmd
     - pages/similar-problems.qmd
     - pages/similar-problems-authoring.qmd
@@ -25,10 +26,14 @@ project:
     - pages/step4-ui-de.qmd
   # Hentes av skript på Håndskrift og KI-siden (fyll inn-knapper og prompt-sandkasse).
   resources:
+    - assets/handskrift/answers.json
     - assets/handskrift/student1/*.png
     - assets/handskrift/student2/*.png
+    - assets/logaritmer/answers.json
+    - assets/logaritmer/student*/*.png
     - feedback/handskrift/*.yml
     - feedback/handwriting/*.yml
+    - feedback/logarithms/*.yml
 
 lang: en
 
