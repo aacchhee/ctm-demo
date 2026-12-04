@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -92,6 +127,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
 <script src="./coi-serviceworker.js"></script>
 
@@ -255,18 +293,106 @@ open models on our own hardware: we pay for electricity, not per question</p>
 once, as plain text; the website, the tutor and the printed notes all follow from it</p>
 </div>
 </div>
+<section id="the-format-we-suggest-quarto-markdown" class="level3">
+<h3 class="anchored" data-anchor-id="the-format-we-suggest-quarto-markdown">The format we suggest: Quarto Markdown</h3>
+<div class="lund-cols">
+<div class="lund-card lund-data-source">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-ai-feedback-context="The format we suggest: Quarto Markdown"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Logarithms"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>::: {#def-ln}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## The natural logarithm</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>$\ln x$ is the inverse of $e^x$: $\ln e^x = x$ for all $x$.</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="in">```{math-exercise}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="in">#| label: ln-derivative</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="in">#| vars: x</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="in">Differentiate $f(x)=\ln(x^2+1)$. $f'(x)=$ __[2*x/(x^2+1)]</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="in">```{pyodide-python}</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.log(np.e<span class="op">**</span><span class="dv">3</span>))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="lund-card">
+<p>One plain text file: a definition, an exercise checked by computer algebra, and Python that runs in the browser.</p>
+<p>It is readable in ten years, by any tool and any model. The website, the printed notes and the pages the AI reads are all made from it.</p>
+</div>
+</div>
 <p><span class="lund-small">The same tools also run with a commercial model when a teacher chooses one (today: Claude, or any provider with a standard API), but the choice stays with the university.</span></p>
-<p><span class="lund-small">How the librarian works: the next talk (Tobias Reiakvam). Writing courses as plain text with Quarto, many lecturers on one course: Tuesday afternoon.</span></p>
+<p><span class="lund-small">Writing courses as plain text with Quarto, many lecturers on one course: Tuesday afternoon.</span></p>
+</section>
+</section>
+<section id="read" class="level2 lund-part lund-sub" data-part="2b">
+<h2 class="lund-part lund-sub anchored" data-part="2b" data-anchor-id="read">Letting the AI read the course</h2>
+<div class="lund-big">
+<p>The quick way: upload the course PDF to a chatbot. It works, more or less.</p>
+</div>
+<div class="lund-problems">
+<div class="lund-problem">
+<p><strong>Formulas lost</strong><br>
+mathematics and figures do not survive the trip out of a PDF</p>
+</div>
+<div class="lund-problem">
+<p><strong>A frozen copy</strong><br>
+change the course, and every uploaded copy is out of date</p>
+</div>
+<div class="lund-problem">
+<p><strong>Inside and outside mixed</strong><br>
+nothing shows where the course ends and the chatbot’s own knowledge begins</p>
+</div>
+<div class="lund-problem">
+<p><strong>Someone else’s server</strong><br>
+every question goes to a commercial provider</p>
+</div>
+</div>
+<div class="lund-big">
+<p>Our way: a librarian looks up the course first, then the model answers.</p>
+</div>
+<div class="cell" data-fig-width="9" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+flowchart LR
+  S([Student asks]) --&gt; L
+  subgraph U["At the university"]
+    direction LR
+    C[(The course)] --- L["The librarian&lt;br/&gt;finds the right pages"]
+    L --&gt;|"pages + question"| M["The language model&lt;br/&gt;answers, course first"]
+  end
+  M --&gt; A([Answer, with the course pages it used])
+  classDef course fill:#fff8ec,stroke:#e8a33d
+  classDef model fill:#eaf6ee,stroke:#2e8b57
+  classDef student fill:#eef5fd,stroke:#2780e3
+  class C,L course
+  class M model
+  class S,A student
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<div class="lund-question">
+<p><strong>Inside first</strong>: the answer comes from the course. <strong>Outside if needed</strong>: anything else comes after, clearly labelled.</p>
+</div>
+<p><a href="https://andreyac.math.ntnu.no/rag2/" class="btn btn-primary btn-lg lund-cta" target="_blank">Try our course assistant</a></p>
+<p><span class="lund-small">How the librarian works, and where it gets hard: the next talk (Tobias Reiakvam).</span></p>
 </section>
 <section id="assessment" class="level2 lund-part" data-part="3a">
-<h2 class="lund-part anchored" data-part="3a" data-anchor-id="assessment">Assessment: the check and the AI</h2>
+<h2 class="lund-part anchored" data-part="3a" data-anchor-id="assessment">Assessment: computer algebra and AI</h2>
 <div class="lund-big">
-<p>The check decides. The AI helps with the way there.</p>
+<p>Computer algebra decides. The AI helps with the way there.</p>
 </div>
 <div class="lund-cols">
-<section id="the-check-deterministic" class="level3 lund-card lund-inside">
-<h3 class="anchored" data-anchor-id="the-check-deterministic">The check: deterministic</h3>
-<p>Computer algebra decides whether the answer is right, and recognises typical slips: a missing inner derivative, a common factor left in the fraction. The same answer gives the same result, every time.</p>
+<section id="computer-algebra-sympy-deterministic" class="level3 lund-card lund-inside">
+<h3 class="anchored" data-anchor-id="computer-algebra-sympy-deterministic">Computer algebra (SymPy): deterministic</h3>
+<p>A computer algebra system, SymPy, runs in the student’s browser. A short Python checker written by the teacher decides whether the answer is right, and recognises typical slips: a missing inner derivative, a common factor left in the fraction. The same answer gives the same result, every time.</p>
 </section>
 <section id="the-ai-stochastic" class="level3 lund-card lund-outside">
 <h3 class="anchored" data-anchor-id="the-ai-stochastic">The AI: stochastic</h3>
@@ -279,7 +405,7 @@ once, as plain text; the website, the tutor and the printed notes all follow fro
 </div>
 <!-- Exam V24 problem 3b, from aacchhee/freehand_ai_assessment
      (_includes/logarithms/problems.md); typed answer only -->
-<div class="math-exercise-cell" data-similar="true" data-similar-guidance="{&quot;easier&quot;:&quot;The logarithm of a linear or simple quadratic inner function, without a constant factor.&quot;,&quot;harder&quot;:&quot;The logarithm of a product or quotient, or a factor x in front of the logarithm, so the chain rule and the product or quotient rule are both needed; the derivative still simplifies to one fraction.&quot;,&quot;same&quot;:&quot;&quot;}" data-generation-policy="{&quot;exercise&quot;:&quot;v24-3b-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-similar-data="g" id="math-exercise-1" data-label="v24-3b-svar" data-mode="custom" data-reject="" data-vars="x" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;T = {\n    \&quot;right\&quot;: \&quot;Correct, and simplified.\&quot;,\n    \&quot;one_fraction\&quot;: \&quot;Your derivative is right, but write it as one fraction.\&quot;,\n    \&quot;common_factor\&quot;: \&quot;Your derivative is right, but the numerator and the denominator still have a common factor. Simplify further.\&quot;,\n    \&quot;inner\&quot;: \&quot;Check the chain rule: the derivative of ln u is u′/u. Did you multiply by the derivative of the inner function u?\&quot;,\n    \&quot;factor\&quot;: \&quot;Almost: check what happens to the constant factor in front of the logarithm.\&quot;,\n    \&quot;outer\&quot;: \&quot;You have the derivative of the inner function, but the derivative of ln u is u′/u. What must you divide by?\&quot;,\n    \&quot;wrong\&quot;: \&quot;This is not the derivative. Check the rules you need: the chain rule (the derivative of ln u is u′/u), the product rule, and constant factors.\&quot;,\n}\ndef check(response, symbols):\n    from sympy import degree, gcd\n    x = symbols[\&quot;x\&quot;]\n    g, f = response[\&quot;variables\&quot;][\&quot;g\&quot;], response[\&quot;expressions\&quot;][0]\n    target = diff(g, x)\n    def equal(h, k):\n        # Compare at points where k is defined and real (at least three).\n        compared = 0\n        try:\n            for p in (Rational(1, 3), -Rational(1, 2), Rational(7, 10), -Rational(9, 10), Rational(1, 5),\n                      2, 3, -2, Rational(5, 2), 7):\n                want = N(k.subs(x, p))\n                if not (want.is_real and want.is_finite):\n                    continue\n                compared += 1\n                if abs(N(h.subs(x, p)) - want) > 1e-9 * max(1, abs(want)):\n                    return False\n        except (TypeError, ValueError, ZeroDivisionError):\n            return False\n        return compared >= 3\n    if not f.free_symbols <= {x}:\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n    if equal(f, target):\n        simplest = cancel(target)\n        if simplest.is_rational_function(x):\n            if f.is_Add and not simplest.is_polynomial(x):\n                return {\&quot;score\&quot;: 0.5, \&quot;feedback\&quot;: T[\&quot;one_fraction\&quot;]}\n            numerator, denominator = f.as_numer_denom()\n            try:\n                common = degree(gcd(expand(numerator), expand(denominator)), x) > 0\n            except Exception:\n                common = False\n            if common:\n                return {\&quot;score\&quot;: 0.5, \&quot;feedback\&quot;: T[\&quot;common_factor\&quot;]}\n        return {\&quot;score\&quot;: 1, \&quot;feedback\&quot;: T[\&quot;right\&quot;]}\n    # Typical slips with g = c*ln(u): the inner derivative or the factor c.\n    c, rest = g.as_coeff_Mul()\n    if rest.func == log:\n        u = rest.args[0]\n        slips = [(c/u, \&quot;inner\&quot;), (1/u, \&quot;inner\&quot;), (c*diff(u, x), \&quot;outer\&quot;), (diff(u, x), \&quot;outer\&quot;)]\n        if c != 1:\n            slips.append((target/c, \&quot;factor\&quot;))\n        for h, key in slips:\n            if equal(f, h):\n                return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[key]}\n    return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}&quot;" data-givens="&quot;g = log(2*x**2 - 2*x**4)/2&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Derivative&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;v24-3b-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;The AI: stochastic\nReads the task, the student’s answer and what the teacher wrote, then suggests the next step. It can vary, and it can be wrong. It never sets the score.\nA problem from a written mathematics exam (V24, problem 3b). Fill in an answer, choose Check, then Feedback:&quot;" data-context-text="&quot;&quot;" data-ctm-runtime-id="ctm-block-1" data-ctm-id="v24-3b-svar" data-ctm-save="true" data-ctm-component="math-exercise" data-ctm-source="93061565de9fd54a" data-fields="[&quot;math-exercise-1-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="true" data-similar-guidance="{&quot;easier&quot;:&quot;The logarithm of a linear or simple quadratic inner function, without a constant factor.&quot;,&quot;harder&quot;:&quot;The logarithm of a product or quotient, or a factor x in front of the logarithm, so the chain rule and the product or quotient rule are both needed; the derivative still simplifies to one fraction.&quot;,&quot;same&quot;:&quot;&quot;}" data-generation-policy="{&quot;exercise&quot;:&quot;v24-3b-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-similar-data="g" id="math-exercise-1" data-label="v24-3b-svar" data-mode="custom" data-reject="" data-vars="x" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;T = {\n    \&quot;right\&quot;: \&quot;Correct, and simplified.\&quot;,\n    \&quot;one_fraction\&quot;: \&quot;Your derivative is right, but write it as one fraction.\&quot;,\n    \&quot;common_factor\&quot;: \&quot;Your derivative is right, but the numerator and the denominator still have a common factor. Simplify further.\&quot;,\n    \&quot;inner\&quot;: \&quot;Check the chain rule: the derivative of ln u is u′/u. Did you multiply by the derivative of the inner function u?\&quot;,\n    \&quot;factor\&quot;: \&quot;Almost: check what happens to the constant factor in front of the logarithm.\&quot;,\n    \&quot;outer\&quot;: \&quot;You have the derivative of the inner function, but the derivative of ln u is u′/u. What must you divide by?\&quot;,\n    \&quot;wrong\&quot;: \&quot;This is not the derivative. Check the rules you need: the chain rule (the derivative of ln u is u′/u), the product rule, and constant factors.\&quot;,\n}\ndef check(response, symbols):\n    from sympy import degree, gcd\n    x = symbols[\&quot;x\&quot;]\n    g, f = response[\&quot;variables\&quot;][\&quot;g\&quot;], response[\&quot;expressions\&quot;][0]\n    target = diff(g, x)\n    def equal(h, k):\n        # Compare at points where k is defined and real (at least three).\n        compared = 0\n        try:\n            for p in (Rational(1, 3), -Rational(1, 2), Rational(7, 10), -Rational(9, 10), Rational(1, 5),\n                      2, 3, -2, Rational(5, 2), 7):\n                want = N(k.subs(x, p))\n                if not (want.is_real and want.is_finite):\n                    continue\n                compared += 1\n                if abs(N(h.subs(x, p)) - want) > 1e-9 * max(1, abs(want)):\n                    return False\n        except (TypeError, ValueError, ZeroDivisionError):\n            return False\n        return compared >= 3\n    if not f.free_symbols <= {x}:\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n    if equal(f, target):\n        simplest = cancel(target)\n        if simplest.is_rational_function(x):\n            if f.is_Add and not simplest.is_polynomial(x):\n                return {\&quot;score\&quot;: 0.5, \&quot;feedback\&quot;: T[\&quot;one_fraction\&quot;]}\n            numerator, denominator = f.as_numer_denom()\n            try:\n                common = degree(gcd(expand(numerator), expand(denominator)), x) > 0\n            except Exception:\n                common = False\n            if common:\n                return {\&quot;score\&quot;: 0.5, \&quot;feedback\&quot;: T[\&quot;common_factor\&quot;]}\n        return {\&quot;score\&quot;: 1, \&quot;feedback\&quot;: T[\&quot;right\&quot;]}\n    # Typical slips with g = c*ln(u): the inner derivative or the factor c.\n    c, rest = g.as_coeff_Mul()\n    if rest.func == log:\n        u = rest.args[0]\n        slips = [(c/u, \&quot;inner\&quot;), (1/u, \&quot;inner\&quot;), (c*diff(u, x), \&quot;outer\&quot;), (diff(u, x), \&quot;outer\&quot;)]\n        if c != 1:\n            slips.append((target/c, \&quot;factor\&quot;))\n        for h, key in slips:\n            if equal(f, h):\n                return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[key]}\n    return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}&quot;" data-givens="&quot;g = log(2*x**2 - 2*x**4)/2&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Derivative&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;v24-3b-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;The AI: stochastic\nReads the task, the student’s answer and what the teacher wrote, then suggests the next step. It can vary, and it can be wrong. It never sets the score.\nA problem from a written mathematics exam (V24, problem 3b). Fill in an answer, choose Check, then Feedback:&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-save="true" data-ctm-source="93061565de9fd54a" data-ctm-runtime-id="ctm-block-2" data-ctm-id="v24-3b-svar" data-fields="[&quot;math-exercise-1-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
 <div id="v24-3b-svar-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Differentiate the function and simplify the answer as far as possible.<br>
 <br>
 \[g(x)=\frac{1}{2}\ln\left(2x^2-2x^4\right)\]<br>
@@ -305,16 +431,16 @@ once, as plain text; the website, the tutor and the printed notes all follow fro
 <section id="paper" class="level2 lund-part lund-sub" data-part="3b">
 <h2 class="lund-part lund-sub anchored" data-part="3b" data-anchor-id="paper">Paper and typed</h2>
 <div class="lund-big">
-<p>Students think on paper. The check only sees what is typed.</p>
+<p>Students think on paper. Computer algebra only sees what is typed.</p>
 </div>
 <div class="lund-cols lund-paper ctm-paper">
 <section id="on-paper-how-the-student-thinks" class="level4 lund-card">
 <h4 class="anchored" data-anchor-id="on-paper-how-the-student-thinks">On paper: how the student thinks</h4>
 <p><img src="assets/logaritmer/student3/1b.png" class="img-fluid" alt="A student's handwritten solution of problem 1b: the logarithm rules are applied correctly line by line, ending with (a − 2) divided by (one half a − 1), double underlined."></p>
 </section>
-<section id="typed-what-the-check-sees" class="level4 lund-card">
-<h4 class="anchored" data-anchor-id="typed-what-the-check-sees">Typed: what the check sees</h4>
-<pre class="text" data-ai-feedback-context="Typed: what the check sees"><code>(a-2)/(1/2*a-1)</code></pre>
+<section id="typed-what-computer-algebra-sees" class="level4 lund-card">
+<h4 class="anchored" data-anchor-id="typed-what-computer-algebra-sees">Typed: what computer algebra sees</h4>
+<pre class="text" data-ai-feedback-context="Typed: what computer algebra sees"><code>(a-2)/(1/2*a-1)</code></pre>
 <p>Equal to the given expression, but not simplified: half a point. The paper shows that every step is right, and that one step is missing.</p>
 </section>
 </div>
@@ -324,7 +450,7 @@ once, as plain text; the website, the tutor and the printed notes all follow fro
 <p>V24, problem 1b. Upload a photo of the working, or load a real student’s answer (nine students, handwritten in Norwegian), and ask for <strong>Feedback</strong>:</p>
 <!-- Exam V24 problem 1b, from aacchhee/freehand_ai_assessment
      (_includes/logarithms/problems.md); typed answer and photo feedback, with the correction button -->
-<div class="math-exercise-cell" data-similar="true" data-similar-guidance="{&quot;easier&quot;:&quot;A quotient that needs one rule, for example a power inside one logarithm.&quot;,&quot;harder&quot;:&quot;An expression that needs three logarithm rules (a power, a root and a product or quotient inside the logarithms) and still simplifies to a number or one short term.&quot;,&quot;same&quot;:&quot;&quot;}" data-generation-policy="{&quot;exercise&quot;:&quot;v24-1b-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-similar-data="expr" id="math-exercise-2" data-label="v24-1b-svar" data-mode="custom" data-reject="" data-vars="a, b" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;T = {\n    \&quot;right\&quot;: \&quot;Correct, and as simple as possible.\&quot;,\n    \&quot;simplify\&quot;: \&quot;Your expression is equal to the given one, but it can be simplified further. Use the logarithm rules and look for a common factor in the numerator and the denominator.\&quot;,\n    \&quot;wrong\&quot;: \&quot;This is not equal to the given expression. Check the logarithm rules: ln(b^k) = k·ln b, ln √b = ½·ln b, and a·ln b is not ln(ab).\&quot;,\n}\ndef check(response, symbols):\n    a, b = symbols[\&quot;a\&quot;], symbols[\&quot;b\&quot;]\n    given, f = response[\&quot;variables\&quot;][\&quot;expr\&quot;], response[\&quot;expressions\&quot;][0]\n    # Compare where the given expression is defined (b > 0 and real values).\n    points = [(3, 5), (Rational(1, 2), 7), (5, Rational(3, 10)), (-Rational(3, 2), Rational(5, 2)),\n              (7, 11), (4, Rational(1, 3)), (Rational(9, 4), 2)]\n    compared = 0\n    try:\n        if not f.free_symbols <= {a, b}:\n            return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n        for p, q in points:\n            want = N(given.subs({a: p, b: q}))\n            if not (want.is_real and want.is_finite):\n                continue\n            compared += 1\n            if abs(N(f.subs({a: p, b: q})) - want) > 1e-9 * max(1, abs(want)):\n                return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n    except (TypeError, ValueError, ZeroDivisionError):\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n    if compared < 3:\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n    # As simple as SymPy gets it with the logarithm rules for a, b > 0, in the\n    # expanded (ln a + 2 ln b) or the combined (ln(a b^2)) form.\n    pa, pb = Dummy(\&quot;a\&quot;, positive=True), Dummy(\&quot;b\&quot;, positive=True)\n    simplest = simplify(expand_log(given.subs({a: pa, b: pb}), force=True))\n    limit = max(count_ops(expand_log(simplest, force=True)), count_ops(logcombine(simplest, force=True)))\n    if count_ops(f) > limit:\n        return {\&quot;score\&quot;: 0.5, \&quot;feedback\&quot;: T[\&quot;simplify\&quot;]}\n    return {\&quot;score\&quot;: 1, \&quot;feedback\&quot;: T[\&quot;right\&quot;]}&quot;" data-givens="&quot;expr = (a*log(b) - log(b**2))/((a - 2)*log(sqrt(b)))&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Simplified expression&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;v24-1b-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;Typed: what the check sees\nEqual to the given expression, but not simplified: half a point. The paper shows that every step is right, and that one step is missing.\nLanguage models can now read the paper.\nV24, problem 1b. Upload a photo of the working, or load a real student’s answer (nine students, handwritten in Norwegian), and ask for Feedback:&quot;" data-context-text="&quot;&quot;" data-ctm-runtime-id="ctm-block-3" data-ctm-id="v24-1b-svar" data-ctm-save="true" data-ctm-component="math-exercise" data-ctm-source="93b4839daaf3f33a" data-fields="[&quot;math-exercise-2-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="true" data-similar-guidance="{&quot;easier&quot;:&quot;A quotient that needs one rule, for example a power inside one logarithm.&quot;,&quot;harder&quot;:&quot;An expression that needs three logarithm rules (a power, a root and a product or quotient inside the logarithms) and still simplifies to a number or one short term.&quot;,&quot;same&quot;:&quot;&quot;}" data-generation-policy="{&quot;exercise&quot;:&quot;v24-1b-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-similar-data="expr" id="math-exercise-2" data-label="v24-1b-svar" data-mode="custom" data-reject="" data-vars="a, b" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;T = {\n    \&quot;right\&quot;: \&quot;Correct, and as simple as possible.\&quot;,\n    \&quot;simplify\&quot;: \&quot;Your expression is equal to the given one, but it can be simplified further. Use the logarithm rules and look for a common factor in the numerator and the denominator.\&quot;,\n    \&quot;wrong\&quot;: \&quot;This is not equal to the given expression. Check the logarithm rules: ln(b^k) = k·ln b, ln √b = ½·ln b, and a·ln b is not ln(ab).\&quot;,\n}\ndef check(response, symbols):\n    a, b = symbols[\&quot;a\&quot;], symbols[\&quot;b\&quot;]\n    given, f = response[\&quot;variables\&quot;][\&quot;expr\&quot;], response[\&quot;expressions\&quot;][0]\n    # Compare where the given expression is defined (b > 0 and real values).\n    points = [(3, 5), (Rational(1, 2), 7), (5, Rational(3, 10)), (-Rational(3, 2), Rational(5, 2)),\n              (7, 11), (4, Rational(1, 3)), (Rational(9, 4), 2)]\n    compared = 0\n    try:\n        if not f.free_symbols <= {a, b}:\n            return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n        for p, q in points:\n            want = N(given.subs({a: p, b: q}))\n            if not (want.is_real and want.is_finite):\n                continue\n            compared += 1\n            if abs(N(f.subs({a: p, b: q})) - want) > 1e-9 * max(1, abs(want)):\n                return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n    except (TypeError, ValueError, ZeroDivisionError):\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n    if compared < 3:\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n    # As simple as SymPy gets it with the logarithm rules for a, b > 0, in the\n    # expanded (ln a + 2 ln b) or the combined (ln(a b^2)) form.\n    pa, pb = Dummy(\&quot;a\&quot;, positive=True), Dummy(\&quot;b\&quot;, positive=True)\n    simplest = simplify(expand_log(given.subs({a: pa, b: pb}), force=True))\n    limit = max(count_ops(expand_log(simplest, force=True)), count_ops(logcombine(simplest, force=True)))\n    if count_ops(f) > limit:\n        return {\&quot;score\&quot;: 0.5, \&quot;feedback\&quot;: T[\&quot;simplify\&quot;]}\n    return {\&quot;score\&quot;: 1, \&quot;feedback\&quot;: T[\&quot;right\&quot;]}&quot;" data-givens="&quot;expr = (a*log(b) - log(b**2))/((a - 2)*log(sqrt(b)))&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Simplified expression&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;v24-1b-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;Typed: what computer algebra sees\nEqual to the given expression, but not simplified: half a point. The paper shows that every step is right, and that one step is missing.\nLanguage models can now read the paper.\nV24, problem 1b. Upload a photo of the working, or load a real student’s answer (nine students, handwritten in Norwegian), and ask for Feedback:&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-save="true" data-ctm-source="93b4839daaf3f33a" data-ctm-runtime-id="ctm-block-4" data-ctm-id="v24-1b-svar" data-fields="[&quot;math-exercise-2-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
 <div id="v24-1b-svar-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Write as simply as possible:<br>
 <br>
 \[\frac{a\cdot\ln b-\ln b^2}{(a-2)\cdot\ln\sqrt{b}}\]<br>
@@ -348,7 +474,7 @@ Simplified expression: <input type="text" id="math-exercise-2-f1" data-answer="2
 </div>
 <div id="v24-1b" class="ai-feedback-activity">
 <p><strong>Show your working for 1b.</strong> Upload a photo of what you wrote on paper.</p>
-<script type="application/json" class="ai-feedback-data">{"context":"Typed: what the check sees\nEqual to the given expression, but not simplified: half a point. The paper shows that every step is right, and that one step is missing.\nLanguage models can now read the paper.\nV24, problem 1b. Upload a photo of the working, or load a real student’s answer (nine students, handwritten in Norwegian), and ask for Feedback:","contextMode":"explicit","contextRefs":"v24-1b-svar-question","corrections":true,"feedbackLanguage":"en","id":"v24-1b","imageRole":"response","imageUpload":true,"learnerLevel":"","materials":[],"policySelection":{"exercise":"v24-1b","name":""},"profile":"mathematics","resetOnVariant":"v24-1b-fyll","responseLanguage":"","sourceLanguage":"","starter":"","task":"Show your working for 1b. Upload a photo of what you wrote on paper.","uiLanguage":"en"}</script>
+<script type="application/json" class="ai-feedback-data">{"context":"Typed: what computer algebra sees\nEqual to the given expression, but not simplified: half a point. The paper shows that every step is right, and that one step is missing.\nLanguage models can now read the paper.\nV24, problem 1b. Upload a photo of the working, or load a real student’s answer (nine students, handwritten in Norwegian), and ask for Feedback:","contextMode":"explicit","contextRefs":"v24-1b-svar-question","corrections":true,"feedbackLanguage":"en","id":"v24-1b","imageRole":"response","imageUpload":true,"learnerLevel":"","materials":[],"policySelection":{"exercise":"v24-1b","name":""},"profile":"mathematics","resetOnVariant":"v24-1b-fyll","responseLanguage":"","sourceLanguage":"","starter":"","task":"Show your working for 1b. Upload a photo of what you wrote on paper.","uiLanguage":"en"}</script>
 <noscript>Enable JavaScript to use this feedback activity.</noscript>
 </div>
 <div class="lund-question">
@@ -356,66 +482,50 @@ Simplified expression: <input type="text" id="math-exercise-2-f1" data-answer="2
 </div>
 <p><span class="lund-small">The whole exam page, with all nine students: <a href="https://aacchhee.github.io/freehand_ai_assessment/pages/logarithms-corrections.html">Freehand AI assessment</a>.</span></p>
 </section>
-<section id="prompts" class="level2 lund-part lund-sub" data-part="3c">
-<h2 class="lund-part lund-sub anchored" data-part="3c" data-anchor-id="prompts">With AI, the teacher has to be explicit</h2>
-<div class="lund-cols">
-<section id="how-to-help-every-problem" class="level4 lund-card">
-<h4 class="anchored" data-anchor-id="how-to-help-every-problem">How to help (every problem)</h4>
-<ol type="1">
-<li><strong>Find the mistake:</strong> point to it, do not correct it.</li>
-<li><strong>Explain:</strong> which rule applies; no answer.</li>
-<li><strong>Method:</strong> the steps; stop before the result.</li>
-<li><strong>Worked solution:</strong> last.</li>
-</ol>
-<p>Each click on <strong>Feedback</strong> goes one step up the ladder, so the struggle stays constructive.</p>
-</section>
-<section id="what-to-know-problem-1b" class="level4 lund-card">
-<h4 class="anchored" data-anchor-id="what-to-know-problem-1b">What to know (problem 1b)</h4>
-<p><strong>Reference:</strong> <span class="math inline">\(\ln b^2 = 2\ln b\)</span> and <span class="math inline">\(\ln\sqrt b=\tfrac12\ln b\)</span>, so the common factor <span class="math inline">\((a-2)\ln b\)</span> cancels and the expression equals <span class="math inline">\(2\)</span>.</p>
-<p><strong>Typical mistakes:</strong> the fraction split term by term; <span class="math inline">\(a\ln b\)</span> written as <span class="math inline">\(\ln(ab)\)</span>; stopping at an equal but unsimplified form.</p>
-</section>
-</div>
-<p><span class="lund-small">Shortened from the prompt files of the logarithms problems, written in plain words by the teacher.</span></p>
+<section id="ladder" class="level2 lund-part lund-sub" data-part="3c">
+<h2 class="lund-part lund-sub anchored" data-part="3c" data-anchor-id="ladder">The help ladder</h2>
 <div class="lund-big">
-<p>Teachers always knew this. Now it has to be <strong>written down</strong>.</p>
+<p>The teacher decides how the AI helps, once for the whole course.</p>
 </div>
 <div class="lund-steps">
 <div class="lund-step">
-<p><strong>The task</strong><br>
-what the student sees</p>
+<p><strong>1. Find the mistake</strong><br>
+point to it, do not correct it</p>
 </div>
 <div class="lund-step">
-<p><strong>The check</strong><br>
-decides whether the answer is right</p>
+<p><strong>2. Explain</strong><br>
+which rule applies; no answer</p>
 </div>
-<div class="lund-step lund-step-key">
-<p><strong>The prompt</strong><br>
-the teacher’s knowledge, written into the course</p>
+<div class="lund-step">
+<p><strong>3. Method</strong><br>
+the steps; stop before the result</p>
+</div>
+<div class="lund-step">
+<p><strong>4. Worked solution</strong><br>
+last</p>
 </div>
 </div>
+<div class="lund-question">
+<p>Each click on <strong>Feedback</strong> goes one step up the ladder, so the struggle stays constructive.</p>
+</div>
+<section id="optional-what-the-teacher-knows-about-a-problem" class="level4 lund-card">
+<h4 class="anchored" data-anchor-id="optional-what-the-teacher-knows-about-a-problem">Optional: what the teacher knows about a problem</h4>
+<p>If the teacher knows the typical mistakes, they can be added. For problem 1b: the fraction split term by term; <span class="math inline">\(a\ln b\)</span> written as <span class="math inline">\(\ln(ab)\)</span>; stopping at an equal but unsimplified form.</p>
+</section>
 </section>
 <section id="practice" class="level2 lund-part" data-part="4">
 <h2 class="lund-part anchored" data-part="4" data-anchor-id="practice">More practice, on request</h2>
 <div class="lund-big">
 <p>Easier, similar, harder: the AI writes new problems.</p>
 </div>
-<p>V24, problem 3c. Try <strong>Similar problem</strong> under the answer field:</p>
-<!-- Exam V24 problem 3c, from aacchhee/freehand_ai_assessment
-     (_includes/logarithms/problems.md); typed answer only -->
-<div class="math-exercise-cell" data-similar="true" data-similar-guidance="{&quot;easier&quot;:&quot;h(x) = ln x or a power of x, at a point such as x = 1 or x = e.&quot;,&quot;harder&quot;:&quot;A function such as x²·ln x or ln(x²+1) at a point where the value and the slope are exact but not whole numbers.&quot;,&quot;same&quot;:&quot;&quot;}" data-generation-policy="{&quot;exercise&quot;:&quot;v24-3c-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-similar-data="h,x0" id="math-exercise-3" data-label="v24-3c-svar" data-mode="custom" data-reject="" data-vars="x, e" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;T = {\n    \&quot;right\&quot;: \&quot;Correct: the line has the right slope and passes through the point of tangency.\&quot;,\n    \&quot;exact\&quot;: \&quot;The line is right, but the problem asks for exact values. Write e, ln 2 and so on instead of decimal numbers.\&quot;,\n    \&quot;slope\&quot;: \&quot;The line passes through the point of tangency, but the slope is wrong. The slope is the derivative at that point: check the derivative (product rule, chain rule).\&quot;,\n    \&quot;point\&quot;: \&quot;The slope is right, but the line does not pass through the point of tangency. Check the function value at the point and the one-point formula.\&quot;,\n    \&quot;line\&quot;: \&quot;A tangent is a straight line. Write it in the form y = ax + b.\&quot;,\n    \&quot;symbols\&quot;: \&quot;Use only x and numbers such as e in the answer: write the right-hand side of y = ….\&quot;,\n    \&quot;wrong\&quot;: \&quot;This is not the tangent. Find the slope (the derivative at the point) and the point (x₀, h(x₀)), and use the one-point formula y − y₁ = a(x − x₁).\&quot;,\n}\ndef check(response, symbols):\n    x = symbols[\&quot;x\&quot;]\n    h, x0 = response[\&quot;variables\&quot;][\&quot;h\&quot;], response[\&quot;variables\&quot;][\&quot;x0\&quot;]\n    f = response[\&quot;expressions\&quot;][0].subs(symbols[\&quot;e\&quot;], E)\n    if not f.free_symbols <= {x}:\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;symbols\&quot;]}\n    try:\n        if diff(f, x, 2) != 0:\n            return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;line\&quot;]}\n        slope, point = N(diff(h, x).subs(x, x0)), N(h.subs(x, x0))\n        slope_ok = abs(N(diff(f, x)) - slope) < 1e-6 * max(1, abs(slope))\n        through_ok = abs(N(f.subs(x, x0)) - point) < 1e-6 * max(1, abs(point))\n    except (TypeError, ValueError):\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}\n    if slope_ok and through_ok:\n        if f.has(Float):\n            return {\&quot;score\&quot;: 0.5, \&quot;feedback\&quot;: T[\&quot;exact\&quot;]}\n        return {\&quot;score\&quot;: 1, \&quot;feedback\&quot;: T[\&quot;right\&quot;]}\n    if through_ok:\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;slope\&quot;]}\n    if slope_ok:\n        return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;point\&quot;]}\n    return {\&quot;score\&quot;: 0, \&quot;feedback\&quot;: T[\&quot;wrong\&quot;]}&quot;" data-givens="&quot;h = x*log(x)\nx0 = E&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Tangent&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;v24-3c-svar&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;More practice, on request\nEasier, similar, harder: the AI writes new problems.\nV24, problem 3c. Try Similar problem under the answer field:&quot;" data-context-text="&quot;&quot;" data-ctm-runtime-id="ctm-block-4" data-ctm-id="v24-3c-svar" data-ctm-save="true" data-ctm-component="math-exercise" data-ctm-source="69b40e2ff33d7eb0" data-fields="[&quot;math-exercise-3-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
-<div id="v24-3c-svar-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Find the equation of the tangent to the function<br>
-<br>
-\[h(x)=x\ln x\]<br>
-<br>
-through the point \(\left(e,h(e)\right)\). Give the answer with exact values.<br>
-<br>
-\(y=\) <input type=&quot;text&quot; id=&quot;math-exercise-3-f1&quot; data-vars=&quot;x, e&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-medium&quot;>">Find the equation of the tangent to the function<br>
-<br>
-\[h(x)=x\ln x\]<br>
-<br>
-through the point \(\left(e,h(e)\right)\). Give the answer with exact values.<br>
-<br>
-\(y=\) <input type="text" id="math-exercise-3-f1" data-answer="2*x-E" data-vars="x, e" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-medium"></div>
+<p>Try <strong>Similar problem</strong> under the answer field:</p>
+<!-- A short practice problem for Similar problem (part 4): equivalence mode,
+     so a new problem needs no givens and no custom checker. -->
+<div class="math-exercise-cell" data-similar="true" data-similar-guidance="{&quot;easier&quot;:&quot;The logarithm of a linear function.&quot;,&quot;harder&quot;:&quot;The logarithm of a product or a quotient, so one more rule is needed; keep the function short.&quot;,&quot;same&quot;:&quot;&quot;}" data-generation-policy="{&quot;exercise&quot;:&quot;ctm-practice-ln&quot;,&quot;name&quot;:&quot;&quot;}" data-similar-data="" id="math-exercise-3" data-label="ctm-practice-ln" data-mode="equivalent" data-reject="" data-vars="x" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;ctm-practice-ln&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="none" data-context-refs="none" data-context="&quot;More practice, on request\nEasier, similar, harder: the AI writes new problems.\nTry Similar problem under the answer field:&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-save="true" data-ctm-source="19834769eaaf8a6a" data-ctm-runtime-id="ctm-block-5" data-ctm-id="ctm-practice-ln" data-fields="[&quot;math-exercise-3-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div class="math-exercise-caption math-exercise-toggle" data-math-exercise-source="Practice" role="button" tabindex="0" aria-expanded="false"><span class="math-chevron" aria-hidden="true"></span>Practice</div>
+
+<div class="math-exercise-body" aria-hidden="true">
+<div id="ctm-practice-ln-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Differentiate \(f(x)=\ln(x^2+1)\). \(f'(x)=\) <input type=&quot;text&quot; id=&quot;math-exercise-3-f1&quot; data-vars=&quot;x&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-medium&quot;>">Differentiate \(f(x)=\ln(x^2+1)\). \(f'(x)=\) <input type="text" id="math-exercise-3-f1" data-answer="2*x/(x^2+1)" data-vars="x" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-medium"></div>
 
 <div class="math-exercise-controls">
   <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Check</button>
@@ -428,6 +538,7 @@ through the point \(\left(e,h(e)\right)\). Give the answer with exact values.<br
 <div class="math-legend-panel" style="display:none;"></div>
 <div class="math-feedback-area"></div>
 </div>
+</div>
 <div class="lund-cols">
 <section id="is-it-relevant" class="level3 lund-card">
 <h3 class="anchored" data-anchor-id="is-it-relevant">Is it relevant?</h3>
@@ -439,7 +550,7 @@ through the point \(\left(e,h(e)\right)\). Give the answer with exact values.<br
 <section id="is-it-solved-correctly" class="level3 lund-card">
 <h3 class="anchored" data-anchor-id="is-it-solved-correctly">Is it solved correctly?</h3>
 <ul>
-<li>the same checker grades the new problem with the new givens</li>
+<li>computer algebra works out the answer of the new problem</li>
 <li>it is practice only, and never counts toward grades</li>
 </ul>
 </section>
@@ -454,10 +565,11 @@ through the point \(\left(e,h(e)\right)\). Give the answer with exact values.<br
 <ul>
 <li><span class="lund-num">1</span> <strong>The course</strong> decides what a good answer is, and the AI has to be told.</li>
 <li><span class="lund-num">2</span> <strong>Universities own the tutor</strong>: the models, the servers and the course; nothing leaves the university.</li>
-<li><span class="lund-num">3a</span> <strong>The check decides, the AI helps</strong>: feedback on the way, never the score.</li>
+<li><span class="lund-num">2b</span> <strong>Let the AI read the course</strong>: inside first, outside clearly labelled.</li>
+<li><span class="lund-num">3a</span> <strong>Computer algebra decides, the AI helps</strong>: feedback on the way, never the score.</li>
 <li><span class="lund-num">3b</span> <strong>Paper counts again</strong>: the AI reads the working, not only the number, and the student can correct it.</li>
-<li><span class="lund-num">3c</span> What teachers know has to be <strong>written down</strong>.</li>
-<li><span class="lund-num">4</span> <strong>More practice</strong>, checked by the same checker, and never graded.</li>
+<li><span class="lund-num">3c</span> <strong>The help ladder</strong>: the teacher decides how the AI helps.</li>
+<li><span class="lund-num">4</span> <strong>More practice</strong>, solved by computer algebra, and never graded.</li>
 </ul>
 </div>
 <div class="lund-big">
@@ -466,7 +578,7 @@ through the point \(\left(e,h(e)\right)\). Give the answer with exact values.<br
 <p><span class="lund-small">Free, open-source tools: Quarto, Pyodide and CTM Assessment, from the Erasmus+ project Computational Thinking makes sense of Mathematics.</span></p>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"math-exercise","id":"v24-3b-svar","order":1,"runtimeId":"ctm-block-1","save":true,"source":"93061565de9fd54a"},{"component":"math-exercise","id":"v24-1b-svar","order":3,"runtimeId":"ctm-block-3","save":true,"source":"93b4839daaf3f33a"},{"component":"math-exercise","id":"v24-3c-svar","order":4,"runtimeId":"ctm-block-4","save":true,"source":"69b40e2ff33d7eb0"}],"export":true,"messages":{"answered":"Answered, not graded","answersStorage":"Answers \u0026 storage","clearFailed":"Browser storage could not be cleared or updated. Use your browser settings to remove this course data.","confirmClearCourse":"Delete all your saved answers in this course?","confirmClearPage":"Delete all saved answers on this page?","confirmNewVariant":"Replace your filled answers with a new variant?","confirmSaveOff":"This deletes all saved answers in this course and stops saving.","copyAll":"Copy all","correct":"✓ correct","downloadHTML":"Download .html","downloadMarkdown":"Download .md","exercise":"Exercise","exportClose":"Close","exportTitle":"Export my answers","lastResult":"Last result","locale":"en","notSaving":"Answers aren’t being saved","outdated":"Outdated","partial":"½ partly correct","progressTitle":"Page progress","recordTooLarge":"This answer is too large to save. Copy it before leaving the page.","saveOff":"Do not save on this device","saveOn":"Save again","savedLocal":"Saved in this browser","savingDisabled":"Saving is off for this page.","savingLocal":"Saving in this browser","savingNotice":"Your answers are saved only in this browser.","savingOffNotice":"Saving is off on this device for this course.","settings":"Settings","showSaved":"Show your saved answer","sourceChanged":"The exercise has changed since you answered.","statusCorrect":"correct","statusInvalid":"invalid","statusPartial":"partly correct","statusWrong":"wrong","storageUnavailable":"Saving is unavailable. Your answers are kept in memory for this page only.","total":"{score} of {count}","unattempted":"– not attempted","variantChanged":"This variant has changed.","variantWithdrawn":"This variant has been withdrawn.","wrong":"✗ wrong"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"math-exercise","id":"v24-3b-svar","order":2,"runtimeId":"ctm-block-2","save":true,"source":"93061565de9fd54a"},{"component":"math-exercise","id":"v24-1b-svar","order":4,"runtimeId":"ctm-block-4","save":true,"source":"93b4839daaf3f33a"},{"component":"math-exercise","id":"ctm-practice-ln","order":5,"runtimeId":"ctm-block-5","save":true,"source":"19834769eaaf8a6a"}],"export":true,"messages":{"answered":"Answered, not graded","answersStorage":"Answers \u0026 storage","clearFailed":"Browser storage could not be cleared or updated. Use your browser settings to remove this course data.","confirmClearCourse":"Delete all your saved answers in this course?","confirmClearPage":"Delete all saved answers on this page?","confirmNewVariant":"Replace your filled answers with a new variant?","confirmSaveOff":"This deletes all saved answers in this course and stops saving.","copyAll":"Copy all","correct":"✓ correct","downloadHTML":"Download .html","downloadMarkdown":"Download .md","exercise":"Exercise","exportClose":"Close","exportTitle":"Export my answers","lastResult":"Last result","locale":"en","notSaving":"Answers aren’t being saved","outdated":"Outdated","partial":"½ partly correct","progressTitle":"Page progress","recordTooLarge":"This answer is too large to save. Copy it before leaving the page.","saveOff":"Do not save on this device","saveOn":"Save again","savedLocal":"Saved in this browser","savingDisabled":"Saving is off for this page.","savingLocal":"Saving in this browser","savingNotice":"Your answers are saved only in this browser.","savingOffNotice":"Saving is off on this device for this course.","settings":"Settings","showSaved":"Show your saved answer","sourceChanged":"The exercise has changed since you answered.","statusCorrect":"correct","statusInvalid":"invalid","statusPartial":"partly correct","statusWrong":"wrong","storageUnavailable":"Saving is unavailable. Your answers are kept in memory for this page only.","total":"{score} of {count}","unattempted":"– not attempted","variantChanged":"This variant has changed.","variantWithdrawn":"This variant has been withdrawn.","wrong":"✗ wrong"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 </section>
 
