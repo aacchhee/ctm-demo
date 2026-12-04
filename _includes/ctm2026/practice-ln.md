@@ -1,5 +1,6 @@
 <!-- A short practice problem for Similar problem (part 4): equivalence mode,
-     so a new problem needs no givens and no custom checker. -->
+     so a new problem needs no givens and no custom checker. The exercise is
+     also shown as source in ctm2026.qmd (part 4); change both together. -->
 
 ```{math-exercise}
 #| label: ctm-practice-ln
