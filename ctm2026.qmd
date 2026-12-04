@@ -134,6 +134,42 @@ once, as plain text; the website, the tutor and the printed notes all follow fro
 :::
 :::::
 
+### The format we suggest: Quarto Markdown
+
+::: {.lund-cols}
+::: {.lund-card .lund-data-source}
+````markdown
+---
+title: "Logarithms"
+---
+
+::: {#def-ln}
+## The natural logarithm
+$\ln x$ is the inverse of $e^x$: $\ln e^x = x$ for all $x$.
+:::
+
+```{math-exercise}
+#| label: ln-derivative
+#| vars: x
+Differentiate $f(x)=\ln(x^2+1)$. $f'(x)=$ __[2*x/(x^2+1)]
+```
+
+```{pyodide-python}
+import numpy as np
+print(np.log(np.e**3))
+```
+````
+:::
+
+::: {.lund-card}
+One plain text file: a definition, an exercise checked by computer algebra,
+and Python that runs in the browser.
+
+It is readable in ten years, by any tool and any model.
+The website, the printed notes and the pages the AI reads are all made from it.
+:::
+:::
+
 [The same tools also run with a commercial model when a teacher chooses one
 (today: Claude, or any provider with a standard API), but the choice stays with the university.]{.lund-small}
 
