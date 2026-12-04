@@ -7,9 +7,11 @@ toc: false
 css:
   - assets/lund/lund.css
   - assets/ctm2026/ctm2026.css
+# Address of the live course assistant (rag_app).
+rag-url: "https://andreyac.math.ntnu.no/rag2/"
 math-exercise:
   lang: en
-# The examples are problems 1b, 3b and 3c of the mathematics exam V24, from
+# The examples are problems 1b and 3b of the mathematics exam V24, from
 # aacchhee/freehand_ai_assessment; their prompts are in feedback/logarithms/.
 ai-feedback:
   similar: true
@@ -132,25 +134,118 @@ once, as plain text; the website, the tutor and the printed notes all follow fro
 :::
 :::::
 
+### The format we suggest: Quarto Markdown
+
+::: {.lund-cols}
+::: {.lund-card .lund-data-source}
+````markdown
+---
+title: "Logarithms"
+---
+
+::: {#def-ln}
+## The natural logarithm
+$\ln x$ is the inverse of $e^x$: $\ln e^x = x$ for all $x$.
+:::
+
+```{math-exercise}
+#| label: ln-derivative
+#| vars: x
+Differentiate $f(x)=\ln(x^2+1)$. $f'(x)=$ __[2*x/(x^2+1)]
+```
+
+```{pyodide-python}
+import numpy as np
+print(np.log(np.e**3))
+```
+````
+:::
+
+::: {.lund-card}
+One plain text file: a definition, an exercise checked by computer algebra,
+and Python that runs in the browser.
+
+It is readable in ten years, by any tool and any model.
+The website, the printed notes and the pages the AI reads are all made from it.
+:::
+:::
+
 [The same tools also run with a commercial model when a teacher chooses one
 (today: Claude, or any provider with a standard API), but the choice stays with the university.]{.lund-small}
 
-[How the librarian works: the next talk (Tobias Reiakvam).
-Writing courses as plain text with Quarto, many lecturers on one course: Tuesday afternoon.]{.lund-small}
+[Writing courses as plain text with Quarto, many lecturers on one course: Tuesday afternoon.]{.lund-small}
 
-## Assessment: the check and the AI {#assessment .lund-part data-part="3a"}
+## Letting the AI read the course {#read .lund-part .lund-sub data-part="2b"}
 
 ::: {.lund-big}
-The check decides. The AI helps with the way there.
+The quick way: upload the course PDF to a chatbot. It works, more or less.
+:::
+
+::: {.lund-problems}
+::: {.lund-problem}
+**Formulas lost**\
+mathematics and figures do not survive the trip out of a PDF
+:::
+::: {.lund-problem}
+**A frozen copy**\
+change the course, and every uploaded copy is out of date
+:::
+::: {.lund-problem}
+**Inside and outside mixed**\
+nothing shows where the course ends and the chatbot's own knowledge begins
+:::
+::: {.lund-problem}
+**Someone else's server**\
+every question goes to a commercial provider
+:::
+:::
+
+::: {.lund-big}
+Our way: a librarian looks up the course first, then the model answers.
+:::
+
+```{mermaid}
+%%| fig-width: 9
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+flowchart LR
+  S([Student asks]) --> L
+  subgraph U["At the university"]
+    direction LR
+    C[(The course)] --- L["The librarian<br/>finds the right pages"]
+    L -->|"pages + question"| M["The language model<br/>answers, course first"]
+  end
+  M --> A([Answer, with the course pages it used])
+  classDef course fill:#fff8ec,stroke:#e8a33d
+  classDef model fill:#eaf6ee,stroke:#2e8b57
+  classDef student fill:#eef5fd,stroke:#2780e3
+  class C,L course
+  class M model
+  class S,A student
+```
+
+::: {.lund-question}
+**Inside first**: the answer comes from the course.
+**Outside if needed**: anything else comes after, clearly labelled.
+:::
+
+[Try our course assistant]({{< meta rag-url >}}){.btn .btn-primary .btn-lg .lund-cta target="_blank"}
+
+[How the librarian works, and where it gets hard: the next talk (Tobias Reiakvam).]{.lund-small}
+
+## Assessment: computer algebra and AI {#assessment .lund-part data-part="3a"}
+
+::: {.lund-big}
+Computer algebra decides. The AI helps with the way there.
 :::
 
 ::: {.lund-cols}
 ::: {.lund-card .lund-inside}
-### The check: deterministic
+### Computer algebra (SymPy): deterministic
 
-Computer algebra decides whether the answer is right, and recognises typical
-slips: a missing inner derivative, a common factor left in the fraction.
-The same answer gives the same result, every time.
+A computer algebra system, SymPy, runs in the student's browser. A short
+Python checker written by the teacher decides whether the answer is right,
+and recognises typical slips: a missing inner derivative, a common factor
+left in the fraction. The same answer gives the same result, every time.
 :::
 
 ::: {.lund-card .lund-outside}
@@ -173,7 +268,7 @@ choose **Check**, then **Feedback**:
 ## Paper and typed {#paper .lund-part .lund-sub data-part="3b"}
 
 ::: {.lund-big}
-Students think on paper. The check only sees what is typed.
+Students think on paper. Computer algebra only sees what is typed.
 :::
 
 ::: {.lund-cols .lund-paper .ctm-paper}
@@ -184,7 +279,7 @@ Students think on paper. The check only sees what is typed.
 :::
 
 ::: {.lund-card}
-#### Typed: what the check sees
+#### Typed: what computer algebra sees
 
 ```text
 (a-2)/(1/2*a-1)
@@ -212,52 +307,43 @@ student point to the line it got wrong; the hints start again from there.
 [The whole exam page, with all nine students:
 [Freehand AI assessment](https://aacchhee.github.io/freehand_ai_assessment/pages/logarithms-corrections.html).]{.lund-small}
 
-## With AI, the teacher has to be explicit {#prompts .lund-part .lund-sub data-part="3c"}
+## The help ladder {#ladder .lund-part .lund-sub data-part="3c"}
 
-::: {.lund-cols}
-::: {.lund-card}
-#### How to help (every problem)
+::: {.lund-big}
+The teacher decides how the AI helps, once for the whole course.
+:::
 
-1. **Find the mistake:** point to it, do not correct it.
-2. **Explain:** which rule applies; no answer.
-3. **Method:** the steps; stop before the result.
-4. **Worked solution:** last.
+::::: {.lund-steps}
+::: {.lund-step}
+**1. Find the mistake**\
+point to it, do not correct it
+:::
+::: {.lund-step}
+**2. Explain**\
+which rule applies; no answer
+:::
+::: {.lund-step}
+**3. Method**\
+the steps; stop before the result
+:::
+::: {.lund-step}
+**4. Worked solution**\
+last
+:::
+:::::
 
+::: {.lund-question}
 Each click on **Feedback** goes one step up the ladder,
 so the struggle stays constructive.
 :::
 
 ::: {.lund-card}
-#### What to know (problem 1b)
+#### Optional: what the teacher knows about a problem
 
-**Reference:** $\ln b^2 = 2\ln b$ and $\ln\sqrt b=\tfrac12\ln b$, so the common
-factor $(a-2)\ln b$ cancels and the expression equals $2$.
-
-**Typical mistakes:** the fraction split term by term; $a\ln b$ written as
-$\ln(ab)$; stopping at an equal but unsimplified form.
+If the teacher knows the typical mistakes, they can be added. For problem 1b:
+the fraction split term by term; $a\ln b$ written as $\ln(ab)$; stopping at an
+equal but unsimplified form.
 :::
-:::
-
-[Shortened from the prompt files of the logarithms problems, written in plain words by the teacher.]{.lund-small}
-
-::: {.lund-big}
-Teachers always knew this. Now it has to be **written down**.
-:::
-
-::::: {.lund-steps}
-::: {.lund-step}
-**The task**\
-what the student sees
-:::
-::: {.lund-step}
-**The check**\
-decides whether the answer is right
-:::
-::: {.lund-step .lund-step-key}
-**The prompt**\
-the teacher's knowledge, written into the course
-:::
-:::::
 
 ## More practice, on request {#practice .lund-part data-part="4"}
 
@@ -265,9 +351,9 @@ the teacher's knowledge, written into the course
 Easier, similar, harder: the AI writes new problems.
 :::
 
-V24, problem 3c. Try **Similar problem** under the answer field:
+Try **Similar problem** under the answer field:
 
-{{< include _includes/ctm2026/log-3c.md >}}
+{{< include _includes/ctm2026/practice-ln.md >}}
 
 ::: {.lund-cols}
 ::: {.lund-card}
@@ -280,7 +366,7 @@ V24, problem 3c. Try **Similar problem** under the answer field:
 ::: {.lund-card}
 ### Is it solved correctly?
 
-- the same checker grades the new problem with the new givens
+- computer algebra works out the answer of the new problem
 - it is practice only, and never counts toward grades
 :::
 :::
@@ -295,10 +381,11 @@ Whether "harder" for the AI is harder for **this** student is still an open ques
 ::: {.lund-takeaways}
 - [1]{.lund-num} **The course** decides what a good answer is, and the AI has to be told.
 - [2]{.lund-num} **Universities own the tutor**: the models, the servers and the course; nothing leaves the university.
-- [3a]{.lund-num} **The check decides, the AI helps**: feedback on the way, never the score.
+- [2b]{.lund-num} **Let the AI read the course**: inside first, outside clearly labelled.
+- [3a]{.lund-num} **Computer algebra decides, the AI helps**: feedback on the way, never the score.
 - [3b]{.lund-num} **Paper counts again**: the AI reads the working, not only the number, and the student can correct it.
-- [3c]{.lund-num} What teachers know has to be **written down**.
-- [4]{.lund-num} **More practice**, checked by the same checker, and never graded.
+- [3c]{.lund-num} **The help ladder**: the teacher decides how the AI helps.
+- [4]{.lund-num} **More practice**, solved by computer algebra, and never graded.
 :::
 
 ::: {.lund-big}

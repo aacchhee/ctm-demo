@@ -1,3 +1,5 @@
 /* ctm2026.qmd: the Lund talk styles (assets/lund/lund.css), without the Halloween decorations. */
 .lund-pumpkin-peek { display: none !important; }
 .ctm-paper img { max-height: 26rem; width: auto; }
+/* Part 3b: the photo is the answer, so the response text box of problem 1b is not shown. */
+#v24-1b-response, label[for="v24-1b-response"] { display: none !important; }
