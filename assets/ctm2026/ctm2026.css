@@ -3,3 +3,10 @@
 .ctm-paper img { max-height: 26rem; width: auto; }
 /* Part 3b: the photo is the answer, so the response text box of problem 1b is not shown. */
 #v24-1b-response, label[for="v24-1b-response"] { display: none !important; }
+/* The opening note under the title: body size, muted, not a second title. */
+.ctm-intro {
+  font-size: 1.1rem; line-height: 1.5; color: #555;
+  margin: 1.2rem 0 2rem; padding: .3rem 0 .3rem 1rem; border-left: 3px solid #c9d6e8;
+}
+/* Part 2b: the 'course first' diagram, an SVG image: column width, centred. */
+.ctm-diagram { display: block; width: 100%; max-width: 60rem; height: auto; margin: 1.5rem auto 2rem; }
