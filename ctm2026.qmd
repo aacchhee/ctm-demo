@@ -71,7 +71,10 @@ $$\frac{d}{dx}\,\sqrt{x+\sqrt{x+\sqrt{x+\sqrt{x}}}}$$
 :::
 
 ::: {.lund-question}
-The lecturer knows which one belongs. **Does the AI?**
+The lecturer knows which one belongs. But:
+
+- **Does the AI know?**
+- **Does the student know?** Often the only guide is last year's exam problems.
 :::
 
 ## Same question, same AI {#one-question .lund-part .lund-sub data-part="1b"}
