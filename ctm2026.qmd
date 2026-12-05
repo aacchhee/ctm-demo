@@ -413,7 +413,7 @@ Differentiate $f(x)=\ln(x^2+1)$. $f'(x)=$ __[2*x/(x^2+1)]
 ::: {.lund-card}
 ### Is it solved correctly?
 
-- maker and breaker: one agent writes the new problem, the other is told to disagree and tries to break it
+- maker and breaker: one agent writes the new problem, the other is told to disagree and tries to break it; at most two rounds
 - computer algebra works out its answer where it can; otherwise it is marked **unverified**
 - the student's answer is checked by computer algebra, as before
 - it is for practice and does not count toward the score
@@ -427,7 +427,7 @@ takes more computing than a hint, so it is made only when a student asks for one
 
 ### Maker and breaker
 
-![](assets/ctm2026/two-agents.svg){fig-alt="Diagram. The teacher writes the exercise and what harder and simpler mean. Two AI agents: the maker agent proposes a new problem and its answer, harder, similar or simpler; the breaker agent is told to disagree and tries to break it: is the answer wrong, is the text unclear, is it the wrong level? If it is broken, the maker tries again. If not, computer algebra works out the new answer or marks it unverified, and the student practises on the new problem." .ctm-diagram}
+![](assets/ctm2026/two-agents.svg){fig-alt="Diagram. The teacher writes the exercise and what harder and simpler mean. Two AI agents: the maker agent proposes a new problem and its answer, harder, similar or simpler; the breaker agent is told to disagree and tries to break it: is the answer wrong, is the text unclear, is it the wrong level? If it is broken, the maker tries again, at most twice; a problem that is still broken is not shown to the student. If not, computer algebra works out the new answer, or marks it unverified, and the student practises on the new problem." .ctm-diagram}
 
 ## What is still missing {#missing .lund-part data-part="5"}
 
@@ -454,10 +454,11 @@ is "harder" for the AI harder for **this** student?
 ### Outlook: maker and breaker for grading
 
 A possible expansion, not built yet: one agent grades the handwritten script,
-a second is told to disagree and challenges every decision, and the teacher
-remains the examiner. The handwritten script is the only source of truth.
+a second is told to disagree and challenges every decision. The grader answers
+each challenge, at most two rounds; what is still disputed goes to the teacher,
+who remains the examiner. The handwritten script is the only source of truth.
 
-![](assets/ctm2026/grading-outlook.svg){fig-alt="Diagram, marked not built yet. The handwritten script, scanned and anonymised, is the source of truth. The teacher writes the reference, typical mistakes and points. Two AI agents: the grader agent gives points and quotes the script line behind each one; the verifier agent is told to disagree and challenges every decision: is it really on the paper, is the deduction fair? Challenged decisions, plus a random sample, go to teacher review, with the script and the quotes; the rest stands. Grades: the teacher remains the examiner. Teacher review adds new typical mistakes to the teacher's text." .ctm-diagram}
+![](assets/ctm2026/grading-outlook.svg){fig-alt="Diagram, marked not built yet. The handwritten script, scanned and anonymised, is the source of truth. The teacher writes the reference, typical mistakes and points. Two AI agents: the grader agent gives points and quotes the script line behind each one; the verifier agent is told to disagree and challenges every decision: is it really on the paper, is the deduction fair? The grader answers each challenge, revising with a new quote or defending with the quote, and the verifier accepts or keeps the challenge, for at most two rounds. Decisions still disputed after two rounds, plus a random sample, go to teacher review, with the script and the quotes; the rest stands. Grades: the teacher remains the examiner. Teacher review adds new typical mistakes to the teacher's text." .ctm-diagram}
 
 ## The point {#point .lund-part}
 
