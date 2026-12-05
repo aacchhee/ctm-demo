@@ -215,9 +215,10 @@ For basic skills: computer algebra checks, the AI helps on the way.
 
 ::: {.lund-cols}
 ::: {.lund-card}
-### Computer algebra (SymPy)
+### Computer algebra (SymPy, or STACK)
 
-Runs in the student's browser. A short Python checker written by the teacher
+Here SymPy, in the student's browser; STACK questions work the same way.
+A short Python checker written by the teacher
 decides whether the answer is right, and recognises typical slips: a missing
 inner derivative, a common factor left in the fraction.
 The same answer gives the same result.
