@@ -355,12 +355,17 @@ The teacher describes them in plain words, next to the exercise
 (`_includes/ctm2026/practice-ln.md`):
 
 ````markdown
+::: {#ln-chain .ai-context}
+**The logarithm and the chain rule.** For a positive function $u(x)$:
+$\dfrac{d}{dx}\ln u(x) = \dfrac{u'(x)}{u(x)}$.
+:::
+
 ```{math-exercise}
 #| label: ctm-practice-ln
 #| caption: Practice
 #| vars: x
 #| mode: equivalent
-#| context: none
+#| context: ln-chain
 #| similar: true
 #| harder: The logarithm of a product or a quotient, so one more rule is needed; keep the function short.
 #| simpler: The logarithm of a linear function.
