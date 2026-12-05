@@ -35,9 +35,9 @@ include-after-body:
 Andrey Chesnokov · Norwegian University of Science and Technology (NTNU) · [andrey.chesnokov@ntnu.no](mailto:andrey.chesnokov@ntnu.no)
 :::
 
-::: {.lund-lead}
-Our students already ask chatbots about our courses.
-The chatbots do not know our courses, and every question leaves the university.
+::: {.ctm-intro}
+Students already ask chatbots about our courses. The answers may be right,
+but they are generated outside the university. Can the course have a say in them?
 :::
 
 ## What belongs to the course? {#course .lund-part data-part="1"}
