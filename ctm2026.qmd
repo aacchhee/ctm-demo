@@ -437,10 +437,6 @@ takes more computing than a hint, so it is made only when a student asks for one
 the same pattern for exam scripts, with the teacher as the examiner; not built yet
 :::
 ::: {.lund-step}
-**Checkers without code**\
-typical slips need a Python checker today; teachers need tested checkers to reuse
-:::
-::: {.lund-step}
 **Energy per answer**\
 not measured yet; checked practice problems could be reused, not made anew each time
 :::
