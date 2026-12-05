@@ -121,7 +121,7 @@ For the course we suggest one format: Quarto Markdown, plain text.
 
 ::: {.lund-card .lund-data-source}
 ````markdown
-::: {#def-ln}
+::: {#def-ln .ai-context}
 ## The natural logarithm
 $\ln x$ is the inverse of $e^x$: $\ln e^x = x$ for every real $x$.
 :::
@@ -129,6 +129,7 @@ $\ln x$ is the inverse of $e^x$: $\ln e^x = x$ for every real $x$.
 ```{math-exercise}
 #| label: ln-derivative
 #| vars: x
+#| context: def-ln
 Differentiate $f(x)=\ln(x^2+1)$. $f'(x)=$ __[2*x/(x^2+1)]
 ```
 
@@ -141,7 +142,8 @@ print(np.log(np.exp(x)))   # gives back x
 ````
 
 A definition, an exercise checked by computer algebra, and Python that runs
-in the browser. The same exercise is live in [part 4](#practice).
+in the browser. `context: def-ln` sends the definition to the AI with the
+exercise: the tutor reads what the students read. The same exercise is live in [part 4](#practice).
 :::
 
 ::: {.lund-question}
