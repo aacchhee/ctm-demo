@@ -189,29 +189,52 @@ flowchart LR
 
 [How the librarian works (retrieval), and where it gets hard: the next talk, by Tobias Reiakvam.]{.lund-small}
 
-## Assessment: computer algebra and AI {#assessment .lund-part data-part="3a"}
-
-::: {.lund-big}
-Computer algebra decides. The AI helps with the way there.
-:::
+## Assessment: basic skills and larger problems {#assessment .lund-part data-part="3a"}
 
 ::: {.lund-cols}
 ::: {.lund-card .lund-inside}
-### Computer algebra (SymPy): deterministic
+### Basic skills
 
-A computer algebra system, SymPy, runs in the student's browser. A short
-Python checker written by the teacher decides whether the answer is right,
-and recognises typical slips: a missing inner derivative, a common factor
-left in the fraction. The same answer gives the same result, every time.
+Many short exercises: the mathematical literacy of the course.
+Computer algebra checks the answers, and the AI gives feedback on the way.
+**This talk.**
 :::
 
 ::: {.lund-card .lund-outside}
-### The AI: stochastic
+### Larger problems
+
+Projects and longer problems, where AI is allowed, but students explain
+their work, for example in an oral exam.
+More on projects: this morning's talk by René B. Christensen.
+:::
+:::
+
+::: {.lund-big}
+For basic skills: computer algebra checks, the AI helps on the way.
+:::
+
+::: {.lund-cols}
+::: {.lund-card}
+### Computer algebra (SymPy)
+
+Runs in the student's browser. A short Python checker written by the teacher
+decides whether the answer is right, and recognises typical slips: a missing
+inner derivative, a common factor left in the fraction.
+The same answer gives the same result.
+:::
+
+::: {.lund-card}
+### The AI
 
 Reads the task, the student's answer and what the teacher wrote,
-then suggests the next step. It can vary, and it can be wrong.
-It never sets the score.
+then suggests the next step. It can vary, and it can be wrong,
+so it does not set the score here.
 :::
+:::
+
+::: {.lund-question}
+The two work together, and the teacher decides where the line goes:
+what the checker decides, and what is left to the AI and to the teacher.
 :::
 
 A problem from a written mathematics exam (V24, problem 3b). Fill in an answer,
@@ -462,7 +485,7 @@ flowchart TB
 - [1]{.lund-num} **The course** decides what a good answer is, and the AI has to be told.
 - [2]{.lund-num} **Own the AI tutor**: the models, the servers and, above all, the course, written once as plain text.
 - [2b]{.lund-num} **The assistant reads the course first**, labels anything outside it, and nothing leaves the university.
-- [3a]{.lund-num} **Computer algebra decides, the AI helps**: feedback on the way, never the score.
+- [3a]{.lund-num} **Basic skills**: computer algebra checks, the AI helps on the way; **larger problems**: AI allowed, students explain their work.
 - [3b]{.lund-num} **Paper counts again**: the AI reads the working, not only the number, and the student can correct it.
 - [3c]{.lund-num} **The help ladder**: the teacher decides how the AI helps.
 - [4]{.lund-num} **More practice** on request, checked by computer algebra.
