@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="ctm-two-agents-title ctm-two-agents-desc">
 <title id="ctm-two-agents-title">Maker and breaker: one agent writes a new problem, the other is told to disagree</title>
-<desc id="ctm-two-agents-desc">The teacher writes the exercise and what harder and simpler mean. In a panel of two AI agents, the maker agent proposes a new problem and its answer, harder, similar or simpler; the breaker agent is told to disagree and tries to break it: is the answer wrong, is the text unclear, is it the wrong level? If it is broken, the maker tries again. If not, computer algebra works out the new answer or marks it unverified, and checks the student's answer, and the student practises on the new problem.</desc>
+<desc id="ctm-two-agents-desc">The teacher writes the exercise and what harder and simpler mean. In a panel of two AI agents, the maker agent proposes a new problem and its answer, harder, similar or simpler; the breaker agent is told to disagree and tries to break it: is the answer wrong, is the text unclear, is it the wrong level? If it is broken, the maker tries again, at most twice; a problem that is still broken is not shown to the student. If not, computer algebra works out the new answer or marks it unverified, and checks the student's answer, and the student practises on the new problem.</desc>
 <style>text{font-family:"CTM Sans","Source Sans Pro","Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-anchor:middle}.t{font-size:26px;font-weight:600}.s{font-size:22px;font-weight:400;fill:#495057}.l{font-size:22px;font-weight:400;fill:#5b636b}.g{font-size:20px;font-weight:600;fill:#ffffff}.k{font-size:20px;font-weight:600;fill:#5b636b}.al{stroke:#56606b;stroke-width:3;stroke-linecap:round;fill:none}.al.dash{stroke-dasharray:8 7}.ah{fill:#56606b}</style>
 <g id="panel">
   <rect x="300" y="12" width="648" height="252" rx="18" fill="#f7f5fe" stroke="#cfc3f2" stroke-width="2"/>
@@ -28,8 +28,9 @@
   <text class="s" x="790" y="402">works out the new answer,</text>
   <text class="s" x="790" y="428">or marks it unverified</text>
   <rect x="12" y="336" width="580" height="112" rx="12" fill="#eef5fd" stroke="#2780e3" stroke-width="2.5"/>
-  <text class="t" x="302" y="382" fill="#1a5fa8">The student practises</text>
-  <text class="s" x="302" y="414">on the new problem</text>
+  <text class="t" x="302" y="372" fill="#1a5fa8">The student practises</text>
+  <text class="s" x="302" y="402">on the new problem</text>
+  <text class="l" x="302" y="428">(still broken after 2 rounds: none is shown)</text>
 </g>
 <g id="arrows">
   <path class="ah" d="M300,166 L285,173.5 L285,158.5 Z"/>
@@ -44,7 +45,7 @@
   <line class="al" x1="632" y1="392" x2="606" y2="392"/>
 </g>
 <g id="labels">
-  <text class="l" x="624" y="42" style="text-anchor:middle">broken: try again</text>
+  <text class="l" x="624" y="42" style="text-anchor:middle">broken: try again, at most 2 rounds</text>
   <text class="l" x="804" y="308" style="text-anchor:start">not broken</text>
 </g>
 <!-- Text font: an embedded subset (Latin-1) of Source Sans 3, (c) Adobe, SIL Open Font License 1.1 (https://openfontlicense.org), renamed "CTM Sans" as the licence asks of modified versions. An image cannot use the page's web font; without this block the font list above falls back to the system sans-serif. -->
