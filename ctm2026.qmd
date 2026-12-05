@@ -161,24 +161,7 @@ What we did by hand in [1b](#one-question), now automatic:
 the assistant looks up the course before it answers.
 :::
 
-```{mermaid}
-%%| fig-width: 9
-%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
-flowchart LR
-  subgraph U["Inside the university: nothing leaves"]
-    direction LR
-    C[(The course)] --> L["The librarian<br/>finds the right pages"]
-    L --> M["The language model<br/>answers, course first"]
-  end
-  S(["Student,<br/>in a web browser"]) --> L
-  M --> A(["Answer, with the<br/>course pages it used"])
-  classDef course fill:#fff8ec,stroke:#e8a33d
-  classDef model fill:#eaf6ee,stroke:#2e8b57
-  classDef student fill:#eef5fd,stroke:#2780e3
-  class C,L course
-  class M model
-  class S,A student
-```
+![](assets/ctm2026/course-first.svg){fig-alt="Diagram. Left, the student's web browser; right, the university, labelled: inside the university, nothing leaves. The student's question goes to the librarian, who finds the right pages of the course. The language model answers, course first, and the answer goes back to the browser with the course pages it used." .ctm-diagram}
 
 ::: {.lund-question}
 **Course first**: the answer comes from the course and shows the pages it used.
