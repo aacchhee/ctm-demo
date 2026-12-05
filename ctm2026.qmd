@@ -93,11 +93,11 @@ One problem, one model. The only difference: what the model is told about the co
 Told about the course, the AI answers inside it. Told nothing, it answers from everywhere.
 :::
 
-## Who owns the tutor? {#owning .lund-part data-part="2"}
+## Who owns the AI tutor? {#owning .lund-part data-part="2"}
 
 ::: {.lund-big}
-Universities should own the AI tools their students learn and are assessed with:
-the models, the servers and, above all, the course.
+Our decision in the CTM project: the university owns the AI tools its students
+learn and are assessed with. The models, the servers and, above all, the course.
 :::
 
 ::::: {.lund-steps}
@@ -460,7 +460,7 @@ flowchart TB
 
 ::: {.lund-takeaways}
 - [1]{.lund-num} **The course** decides what a good answer is, and the AI has to be told.
-- [2]{.lund-num} **Own the tutor**: the models, the servers and, above all, the course, written once as plain text.
+- [2]{.lund-num} **Own the AI tutor**: the models, the servers and, above all, the course, written once as plain text.
 - [2b]{.lund-num} **The assistant reads the course first**, labels anything outside it, and nothing leaves the university.
 - [3a]{.lund-num} **Computer algebra decides, the AI helps**: feedback on the way, never the score.
 - [3b]{.lund-num} **Paper counts again**: the AI reads the working, not only the number, and the student can correct it.
