@@ -1,0 +1,478 @@
+---
+title: "Mathematics tutoring and assessment with university-hosted tools"
+subtitle: "Shaping Undergraduate Mathematics · NTNU, Trondheim · 7 December 2026"
+lang: en
+sidebar: false
+toc: false
+css:
+  - assets/lund/lund.css
+  - assets/ctm2026/ctm2026.css
+# Address of the live course assistant (rag_app).
+rag-url: "https://andreyac.math.ntnu.no/rag2/"
+math-exercise:
+  lang: en
+# The examples are problems 1b and 3b of the mathematics exam V24, from
+# aacchhee/freehand_ai_assessment; their prompts are in feedback/logarithms/.
+ai-feedback:
+  similar: true
+  policy-files:
+    - feedback/logarithms/practice.yml
+    - feedback/logarithms/tutor.yml
+    - feedback/logarithms/tasks.yml
+  policy:
+    default: logarithms
+  generation-policy:
+    default: logarithms-practice
+include-after-body:
+  - text: |
+      <script src="assets/handskrift/js-yaml.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+      <script src="assets/lund/demos.js"></script>
+      <script src="assets/handskrift/fyll-inn.js" data-assets="assets/logaritmer/" data-students="9" data-prefix="v24-" data-storage-key="ctm2026" data-feedback-dir="feedback/logarithms/" data-files="tutor.yml,tasks.yml" data-guide="pages/handwriting-ai-prompts.html" data-sandbox="false"></script>
+---
+
+::: {.lund-byline}
+Andrey Chesnokov · Norwegian University of Science and Technology (NTNU) · [andrey.chesnokov@ntnu.no](mailto:andrey.chesnokov@ntnu.no)
+:::
+
+::: {.ctm-intro}
+Students already ask chatbots about our courses. The answers may be right,
+but they are generated outside the university. Can the course have a say in them?
+:::
+
+## What belongs to the course? {#course .lund-part data-part="1"}
+
+::: {.lund-cols}
+::: {.lund-card .lund-inside}
+### Inside the course
+
+What we chose: this notation, these examples, these methods, and what is assessed.
+:::
+
+::: {.lund-card .lund-outside}
+### Outside the course
+
+Everything else: other books, other conventions, other levels.
+:::
+:::
+
+::: {.lund-big}
+Two derivatives to compute. Both are fine mathematics. Which one belongs in **this** course?
+:::
+
+::: {.lund-cols .lund-derivatives}
+::: {.lund-card}
+$$\frac{d}{dx}\,\sqrt{x^2+1}$$
+:::
+
+::: {.lund-card}
+$$\frac{d}{dx}\,\sqrt{x+\sqrt{x+\sqrt{x+\sqrt{x}}}}$$
+:::
+:::
+
+::: {.lund-question}
+The lecturer knows which one belongs. But:
+
+- **Does the AI know?**
+- **Does the student know?** Often the main guide is last year's exam problems.
+:::
+
+## Same question, same AI {#one-question .lund-part .lund-sub data-part="1b"}
+
+::: {.lund-big}
+One problem, one model, early in the course, before derivatives. The only difference: what the model is told before the question.
+:::
+
+::: {#lund-connection}
+:::
+
+::: {#lund-two-frames}
+:::
+
+::: {.lund-question}
+Given the course passages, the model answers inside the course.
+Given a research seminar instead, it answers correctly, but for another course.
+Told nothing, it has to guess which course.
+:::
+
+## Who owns the AI tools? {#owning .lund-part data-part="2"}
+
+::: {.lund-big}
+Our decision in the CTM project: the university owns the AI tools its students
+learn and are assessed with. The models, the servers and, above all, the course.
+:::
+
+::::: {.lund-steps}
+::: {.lund-step}
+**The models**\
+open models, run by us: they change only when we decide, and each task gets a suitable size
+:::
+::: {.lund-step}
+**The servers**\
+university computers: student questions stay here; we pay for hardware and electricity, not licences
+:::
+::: {.lund-step .lund-step-key}
+**The course**\
+written once, as plain text; everything else is made from it
+:::
+:::::
+
+::: {.lund-question}
+**Energy** use is something we have to bring down. On university servers the
+university sees the energy and pays for it, and we decide where it goes:
+which model, how large, and when to use none at all.
+:::
+
+::: {.lund-big}
+For the course we suggest one format: Quarto Markdown, plain text.
+:::
+
+::: {.lund-card .lund-data-source}
+````markdown
+::: {#def-ln .ai-context}
+## The natural logarithm
+$\ln x$ is the inverse of $e^x$: $\ln e^x = x$ for every real $x$.
+:::
+
+```{math-exercise}
+#| label: ln-derivative
+#| vars: x
+#| context: def-ln
+Differentiate $f(x)=\ln(x^2+1)$. $f'(x)=$ __[2*x/(x^2+1)]
+```
+
+```{pyodide-python}
+#| label: ln-inverse
+import numpy as np
+x = np.array([-2, 0, 1, 3])
+print(np.log(np.exp(x)))   # gives back x
+```
+````
+
+A definition, an exercise checked by computer algebra, and Python that runs
+in the browser. `context: def-ln` sends the definition to the AI with the
+exercise: the tutor reads what the students read. The same task is live in [part 4](#practice).
+:::
+
+::: {.lund-question}
+**Written once**: the web page, the printed notes and the pages the assistant reads
+all come from this file, and every change is kept and reviewed (version control).
+Plain text keeps the mathematics, which copying from a PDF often loses.
+:::
+
+[Writing a course in Quarto, with many teachers and every change kept and reviewed:
+Tuesday afternoon (Carsten Miller; Noah Wolfs-Gäer's Quarto workshop).]{.lund-small}
+
+## Letting the AI read the course {#read .lund-part .lund-sub data-part="2b"}
+
+::: {.lund-big}
+What we did by hand in [1b](#one-question), now automatic:
+the assistant looks up the course before it answers.
+:::
+
+![](assets/ctm2026/course-first.svg){fig-alt="Diagram. Left, the student's web browser; right, the university, labelled: inside the university, questions stay here. The student's question goes to the librarian, who finds the right pages of the course. The language model answers, course first, and the answer goes back to the browser with the course pages it used." .ctm-diagram}
+
+::: {.lund-question}
+**Course first**: the answer comes from the course and shows the pages it used.
+**Outside the course**: allowed, but clearly labelled.
+:::
+
+[Try our course assistant]({{< meta rag-url >}}){.btn .btn-primary .btn-lg .lund-cta target="_blank"}
+
+[How the librarian works (retrieval), and where it gets hard: the next talk, by Tobias Reiakvam.]{.lund-small}
+
+## Assessment: basic skills and larger problems {#assessment .lund-part data-part="3a"}
+
+::: {.lund-cols}
+::: {.lund-card .lund-inside}
+### Basic skills
+
+Many short exercises: the mathematical literacy of the course.
+Computer algebra and Python tests check the answers, and the AI gives feedback on the way.
+**This talk.**
+:::
+
+::: {.lund-card .lund-outside}
+### Larger problems
+
+Projects and longer problems, where AI is allowed, but students explain
+their work, for example in an oral exam.
+More on projects: this morning's talk by René B. Christensen.
+:::
+:::
+
+::: {.lund-big}
+A lot can be checked by computer algebra, with far less computing
+than a language model needs.
+:::
+
+::: {.lund-cols}
+::: {.lund-card}
+### Computer algebra: the typed answer
+
+The idea of STACK, the widely used assessment system; our tools run STACK
+questions too. Here SymPy, in the student's browser. A checker written by the
+teacher decides whether the answer is right and recognises typical slips:
+a missing inner derivative, a common factor left in the fraction.
+The same answer gives the same result.
+
+**It checks without a server, but it sees only the typed answer.**
+:::
+
+::: {.lund-card}
+### The AI: the reasoning
+
+Reads the task, the student's answer, the checker's result and what the
+teacher wrote, then suggests the next step.
+
+**It needs a language model on a server. It earns that where computer
+algebra cannot see: how the student got there ([3b](#paper)).**
+:::
+:::
+
+::: {.lund-question}
+Computer algebra first, and it sets the score. The AI is asked only when
+the student wants feedback. The teacher decides where the line goes.
+:::
+
+Students prepare with last year's exam problems, so here is one (V24, problem 3b).
+Fill in an answer and choose **Check**: it runs in this browser.
+Then **Feedback**: it asks the language model on the university's server.
+
+::: {#ctm-fill-3b}
+:::
+
+{{< include _includes/ctm2026/log-3b.md >}}
+
+[STACK in practice: Tuesday's feedback talks (Kallweit, Neugebauer, Gaelings),
+and Chris Sangwin on authoring questions with AI.]{.lund-small}
+
+## Paper and typed {#paper .lund-part .lund-sub data-part="3b"}
+
+::: {.lund-big}
+Students think on paper. What is typed is only the last line.
+:::
+
+::: {.lund-cols .lund-paper .ctm-paper}
+::: {.lund-card}
+#### On paper: how the student thinks
+
+![](assets/logaritmer/student3/1b.png){fig-alt="A student's handwritten solution of problem 1b: the logarithm rules are applied correctly line by line, ending with (a − 2) divided by (one half a − 1), double underlined."}
+:::
+
+::: {.lund-card}
+#### Typed: what computer algebra sees
+
+```text
+(a-2)/(1/2*a-1)
+```
+
+Equal to the given expression, but not simplified: half a point.
+That is all computer algebra can see. The paper shows that every step
+is right, and that one step is missing.
+:::
+:::
+
+::: {.lund-big}
+Here the language model adds what computer algebra cannot: it reads the working.
+:::
+
+V24, problem 1b. Upload a photo of the working, or load a real student's answer
+(nine students, handwritten in Norwegian), and ask for **Feedback**:
+
+{{< include _includes/ctm2026/log-1b.md >}}
+
+::: {.lund-question}
+Handwriting is hard to read, for people and for models. **The AI misunderstood
+my work** lets the student point to the line that was misread; the hints start
+again from there.
+:::
+
+[The whole exam page, with all nine students:
+[Freehand AI assessment](https://aacchhee.github.io/freehand_ai_assessment/pages/logarithms-corrections.html).]{.lund-small}
+
+## The help ladder {#ladder .lund-part .lund-sub data-part="3c"}
+
+::: {.lund-big}
+The teacher decides how the AI helps, once for the whole course.
+:::
+
+::::: {.lund-steps}
+::: {.lund-step}
+**1. Find the mistake**\
+point to it, do not correct it
+:::
+::: {.lund-step}
+**2. Explain**\
+which rule applies; no answer
+:::
+::: {.lund-step}
+**3. Method**\
+the steps; stop before the result
+:::
+::: {.lund-step}
+**4. Worked solution**\
+last
+:::
+:::::
+
+::: {.lund-question}
+Each click on **Feedback** goes one step up the ladder. The first steps are
+short: the student does the thinking, and the model writes little.
+:::
+
+::: {.callout-note collapse="true" appearance="simple"}
+## The help ladder, as the teacher wrote it
+
+The four steps behind the **Feedback** button, from the prompt file of the
+logarithms problems (`feedback/logarithms/tutor.yml`; copied here, so change both together):
+
+```yaml
+steps:
+  - step-prompt: >-
+      Level 1, assessment. Answer in three short parts with the headings
+      **What is good**, **What to look at** and **Next step**. Point to
+      the first line that is wrong or the step that is missing, but do not
+      explain how to fix it and do not give correct expressions. End with
+      one question that helps the student find the mistake themselves. If
+      everything is correct, say so clearly and give one tip on the
+      presentation.
+  - step-prompt: >-
+      Level 2, explanation. Explain why the line or step is wrong: state
+      the rule that applies, in general form, and show with a small
+      example of your own (not this problem) how the rule works. Do not
+      carry out the step for this problem and do not give the answer.
+  - step-prompt: >-
+      Level 3, method. Describe the correct method in numbered steps:
+      which rule to use in which order, and which parts of this problem
+      go where. Show at most the first step on this problem's expression.
+      Say which line of the student's solution must be redone.
+  - step-prompt: >-
+      Level 4, worked solution. Give a complete worked solution, one
+      rule per line, with the final answer. End with a short comparison
+      with the student's solution: where did the paths split, and what
+      should the student remember for the exam?
+    allow-full-solution: true
+    max-words: 400
+```
+:::
+
+::: {.lund-card}
+#### Optional: what the teacher knows about a problem
+
+If the teacher knows the typical mistakes, they can be added. For problem 1b:
+the fraction split term by term; $a\ln b$ written as $\ln(ab)$; stopping at an
+equal but unsimplified form.
+:::
+
+## More practice, on request {#practice .lund-part data-part="4"}
+
+::: {.lund-big}
+Easier, similar, harder: the AI writes new problems.
+:::
+
+Try **Similar problem** under the answer field:
+
+{{< include _includes/ctm2026/practice-ln.md >}}
+
+::: {.callout-note collapse="true" appearance="simple"}
+## What "harder" and "simpler" mean: the Quarto source
+
+The teacher describes them in plain words, next to the exercise
+(`_includes/ctm2026/practice-ln.md`):
+
+````markdown
+::: {#ln-chain .ai-context}
+**The logarithm and the chain rule.** For a positive function $u(x)$:
+$\dfrac{d}{dx}\ln u(x) = \dfrac{u'(x)}{u(x)}$.
+:::
+
+```{math-exercise}
+#| label: ctm-practice-ln
+#| caption: Practice
+#| vars: x
+#| mode: equivalent
+#| context: ln-chain
+#| similar: true
+#| harder: The logarithm of a product or a quotient, so one more rule is needed; keep the function short.
+#| simpler: The logarithm of a linear function.
+
+Differentiate $f(x)=\ln(x^2+1)$. $f'(x)=$ __[2*x/(x^2+1)]
+```
+````
+:::
+
+::: {.lund-cols}
+::: {.lund-card}
+### Is it relevant?
+
+- the teacher says what "harder" and "easier" mean for this problem
+- the maker gets the original problem and its course context
+:::
+
+::: {.lund-card}
+### Is it solved correctly?
+
+- maker and breaker: one agent writes the new problem, the other is told to disagree and tries to break it; at most two rounds
+- computer algebra works out its answer where it can; otherwise it is marked **unverified**
+- the student's answer is checked by computer algebra, as before
+- it is for practice and does not count toward the score
+:::
+:::
+
+::: {.lund-question}
+We give away some control in exchange for more practice. A new problem also
+takes more computing than a hint, so it is made only when a student asks for one.
+:::
+
+### Maker and breaker
+
+![](assets/ctm2026/two-agents.svg){fig-alt="Diagram. The teacher writes the exercise and what harder and simpler mean. Two AI agents: the maker agent proposes a new problem and its answer, harder, similar or simpler; the breaker agent is told to disagree and tries to break it: is the answer wrong, is the text unclear, is it the wrong level? If it is broken, the maker tries again, at most twice; a problem that is still broken is not shown to the student. If not, computer algebra works out the new answer, or marks it unverified, and the student practises on the new problem." .ctm-diagram}
+
+## What is still missing {#missing .lund-part data-part="5"}
+
+::::: {.lund-steps}
+::: {.lund-step}
+**Grading written work**\
+the same pattern for exam scripts, with the teacher as the examiner; not built yet
+:::
+::: {.lund-step}
+**Energy per answer**\
+not measured yet; checked practice problems could be reused, not made anew each time
+:::
+::: {.lund-step}
+**Evidence**\
+used with real students in place of paper notes and exercises, but no learning study yet;
+is "harder" for the AI harder for **this** student?
+:::
+:::::
+
+### Outlook: maker and breaker for grading
+
+A possible expansion, not built yet: one agent grades the handwritten script,
+a second is told to disagree and challenges every decision. The grader answers
+each challenge, at most two rounds; what is still disputed goes to the teacher,
+who remains the examiner. The handwritten script is the only source of truth.
+
+![](assets/ctm2026/grading-outlook.svg){fig-alt="Diagram, marked not built yet. The handwritten script, scanned and anonymised, is the source of truth. The teacher writes the reference, typical mistakes and points. Two AI agents: the grader agent gives points and quotes the script line behind each one; the verifier agent is told to disagree and challenges every decision: is it really on the paper, is the deduction fair? The grader answers each challenge, revising with a new quote or defending with the quote, and the verifier accepts or keeps the challenge, for at most two rounds. Decisions still disputed after two rounds, plus a random sample, go to teacher review, with the script and the quotes; the rest stands. Grades: the teacher remains the examiner. Teacher review adds new typical mistakes to the teacher's text." .ctm-diagram}
+
+## The point {#point .lund-part}
+
+::: {.lund-takeaways}
+- [1]{.lund-num} **The course** decides which correct answer fits, and the AI has to be told.
+- [2]{.lund-num} **Our decision: the university owns its AI tools**: the models, the servers and, above all, the course, written once as plain text.
+- [2b]{.lund-num} **Course first**: the assistant reads the course, shows the pages it used and labels anything outside it; student questions stay inside the university.
+- [3a]{.lund-num} **Basic skills**: computer algebra sets the score, the AI suggests the next step. **Larger problems**: AI allowed, students explain their work.
+- [3b–c]{.lund-num} **Paper counts again**: the AI reads the working, and **the help ladder**, written by the teacher, decides how far it helps.
+- [4]{.lund-num} **More practice** on request, made by a maker and a breaker, checked by computer algebra where possible, otherwise marked unverified.
+- [2–4]{.lund-num} **Energy** has to come down: computer algebra first, the AI where it adds something, models sized to the task.
+:::
+
+::: {.lund-big}
+Write the course down. Keep it, and the AI, at the university.
+Use the AI where it adds something.
+:::
+
+[Free, open-source tools: Quarto, Pyodide and CTM Assessment, from the Erasmus+ project
+Computational Thinking makes sense of Mathematics. They work with any model behind a standard
+interface, also a commercial one such as Claude, if a university chooses it.]{.lund-small}
