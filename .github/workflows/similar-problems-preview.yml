@@ -1,10 +1,8 @@
 name: Build Similar problems guide
 
 on:
-  # No path filters: every PR must rebuild the complete three-page guide.
-  pull_request:
-  push:
-    branches: [main]
+  # Manual only: run it when the standalone guide needs a rebuild.
+  # On main it publishes /similar-problems/; on another branch, /similar-problems-preview/.
   workflow_dispatch:
 
 permissions:
