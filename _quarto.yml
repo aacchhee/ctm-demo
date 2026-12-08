@@ -6,6 +6,7 @@ project:
     - lund.qmd
     - ctm2026.qmd
     - pages/experiments.qmd
+    - pages/ctm-workshop.qmd
     - pages/similar-problems.qmd
     - pages/similar-problems-authoring.qmd
     - pages/similar-problems-workflow.qmd
@@ -52,6 +53,8 @@ website:
         file: index.qmd
       - text: "Your experiments here"
         file: pages/experiments.qmd
+      - text: "CTM workshop"
+        file: pages/ctm-workshop.qmd
       - section: "Similar problems"
         contents:
           - text: "Examples and code"
