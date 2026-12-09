@@ -1,0 +1,516 @@
+---
+title: "A new Erasmus+ project: first ideas"
+subtitle: "Background for the follow-up meeting after the CTM workshop, 9 December 2026"
+author: "Andrey Chesnokov, NTNU"
+lang: en
+sidebar: false
+toc: true
+toc-depth: 3
+---
+
+This page is a first analysis, written at NTNU after the
+[CTM workshop](https://wiki.math.ntnu.no/ctm2026/start) in Trondheim on 7–8
+December 2026. It describes one proposal for the Erasmus+ 2027 call, explains
+why other ideas were set aside, and lists all sources at the end. Nothing here
+is agreed yet; the page is meant as a starting point for discussion.
+
+## The call
+
+The project would be an Erasmus+ Cooperation Partnership in higher education
+(KA220-HED). In Norway, applications go through
+[HK-dir](https://hkdir.no/utlysninger-og-tilskudd/samarbeidspartnerskap-erasmus).
+The deadline is 9 March 2027 at 12:00 CET. The largest grant is a lump sum of
+€400\ 000 for up to 36 months. A partnership needs at least three partners from
+three Erasmus+ countries.
+
+The [2027 call](https://erasmus-plus.ec.europa.eu/node/6084) is the first to
+fund the EU Education and Skills Package, which includes "digital technologies
+and AI for learning" and the teaching profession. The
+[specific priorities for higher education](https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/partnerships-for-cooperation)
+include "Rewarding high-quality learning, teaching and skills development" and
+"Supporting STEM and the participation of women in STEM".
+
+Evaluators score relevance (25 points), quality of design (30), partnership
+(20) and impact (25). A proposal needs 70 points in total and at least 18 for
+relevance
+([award criteria](https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships)).
+Every project has one work package for management, which may use at most 20%
+of the budget, and the guide recommends at most four further work packages.
+About 21% of Cooperation Partnership proposals were funded in 2021–2024
+([Zabala](https://www.zabala.eu/news/erasmus-calls-2027/)).
+
+The proposal is shaped by three practical constraints. Partners pay part of
+the work themselves, so it must fit what they already do: teaching first-year
+mathematics, writing exercises, grading exams and running local AI services.
+No work package depends on broad surveys or questionnaires. Personal data is
+collected only in small amounts and with consent.
+
+## The proposal
+
+### The need
+
+First-year students already use chatbots for mathematics, and most of them
+cannot tell when an answer is wrong. Teachers would like AI help with writing
+exercises and solutions, and they cannot yet trust the result. At the same
+time, the mathematics inside these chatbots is the mathematics of first-year
+courses: vectors, matrices, functions of several variables and gradients.
+
+### The idea
+
+The working title is *stochastic machines, deterministic mathematics*. A
+language model is a stochastic machine: it computes probabilities for the next
+word and draws one at random. Mathematics, and the computer algebra systems
+(CAS) we teach with, are deterministic: the same input always gives the same
+answer.
+
+The project uses this contrast in three ways. Students study a real language
+model as a mathematical object in their ordinary courses (WP2). Teachers use
+AI to write course material, and every item is checked before it is used
+(WP3). Students learn to check mathematics written by a machine (WP4).
+Material that the project produces is checked before students see it. Live AI
+feedback can be used alongside it, and students learn what its limits are.
+WP5 collects the evidence and shares the results.
+
+### WP1: Management and design rules
+
+WP1 runs the project. It also keeps five design rules that hold in all other
+work packages:
+
+1. We use the smallest local model whose output passes the checks.
+2. People decide grades. AI can give live feedback and suggest scores, and a
+   person reviews them. Students are told plainly that AI feedback can be
+   wrong.
+3. Every checking task ends with a short spoken explanation by the student.
+   This happens in ordinary tutorial groups, student to student, and teaching
+   assistants listen to a sample.
+4. Every item written with AI is reviewed by a teacher at another partner
+   before it is used.
+5. All results are published as open data, together with scripts that can be
+   run again on new models.
+
+Rule 2 keeps the grading decision with people. The EU AI Act treats AI that
+evaluates learning outcomes as high-risk, with rules that apply from 2 December 2027
+([Digital Omnibus on AI](https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act),
+[AI Act Service Desk](https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training)).
+NTNU's legal office will confirm how the rules apply to the project design,
+including live AI feedback and AI-suggested scores.
+
+### WP2: Open – the language model as a mathematical object
+
+Students do lab exercises on a real open language model inside the compulsory
+first-year courses in linear algebra and calculus. Each lab uses a topic the
+course already teaches:
+
+- words and sentences as vectors, with angles and similarity;
+- attention as products of matrices;
+- the singular value decomposition of the model's weight matrices;
+- softmax and temperature, which turn scores into probabilities: exponential
+  functions, limits and functions of several variables;
+- training as gradient descent, seen through copies of the model saved at
+  different stages of training.
+
+The labs form an open lab bank that all partners use.
+
+### WP3: Author – stochastic generation, deterministic delivery
+
+Teachers use AI only when they write course material. An *item* here means an
+exercise, a variant of an exercise, a worked solution or a feedback text. Old
+notes can also be converted into the shared format. Each item is checked
+before students see it:
+
+- For an exercise, the computer algebra system checks the answer for every
+  variant, and a solution produced separately must agree with it.
+- For a worked solution, the computer algebra system checks each algebraic
+  step.
+- A teacher at another partner reads the text.
+
+Students then receive fixed, checked material, which also works offline, for
+example on exam servers. Live AI feedback can be added on top of this
+material; its limits are part of what students learn in WP4.
+
+The material is delivered with tools the partners already use:
+[STACK](https://stack-assessment.org), the open-source system for automatically
+marked mathematics questions built on the computer algebra system Maxima, and
+the browser-based exercise tools from CTM.
+
+Separating stochastic generation from deterministic delivery is already a
+working principle for several of us. At the workshop, Michael Kallweit
+(Ruhr-Universität Bochum), Chris Sangwin (University of Edinburgh), Malte
+Neugebauer and Malte Gaelings (Westfälische Hochschule Gelsenkirchen) and
+Andrey Chesnokov (NTNU) each used it in their talks, independently of one
+another. WP3 makes the principle explicit and applies it to the authoring of
+a whole course.
+
+### WP4: Check – students verify machine mathematics
+
+The language model writes plausible wrong solutions on purpose. The computer
+algebra system confirms that each solution is wrong and finds the step where
+it goes wrong. Students see the wrong solution next to a correct one, find the
+error, explain it and repair it. Finding and explaining errors in machine
+mathematics becomes a graded learning outcome.
+
+The side-by-side format is chosen because of the research on learning from
+wrong examples. In a 2025 review, wrong examples did better than correct ones
+in 9 of 21 comparisons, 11 showed no difference and 1 favoured correct
+examples. A wrong solution shown next to a correct one did better in 9 of 12
+comparisons, and none favoured correct examples. Results for students with
+low and high prior knowledge point in different directions
+([Dieterich, Rumann and Rodemer 2025](https://link.springer.com/article/10.1007/s10648-025-10071-x)),
+so the study reports results by prior knowledge.
+
+### WP5: Evidence and sharing
+
+WP5 owns the evidence and makes sure the results last:
+
+- One study, with its plan published before data are collected, runs inside
+  two or three courses. Students who agree let us use their results. Tutorial
+  groups do the activities in different weeks, so each group is a comparison
+  for the others. We compare how well students find errors and how well they
+  solve new problems, and report results by prior knowledge and by gender.
+- A few shared questions in ordinary exams measure what students learned in
+  the WP2 labs.
+- The authoring records from WP3 show how many generated items each check
+  rejects, and why. One script reruns the authoring on any new model and
+  reports how many items pass.
+- Each partner holds a workshop for its own lecturers on authoring with
+  checks and on the labs.
+- The lab bank, the checked items and the scripts stay online after the
+  project, hosted by the partners.
+
+### Proposed scale
+
+These numbers are a proposal for discussion: about 12 labs in WP2, about 200
+checked items in WP3, about 40 checking tasks in WP4, and pilots in at least
+six first-year courses at four or more partners. Items are written and
+reviewed in English; translation into partner languages is part of WP3, since
+the mathematics stays the same.
+
+### What is new
+
+Other teachers already use AI to motivate first-year mathematics, or teach the
+mathematics of language models in elective courses:
+
+- a 90-minute workshop on
+  [the mathematics of AI for first-year calculus and linear algebra](https://whitehead.pims.math.ca/sites/default/files/assets/media/file/2026-05/Math_of_AI_Slides.pdf)
+  (PIMS, May 2026);
+- a summer elective,
+  [Mathematics of AI and Large Language Models](https://math.dartmouth.edu/~mjebelli/mathofML26)
+  (Dartmouth, 2026), which uses small, low-dimensional examples;
+- a linear algebra book,
+  [Linear Algebra Language in the AI Age](https://wanghemath.github.io/Book-LinearAlgebraLanguage/labs-overview.html),
+  whose [AI lab](https://wanghemath.github.io/Book-LinearAlgebraLanguage/htmls/lab-25-grammar-of-ai-interactive.html)
+  uses made-up word vectors;
+- [Demystify, Use, Reflect](https://people.cs.vt.edu/sehrishbasir/coursematerials2026.html),
+  a computer science course on using language models (Virginia Tech, 2026).
+
+WP2 differs because its labs use a real open model, sit inside the compulsory
+first-year courses, are shared across several countries and are evaluated.
+
+For WP3, [Riyantoko et al. (2026)](https://www.mdpi.com/2227-7390/14/14/2481)
+generated STACK questions in university calculus with a language model and
+tested them in Maxima. 71 of 90 generated questions imported into STACK, and
+answer correctness was rated 0.65. The STACK community works in the same
+direction: at [STACK Trieste 2026](https://sites.google.com/view/stacktrieste2026/talks)
+there were talks on an AI agent for writing STACK questions, a converter from
+Quarto to STACK, and AI help with STACK's marking rules. WP3 adds checks that
+are independent of the model that wrote the item, applies them to a whole
+course in calculus and linear algebra, and tests the approach at several
+universities.
+
+Ruhr-Universität Bochum combines both sides in feedback: STACK identifies
+known errors, and generative AI answers the student live when STACK cannot
+identify the cause
+([Razeghpour, Kallweit and Rolka 2025](https://journals.helsinki.fi/lumatb/article/download/2805/2436/12019)).
+The project builds on this: checked material where fixed checks work, and live
+AI feedback where they reach their limits.
+
+For WP4, the new element is that checking machine mathematics becomes a
+graded learning outcome in first-year courses, with errors confirmed by a
+computer algebra system.
+
+### Difference from CTM
+
+CTM (Computational Thinking makes sense of Mathematics, 2023–2026) brought
+computational thinking into first-year mathematics: Python tutorials, group
+projects on applications such as PageRank and computed tomography, and tools
+for automatically checked exercises in the browser
+([project description](https://ctm.pages.compute.dtu.dk/ctmweb/description/index.html)).
+The new project keeps the project format and applies it to one shared object,
+a real language model. Authoring with checks, the checking tasks for students
+and the study are new.
+
+### Models
+
+The labs need small open models that run on ordinary computers. Candidates:
+
+| Model | Size (parameters) | What is open | Use in the project |
+|---|---|---|---|
+| GPT-2 small | 124 million | Weights and code | Attention and vector labs; most existing tutorials use it |
+| [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) (Hugging Face) | 135 million | Weights, code and training data | Attention and vector labs on a laptop |
+| [Olmicro](https://unite.ai/ai2-releases-five-open-olmicro-models-for-small-scale-ai-research) (Ai2, November 2026) | 275 million – 2.7 billion | Weights, code, training data and 1\ 707 saved training stages | Training lab |
+| [NorMistral-11B](https://www.mn.uio.no/ifi/english/research/groups/ltg/llms-for-norwegian/) (University of Oslo) | 11 billion | Weights and code | Norwegian examples, run on a central server |
+| [Olmo 3](https://allenai.org/blog/olmo3) (Ai2) | 7 or 32 billion | Weights, code and training data | Candidate model for authoring in WP3 |
+
+: {tbl-colwidths="[24,16,24,36]"}
+
+[TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) is a
+standard library for looking inside such models; support for each model will
+be tested before the labs are written. NTNU also trains Norwegian models on
+its Idun computing cluster
+([NorwAI technical report](https://arxiv.org/abs/2601.03034)).
+
+### Partners and roles
+
+NTNU coordinates. The project needs a lead for each of WP2–WP5, including a
+mathematics education group to lead the study in WP5, and five or six full
+partners; other institutions can join as associated partners.
+
+Some practical points for the partnership:
+
+- Swiss participation in Erasmus+ from 2027 still depends on funding from the
+  Swiss Parliament
+  ([SERI](https://www.sbfi.admin.ch/en/international-mobility-and-cooperation-in-education)),
+  so the partnership must be eligible without Swiss partners. ETH Zurich
+  groups work on tutor benchmarks, AI scoring of exams and simulated student
+  errors, which makes ETH a natural partner for WP5 once association is
+  confirmed.
+- The UK joins Erasmus+ in 2027
+  ([UK government](https://www.gov.uk/government/news/uk-and-eu-finalise-agreement-to-bring-uk-into-erasmus-in-2027)).
+  A UK university can be a full partner only if it holds an Erasmus Charter
+  for Higher Education; the application round for 2027 closed on 24 March 2026
+  ([guidance](https://www.gov.uk/government/publications/the-erasmus-programme/erasmus-programme-guidance-for-higher-education-he)).
+- DTU is a partner in [HEGenAI](https://research.chalmers.se/en/project/12702)
+  (2025–2028), which develops training on generative AI for assessment and
+  feedback in higher education in general. This project is specific to
+  first-year mathematics.
+
+### Questions for today
+
+- Who would like to lead which work package?
+- Which first-year courses can run the pilots?
+- Which mathematics education group can lead the study?
+- Can a UK partner take part as a full partner?
+- What should the project be called?
+- Where should the shadow grading study go: inside WP5, or at the core of a
+  second proposal?
+
+Next steps: a one-page concept note to partners before Christmas, a test in
+January of how many items Olmo 3 writes that pass the checks, and work package
+leads agreed in January.
+
+## A further candidate: shadow grading study
+
+### The question
+
+How wrong is AI grading, compared with human grading? The simple version of
+this question already has answers from single courses:
+
+- At UC Irvine, an AI system graded 3\ 945 handwritten answers from
+  single-variable calculus. Its scores were shown for reference only, and the
+  teaching assistants' scores remained the official grades. The AI scores
+  agreed strongly with the teaching assistants
+  ([Yu et al. 2026](https://arxiv.org/abs/2603.00895)).
+- At Vrije Universiteit Brussel, AI assistance with mandatory human checking
+  cut grading time by about 23% in two undergraduate mathematics courses, with
+  agreement as good as fully manual grading or better
+  ([Vanhoyweghen et al. 2026](https://arxiv.org/abs/2603.13083)).
+- At ETH Zurich, AI grading of a calculus exam without filtering agreed
+  moderately with the teaching assistants, which is enough for low-stakes
+  feedback. With strict confidence filtering the AI matched human accuracy,
+  and about 70% of the items went back to human graders
+  ([Kortemeyer, Caspar and Horica 2025](https://arxiv.org/abs/2510.05162)).
+  A re-scoring of a physics exam showed large gains between model generations
+  ([Kortemeyer 2026](https://arxiv.org/abs/2611.35894)).
+
+What these studies do not measure well is the human baseline: how much two
+human graders disagree with each other on the same answers. One study notes
+that the accuracy of human graders on mathematical proofs had not been
+quantified before
+([Autograding mathematical induction proofs, 2024](https://arxiv.org/abs/2406.10268)).
+
+### The study
+
+NTNU (Andrey Chesnokov) has approval for a shadow AI grading study on NTNU
+hardware: the AI grades real exams in parallel with the human graders, and its
+scores never affect a student's grade. The study can grow from this approved
+design:
+
+- **Human against human, AI against human.** Many exams in the partner
+  countries are already marked by two examiners. The study compares how much
+  the AI disagrees with the examiners to how much the examiners disagree with
+  each other, item by item.
+- **Several countries and languages.** The same design runs on exams in
+  Norwegian, Danish, German and English.
+- **Local and cloud models.** University-hosted open models are compared with
+  commercial cloud models on the same scripts.
+- **Scripts stay at home.** Each partner runs the same pipeline on its own
+  hardware and shares only agreement figures. NTNU's approved design is the
+  template for each partner's own approval.
+- **Where AI grading goes wrong.** Errors are sorted into types: reading
+  handwriting, partial credit, unusual but correct methods, and others.
+
+The study fits design rule 2: AI suggests scores, and people decide.
+
+### Placement
+
+Two placements are possible, and the choice is open:
+
+1. **A task in WP5 of the main proposal.** It gives direct evidence for design
+   rule 2 and is cheap because the NTNU design exists. WP5 becomes larger.
+2. **The core of a second proposal, "What can AI do with our exams?"** One
+   part tries current AI on past exam questions and redesigns them (the exam
+   audit below); the other part studies AI grading of the same exams. The main
+   proposal stays as it is.
+
+## Ideas that were set aside
+
+Each idea below was tested against existing work, the budget and the
+constraints above. Several of them became part of the proposal in another
+form.
+
+### Ideas that became part of the proposal
+
+| Idea | Where it went | Reason |
+|---|---|---|
+| Converting old teaching material into a shared format | One input to WP3 | Conversion is one use of the authoring principle. |
+| Showing that small local models with checks match large cloud models | Design rule 1 | A study from Copenhagen Business School and Hanken already found that some small models match GPT-4o in a graduate mathematics course ([Katharakis, Rossi and Mukkamala 2025](https://arxiv.org/abs/2510.02347)). Model comparisons also go out of date quickly. |
+| A green umbrella over the project | WP3 and WP5 | Material is generated once and used many times. We measure the electricity used for authoring and report it per checked item, because estimates based on a typical query underestimate real use ([Garland and Heneghan 2026](https://arxiv.org/abs/2611.31960)). |
+| Checking machine output as a learning outcome | WP4 | This was the strongest teaching idea in the discussion. |
+| Bringing students back to campus | Design rule 3 | Explaining in person gives students a reason to meet. |
+| Teachers at different partners working together | Design rule 4 | Reviewing each other's items is cheap and real cooperation. |
+
+: {tbl-colwidths="[30,18,52]"}
+
+### Ideas that were dropped
+
+| Idea | Reason |
+|---|---|
+| A benchmark for AI tutors | Good benchmarks exist, among them [MathTutorBench](https://arxiv.org/abs/2502.18940) from ETH Zurich, [MRBench](https://arxiv.org/abs/2412.09416) and [KMP-Bench](https://arxiv.org/abs/2603.02775). Design rule 5 keeps the useful part: results that can be rerun. |
+| An AI tutor engine | CTM already built AI feedback, so a new engine would repeat CTM. |
+| A collection of student mistakes from real exams | It needs a large amount of personal data and cataloguing work. |
+| A library of mistakes written as computer rules | [MalruleLib](https://aclanthology.org/2026.acl-long.690.pdf) already has 101 such rules for school mathematics, and many errors in linear algebra are about concepts rather than rules. |
+| Students teach a deliberately wrong AI student | See the paragraph below the table. |
+| Students write their own checked exercises | It overlaps with WP4 and can be used there as a classroom activity. |
+| Training teaching assistants to grade consistently | It has a different audience and goal and fits better in a separate project. |
+| The same material in all Nordic languages and German | Translating every item costs too much; translation is limited to what the pilots need. |
+| A bridge course with a learning study at many universities | It costs too much and needs too much personal data. Studies across many classes often find small effects ([ManyClasses](https://pure.psu.edu/en/publications/manyclasses-1-assessing-the-generalizable-effect-of-immediate-fee/)). |
+| Redesigning service mathematics with employers | It would depend on surveys. |
+| Student teams from different countries | Travel and coordination would take too much of the budget. |
+| Joint teaching of hard topics across partners | It is a familiar format and adds little that is new. |
+| Lego robots for teaching logic | It is far from the theme of mathematics and AI. |
+| A database of rejected AI-generated items | Nobody would maintain it after the project, and most rejections are technical errors. WP5 keeps the authoring records as evidence only. |
+
+: {tbl-colwidths="[30,70]"}
+
+Students teaching a deliberately wrong AI student was discussed at length.
+Teachable agents are well studied, including with language models
+([AlgoBo](https://arxiv.org/abs/2309.14534),
+[ChatGPT as a teachable agent](https://arxiv.org/abs/2412.15226),
+[a middle-school mathematics case](https://arxiv.org/abs/2409.06721),
+[a companion that imitates errors](https://arxiv.org/abs/2507.12801),
+[explaining to agents in different roles](https://arxiv.org/abs/2601.16583)).
+Models without special training give up a simulated misconception as soon as
+a student offers any correction
+([Do, Sonkar and Sachan 2026](https://arxiv.org/abs/2605.12748)). Fine-tuning
+improves this ([MISTAKE](https://arxiv.org/abs/2510.11502)), but that is a
+research project of its own. WP4 needs only single wrong solutions, written
+once and confirmed by the computer algebra system.
+
+### Ideas kept for other applications
+
+| Idea | Plan |
+|---|---|
+| What do our exams still measure? Each question in past first-year exams is tried with current AI, and exam questions are redesigned. | The fallback for this call if the main proposal does not come together. It can be combined with the shadow grading study. |
+| Oral exams for large courses: formats, marking guides and examiner training | A smaller or national application. |
+| Many small randomised comparisons inside weekly exercises ([E-TRIALS](https://arxiv.org/abs/2502.10545) is a school-level example) | A separate project. |
+| Interactive mathematics that works for screen-reader and keyboard users ([Numbas talk, Durham 2026](https://www.numbas.org.uk/talks/durham-2026-03-18)) | A separate project. |
+| Repeatable short tests on exam servers that give students a second chance ([computer-based testing at Illinois](https://scitepress.org/Papers/2019/77533/pdf/index.html)) | A separate project. |
+| A kit that shows how mathematics assessment tools meet the AI Act ([a university AI policy checklist](https://pmc.ncbi.nlm.nih.gov/articles/PMC12738910/)) | A separate project. |
+
+: {tbl-colwidths="[65,35]"}
+
+## All sources
+
+### Call and rules
+
+- [HK-dir: Samarbeidspartnerskap Erasmus+](https://hkdir.no/utlysninger-og-tilskudd/samarbeidspartnerskap-erasmus): deadline, grant sizes and partner rules; [all HK-dir calls](https://hkdir.no/utlysninger-og-tilskudd)
+- [European Commission: the 2027 call](https://erasmus-plus.ec.europa.eu/node/6084), [Programme Guide](https://erasmus-plus.ec.europa.eu/erasmus-programme-guide), [priorities](https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/partnerships-for-cooperation) and [award criteria](https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships)
+- [Zabala: the 2027 calls and success rates](https://www.zabala.eu/news/erasmus-calls-2027/)
+- [HK-dir: KA220-HED grants 2023](https://cdn.sanity.io/files/dc7vqrwe/production/c717cb8e1829f82af75585f37c7e34d425660e46.pdf?dl): the list that includes CTM
+- [CTM project description](https://ctm.pages.compute.dtu.dk/ctmweb/description/index.html) and [CTM workshop 2026](https://wiki.math.ntnu.no/ctm2026/start)
+- [SERI: Swiss association to Erasmus+](https://www.sbfi.admin.ch/en/international-mobility-and-cooperation-in-education)
+- [UK agreement to join Erasmus+ in 2027](https://www.gov.uk/government/news/uk-and-eu-finalise-agreement-to-bring-uk-into-erasmus-in-2027) and [UK guidance for higher education](https://www.gov.uk/government/publications/the-erasmus-programme/erasmus-programme-guidance-for-higher-education-he)
+
+### The EU AI Act
+
+- [White & Case: the AI Omnibus is in force](https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act): new dates for high-risk systems
+- [Future of Privacy Forum: the AI Act timeline after the Omnibus](https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus)
+- [AI Act Service Desk: education and vocational training](https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training)
+
+### Teaching the mathematics of AI (WP2)
+
+- [PIMS: The Math of AI](https://whitehead.pims.math.ca/sites/default/files/assets/media/file/2026-05/Math_of_AI_Slides.pdf): workshop for first-year instructors
+- [Dartmouth MATH 076](https://math.dartmouth.edu/~mjebelli/mathofML26): elective on the mathematics of AI
+- [Linear Algebra Language in the AI Age](https://wanghemath.github.io/Book-LinearAlgebraLanguage/labs-overview.html) and its [AI lab](https://wanghemath.github.io/Book-LinearAlgebraLanguage/htmls/lab-25-grammar-of-ai-interactive.html): linear algebra book with AI examples
+- [Virginia Tech: Demystify, Use, Reflect](https://people.cs.vt.edu/sehrishbasir/coursematerials2026.html) and [paper](https://arxiv.org/abs/2511.11764): computer science course on language models
+- [LLM Hub: Linear Algebra for AI](https://brendanjameslynskey.github.io/LLM_Hub_Linear_Algebra/): slides for engineers
+- [An AI literacy course without prerequisites](https://arxiv.org/abs/2604.09634): course for all majors
+- [Purdue: embeddings classroom activity](https://www.cs.purdue.edu/homes/dickeye/posts/2025-10-15-simple-embeddings-expl.html): a single class activity
+- [MIT 18.065](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/pages/syllabus): advanced course on matrix methods and machine learning
+- [NSF AISL](https://par.nsf.gov//servlets/purl/10571076): linear algebra in AI literacy for school pupils
+
+### Authoring with AI and checks (WP3)
+
+- [Riyantoko et al. 2026](https://www.mdpi.com/2227-7390/14/14/2481): AI-generated STACK questions tested in Maxima
+- [STACK](https://stack-assessment.org) and [STACK Trieste 2026 talks](https://sites.google.com/view/stacktrieste2026/talks)
+- [Generative AI for multiple-choice STEM questions](https://arxiv.org/abs/2506.02094): wrong options checked by the Möbius system
+- [VeriMath](https://arxiv.org/abs/2611.23456): generated school items checked by a language model
+- [ItemForge](https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1427502/full): GPT-4 items rated by experts; correctness was the weakest point
+- [Computational blueprints](https://arxiv.org/abs/2511.07932): generated problem templates on a commercial platform
+- [stackTex](https://sylvain-barde.github.io/projects/stackTex): converting LaTeX to STACK with templates
+- [Jones 2019](https://webhomes.maths.ed.ac.uk/~csangwin/2019-STACK/2019-Jones.pdf): using STACK response data
+- [Davies et al.](https://link.springer.com/article/10.1007/s40753-024-00251-5): errors in converted STACK questions affect student trust
+- [Razeghpour, Kallweit and Rolka 2025](https://journals.helsinki.fi/lumatb/article/download/2805/2436/12019): Bochum's feedback with pedagogical agents and generative AI
+- [Neugebauer et al. 2025](https://www.scitepress.org/PublishedPapers/2025/134649) and [MINT digital 2026 abstracts](https://www.hsbi.de/media/fachbereiche/ingenieurwissenschaften-und-mathematik/bilder-grafiken/forschung/veranstaltungen/mintdigital-2026/abstracts_mint_digital_2026.pdf): Gelsenkirchen's work on reliable automated feedback
+
+### Learning from errors (WP4)
+
+- [Dieterich, Rumann and Rodemer 2025](https://link.springer.com/article/10.1007/s10648-025-10071-x): review of learning from wrong examples
+- [MalruleLib](https://aclanthology.org/2026.acl-long.690.pdf), [MalAlgoPy](https://arxiv.org/abs/2410.12294) and [misconception acquisition](https://arxiv.org/abs/2604.00818): school-level mistakes as computer rules
+- [Do, Sonkar and Sachan 2026](https://arxiv.org/abs/2605.12748): language models giving up simulated misconceptions
+- [MISTAKE](https://arxiv.org/abs/2510.11502): training a model to simulate wrong student answers
+- [Errors written by language models judged as human](https://arxiv.org/abs/2606.14113)
+- [NOLAI and Radboud University](https://www.ru.nl/en/about-us/news/smart-math-feedback-with-ai-from-misconception-to-tailored-support): feedback on misconceptions in Dutch secondary mathematics
+- Teachable agents: [AlgoBo](https://arxiv.org/abs/2309.14534), [ChatGPT as a teachable agent](https://arxiv.org/abs/2412.15226), [middle-school mathematics](https://arxiv.org/abs/2409.06721), [a companion that imitates errors](https://arxiv.org/abs/2507.12801), [agents in different roles](https://arxiv.org/abs/2601.16583)
+- [ManyClasses](https://pure.psu.edu/en/publications/manyclasses-1-assessing-the-generalizable-effect-of-immediate-fee/) and [E-TRIALS](https://arxiv.org/abs/2502.10545): experiments across many classes
+
+### AI tutors, small models, grading and energy
+
+- [MathTutorBench](https://arxiv.org/abs/2502.18940), [MRBench](https://arxiv.org/abs/2412.09416), [KMP-Bench](https://arxiv.org/abs/2603.02775) and [AITutor-EvalKit](https://arxiv.org/abs/2512.03688): benchmarks for AI tutors
+- [Katharakis, Rossi and Mukkamala 2025](https://arxiv.org/abs/2510.02347): small models as course assistants
+- [Kortemeyer 2026](https://arxiv.org/abs/2611.35894): AI scoring of a handwritten physics exam
+- [Yu et al. 2026](https://arxiv.org/abs/2603.00895): AI grading of handwritten calculus at UC Irvine
+- [Vanhoyweghen et al. 2026](https://arxiv.org/abs/2603.13083): human-in-the-loop AI grading of handwritten mathematics tests at VUB
+- [Kortemeyer, Caspar and Horica 2025](https://arxiv.org/abs/2510.05162): AI grading assistance for a calculus exam at ETH Zurich
+- [Autograding mathematical induction proofs, 2024](https://arxiv.org/abs/2406.10268): automatic grading of induction proofs compared with human graders
+- [Garland and Heneghan 2026](https://arxiv.org/abs/2611.31960): energy use of AI at universities
+
+### Models and tools
+
+- [Olmicro](https://unite.ai/ai2-releases-five-open-olmicro-models-for-small-scale-ai-research), [Olmo 3](https://allenai.org/blog/olmo3) and the [Olmo 3 paper](https://arxiv.org/abs/2512.13961)
+- [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M)
+- [NorMistral](https://www.mn.uio.no/ifi/english/research/groups/ltg/llms-for-norwegian/) and [NorMistral-11B on Hugging Face](https://hf.co/norallm/normistral-11b-warm)
+- [NorwAI technical report](https://arxiv.org/abs/2601.03034)
+- [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens)
+
+### Related EU projects
+
+- [INFINITE](https://www.rug.nl/fse/news/erasmus-program-for-european-ai-education-project?lang=nl): AI literacy for teachers, coordinated by Groningen (page in Dutch)
+- [iMath](https://www.uni-lj.si/en/projects/imath): an AI-based support tool for mathematics students, coordinated by the Polytechnic Institute of Bragança, 2022–2025
+- [HEGenAI](https://research.chalmers.se/en/project/12702): generative AI for assessment and feedback, with Chalmers, DTU and others
+
+### Ideas kept for other applications
+
+- [Numbas accessibility talk, Durham 2026](https://www.numbas.org.uk/talks/durham-2026-03-18)
+- [Computer-based testing at Illinois](https://scitepress.org/Papers/2019/77533/pdf/index.html)
+- [AI policy checklist applied to Italian universities](https://pmc.ncbi.nlm.nih.gov/articles/PMC12738910/)
