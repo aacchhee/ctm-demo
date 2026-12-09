@@ -77,9 +77,9 @@ WP1 runs the project. It also keeps five design rules that hold in all other
 work packages:
 
 1. We use the smallest local model whose output passes the checks.
-2. No AI grades student work. Live AI feedback is welcome as help, and
-   students are told plainly that it can be wrong. The computer algebra system
-   checks answers, and people grade.
+2. People decide grades. AI can give live feedback and suggest scores, and a
+   person reviews them. Students are told plainly that AI feedback can be
+   wrong.
 3. Every checking task ends with a short spoken explanation by the student.
    This happens in ordinary tutorial groups, student to student, and teaching
    assistants listen to a sample.
@@ -88,12 +88,12 @@ work packages:
 5. All results are published as open data, together with scripts that can be
    run again on new models.
 
-Rule 2 keeps AI out of grading. The EU AI Act treats AI that evaluates
-learning outcomes as high-risk, with rules that apply from 2 December 2027
+Rule 2 keeps the grading decision with people. The EU AI Act treats AI that
+evaluates learning outcomes as high-risk, with rules that apply from 2 December 2027
 ([Digital Omnibus on AI](https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act),
 [AI Act Service Desk](https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training)).
 NTNU's legal office will confirm how the rules apply to the project design,
-including live AI feedback.
+including live AI feedback and AI-suggested scores.
 
 ### WP2: Open – the language model as a mathematical object
 
@@ -282,7 +282,7 @@ Some practical points for the partnership:
 - DTU is a partner in [HEGenAI](https://research.chalmers.se/en/project/12702)
   (2025–2028), which develops training on generative AI for assessment and
   feedback in higher education in general. This project is specific to
-  first-year mathematics and uses no AI to assess students.
+  first-year mathematics.
 
 ### Questions for today
 
@@ -320,7 +320,7 @@ form.
 | Idea | Reason |
 |---|---|
 | A benchmark for AI tutors | Good benchmarks exist, among them [MathTutorBench](https://arxiv.org/abs/2502.18940) from ETH Zurich, [MRBench](https://arxiv.org/abs/2412.09416) and [KMP-Bench](https://arxiv.org/abs/2603.02775). Design rule 5 keeps the useful part: results that can be rerun. |
-| AI-assisted grading of student work | It is legally heavy, because the AI Act treats it as high-risk. Related work: [Kortemeyer 2026](https://arxiv.org/abs/2611.35894) on AI scoring of a handwritten physics exam. Design rule 2 excludes it. |
+| AI-assisted grading of student work as a work package | A full work package would be legally heavy, because the AI Act treats AI that evaluates learning outcomes as high-risk. Related work: [Kortemeyer 2026](https://arxiv.org/abs/2611.35894) on AI scoring of a handwritten physics exam. Design rule 2 still allows AI-suggested scores that a person reviews. |
 | An AI tutor engine | CTM already built AI feedback, so a new engine would repeat CTM. |
 | A collection of student mistakes from real exams | It needs a large amount of personal data and cataloguing work. |
 | A library of mistakes written as computer rules | [MalruleLib](https://aclanthology.org/2026.acl-long.690.pdf) already has 101 such rules for school mathematics, and many errors in linear algebra are about concepts rather than rules. |
