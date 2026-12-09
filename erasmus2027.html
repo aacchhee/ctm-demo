@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Andrey Chesnokov, NTNU">
+
+<title>A new Erasmus+ project: first ideas – CTM demo</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2debb1d394475cb498635c2fa4caea07.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="site_libs/quarto-contrib/ctm-assets-0.9.0/assets.js"></script>
+<script src="site_libs/quarto-contrib/ctm-locale-0.9.0/ctm-locale.js"></script>
+<script src="site_libs/quarto-contrib/ctm-locale-0.9.0/common.js"></script>
+<script src="site_libs/quarto-contrib/ctm-locale-ui-0.9.0/ui.js"></script>
+<script src="site_libs/quarto-contrib/ctm-layout-0.9.0/ctm-layout.js"></script>
+<script src="site_libs/quarto-contrib/ctm-layout-0.9.0/ctm-settings.js"></script>
+<link href="site_libs/quarto-contrib/ctm-layout-0.9.0/ctm-ui.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/ai-feedback-0.9.0/feedback-core.js"></script>
+<script src="site_libs/quarto-contrib/ai-feedback-0.9.0/feedback-dom.js"></script>
+<script src="site_libs/quarto-contrib/ai-feedback-0.9.0/ai-feedback.js"></script>
+<link href="site_libs/quarto-contrib/ai-feedback-0.9.0/ai-feedback.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-call" id="toc-the-call" class="nav-link active" data-scroll-target="#the-call">The call</a></li>
+  <li><a href="#the-proposal" id="toc-the-proposal" class="nav-link" data-scroll-target="#the-proposal">The proposal</a>
+  <ul class="collapse">
+  <li><a href="#the-need" id="toc-the-need" class="nav-link" data-scroll-target="#the-need">The need</a></li>
+  <li><a href="#the-idea" id="toc-the-idea" class="nav-link" data-scroll-target="#the-idea">The idea</a></li>
+  <li><a href="#wp1-management-and-design-rules" id="toc-wp1-management-and-design-rules" class="nav-link" data-scroll-target="#wp1-management-and-design-rules">WP1: Management and design rules</a></li>
+  <li><a href="#wp2-open-the-language-model-as-a-mathematical-object" id="toc-wp2-open-the-language-model-as-a-mathematical-object" class="nav-link" data-scroll-target="#wp2-open-the-language-model-as-a-mathematical-object">WP2: Open – the language model as a mathematical object</a></li>
+  <li><a href="#wp3-author-stochastic-generation-deterministic-delivery" id="toc-wp3-author-stochastic-generation-deterministic-delivery" class="nav-link" data-scroll-target="#wp3-author-stochastic-generation-deterministic-delivery">WP3: Author – stochastic generation, deterministic delivery</a></li>
+  <li><a href="#wp4-check-students-verify-machine-mathematics" id="toc-wp4-check-students-verify-machine-mathematics" class="nav-link" data-scroll-target="#wp4-check-students-verify-machine-mathematics">WP4: Check – students verify machine mathematics</a></li>
+  <li><a href="#wp5-evidence-and-sharing" id="toc-wp5-evidence-and-sharing" class="nav-link" data-scroll-target="#wp5-evidence-and-sharing">WP5: Evidence and sharing</a></li>
+  <li><a href="#proposed-scale" id="toc-proposed-scale" class="nav-link" data-scroll-target="#proposed-scale">Proposed scale</a></li>
+  <li><a href="#what-is-new" id="toc-what-is-new" class="nav-link" data-scroll-target="#what-is-new">What is new</a></li>
+  <li><a href="#difference-from-ctm" id="toc-difference-from-ctm" class="nav-link" data-scroll-target="#difference-from-ctm">Difference from CTM</a></li>
+  <li><a href="#models" id="toc-models" class="nav-link" data-scroll-target="#models">Models</a></li>
+  <li><a href="#partners-and-roles" id="toc-partners-and-roles" class="nav-link" data-scroll-target="#partners-and-roles">Partners and roles</a></li>
+  <li><a href="#questions-for-today" id="toc-questions-for-today" class="nav-link" data-scroll-target="#questions-for-today">Questions for today</a></li>
+  </ul></li>
+  <li><a href="#a-further-candidate-shadow-grading-study" id="toc-a-further-candidate-shadow-grading-study" class="nav-link" data-scroll-target="#a-further-candidate-shadow-grading-study">A further candidate: shadow grading study</a>
+  <ul class="collapse">
+  <li><a href="#the-question" id="toc-the-question" class="nav-link" data-scroll-target="#the-question">The question</a></li>
+  <li><a href="#the-study" id="toc-the-study" class="nav-link" data-scroll-target="#the-study">The study</a></li>
+  <li><a href="#placement" id="toc-placement" class="nav-link" data-scroll-target="#placement">Placement</a></li>
+  </ul></li>
+  <li><a href="#ideas-that-were-set-aside" id="toc-ideas-that-were-set-aside" class="nav-link" data-scroll-target="#ideas-that-were-set-aside">Ideas that were set aside</a>
+  <ul class="collapse">
+  <li><a href="#ideas-that-became-part-of-the-proposal" id="toc-ideas-that-became-part-of-the-proposal" class="nav-link" data-scroll-target="#ideas-that-became-part-of-the-proposal">Ideas that became part of the proposal</a></li>
+  <li><a href="#ideas-that-were-dropped" id="toc-ideas-that-were-dropped" class="nav-link" data-scroll-target="#ideas-that-were-dropped">Ideas that were dropped</a></li>
+  <li><a href="#ideas-kept-for-other-applications" id="toc-ideas-kept-for-other-applications" class="nav-link" data-scroll-target="#ideas-kept-for-other-applications">Ideas kept for other applications</a></li>
+  </ul></li>
+  <li><a href="#all-sources" id="toc-all-sources" class="nav-link" data-scroll-target="#all-sources">All sources</a>
+  <ul class="collapse">
+  <li><a href="#call-and-rules" id="toc-call-and-rules" class="nav-link" data-scroll-target="#call-and-rules">Call and rules</a></li>
+  <li><a href="#the-eu-ai-act" id="toc-the-eu-ai-act" class="nav-link" data-scroll-target="#the-eu-ai-act">The EU AI Act</a></li>
+  <li><a href="#teaching-the-mathematics-of-ai-wp2" id="toc-teaching-the-mathematics-of-ai-wp2" class="nav-link" data-scroll-target="#teaching-the-mathematics-of-ai-wp2">Teaching the mathematics of AI (WP2)</a></li>
+  <li><a href="#authoring-with-ai-and-checks-wp3" id="toc-authoring-with-ai-and-checks-wp3" class="nav-link" data-scroll-target="#authoring-with-ai-and-checks-wp3">Authoring with AI and checks (WP3)</a></li>
+  <li><a href="#learning-from-errors-wp4" id="toc-learning-from-errors-wp4" class="nav-link" data-scroll-target="#learning-from-errors-wp4">Learning from errors (WP4)</a></li>
+  <li><a href="#ai-tutors-small-models-grading-and-energy" id="toc-ai-tutors-small-models-grading-and-energy" class="nav-link" data-scroll-target="#ai-tutors-small-models-grading-and-energy">AI tutors, small models, grading and energy</a></li>
+  <li><a href="#models-and-tools" id="toc-models-and-tools" class="nav-link" data-scroll-target="#models-and-tools">Models and tools</a></li>
+  <li><a href="#related-eu-projects" id="toc-related-eu-projects" class="nav-link" data-scroll-target="#related-eu-projects">Related EU projects</a></li>
+  <li><a href="#ideas-kept-for-other-applications-1" id="toc-ideas-kept-for-other-applications-1" class="nav-link" data-scroll-target="#ideas-kept-for-other-applications-1">Ideas kept for other applications</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[],"pageLayers":[]};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"api","model":""};</script>
+<script>window.__mathExerciseConfig = {"lang":"en","stopAfter":20};</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A new Erasmus+ project: first ideas</h1>
+<p class="subtitle lead">Background for the follow-up meeting after the CTM workshop, 9 December 2026</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Andrey Chesnokov, NTNU </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page is a first analysis, written at NTNU after the <a href="https://wiki.math.ntnu.no/ctm2026/start">CTM workshop</a> in Trondheim on 7–8 December 2026. It describes one proposal for the Erasmus+ 2027 call, explains why other ideas were set aside, and lists all sources at the end. Nothing here is agreed yet; the page is meant as a starting point for discussion.</p>
+<section id="the-call" class="level2">
+<h2 class="anchored" data-anchor-id="the-call">The call</h2>
+<p>The project would be an Erasmus+ Cooperation Partnership in higher education (KA220-HED). In Norway, applications go through <a href="https://hkdir.no/utlysninger-og-tilskudd/samarbeidspartnerskap-erasmus">HK-dir</a>. The deadline is 9 March 2027 at 12:00 CET. The largest grant is a lump sum of €400&nbsp;000 for up to 36 months. A partnership needs at least three partners from three Erasmus+ countries.</p>
+<p>The <a href="https://erasmus-plus.ec.europa.eu/node/6084">2027 call</a> is the first to fund the EU Education and Skills Package, which includes “digital technologies and AI for learning” and the teaching profession. The <a href="https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/partnerships-for-cooperation">specific priorities for higher education</a> include “Rewarding high-quality learning, teaching and skills development” and “Supporting STEM and the participation of women in STEM”.</p>
+<p>Evaluators score relevance (25 points), quality of design (30), partnership (20) and impact (25). A proposal needs 70 points in total and at least 18 for relevance (<a href="https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships">award criteria</a>). Every project has one work package for management, which may use at most 20% of the budget, and the guide recommends at most four further work packages. About 21% of Cooperation Partnership proposals were funded in 2021–2024 (<a href="https://www.zabala.eu/news/erasmus-calls-2027/">Zabala</a>).</p>
+<p>The proposal is shaped by three practical constraints. Partners pay part of the work themselves, so it must fit what they already do: teaching first-year mathematics, writing exercises, grading exams and running local AI services. No work package depends on broad surveys or questionnaires. Personal data is collected only in small amounts and with consent.</p>
+</section>
+<section id="the-proposal" class="level2">
+<h2 class="anchored" data-anchor-id="the-proposal">The proposal</h2>
+<section id="the-need" class="level3">
+<h3 class="anchored" data-anchor-id="the-need">The need</h3>
+<p>First-year students already use chatbots for mathematics, and most of them cannot tell when an answer is wrong. Teachers would like AI help with writing exercises and solutions, and they cannot yet trust the result. At the same time, the mathematics inside these chatbots is the mathematics of first-year courses: vectors, matrices, functions of several variables and gradients.</p>
+</section>
+<section id="the-idea" class="level3">
+<h3 class="anchored" data-anchor-id="the-idea">The idea</h3>
+<p>The working title is <em>stochastic machines, deterministic mathematics</em>. A language model is a stochastic machine: it computes probabilities for the next word and draws one at random. Mathematics, and the computer algebra systems (CAS) we teach with, are deterministic: the same input always gives the same answer.</p>
+<p>The project uses this contrast in three ways. Students study a real language model as a mathematical object in their ordinary courses (WP2). Teachers use AI to write course material, and every item is checked before it is used (WP3). Students learn to check mathematics written by a machine (WP4). Material that the project produces is checked before students see it. Live AI feedback can be used alongside it, and students learn what its limits are. WP5 collects the evidence and shares the results.</p>
+</section>
+<section id="wp1-management-and-design-rules" class="level3">
+<h3 class="anchored" data-anchor-id="wp1-management-and-design-rules">WP1: Management and design rules</h3>
+<p>WP1 runs the project. It also keeps five design rules that hold in all other work packages:</p>
+<ol type="1">
+<li>We use the smallest local model whose output passes the checks.</li>
+<li>People decide grades. AI can give live feedback and suggest scores, and a person reviews them. Students are told plainly that AI feedback can be wrong.</li>
+<li>Every checking task ends with a short spoken explanation by the student. This happens in ordinary tutorial groups, student to student, and teaching assistants listen to a sample.</li>
+<li>Every item written with AI is reviewed by a teacher at another partner before it is used.</li>
+<li>All results are published as open data, together with scripts that can be run again on new models.</li>
+</ol>
+<p>Rule 2 keeps the grading decision with people. The EU AI Act treats AI that evaluates learning outcomes as high-risk, with rules that apply from 2 December 2027 (<a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">Digital Omnibus on AI</a>, <a href="https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training">AI Act Service Desk</a>). NTNU’s legal office will confirm how the rules apply to the project design, including live AI feedback and AI-suggested scores.</p>
+</section>
+<section id="wp2-open-the-language-model-as-a-mathematical-object" class="level3">
+<h3 class="anchored" data-anchor-id="wp2-open-the-language-model-as-a-mathematical-object">WP2: Open – the language model as a mathematical object</h3>
+<p>Students do lab exercises on a real open language model inside the compulsory first-year courses in linear algebra and calculus. Each lab uses a topic the course already teaches:</p>
+<ul>
+<li>words and sentences as vectors, with angles and similarity;</li>
+<li>attention as products of matrices;</li>
+<li>the singular value decomposition of the model’s weight matrices;</li>
+<li>softmax and temperature, which turn scores into probabilities: exponential functions, limits and functions of several variables;</li>
+<li>training as gradient descent, seen through copies of the model saved at different stages of training.</li>
+</ul>
+<p>The labs form an open lab bank that all partners use.</p>
+</section>
+<section id="wp3-author-stochastic-generation-deterministic-delivery" class="level3">
+<h3 class="anchored" data-anchor-id="wp3-author-stochastic-generation-deterministic-delivery">WP3: Author – stochastic generation, deterministic delivery</h3>
+<p>Teachers use AI only when they write course material. An <em>item</em> here means an exercise, a variant of an exercise, a worked solution or a feedback text. Old notes can also be converted into the shared format. Each item is checked before students see it:</p>
+<ul>
+<li>For an exercise, the computer algebra system checks the answer for every variant, and a solution produced separately must agree with it.</li>
+<li>For a worked solution, the computer algebra system checks each algebraic step.</li>
+<li>A teacher at another partner reads the text.</li>
+</ul>
+<p>Students then receive fixed, checked material, which also works offline, for example on exam servers. Live AI feedback can be added on top of this material; its limits are part of what students learn in WP4.</p>
+<p>The material is delivered with tools the partners already use: <a href="https://stack-assessment.org">STACK</a>, the open-source system for automatically marked mathematics questions built on the computer algebra system Maxima, and the browser-based exercise tools from CTM.</p>
+<p>Separating stochastic generation from deterministic delivery is already a working principle for several of us. At the workshop, Michael Kallweit (Ruhr-Universität Bochum), Chris Sangwin (University of Edinburgh), Malte Neugebauer and Malte Gaelings (Westfälische Hochschule Gelsenkirchen) and Andrey Chesnokov (NTNU) each used it in their talks, independently of one another. WP3 makes the principle explicit and applies it to the authoring of a whole course.</p>
+</section>
+<section id="wp4-check-students-verify-machine-mathematics" class="level3">
+<h3 class="anchored" data-anchor-id="wp4-check-students-verify-machine-mathematics">WP4: Check – students verify machine mathematics</h3>
+<p>The language model writes plausible wrong solutions on purpose. The computer algebra system confirms that each solution is wrong and finds the step where it goes wrong. Students see the wrong solution next to a correct one, find the error, explain it and repair it. Finding and explaining errors in machine mathematics becomes a graded learning outcome.</p>
+<p>The side-by-side format is chosen because of the research on learning from wrong examples. In a 2025 review, wrong examples did better than correct ones in 9 of 21 comparisons, 11 showed no difference and 1 favoured correct examples. A wrong solution shown next to a correct one did better in 9 of 12 comparisons, and none favoured correct examples. Results for students with low and high prior knowledge point in different directions (<a href="https://link.springer.com/article/10.1007/s10648-025-10071-x">Dieterich, Rumann and Rodemer 2025</a>), so the study reports results by prior knowledge.</p>
+</section>
+<section id="wp5-evidence-and-sharing" class="level3">
+<h3 class="anchored" data-anchor-id="wp5-evidence-and-sharing">WP5: Evidence and sharing</h3>
+<p>WP5 owns the evidence and makes sure the results last:</p>
+<ul>
+<li>One study, with its plan published before data are collected, runs inside two or three courses. Students who agree let us use their results. Tutorial groups do the activities in different weeks, so each group is a comparison for the others. We compare how well students find errors and how well they solve new problems, and report results by prior knowledge and by gender.</li>
+<li>A few shared questions in ordinary exams measure what students learned in the WP2 labs.</li>
+<li>The authoring records from WP3 show how many generated items each check rejects, and why. One script reruns the authoring on any new model and reports how many items pass.</li>
+<li>Each partner holds a workshop for its own lecturers on authoring with checks and on the labs.</li>
+<li>The lab bank, the checked items and the scripts stay online after the project, hosted by the partners.</li>
+</ul>
+</section>
+<section id="proposed-scale" class="level3">
+<h3 class="anchored" data-anchor-id="proposed-scale">Proposed scale</h3>
+<p>These numbers are a proposal for discussion: about 12 labs in WP2, about 200 checked items in WP3, about 40 checking tasks in WP4, and pilots in at least six first-year courses at four or more partners. Items are written and reviewed in English; translation into partner languages is part of WP3, since the mathematics stays the same.</p>
+</section>
+<section id="what-is-new" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-new">What is new</h3>
+<p>Other teachers already use AI to motivate first-year mathematics, or teach the mathematics of language models in elective courses:</p>
+<ul>
+<li>a 90-minute workshop on <a href="https://whitehead.pims.math.ca/sites/default/files/assets/media/file/2026-05/Math_of_AI_Slides.pdf">the mathematics of AI for first-year calculus and linear algebra</a> (PIMS, May 2026);</li>
+<li>a summer elective, <a href="https://math.dartmouth.edu/~mjebelli/mathofML26">Mathematics of AI and Large Language Models</a> (Dartmouth, 2026), which uses small, low-dimensional examples;</li>
+<li>a linear algebra book, <a href="https://wanghemath.github.io/Book-LinearAlgebraLanguage/labs-overview.html">Linear Algebra Language in the AI Age</a>, whose <a href="https://wanghemath.github.io/Book-LinearAlgebraLanguage/htmls/lab-25-grammar-of-ai-interactive.html">AI lab</a> uses made-up word vectors;</li>
+<li><a href="https://people.cs.vt.edu/sehrishbasir/coursematerials2026.html">Demystify, Use, Reflect</a>, a computer science course on using language models (Virginia Tech, 2026).</li>
+</ul>
+<p>WP2 differs because its labs use a real open model, sit inside the compulsory first-year courses, are shared across several countries and are evaluated.</p>
+<p>For WP3, <a href="https://www.mdpi.com/2227-7390/14/14/2481">Riyantoko et al.&nbsp;(2026)</a> generated STACK questions in university calculus with a language model and tested them in Maxima. 71 of 90 generated questions imported into STACK, and answer correctness was rated 0.65. The STACK community works in the same direction: at <a href="https://sites.google.com/view/stacktrieste2026/talks">STACK Trieste 2026</a> there were talks on an AI agent for writing STACK questions, a converter from Quarto to STACK, and AI help with STACK’s marking rules. WP3 adds checks that are independent of the model that wrote the item, applies them to a whole course in calculus and linear algebra, and tests the approach at several universities.</p>
+<p>Ruhr-Universität Bochum combines both sides in feedback: STACK identifies known errors, and generative AI answers the student live when STACK cannot identify the cause (<a href="https://journals.helsinki.fi/lumatb/article/download/2805/2436/12019">Razeghpour, Kallweit and Rolka 2025</a>). The project builds on this: checked material where fixed checks work, and live AI feedback where they reach their limits.</p>
+<p>For WP4, the new element is that checking machine mathematics becomes a graded learning outcome in first-year courses, with errors confirmed by a computer algebra system.</p>
+</section>
+<section id="difference-from-ctm" class="level3">
+<h3 class="anchored" data-anchor-id="difference-from-ctm">Difference from CTM</h3>
+<p>CTM (Computational Thinking makes sense of Mathematics, 2023–2026) brought computational thinking into first-year mathematics: Python tutorials, group projects on applications such as PageRank and computed tomography, and tools for automatically checked exercises in the browser (<a href="https://ctm.pages.compute.dtu.dk/ctmweb/description/index.html">project description</a>). The new project keeps the project format and applies it to one shared object, a real language model. Authoring with checks, the checking tasks for students and the study are new.</p>
+</section>
+<section id="models" class="level3">
+<h3 class="anchored" data-anchor-id="models">Models</h3>
+<p>The labs need small open models that run on ordinary computers. Candidates:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 16%">
+<col style="width: 24%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Size (parameters)</th>
+<th>What is open</th>
+<th>Use in the project</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GPT-2 small</td>
+<td>124 million</td>
+<td>Weights and code</td>
+<td>Attention and vector labs; most existing tutorials use it</td>
+</tr>
+<tr class="even">
+<td><a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M">SmolLM2-135M</a> (Hugging Face)</td>
+<td>135 million</td>
+<td>Weights, code and training data</td>
+<td>Attention and vector labs on a laptop</td>
+</tr>
+<tr class="odd">
+<td><a href="https://unite.ai/ai2-releases-five-open-olmicro-models-for-small-scale-ai-research">Olmicro</a> (Ai2, November 2026)</td>
+<td>275 million – 2.7 billion</td>
+<td>Weights, code, training data and 1&nbsp;707 saved training stages</td>
+<td>Training lab</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.mn.uio.no/ifi/english/research/groups/ltg/llms-for-norwegian/">NorMistral-11B</a> (University of Oslo)</td>
+<td>11 billion</td>
+<td>Weights and code</td>
+<td>Norwegian examples, run on a central server</td>
+</tr>
+<tr class="odd">
+<td><a href="https://allenai.org/blog/olmo3">Olmo 3</a> (Ai2)</td>
+<td>7 or 32 billion</td>
+<td>Weights, code and training data</td>
+<td>Candidate model for authoring in WP3</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/TransformerLensOrg/TransformerLens">TransformerLens</a> is a standard library for looking inside such models; support for each model will be tested before the labs are written. NTNU also trains Norwegian models on its Idun computing cluster (<a href="https://arxiv.org/abs/2601.03034">NorwAI technical report</a>).</p>
+</section>
+<section id="partners-and-roles" class="level3">
+<h3 class="anchored" data-anchor-id="partners-and-roles">Partners and roles</h3>
+<p>NTNU coordinates. The project needs a lead for each of WP2–WP5, including a mathematics education group to lead the study in WP5, and five or six full partners; other institutions can join as associated partners.</p>
+<p>Some practical points for the partnership:</p>
+<ul>
+<li>Swiss participation in Erasmus+ from 2027 still depends on funding from the Swiss Parliament (<a href="https://www.sbfi.admin.ch/en/international-mobility-and-cooperation-in-education">SERI</a>), so the partnership must be eligible without Swiss partners. ETH Zurich groups work on tutor benchmarks, AI scoring of exams and simulated student errors, which makes ETH a natural partner for WP5 once association is confirmed.</li>
+<li>The UK joins Erasmus+ in 2027 (<a href="https://www.gov.uk/government/news/uk-and-eu-finalise-agreement-to-bring-uk-into-erasmus-in-2027">UK government</a>). A UK university can be a full partner only if it holds an Erasmus Charter for Higher Education; the application round for 2027 closed on 24 March 2026 (<a href="https://www.gov.uk/government/publications/the-erasmus-programme/erasmus-programme-guidance-for-higher-education-he">guidance</a>).</li>
+<li>DTU is a partner in <a href="https://research.chalmers.se/en/project/12702">HEGenAI</a> (2025–2028), which develops training on generative AI for assessment and feedback in higher education in general. This project is specific to first-year mathematics.</li>
+</ul>
+</section>
+<section id="questions-for-today" class="level3">
+<h3 class="anchored" data-anchor-id="questions-for-today">Questions for today</h3>
+<ul>
+<li>Who would like to lead which work package?</li>
+<li>Which first-year courses can run the pilots?</li>
+<li>Which mathematics education group can lead the study?</li>
+<li>Can a UK partner take part as a full partner?</li>
+<li>What should the project be called?</li>
+<li>Where should the shadow grading study go: inside WP5, or at the core of a second proposal?</li>
+</ul>
+<p>Next steps: a one-page concept note to partners before Christmas, a test in January of how many items Olmo 3 writes that pass the checks, and work package leads agreed in January.</p>
+</section>
+</section>
+<section id="a-further-candidate-shadow-grading-study" class="level2">
+<h2 class="anchored" data-anchor-id="a-further-candidate-shadow-grading-study">A further candidate: shadow grading study</h2>
+<section id="the-question" class="level3">
+<h3 class="anchored" data-anchor-id="the-question">The question</h3>
+<p>How wrong is AI grading, compared with human grading? The simple version of this question already has answers from single courses:</p>
+<ul>
+<li>At UC Irvine, an AI system graded 3&nbsp;945 handwritten answers from single-variable calculus. Its scores were shown for reference only, and the teaching assistants’ scores remained the official grades. The AI scores agreed strongly with the teaching assistants (<a href="https://arxiv.org/abs/2603.00895">Yu et al.&nbsp;2026</a>).</li>
+<li>At Vrije Universiteit Brussel, AI assistance with mandatory human checking cut grading time by about 23% in two undergraduate mathematics courses, with agreement as good as fully manual grading or better (<a href="https://arxiv.org/abs/2603.13083">Vanhoyweghen et al.&nbsp;2026</a>).</li>
+<li>At ETH Zurich, AI grading of a calculus exam without filtering agreed moderately with the teaching assistants, which is enough for low-stakes feedback. With strict confidence filtering the AI matched human accuracy, and about 70% of the items went back to human graders (<a href="https://arxiv.org/abs/2510.05162">Kortemeyer, Caspar and Horica 2025</a>). A re-scoring of a physics exam showed large gains between model generations (<a href="https://arxiv.org/abs/2611.35894">Kortemeyer 2026</a>).</li>
+</ul>
+<p>What these studies do not measure well is the human baseline: how much two human graders disagree with each other on the same answers. One study notes that the accuracy of human graders on mathematical proofs had not been quantified before (<a href="https://arxiv.org/abs/2406.10268">Autograding mathematical induction proofs, 2024</a>).</p>
+</section>
+<section id="the-study" class="level3">
+<h3 class="anchored" data-anchor-id="the-study">The study</h3>
+<p>NTNU (Andrey Chesnokov) has approval for a shadow AI grading study on NTNU hardware: the AI grades real exams in parallel with the human graders, and its scores never affect a student’s grade. The study can grow from this approved design:</p>
+<ul>
+<li><strong>Human against human, AI against human.</strong> Many exams in the partner countries are already marked by two examiners. The study compares how much the AI disagrees with the examiners to how much the examiners disagree with each other, item by item.</li>
+<li><strong>Several countries and languages.</strong> The same design runs on exams in Norwegian, Danish, German and English.</li>
+<li><strong>Local and cloud models.</strong> University-hosted open models are compared with commercial cloud models on the same scripts.</li>
+<li><strong>Scripts stay at home.</strong> Each partner runs the same pipeline on its own hardware and shares only agreement figures. NTNU’s approved design is the template for each partner’s own approval.</li>
+<li><strong>Where AI grading goes wrong.</strong> Errors are sorted into types: reading handwriting, partial credit, unusual but correct methods, and others.</li>
+</ul>
+<p>The study fits design rule 2: AI suggests scores, and people decide.</p>
+</section>
+<section id="placement" class="level3">
+<h3 class="anchored" data-anchor-id="placement">Placement</h3>
+<p>Two placements are possible, and the choice is open:</p>
+<ol type="1">
+<li><strong>A task in WP5 of the main proposal.</strong> It gives direct evidence for design rule 2 and is cheap because the NTNU design exists. WP5 becomes larger.</li>
+<li><strong>The core of a second proposal, “What can AI do with our exams?”</strong> One part tries current AI on past exam questions and redesigns them (the exam audit below); the other part studies AI grading of the same exams. The main proposal stays as it is.</li>
+</ol>
+</section>
+</section>
+<section id="ideas-that-were-set-aside" class="level2">
+<h2 class="anchored" data-anchor-id="ideas-that-were-set-aside">Ideas that were set aside</h2>
+<p>Each idea below was tested against existing work, the budget and the constraints above. Several of them became part of the proposal in another form.</p>
+<section id="ideas-that-became-part-of-the-proposal" class="level3">
+<h3 class="anchored" data-anchor-id="ideas-that-became-part-of-the-proposal">Ideas that became part of the proposal</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 18%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>Where it went</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Converting old teaching material into a shared format</td>
+<td>One input to WP3</td>
+<td>Conversion is one use of the authoring principle.</td>
+</tr>
+<tr class="even">
+<td>Showing that small local models with checks match large cloud models</td>
+<td>Design rule 1</td>
+<td>A study from Copenhagen Business School and Hanken already found that some small models match GPT-4o in a graduate mathematics course (<a href="https://arxiv.org/abs/2510.02347">Katharakis, Rossi and Mukkamala 2025</a>). Model comparisons also go out of date quickly.</td>
+</tr>
+<tr class="odd">
+<td>A green umbrella over the project</td>
+<td>WP3 and WP5</td>
+<td>Material is generated once and used many times. We measure the electricity used for authoring and report it per checked item, because estimates based on a typical query underestimate real use (<a href="https://arxiv.org/abs/2611.31960">Garland and Heneghan 2026</a>).</td>
+</tr>
+<tr class="even">
+<td>Checking machine output as a learning outcome</td>
+<td>WP4</td>
+<td>This was the strongest teaching idea in the discussion.</td>
+</tr>
+<tr class="odd">
+<td>Bringing students back to campus</td>
+<td>Design rule 3</td>
+<td>Explaining in person gives students a reason to meet.</td>
+</tr>
+<tr class="even">
+<td>Teachers at different partners working together</td>
+<td>Design rule 4</td>
+<td>Reviewing each other’s items is cheap and real cooperation.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ideas-that-were-dropped" class="level3">
+<h3 class="anchored" data-anchor-id="ideas-that-were-dropped">Ideas that were dropped</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A benchmark for AI tutors</td>
+<td>Good benchmarks exist, among them <a href="https://arxiv.org/abs/2502.18940">MathTutorBench</a> from ETH Zurich, <a href="https://arxiv.org/abs/2412.09416">MRBench</a> and <a href="https://arxiv.org/abs/2603.02775">KMP-Bench</a>. Design rule 5 keeps the useful part: results that can be rerun.</td>
+</tr>
+<tr class="even">
+<td>An AI tutor engine</td>
+<td>CTM already built AI feedback, so a new engine would repeat CTM.</td>
+</tr>
+<tr class="odd">
+<td>A collection of student mistakes from real exams</td>
+<td>It needs a large amount of personal data and cataloguing work.</td>
+</tr>
+<tr class="even">
+<td>A library of mistakes written as computer rules</td>
+<td><a href="https://aclanthology.org/2026.acl-long.690.pdf">MalruleLib</a> already has 101 such rules for school mathematics, and many errors in linear algebra are about concepts rather than rules.</td>
+</tr>
+<tr class="odd">
+<td>Students teach a deliberately wrong AI student</td>
+<td>See the paragraph below the table.</td>
+</tr>
+<tr class="even">
+<td>Students write their own checked exercises</td>
+<td>It overlaps with WP4 and can be used there as a classroom activity.</td>
+</tr>
+<tr class="odd">
+<td>Training teaching assistants to grade consistently</td>
+<td>It has a different audience and goal and fits better in a separate project.</td>
+</tr>
+<tr class="even">
+<td>The same material in all Nordic languages and German</td>
+<td>Translating every item costs too much; translation is limited to what the pilots need.</td>
+</tr>
+<tr class="odd">
+<td>A bridge course with a learning study at many universities</td>
+<td>It costs too much and needs too much personal data. Studies across many classes often find small effects (<a href="https://pure.psu.edu/en/publications/manyclasses-1-assessing-the-generalizable-effect-of-immediate-fee/">ManyClasses</a>).</td>
+</tr>
+<tr class="even">
+<td>Redesigning service mathematics with employers</td>
+<td>It would depend on surveys.</td>
+</tr>
+<tr class="odd">
+<td>Student teams from different countries</td>
+<td>Travel and coordination would take too much of the budget.</td>
+</tr>
+<tr class="even">
+<td>Joint teaching of hard topics across partners</td>
+<td>It is a familiar format and adds little that is new.</td>
+</tr>
+<tr class="odd">
+<td>Lego robots for teaching logic</td>
+<td>It is far from the theme of mathematics and AI.</td>
+</tr>
+<tr class="even">
+<td>A database of rejected AI-generated items</td>
+<td>Nobody would maintain it after the project, and most rejections are technical errors. WP5 keeps the authoring records as evidence only.</td>
+</tr>
+</tbody>
+</table>
+<p>Students teaching a deliberately wrong AI student was discussed at length. Teachable agents are well studied, including with language models (<a href="https://arxiv.org/abs/2309.14534">AlgoBo</a>, <a href="https://arxiv.org/abs/2412.15226">ChatGPT as a teachable agent</a>, <a href="https://arxiv.org/abs/2409.06721">a middle-school mathematics case</a>, <a href="https://arxiv.org/abs/2507.12801">a companion that imitates errors</a>, <a href="https://arxiv.org/abs/2601.16583">explaining to agents in different roles</a>). Models without special training give up a simulated misconception as soon as a student offers any correction (<a href="https://arxiv.org/abs/2605.12748">Do, Sonkar and Sachan 2026</a>). Fine-tuning improves this (<a href="https://arxiv.org/abs/2510.11502">MISTAKE</a>), but that is a research project of its own. WP4 needs only single wrong solutions, written once and confirmed by the computer algebra system.</p>
+</section>
+<section id="ideas-kept-for-other-applications" class="level3">
+<h3 class="anchored" data-anchor-id="ideas-kept-for-other-applications">Ideas kept for other applications</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 65%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What do our exams still measure? Each question in past first-year exams is tried with current AI, and exam questions are redesigned.</td>
+<td>The fallback for this call if the main proposal does not come together. It can be combined with the shadow grading study.</td>
+</tr>
+<tr class="even">
+<td>Oral exams for large courses: formats, marking guides and examiner training</td>
+<td>A smaller or national application.</td>
+</tr>
+<tr class="odd">
+<td>Many small randomised comparisons inside weekly exercises (<a href="https://arxiv.org/abs/2502.10545">E-TRIALS</a> is a school-level example)</td>
+<td>A separate project.</td>
+</tr>
+<tr class="even">
+<td>Interactive mathematics that works for screen-reader and keyboard users (<a href="https://www.numbas.org.uk/talks/durham-2026-03-18">Numbas talk, Durham 2026</a>)</td>
+<td>A separate project.</td>
+</tr>
+<tr class="odd">
+<td>Repeatable short tests on exam servers that give students a second chance (<a href="https://scitepress.org/Papers/2019/77533/pdf/index.html">computer-based testing at Illinois</a>)</td>
+<td>A separate project.</td>
+</tr>
+<tr class="even">
+<td>A kit that shows how mathematics assessment tools meet the AI Act (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12738910/">a university AI policy checklist</a>)</td>
+<td>A separate project.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="all-sources" class="level2">
+<h2 class="anchored" data-anchor-id="all-sources">All sources</h2>
+<section id="call-and-rules" class="level3">
+<h3 class="anchored" data-anchor-id="call-and-rules">Call and rules</h3>
+<ul>
+<li><a href="https://hkdir.no/utlysninger-og-tilskudd/samarbeidspartnerskap-erasmus">HK-dir: Samarbeidspartnerskap Erasmus+</a>: deadline, grant sizes and partner rules; <a href="https://hkdir.no/utlysninger-og-tilskudd">all HK-dir calls</a></li>
+<li><a href="https://erasmus-plus.ec.europa.eu/node/6084">European Commission: the 2027 call</a>, <a href="https://erasmus-plus.ec.europa.eu/erasmus-programme-guide">Programme Guide</a>, <a href="https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/partnerships-for-cooperation">priorities</a> and <a href="https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships">award criteria</a></li>
+<li><a href="https://www.zabala.eu/news/erasmus-calls-2027/">Zabala: the 2027 calls and success rates</a></li>
+<li><a href="https://cdn.sanity.io/files/dc7vqrwe/production/c717cb8e1829f82af75585f37c7e34d425660e46.pdf?dl">HK-dir: KA220-HED grants 2023</a>: the list that includes CTM</li>
+<li><a href="https://ctm.pages.compute.dtu.dk/ctmweb/description/index.html">CTM project description</a> and <a href="https://wiki.math.ntnu.no/ctm2026/start">CTM workshop 2026</a></li>
+<li><a href="https://www.sbfi.admin.ch/en/international-mobility-and-cooperation-in-education">SERI: Swiss association to Erasmus+</a></li>
+<li><a href="https://www.gov.uk/government/news/uk-and-eu-finalise-agreement-to-bring-uk-into-erasmus-in-2027">UK agreement to join Erasmus+ in 2027</a> and <a href="https://www.gov.uk/government/publications/the-erasmus-programme/erasmus-programme-guidance-for-higher-education-he">UK guidance for higher education</a></li>
+</ul>
+</section>
+<section id="the-eu-ai-act" class="level3">
+<h3 class="anchored" data-anchor-id="the-eu-ai-act">The EU AI Act</h3>
+<ul>
+<li><a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">White &amp; Case: the AI Omnibus is in force</a>: new dates for high-risk systems</li>
+<li><a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus">Future of Privacy Forum: the AI Act timeline after the Omnibus</a></li>
+<li><a href="https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training">AI Act Service Desk: education and vocational training</a></li>
+</ul>
+</section>
+<section id="teaching-the-mathematics-of-ai-wp2" class="level3">
+<h3 class="anchored" data-anchor-id="teaching-the-mathematics-of-ai-wp2">Teaching the mathematics of AI (WP2)</h3>
+<ul>
+<li><a href="https://whitehead.pims.math.ca/sites/default/files/assets/media/file/2026-05/Math_of_AI_Slides.pdf">PIMS: The Math of AI</a>: workshop for first-year instructors</li>
+<li><a href="https://math.dartmouth.edu/~mjebelli/mathofML26">Dartmouth MATH 076</a>: elective on the mathematics of AI</li>
+<li><a href="https://wanghemath.github.io/Book-LinearAlgebraLanguage/labs-overview.html">Linear Algebra Language in the AI Age</a> and its <a href="https://wanghemath.github.io/Book-LinearAlgebraLanguage/htmls/lab-25-grammar-of-ai-interactive.html">AI lab</a>: linear algebra book with AI examples</li>
+<li><a href="https://people.cs.vt.edu/sehrishbasir/coursematerials2026.html">Virginia Tech: Demystify, Use, Reflect</a> and <a href="https://arxiv.org/abs/2511.11764">paper</a>: computer science course on language models</li>
+<li><a href="https://brendanjameslynskey.github.io/LLM_Hub_Linear_Algebra/">LLM Hub: Linear Algebra for AI</a>: slides for engineers</li>
+<li><a href="https://arxiv.org/abs/2604.09634">An AI literacy course without prerequisites</a>: course for all majors</li>
+<li><a href="https://www.cs.purdue.edu/homes/dickeye/posts/2025-10-15-simple-embeddings-expl.html">Purdue: embeddings classroom activity</a>: a single class activity</li>
+<li><a href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/pages/syllabus">MIT 18.065</a>: advanced course on matrix methods and machine learning</li>
+<li><a href="https://par.nsf.gov//servlets/purl/10571076">NSF AISL</a>: linear algebra in AI literacy for school pupils</li>
+</ul>
+</section>
+<section id="authoring-with-ai-and-checks-wp3" class="level3">
+<h3 class="anchored" data-anchor-id="authoring-with-ai-and-checks-wp3">Authoring with AI and checks (WP3)</h3>
+<ul>
+<li><a href="https://www.mdpi.com/2227-7390/14/14/2481">Riyantoko et al.&nbsp;2026</a>: AI-generated STACK questions tested in Maxima</li>
+<li><a href="https://stack-assessment.org">STACK</a> and <a href="https://sites.google.com/view/stacktrieste2026/talks">STACK Trieste 2026 talks</a></li>
+<li><a href="https://arxiv.org/abs/2506.02094">Generative AI for multiple-choice STEM questions</a>: wrong options checked by the Möbius system</li>
+<li><a href="https://arxiv.org/abs/2611.23456">VeriMath</a>: generated school items checked by a language model</li>
+<li><a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1427502/full">ItemForge</a>: GPT-4 items rated by experts; correctness was the weakest point</li>
+<li><a href="https://arxiv.org/abs/2511.07932">Computational blueprints</a>: generated problem templates on a commercial platform</li>
+<li><a href="https://sylvain-barde.github.io/projects/stackTex">stackTex</a>: converting LaTeX to STACK with templates</li>
+<li><a href="https://webhomes.maths.ed.ac.uk/~csangwin/2019-STACK/2019-Jones.pdf">Jones 2019</a>: using STACK response data</li>
+<li><a href="https://link.springer.com/article/10.1007/s40753-024-00251-5">Davies et al.</a>: errors in converted STACK questions affect student trust</li>
+<li><a href="https://journals.helsinki.fi/lumatb/article/download/2805/2436/12019">Razeghpour, Kallweit and Rolka 2025</a>: Bochum’s feedback with pedagogical agents and generative AI</li>
+<li><a href="https://www.scitepress.org/PublishedPapers/2025/134649">Neugebauer et al.&nbsp;2025</a> and <a href="https://www.hsbi.de/media/fachbereiche/ingenieurwissenschaften-und-mathematik/bilder-grafiken/forschung/veranstaltungen/mintdigital-2026/abstracts_mint_digital_2026.pdf">MINT digital 2026 abstracts</a>: Gelsenkirchen’s work on reliable automated feedback</li>
+</ul>
+</section>
+<section id="learning-from-errors-wp4" class="level3">
+<h3 class="anchored" data-anchor-id="learning-from-errors-wp4">Learning from errors (WP4)</h3>
+<ul>
+<li><a href="https://link.springer.com/article/10.1007/s10648-025-10071-x">Dieterich, Rumann and Rodemer 2025</a>: review of learning from wrong examples</li>
+<li><a href="https://aclanthology.org/2026.acl-long.690.pdf">MalruleLib</a>, <a href="https://arxiv.org/abs/2410.12294">MalAlgoPy</a> and <a href="https://arxiv.org/abs/2604.00818">misconception acquisition</a>: school-level mistakes as computer rules</li>
+<li><a href="https://arxiv.org/abs/2605.12748">Do, Sonkar and Sachan 2026</a>: language models giving up simulated misconceptions</li>
+<li><a href="https://arxiv.org/abs/2510.11502">MISTAKE</a>: training a model to simulate wrong student answers</li>
+<li><a href="https://arxiv.org/abs/2606.14113">Errors written by language models judged as human</a></li>
+<li><a href="https://www.ru.nl/en/about-us/news/smart-math-feedback-with-ai-from-misconception-to-tailored-support">NOLAI and Radboud University</a>: feedback on misconceptions in Dutch secondary mathematics</li>
+<li>Teachable agents: <a href="https://arxiv.org/abs/2309.14534">AlgoBo</a>, <a href="https://arxiv.org/abs/2412.15226">ChatGPT as a teachable agent</a>, <a href="https://arxiv.org/abs/2409.06721">middle-school mathematics</a>, <a href="https://arxiv.org/abs/2507.12801">a companion that imitates errors</a>, <a href="https://arxiv.org/abs/2601.16583">agents in different roles</a></li>
+<li><a href="https://pure.psu.edu/en/publications/manyclasses-1-assessing-the-generalizable-effect-of-immediate-fee/">ManyClasses</a> and <a href="https://arxiv.org/abs/2502.10545">E-TRIALS</a>: experiments across many classes</li>
+</ul>
+</section>
+<section id="ai-tutors-small-models-grading-and-energy" class="level3">
+<h3 class="anchored" data-anchor-id="ai-tutors-small-models-grading-and-energy">AI tutors, small models, grading and energy</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2502.18940">MathTutorBench</a>, <a href="https://arxiv.org/abs/2412.09416">MRBench</a>, <a href="https://arxiv.org/abs/2603.02775">KMP-Bench</a> and <a href="https://arxiv.org/abs/2512.03688">AITutor-EvalKit</a>: benchmarks for AI tutors</li>
+<li><a href="https://arxiv.org/abs/2510.02347">Katharakis, Rossi and Mukkamala 2025</a>: small models as course assistants</li>
+<li><a href="https://arxiv.org/abs/2611.35894">Kortemeyer 2026</a>: AI scoring of a handwritten physics exam</li>
+<li><a href="https://arxiv.org/abs/2603.00895">Yu et al.&nbsp;2026</a>: AI grading of handwritten calculus at UC Irvine</li>
+<li><a href="https://arxiv.org/abs/2603.13083">Vanhoyweghen et al.&nbsp;2026</a>: human-in-the-loop AI grading of handwritten mathematics tests at VUB</li>
+<li><a href="https://arxiv.org/abs/2510.05162">Kortemeyer, Caspar and Horica 2025</a>: AI grading assistance for a calculus exam at ETH Zurich</li>
+<li><a href="https://arxiv.org/abs/2406.10268">Autograding mathematical induction proofs, 2024</a>: automatic grading of induction proofs compared with human graders</li>
+<li><a href="https://arxiv.org/abs/2611.31960">Garland and Heneghan 2026</a>: energy use of AI at universities</li>
+</ul>
+</section>
+<section id="models-and-tools" class="level3">
+<h3 class="anchored" data-anchor-id="models-and-tools">Models and tools</h3>
+<ul>
+<li><a href="https://unite.ai/ai2-releases-five-open-olmicro-models-for-small-scale-ai-research">Olmicro</a>, <a href="https://allenai.org/blog/olmo3">Olmo 3</a> and the <a href="https://arxiv.org/abs/2512.13961">Olmo 3 paper</a></li>
+<li><a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M">SmolLM2-135M</a></li>
+<li><a href="https://www.mn.uio.no/ifi/english/research/groups/ltg/llms-for-norwegian/">NorMistral</a> and <a href="https://hf.co/norallm/normistral-11b-warm">NorMistral-11B on Hugging Face</a></li>
+<li><a href="https://arxiv.org/abs/2601.03034">NorwAI technical report</a></li>
+<li><a href="https://github.com/TransformerLensOrg/TransformerLens">TransformerLens</a></li>
+</ul>
+</section>
+<section id="related-eu-projects" class="level3">
+<h3 class="anchored" data-anchor-id="related-eu-projects">Related EU projects</h3>
+<ul>
+<li><a href="https://www.rug.nl/fse/news/erasmus-program-for-european-ai-education-project?lang=nl">INFINITE</a>: AI literacy for teachers, coordinated by Groningen (page in Dutch)</li>
+<li><a href="https://www.uni-lj.si/en/projects/imath">iMath</a>: an AI-based support tool for mathematics students, coordinated by the Polytechnic Institute of Bragança, 2022–2025</li>
+<li><a href="https://research.chalmers.se/en/project/12702">HEGenAI</a>: generative AI for assessment and feedback, with Chalmers, DTU and others</li>
+</ul>
+</section>
+<section id="ideas-kept-for-other-applications-1" class="level3">
+<h3 class="anchored" data-anchor-id="ideas-kept-for-other-applications-1">Ideas kept for other applications</h3>
+<ul>
+<li><a href="https://www.numbas.org.uk/talks/durham-2026-03-18">Numbas accessibility talk, Durham 2026</a></li>
+<li><a href="https://scitepress.org/Papers/2019/77533/pdf/index.html">Computer-based testing at Illinois</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12738910/">AI policy checklist applied to Italian universities</a></li>
+</ul>
+
+
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/aacchhee\.github\.io\/ctm-demo\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
