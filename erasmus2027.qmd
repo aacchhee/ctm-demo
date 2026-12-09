@@ -291,10 +291,76 @@ Some practical points for the partnership:
 - Which mathematics education group can lead the study?
 - Can a UK partner take part as a full partner?
 - What should the project be called?
+- Where should the shadow grading study go: inside WP5, or at the core of a
+  second proposal?
 
 Next steps: a one-page concept note to partners before Christmas, a test in
 January of how many items Olmo 3 writes that pass the checks, and work package
 leads agreed in January.
+
+## A further candidate: shadow grading study
+
+### The question
+
+How wrong is AI grading, compared with human grading? The simple version of
+this question already has answers from single courses:
+
+- At UC Irvine, an AI system graded 3\ 945 handwritten answers from
+  single-variable calculus. Its scores were shown for reference only, and the
+  teaching assistants' scores remained the official grades. The AI scores
+  agreed strongly with the teaching assistants
+  ([Yu et al. 2026](https://arxiv.org/abs/2603.00895)).
+- At Vrije Universiteit Brussel, AI assistance with mandatory human checking
+  cut grading time by about 23% in two undergraduate mathematics courses, with
+  agreement as good as fully manual grading or better
+  ([Vanhoyweghen et al. 2026](https://arxiv.org/abs/2603.13083)).
+- At ETH Zurich, AI grading of a calculus exam without filtering agreed
+  moderately with the teaching assistants, which is enough for low-stakes
+  feedback. With strict confidence filtering the AI matched human accuracy,
+  and about 70% of the items went back to human graders
+  ([Kortemeyer, Caspar and Horica 2025](https://arxiv.org/abs/2510.05162)).
+  A re-scoring of a physics exam showed large gains between model generations
+  ([Kortemeyer 2026](https://arxiv.org/abs/2611.35894)).
+
+What these studies do not measure well is the human baseline: how much two
+human graders disagree with each other on the same answers. One study notes
+that the accuracy of human graders on mathematical proofs had not been
+quantified before
+([Autograding mathematical induction proofs, 2024](https://arxiv.org/abs/2406.10268)).
+
+### The study
+
+NTNU (Andrey Chesnokov) has approval for a shadow AI grading study on NTNU
+hardware: the AI grades real exams in parallel with the human graders, and its
+scores never affect a student's grade. The study can grow from this approved
+design:
+
+- **Human against human, AI against human.** Many exams in the partner
+  countries are already marked by two examiners. The study compares how much
+  the AI disagrees with the examiners to how much the examiners disagree with
+  each other, item by item.
+- **Several countries and languages.** The same design runs on exams in
+  Norwegian, Danish, German and English.
+- **Local and cloud models.** University-hosted open models are compared with
+  commercial cloud models on the same scripts.
+- **Scripts stay at home.** Each partner runs the same pipeline on its own
+  hardware and shares only agreement figures. NTNU's approved design is the
+  template for each partner's own approval.
+- **Where AI grading goes wrong.** Errors are sorted into types: reading
+  handwriting, partial credit, unusual but correct methods, and others.
+
+The study fits design rule 2: AI suggests scores, and people decide.
+
+### Placement
+
+Two placements are possible, and the choice is open:
+
+1. **A task in WP5 of the main proposal.** It gives direct evidence for design
+   rule 2 and is cheap because the NTNU design exists. WP5 becomes larger.
+2. **The core of a second proposal, "What can AI do with our exams?"** One
+   part tries current AI on past exam questions and redesigns them (the exam
+   audit below); the other part studies AI grading of the same exams. The main
+   proposal stays as it is.
 
 ## Ideas that were set aside
 
@@ -320,7 +386,6 @@ form.
 | Idea | Reason |
 |---|---|
 | A benchmark for AI tutors | Good benchmarks exist, among them [MathTutorBench](https://arxiv.org/abs/2502.18940) from ETH Zurich, [MRBench](https://arxiv.org/abs/2412.09416) and [KMP-Bench](https://arxiv.org/abs/2603.02775). Design rule 5 keeps the useful part: results that can be rerun. |
-| AI-assisted grading of student work as a work package | A full work package would be legally heavy, because the AI Act treats AI that evaluates learning outcomes as high-risk. Related work: [Kortemeyer 2026](https://arxiv.org/abs/2611.35894) on AI scoring of a handwritten physics exam. Design rule 2 still allows AI-suggested scores that a person reviews. |
 | An AI tutor engine | CTM already built AI feedback, so a new engine would repeat CTM. |
 | A collection of student mistakes from real exams | It needs a large amount of personal data and cataloguing work. |
 | A library of mistakes written as computer rules | [MalruleLib](https://aclanthology.org/2026.acl-long.690.pdf) already has 101 such rules for school mathematics, and many errors in linear algebra are about concepts rather than rules. |
@@ -355,7 +420,7 @@ once and confirmed by the computer algebra system.
 
 | Idea | Plan |
 |---|---|
-| What do our exams still measure? Each question in past first-year exams is tried with current AI, and exam questions are redesigned. | The fallback for this call if the main proposal does not come together. |
+| What do our exams still measure? Each question in past first-year exams is tried with current AI, and exam questions are redesigned. | The fallback for this call if the main proposal does not come together. It can be combined with the shadow grading study. |
 | Oral exams for large courses: formats, marking guides and examiner training | A smaller or national application. |
 | Many small randomised comparisons inside weekly exercises ([E-TRIALS](https://arxiv.org/abs/2502.10545) is a school-level example) | A separate project. |
 | Interactive mathematics that works for screen-reader and keyboard users ([Numbas talk, Durham 2026](https://www.numbas.org.uk/talks/durham-2026-03-18)) | A separate project. |
@@ -424,6 +489,10 @@ once and confirmed by the computer algebra system.
 - [MathTutorBench](https://arxiv.org/abs/2502.18940), [MRBench](https://arxiv.org/abs/2412.09416), [KMP-Bench](https://arxiv.org/abs/2603.02775) and [AITutor-EvalKit](https://arxiv.org/abs/2512.03688): benchmarks for AI tutors
 - [Katharakis, Rossi and Mukkamala 2025](https://arxiv.org/abs/2510.02347): small models as course assistants
 - [Kortemeyer 2026](https://arxiv.org/abs/2611.35894): AI scoring of a handwritten physics exam
+- [Yu et al. 2026](https://arxiv.org/abs/2603.00895): AI grading of handwritten calculus at UC Irvine
+- [Vanhoyweghen et al. 2026](https://arxiv.org/abs/2603.13083): human-in-the-loop AI grading of handwritten mathematics tests at VUB
+- [Kortemeyer, Caspar and Horica 2025](https://arxiv.org/abs/2510.05162): AI grading assistance for a calculus exam at ETH Zurich
+- [Autograding mathematical induction proofs, 2024](https://arxiv.org/abs/2406.10268): automatic grading of induction proofs compared with human graders
 - [Garland and Heneghan 2026](https://arxiv.org/abs/2611.31960): energy use of AI at universities
 
 ### Models and tools
