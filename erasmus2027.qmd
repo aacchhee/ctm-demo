@@ -66,9 +66,10 @@ answer.
 The project uses this contrast in three ways. Students study a real language
 model as a mathematical object in their ordinary courses (WP2). Teachers use
 AI to write course material, and every item is checked before it is used
-(WP3). Students learn to check mathematics written by a machine (WP4). In WP3
-and WP4, no AI output reaches a student before it has passed checks. WP5
-collects the evidence and shares the results.
+(WP3). Students learn to check mathematics written by a machine (WP4).
+Material that the project produces is checked before students see it. Live AI
+feedback can be used alongside it, and students learn what its limits are.
+WP5 collects the evidence and shares the results.
 
 ### WP1: Management and design rules
 
@@ -76,8 +77,9 @@ WP1 runs the project. It also keeps five design rules that hold in all other
 work packages:
 
 1. We use the smallest local model whose output passes the checks.
-2. No AI reads or scores student work. The computer algebra system checks
-   answers, and people grade.
+2. No AI grades student work. Live AI feedback is welcome as help, and
+   students are told plainly that it can be wrong. The computer algebra system
+   checks answers, and people grade.
 3. Every checking task ends with a short spoken explanation by the student.
    This happens in ordinary tutorial groups, student to student, and teaching
    assistants listen to a sample.
@@ -86,12 +88,12 @@ work packages:
 5. All results are published as open data, together with scripts that can be
    run again on new models.
 
-Rule 2 means that the project uses no AI to evaluate students. The EU AI Act
-treats AI that evaluates learning outcomes as high-risk, with rules that apply
-from 2 December 2027
+Rule 2 keeps AI out of grading. The EU AI Act treats AI that evaluates
+learning outcomes as high-risk, with rules that apply from 2 December 2027
 ([Digital Omnibus on AI](https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act),
 [AI Act Service Desk](https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training)).
-NTNU's legal office will confirm how the rules apply to the project design.
+NTNU's legal office will confirm how the rules apply to the project design,
+including live AI feedback.
 
 ### WP2: Open – the language model as a mathematical object
 
@@ -123,18 +125,21 @@ before students see it:
 - A teacher at another partner reads the text.
 
 Students then receive fixed, checked material, which also works offline, for
-example on exam servers. Live AI feedback is not used in the pilot courses.
+example on exam servers. Live AI feedback can be added on top of this
+material; its limits are part of what students learn in WP4.
 
 The material is delivered with tools the partners already use:
 [STACK](https://stack-assessment.org), the open-source system for automatically
 marked mathematics questions built on the computer algebra system Maxima, and
 the browser-based exercise tools from CTM.
 
-The idea of separating stochastic generation from deterministic delivery comes
-from the talks by Malte Neugebauer and Malte Gaelings (Westfälische Hochschule
-Gelsenkirchen) at the workshop. It is their idea and not yet published. We
-would like to develop it together with them in WP3 and apply it to a whole
-course.
+Separating stochastic generation from deterministic delivery is already a
+working principle for several of us. At the workshop, Michael Kallweit
+(Ruhr-Universität Bochum), Chris Sangwin (University of Edinburgh), Malte
+Neugebauer and Malte Gaelings (Westfälische Hochschule Gelsenkirchen) and
+Andrey Chesnokov (NTNU) each used it in their talks, independently of one
+another. WP3 makes the principle explicit and applies it to the authoring of
+a whole course.
 
 ### WP4: Check – students verify machine mathematics
 
@@ -212,11 +217,12 @@ are independent of the model that wrote the item, applies them to a whole
 course in calculus and linear algebra, and tests the approach at several
 universities.
 
-Ruhr-Universität Bochum works on generative AI that answers a student live
-when STACK cannot identify an error
+Ruhr-Universität Bochum combines both sides in feedback: STACK identifies
+known errors, and generative AI answers the student live when STACK cannot
+identify the cause
 ([Razeghpour, Kallweit and Rolka 2025](https://journals.helsinki.fi/lumatb/article/download/2805/2436/12019)).
-The two approaches complement each other: in this project, errors that the
-fixed checks miss become feedback texts that teachers write and check in WP3.
+The project builds on this: checked material where fixed checks work, and live
+AI feedback where they reach their limits.
 
 For WP4, the new element is that checking machine mathematics becomes a
 graded learning outcome in first-year courses, with errors confirmed by a
