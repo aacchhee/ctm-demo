@@ -5,6 +5,7 @@ project:
     # Standalone talk page, deliberately not in the sidebar.
     - lund.qmd
     - ctm2026.qmd
+    - erasmus2027.qmd
     - pages/experiments.qmd
     - pages/ctm-workshop.qmd
     - pages/similar-problems.qmd
