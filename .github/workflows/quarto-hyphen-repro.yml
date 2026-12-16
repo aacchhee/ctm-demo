@@ -1,0 +1,81 @@
+name: Quarto hyphenated block name
+
+# Reproduction for a Quarto issue: ```{math-exercise} (a block for a filter, not a cell) makes newer Quarto
+# pick the Jupyter engine. See _quarto-hyphen-repro/README.md. A job fails when a page does not render or
+# when rendering it starts a Jupyter kernel.
+
+on:
+  push:
+    paths:
+      - '_quarto-hyphen-repro/**'
+      - '.github/workflows/quarto-hyphen-repro.yml'
+  pull_request:
+    paths:
+      - '_quarto-hyphen-repro/**'
+      - '.github/workflows/quarto-hyphen-repro.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Quarto ${{ matrix.quarto }}, ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        quarto: ['1.8.27', '1.11.9', 'release', 'pre-release']
+        python: ['no Jupyter', 'with Jupyter']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: ${{ matrix.quarto }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Python for Quarto
+        env:
+          PYTHON_KIND: ${{ matrix.python }}
+        run: |
+          if [ "$PYTHON_KIND" = "no Jupyter" ]; then
+            python3 -m venv --without-pip "$RUNNER_TEMP/bare"
+            echo "QUARTO_PYTHON=$RUNNER_TEMP/bare/bin/python" >> "$GITHUB_ENV"
+          else
+            python3 -m pip install --quiet jupyter pyyaml
+            echo "QUARTO_PYTHON=$(command -v python3)" >> "$GITHUB_ENV"
+          fi
+      - name: Render each page
+        working-directory: _quarto-hyphen-repro
+        env:
+          PYTHON_KIND: ${{ matrix.python }}
+        run: |
+          version=$(quarto --version)
+          {
+            echo "### Quarto $version, $PYTHON_KIND"
+            echo
+            echo "| Page | Block | Result |"
+            echo "|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          for page in math-exercise pyodide-python dot-form engine-markdown; do
+            block=$(grep -m1 '^```{' "$page.qmd")
+            if quarto render "$page.qmd" --to html > "$RUNNER_TEMP/$page.log" 2>&1; then
+              if grep -q 'Starting python3 kernel' "$RUNNER_TEMP/$page.log"; then
+                result='renders, but starts a Jupyter kernel'; status=1
+              else
+                result='renders with the markdown engine'
+              fi
+            else
+              result='**render fails**'; status=1
+            fi
+            echo "| \`$page.qmd\` | \`$block\` | $result |" >> "$GITHUB_STEP_SUMMARY"
+            echo "::group::$page.qmd: $result"
+            cat "$RUNNER_TEMP/$page.log"
+            echo "::endgroup::"
+          done
+          exit $status

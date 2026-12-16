@@ -1,0 +1,7 @@
+---
+title: Hyphenated block name used by coatless-quarto/pyodide
+---
+
+```{pyodide-python}
+print(1)
+```
