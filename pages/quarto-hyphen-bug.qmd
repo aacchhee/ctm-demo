@@ -1,0 +1,92 @@
+---
+title: "Quarto bug: a hyphenated block name starts Jupyter"
+engine: markdown
+---
+
+Filter extensions often use a fenced block whose name has a hyphen, such as
+`{math-exercise}`, `{py-exercise}` or `{pyodide-python}` (the widely used
+coatless-quarto/pyodide extension). These blocks are not code cells. A Lua
+filter turns them into HTML, so the page should be rendered with the markdown
+engine.
+
+- **Quarto 1.8.27** does that.
+- **Newer Quarto** (seen in 1.11.9 and in the 1.12.3 pre-release) reads the name
+  up to the hyphen as a language (`math`, `py`, `pyodide`), finds no engine for
+  it, and picks Jupyter. Without Jupyter the page does not render. With Jupyter,
+  Quarto starts a Python kernel for a page that has no code to run.
+
+## The smallest page that shows it
+
+No extensions, no filters. A folder with this `_quarto.yml`:
+
+```yaml
+project:
+  type: default
+```
+
+and this `page.qmd`:
+
+````markdown
+---
+title: test
+---
+
+```{math-exercise}
+print(1)
+```
+````
+
+Then run `quarto render page.qmd --to html`. To see the failure without
+Jupyter, point Quarto at a Python with no packages:
+
+```bash
+python3 -m venv --without-pip bare
+QUARTO_PYTHON=bare/bin/python quarto render page.qmd --to html
+```
+
+## Results
+
+A GitHub workflow in this repository renders four such pages with several Quarto
+versions, once without Jupyter and once with it. A job fails when a page does not
+render or when rendering it starts a Jupyter kernel.
+
+| Page | Block | Quarto 1.8.27 | Quarto 1.11.9 and 1.12.3, no Jupyter | Quarto 1.11.9 and 1.12.3, with Jupyter |
+|---|---|---|---|---|
+| `math-exercise.qmd` | `{math-exercise}` | renders | **fails** | renders, but starts a kernel |
+| `pyodide-python.qmd` | `{pyodide-python}` | renders | **fails** | renders, but starts a kernel |
+| `dot-form.qmd` | `{.math-exercise}` | renders | renders | renders |
+| `engine-markdown.qmd` | `{math-exercise}` with `engine: markdown` in the page | renders | renders | renders |
+
+- The pages and a README:
+  [`_quarto-hyphen-repro/`](https://github.com/aacchhee/ctm-demo/tree/main/_quarto-hyphen-repro)
+- The workflow, with the result table in each job's summary:
+  [Quarto hyphenated block name](https://github.com/aacchhee/ctm-demo/actions/workflows/quarto-hyphen-repro.yml)
+
+## Why it happens
+
+Quarto looks for the language of each code block with a regular expression. In
+1.8.27 the text after the name had to start with a space or a comma, so
+`{math-exercise}` did not match at all. In 1.11.9 the attribute part is
+`[^}]*`, so the name stops at the hyphen and `-exercise` is taken as attributes.
+
+| Quarto | Regular expression |
+|---|---|
+| 1.8.27 | `` /^[\t >]*```+\s*\{([a-zA-Z0-9_]+)( *[ ,].*)?\}\s*$/gm `` |
+| 1.11.9 | `` /^[\t >]*```+\s*\{([a-zA-Z][a-zA-Z0-9_.]*)([^}]*)?\}\s*$/gm `` |
+
+Requiring a space or a comma before the attributes again, as 1.8.27 did, keeps
+every normal cell (`{python}`, `{python .foo}`, `{r, echo=FALSE}`, `{ojs}`)
+working and leaves hyphenated block names alone:
+
+```
+/^[\t >]*```+\s*\{([a-zA-Z][a-zA-Z0-9_.]*)([ ,][^}]*)?\}\s*$/gm
+```
+
+## What to do until it is fixed
+
+- **Use the dot form** `{.math-exercise}` / `{.py-exercise}`. No Quarto version
+  reads it as a language. CTM Assessment accepts it.
+- **Or add `engine: markdown`** to the header of each page that has such blocks.
+  Putting it in `_quarto.yml` is not enough.
+- Pages written with `{pyodide-python}` have no dot form, so they need
+  `engine: markdown` on newer Quarto.
