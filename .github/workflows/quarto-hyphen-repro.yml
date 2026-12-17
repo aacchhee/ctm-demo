@@ -79,3 +79,92 @@ jobs:
             echo "::endgroup::"
           done
           exit $status
+      # Diagnostics for the bug report. They never change whether the job passes: continue-on-error, and every
+      # command that may fail records its exit code in the output file instead.
+      - name: Environment
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          QUARTO_KIND: ${{ matrix.quarto }}
+          PYTHON_KIND: ${{ matrix.python }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/diag"
+          f="$RUNNER_TEMP/diag/environment.txt"
+          {
+            echo "Quarto: $(quarto --version) (matrix entry: $QUARTO_KIND)"
+            echo "Python leg: $PYTHON_KIND"
+            echo "Runner image: ${ImageOS:-unknown}, version ${ImageVersion:-unknown}"
+            echo "OS: $(. /etc/os-release && echo "$PRETTY_NAME")"
+            echo "Kernel: $(uname -sr)"
+            echo "Python (setup-python): $(python3 --version 2>&1)"
+            echo "Python used by Quarto (QUARTO_PYTHON=$QUARTO_PYTHON): $("$QUARTO_PYTHON" --version 2>&1)"
+          } > "$f" 2>&1
+          {
+            echo "### Environment: Quarto $(quarto --version), $PYTHON_KIND"
+            echo
+            echo '~~~~text'
+            cat "$f"
+            echo '~~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo '::group::environment'; cat "$f"; echo '::endgroup::'
+      - name: quarto check
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: _quarto-hyphen-repro
+        env:
+          NO_COLOR: '1'
+          PYTHON_KIND: ${{ matrix.python }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/diag"
+          f="$RUNNER_TEMP/diag/quarto-check.txt"
+          set +e
+          quarto check > "$f" 2>&1
+          code=$?
+          set -e
+          sed -i -e 's/\x1b\[[0-9;?]*[A-Za-z]//g' -e 's/\r/\n/g' "$f"
+          echo "exit code: $code" >> "$f"
+          {
+            echo "### quarto check, Quarto $(quarto --version), $PYTHON_KIND"
+            echo
+            echo '~~~~text'
+            cat "$f"
+            echo '~~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo '::group::quarto check output'; cat "$f"; echo '::endgroup::'
+      # The job's own Python is replaced by a bare venv (no Jupyter), so the page, the interpreter and the failure
+      # are the same in both legs. The step therefore runs only in the "no Jupyter" leg.
+      - name: Render math-exercise without Jupyter, with stack trace
+        if: ${{ !cancelled() && matrix.python == 'no Jupyter' }}
+        continue-on-error: true
+        working-directory: _quarto-hyphen-repro
+        env:
+          NO_COLOR: '1'
+          QUARTO_PRINT_STACK: 'true'
+          PYTHON_KIND: ${{ matrix.python }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/diag"
+          f="$RUNNER_TEMP/diag/math-exercise-stack.txt"
+          python3 -m venv --without-pip "$RUNNER_TEMP/bare-stack"
+          export QUARTO_PYTHON="$RUNNER_TEMP/bare-stack/bin/python"
+          set +e
+          quarto render math-exercise.qmd --to html > "$f" 2>&1
+          code=$?
+          set -e
+          sed -i -e 's/\x1b\[[0-9;?]*[A-Za-z]//g' -e 's/\r/\n/g' "$f"
+          echo "exit code: $code" >> "$f"
+          {
+            echo "### math-exercise.qmd, QUARTO_PRINT_STACK=true, Quarto $(quarto --version), $PYTHON_KIND"
+            echo
+            echo '~~~~text'
+            cat "$f"
+            echo '~~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo '::group::math-exercise stack trace'; cat "$f"; echo '::endgroup::'
+      - name: Upload diagnostics
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: diagnostics-quarto-${{ matrix.quarto }}-${{ matrix.python == 'with Jupyter' && 'with-jupyter' || 'no-jupyter' }}
+          path: ${{ runner.temp }}/diag/
+          if-no-files-found: warn
