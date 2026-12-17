@@ -79,3 +79,51 @@ jobs:
             echo "::endgroup::"
           done
           exit $status
+      - name: Runner, Python and Quarto versions
+        if: always()
+        run: |
+          {
+            echo "### Environment: Quarto $(quarto --version), ${{ matrix.python }}"
+            echo
+            echo "- Image: \`${ImageOS:-unknown}\`, version \`${ImageVersion:-unknown}\`"
+            echo "- OS: $(. /etc/os-release && echo "$PRETTY_NAME")"
+            echo "- Kernel: $(uname -sr)"
+            echo "- Python (setup-python): $(python3 --version 2>&1)"
+            echo "- Python seen by Quarto (QUARTO_PYTHON): $("$QUARTO_PYTHON" --version 2>&1)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: quarto check
+        if: always()
+        working-directory: _quarto-hyphen-repro
+        run: |
+          mkdir -p "$RUNNER_TEMP/diag"
+          quarto check > "$RUNNER_TEMP/diag/quarto-check.txt" 2>&1 || true
+          {
+            echo "### quarto check, Quarto $(quarto --version), ${{ matrix.python }}"
+            echo
+            echo '~~~~text'
+            cat "$RUNNER_TEMP/diag/quarto-check.txt"
+            echo '~~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Render math-exercise without Jupyter, with stack trace
+        if: always()
+        working-directory: _quarto-hyphen-repro
+        run: |
+          mkdir -p "$RUNNER_TEMP/diag"
+          python3 -m venv --without-pip "$RUNNER_TEMP/bare-stack"
+          export QUARTO_PYTHON="$RUNNER_TEMP/bare-stack/bin/python"
+          export QUARTO_PRINT_STACK=true
+          quarto render math-exercise.qmd --to html > "$RUNNER_TEMP/diag/math-exercise-stack.txt" 2>&1 || true
+          {
+            echo "### math-exercise.qmd without Jupyter, QUARTO_PRINT_STACK=true, Quarto $(quarto --version), ${{ matrix.python }}"
+            echo
+            echo '~~~~text'
+            cat "$RUNNER_TEMP/diag/math-exercise-stack.txt"
+            echo '~~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics-quarto-${{ matrix.quarto }}-${{ matrix.python == 'with Jupyter' && 'with-jupyter' || 'no-jupyter' }}
+          path: ${{ runner.temp }}/diag/
+          if-no-files-found: warn
