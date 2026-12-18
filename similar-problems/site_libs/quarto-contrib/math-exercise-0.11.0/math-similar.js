@@ -7,10 +7,39 @@
     "decplaces",
     "sigfigs",
     "form",
+    "varKinds",
+    "checkDomain",
+    "decimals",
     "partialCredit",
     "formCredit",
     "vecdir",
   ];
+  // The entries of "x real, n integer" whose variable is one of the names (a string such as "x n"), as one text, or "".
+  function keptKinds(kinds, names) {
+    const have = String(names || "").split(/[\s,]+/).filter(Boolean);
+    return String(kinds || "")
+      .split(",")
+      .map((entry) => entry.trim())
+      .filter((entry) => have.includes(entry.split(/\s+/)[0]))
+      .join(", ");
+  }
+  // The grading options a generated problem keeps: the authored ones, with the kinds cut to the variables of the generated problem
+  // (a kind for a variable it does not have would stop every check), and the options most exercises do not use only when set.
+  function storedOptions(authored, spec) {
+    const options = Object.fromEntries(
+      gradingKeys
+        .filter(
+          (key) =>
+            authored[key] !== undefined &&
+            !(["varKinds", "checkDomain", "decimals"].includes(key) && (!authored[key] || authored[key] === "close")),
+        )
+        .map((key) => [key, authored[key]]),
+    );
+    const kinds = keptKinds(options.varKinds, spec.vars);
+    if (kinds) options.varKinds = kinds;
+    else delete options.varKinds;
+    return options;
+  }
   const modes = [
     "equivalent",
     "exact",
@@ -337,7 +366,8 @@
           Object.entries(spec.options).some(
             ([key, value]) =>
               !gradingKeys.includes(key) ||
-              (key === "partialCredit"
+              (key === "partialCredit" ||
+              key === "checkDomain"
                 ? typeof value !== "boolean"
                 : key === "formCredit"
                   ? typeof value !== "number" ||
@@ -471,10 +501,16 @@
         sigfigs: options.sigfigs || "",
         partial_credit: !!options.partialCredit,
         form_credit: options.formCredit || 0.5,
+        // The kinds of the authored variables (x real, n integer) apply to the variables that the generated problem has too:
+        // a kind for a variable that it does not use would make the check stop, and a kind for a variable the model
+        // changed would change what the problem means. The model is told which kinds there are (see the prompt).
+        ...(keptKinds(options.varKinds, spec.vars) ? { var_kinds: keptKinds(options.varKinds, spec.vars) } : {}),
+        ...(options.checkDomain ? { check_domain: true } : {}),
+        ...(options.decimals === "exact" ? { decimals: "exact" } : {}),
       };
     }
     // ctm-checkers binds the model's givens to the original context.
-    async function bindGivens(spec) {
+    async function bindGivens(spec, call = o.call, onStart) {
       try {
         const original = o.options().questionContext
           ? { context: o.options().questionContext }
@@ -482,12 +518,12 @@
               givens: o.options().givens,
               fields: originalInputs.map((_, index) => String(index + 1)),
             };
-        return await o.call("bind_data", {
+        return await call("bind_data", {
           ...original,
           names: dataNames,
           data: spec.data,
           vars: spec.vars,
-        });
+        }, onStart);
       } catch (error) {
         // Only ctm-checkers' reason (the last line), not a Python traceback,
         // goes back to the model for repair.
@@ -503,10 +539,10 @@
     // is bound again from the original before the first check, and must show
     // the saved LaTeX; a stored context is never trusted.
     const verifiedContexts = new WeakMap();
-    async function boundContext(spec) {
+    async function boundContext(spec, call, onStart) {
       if (!bindsData || !spec.display) return context(spec);
       if (verifiedContexts.has(spec)) return verifiedContexts.get(spec);
-      const bound = await bindGivens(spec);
+      const bound = await bindGivens(spec, call, onStart);
       if (
         Object.keys(bound.latex).length !== Object.keys(spec.display).length ||
         Object.entries(bound.latex).some(([name, latex]) => spec.display[name] !== latex)
@@ -699,15 +735,54 @@
       }
       return normalizeMatrix(spec);
     }
+    function computeKey(spec, field, onStart, call = o.call) {
+      const options = spec.options || o.options();
+      return call("compute_key", {
+        recipe: field.recipe,
+        answer: field.answer,
+        mode: custom ? "equivalent" : spec.mode,
+        vars: spec.vars,
+        // A numeric field compares under its own precision.
+        tolerance: options.tolerance || "",
+        decplaces: options.decplaces || "",
+        sigfigs: options.sigfigs || "",
+      }, onStart);
+    }
+    // A restored key that claims to be computed is not trusted until its
+    // recipe gives it again, at the start of a check (as givens are bound
+    // again). Until then it is shown as unverified and not graded; if the
+    // recipe gives another key, Check stays disabled. A key that could not be
+    // computed (Python failed) stays unconfirmed for the next Check.
+    const unconfirmedKeys = new WeakSet();
+    const unverified = (spec) =>
+      spec.fields.some(
+        (field) => !field.computed || unconfirmedKeys.has(field),
+      );
+    async function confirmKeys(record, onStart, call) {
+      const fields = record.spec.fields.filter((field) =>
+        unconfirmedKeys.has(field),
+      );
+      for (const field of fields) {
+        let computed;
+        try {
+          computed = await computeKey(record.spec, field, onStart, call);
+        } catch (error) {
+          // The recipe gives a key that is not the saved answer's.
+          if (/Computed key disagrees with model answer/.test(String(error)))
+            return false;
+          throw error;
+        }
+        if (computed.key !== field.key) return false;
+        unconfirmedKeys.delete(field);
+      }
+      if (fields.length) updateStatus(record);
+      return true;
+    }
     async function admit(spec, signal) {
       valid(spec);
       spec = clone(spec);
       const authored = o.options();
-      spec.options = Object.fromEntries(
-        gradingKeys
-          .filter((key) => authored[key] !== undefined)
-          .map((key) => [key, authored[key]]),
-      );
+      spec.options = storedOptions(authored, spec);
       spec.options.vecdir = cell.dataset.vecdir || "col";
       if (custom) {
         if (o.options().questionContext)
@@ -727,16 +802,7 @@
         // With new givens only the independent solve confirms that the
         // question text and the checker agree, so recipes do not replace it.
         if (field.recipe && !bindsData) {
-          const computed = await o.call("compute_key", {
-            recipe: field.recipe,
-            answer: field.answer,
-            mode: custom ? "equivalent" : spec.mode,
-            vars: spec.vars,
-            // A numeric field compares under its own precision.
-            tolerance: spec.options.tolerance || "",
-            decplaces: spec.options.decplaces || "",
-            sigfigs: spec.options.sigfigs || "",
-          });
+          const computed = await computeKey(spec, field);
           field.key = computed.key;
           field.computed = true;
         } else {
@@ -843,7 +909,18 @@
         vars: cell.dataset.vars || "",
         fields: JSON.parse(cell.dataset.fields || "[]").length,
         gradingRule:
-          "Keep the original grading mode and authored restrictions; do not choose a more lenient mode.",
+          "Keep the original grading mode and authored restrictions; do not choose a more lenient mode." +
+          (cell.dataset.varKinds
+            ? " The original says what kind of number its variables are (" +
+              cell.dataset.varKinds +
+              "); a variable that you keep under the same name has the same kind in the check, so keep the meaning of those names and do not rely on a kind for a new variable."
+            : "") +
+          (cell.dataset.checkDomain === "true"
+            ? " The answer must be defined at the same real values as the correct answer, so choose a key whose domain a student can state."
+            : "") +
+          (cell.dataset.decimals === "exact"
+            ? " A decimal is accepted only when it is exactly the value of the key, so choose keys with exact values."
+            : ""),
         direction,
         previous: records[0]
           ? {
@@ -1059,7 +1136,7 @@
     function verdict(record, ordinary) {
       return record.flag?.recheck?.status === "disagreed"
         ? L.similarUnconfirmed
-        : record.spec.fields.some((field) => !field.computed)
+        : unverified(record.spec)
           ? L.similarMismatch
           : ordinary;
     }
@@ -1069,7 +1146,7 @@
       const disputed = record.flag?.recheck?.status === "disagreed";
       entry.cell.dataset.keyDisputed = String(disputed);
       const labels = [
-        record.spec.fields.some((field) => !field.computed)
+        unverified(record.spec)
           ? L.similarUnverified
           : L.similarGenerated,
       ];
@@ -1171,6 +1248,9 @@
         "decplaces",
         "sigfigs",
         "form",
+        "varKinds",
+        "checkDomain",
+        "decimals",
         "partialCredit",
         "formCredit",
         "vecdir",
@@ -1195,6 +1275,10 @@
       if (spec.options)
         for (const [key, value] of Object.entries(spec.options))
           child.dataset[key] = String(value);
+      // (the kinds of the original cell were copied above: only those of the variables this problem has stay, also for a saved problem)
+      const kept = keptKinds(child.dataset.varKinds, spec.vars);
+      if (kept) child.dataset.varKinds = kept;
+      else delete child.dataset.varKinds;
       const label = node("p", undefined, "math-generated-label"),
         question = node("div", undefined, "math-exercise-question");
       question.innerHTML = rendered.html;
@@ -1255,29 +1339,28 @@
         report,
       );
       child.querySelector(".math-legend-panel").style.display = "none";
-      if (custom && bindsData && spec.display && !verifiedContexts.has(spec)) {
-        child._similarContext = null;
-        const check = child.querySelector(".math-check-btn");
-        check?.addEventListener(
-          "click",
-          async (event) => {
-            if (verifiedContexts.has(spec)) return;
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            try {
-              child._similarContext = await boundContext(spec);
-              check.click();
-            } catch (error) {
-              check.disabled = true;
-              saved.textContent = L.outdated;
-            }
-          },
-          true,
-        );
-      } else if (custom)
-        child._similarContext = bindsData && spec.display
+      const needsContext = custom && bindsData && spec.display && !verifiedContexts.has(spec);
+      if (custom)
+        child._similarContext = needsContext ? null : bindsData && spec.display
           ? verifiedContexts.get(spec)
           : context(spec);
+      // Confirm restored givens and keys within the child's Check operation,
+      // including its loading/checking timers and its own Stop handle.
+      if (needsContext || spec.fields.some((field) => unconfirmedKeys.has(field)))
+        child._similarBeforeCheck = async (onStart, call) => {
+          if (needsContext) {
+            try {
+              child._similarContext = await boundContext(spec, call, onStart);
+            } catch (error) {
+              if (!/The saved practice problem does not match its givens/.test(String(error))) throw error;
+              saved.textContent = L.outdated;
+              return false;
+            }
+          }
+          if (await confirmKeys(record, onStart, call)) return true;
+          saved.textContent = L.outdated;
+          return false;
+        };
       // Unchanged givens (no similar-data) reach the practice card's checker.
       if (custom && !child._similarContext && o.options().givens)
         child.dataset.givens = JSON.stringify(o.options().givens);
@@ -1306,7 +1389,7 @@
       child._similarTrust = () =>
         JSON.stringify({
           generated: true,
-          unverified: spec.fields.some((field) => !field.computed),
+          unverified: unverified(spec),
           flag: record.flag,
         });
       mounted.set(record.n, {
@@ -1323,7 +1406,12 @@
       list.append(child);
       list.prepend(child);
       o.setup(child);
-      if (custom && spec.source !== (cell.dataset.ctmSource || "")) {
+      // A changed checker, or a saved mode that is not the exercise's (as
+      // generation sets it), makes a saved problem outdated.
+      if (
+        (custom && spec.source !== (cell.dataset.ctmSource || "")) ||
+        spec.mode !== o.mode
+      ) {
         child.querySelector(".math-check-btn").disabled = true;
         saved.textContent = L.outdated;
       }
@@ -1402,6 +1490,11 @@
             const record = clone(value);
             normalizeMatrix(record.spec);
             valid(record.spec, true);
+            // Only a recipe gives a computed key (and none with new givens).
+            for (const field of record.spec.fields)
+              if (field.computed && field.recipe && !bindsData)
+                unconfirmedKeys.add(field);
+              else field.computed = false;
             records.unshift(record);
             next = Math.max(next, record.n + 1);
             mount(record);
@@ -1418,7 +1511,7 @@
       exportParts: () =>
         records.flatMap((record) => [
           {
-            kind: "text",
+            kind: "answer",
             label: L.similarGenerated,
             text: displayedQuestion(record.spec),
           },
@@ -1428,16 +1521,16 @@
             text: record.inputs?.fields?.[index + 1] || "",
           })),
           {
-            kind: "text",
+            kind: "answer",
             label: L.similarGenerated,
             text: JSON.stringify({
               direction: record.direction,
-              unverified: record.spec.fields.some((field) => !field.computed),
+              unverified: unverified(record.spec),
               flag: record.flag,
             }),
           },
         ]),
     };
   }
-  root.MathSimilar = { attach };
+  root.MathSimilar = { attach, keptKinds, storedOptions };
 })(globalThis);
