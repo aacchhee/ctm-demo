@@ -24,7 +24,7 @@ def build(package, root=ROOT):
                 files[name] = path.read_bytes()
     bootstrap.verify(inventory, files)
     # The same sources must reproduce the same bytes on a clean runner.
-    bootstrap.verify(inventory, bootstrap.reconstruct(refs, inventory))
+    bootstrap.verify(inventory, bootstrap.reconstruct(refs, inventory, root))
     (root / '.github/variants-tooling/package.json').write_bytes(receipt)
     return len(inventory)
 

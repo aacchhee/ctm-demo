@@ -23,9 +23,9 @@ policy, tilbakemeldingsspråk, API-modus, leverandør, modell eller nøkkel, ber
 skjemaet om ny tilbakemelding i stedet for å sende. Presiseringer og bilder
 lagres ikke i nettleserlagringen. Kopieringsmodus har ingen korrigeringssamtale.
 
-Støtten ligger i ctm-libs `972cae3` (ctm-libs#64) og er av som standard. Siden
-bruker den ordinære, pinnede ctm-assessment-pakken (`8540124`,
-ctm-assessment#95):
+Støtten for presiseringer er av som standard. Siden bruker den versjonen av
+ctm-assessment som er angitt i `quarto-extensions.yml`. De tilhørende
+komponentene står i `.github/merged-package-refs.json`.
 
 ```sh
 python scripts/setup.py

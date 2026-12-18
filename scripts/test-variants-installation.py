@@ -21,6 +21,7 @@ def load(name, file):
 bootstrap = load('bootstrap', ROOT / '.github/scripts/bootstrap-variants.py')
 builder = load('builder', ROOT / '.github/scripts/build-variants-tooling.py')
 RECORD = '.github/variants-tooling/package.json'
+NOTICE = '.github/variants-tooling/py-exercise-NOTICE.txt'
 
 
 class Installation(unittest.TestCase):
@@ -41,7 +42,7 @@ class Installation(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
         (root / RECORD).parent.mkdir(parents=True)
-        for name in (RECORD, '.github/merged-package-refs.json', 'quarto-extensions.yml', 'LICENSE'):
+        for name in (RECORD, NOTICE, '.github/merged-package-refs.json', 'quarto-extensions.yml', 'LICENSE'):
             shutil.copy2(ROOT / name, root / name)
         return root
 
@@ -54,9 +55,19 @@ class Installation(unittest.TestCase):
         required |= {'.github/' + name for name in
                      ('ctm-variants.json', 'ctm-variants-producer.json', 'ctm-variants-requirements.txt',
                       'merged-package-refs.json')}
-        required.update([RECORD, 'quarto-extensions.yml'])
+        required.update([RECORD, NOTICE, 'quarto-extensions.yml'])
         self.assertEqual(set(inventory), required)
         self.assertFalse((ROOT / '.github/variants-tooling/package.tar.gz').exists())
+
+    def test_python_notice_must_match_the_package(self):
+        root = self.fixture()
+        (root / NOTICE).write_bytes(b'changed')
+        with patch.object(bootstrap, 'fetch_tree', return_value=None), patch.object(
+                bootstrap, 'read_blob', return_value=b''):
+            name = bootstrap.LICENSES + 'py-exercise-NOTICE.txt'
+            files = bootstrap.reconstruct(self.refs, {name: self.inventory[name]}, root)
+            with self.assertRaisesRegex(ValueError, 'digest mismatch'):
+                bootstrap.verify({name: self.inventory[name]}, {name: files[name]})
 
     def test_pins_and_paths_fail_before_fetch(self):
         for fault in ('student', 'source', 'owner', 'dirty', 'override', 'path', 'digest'):
