@@ -11,7 +11,9 @@ branch. The bootstrap fetches four public Git revisions into temporary bare
 repositories. It reads the CTM Assessment, CTM checkers, CTM libraries and
 maths extension files without checking out or executing the downloaded code.
 It recreates the native authoring inventory and checks every file against
-the receipt before installing anything. The upstream licence notices travel
+the receipt before installing anything. The only extra file from py-exercise
+is its short NOTICE. The bootstrap verifies the local copy against the same
+receipt to avoid fetching a fifth repository. The upstream licence notices travel
 with the extensions. A mismatched pin, changed file or conflicting installation
 stops the job.
 
@@ -44,7 +46,9 @@ the course's saved proposals and teacher decisions unchanged.
 2. Copy each repository's commit from
    `.private-extensions/resolved-repos.json` into
    `.github/merged-package-refs.json`. Check the source revisions and the
-   upstream licence notices.
+   upstream licence notices. Copy the packaged
+   `_extensions/ctm-assessment/licenses/py-exercise-NOTICE.txt` to
+   `.github/variants-tooling/` if it changed.
 3. Regenerate the receipt with the command below. The builder checks the
    assembled files and reproduces them from the public Git revisions.
 4. Review the updated pins and receipt together. Repeat the fresh checkout

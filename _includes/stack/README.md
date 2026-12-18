@@ -7,8 +7,9 @@ checks replace the old duplicate model-answer test tables.
 
 The checked-in `_variants/stack-*.yml` files contain 99 tested proposals:
 24 triangles (the full finite space), and 25 each for values, angle and tangent.
-**None is approved.** Stable positive numbers are assigned only by an explicit
-review decision. This branch is an authoring fixture, not a cleared student site.
+The saved decisions approve 44 proposals (7 triangles, 6 values, 25 angles and
+6 tangents). The other 55 await review. Only an explicit approval assigns a
+stable positive number. Recheck each decision after a question changes.
 
 With the reviewed CTM installation, inspect the current candidates:
 

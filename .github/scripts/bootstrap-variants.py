@@ -60,7 +60,15 @@ def read_blob(repo, commit, path):
     return subprocess.check_output([*git, 'cat-file', 'blob', info[2]])
 
 
-def reconstruct(refs, inventory):
+LICENSES = '_extensions/ctm-assessment/licenses/'
+LICENSE_SOURCES = {
+    'ctm-assessment.txt': ('ctm-assessment', 'LICENSE'),
+    'ctm-assessment-NOTICE.txt': ('ctm-assessment', 'NOTICE'),
+    'math-exercise-NOTICE.txt': ('math-exercise', 'NOTICE'),
+}
+
+
+def reconstruct(refs, inventory, root=ROOT):
     with tempfile.TemporaryDirectory() as temp:
         repos = {name: fetch_tree(Path(temp), name, refs[name]) for name in COMPONENTS}
         files = {}
@@ -72,11 +80,20 @@ def reconstruct(refs, inventory):
                 continue
             if name.startswith(NATIVE):
                 source = 'LICENSE' if name == NATIVE + 'LICENSE' else 'authoring/' + name.removeprefix(NATIVE)
-            elif name.startswith('_extensions/ctm-assessment/licenses/'):
-                # This package's seven upstream notices are byte-identical AGPL copies.
-                # A future package with different notices must update this mapping.
-                source = 'LICENSE'
-            data = read_blob(repos[component], refs[component], source)
+            elif name.startswith(LICENSES):
+                notice = name.removeprefix(LICENSES)
+                if notice == 'py-exercise-NOTICE.txt':
+                    # The only required file from this fifth repository is a short notice.
+                    # Include the pinned copy in the trusted inventory and verify its digest.
+                    local = root / '.github/variants-tooling' / notice
+                    if local.is_symlink() or not local.is_file() or local.stat().st_size > MAX_FILE:
+                        raise ValueError('Expected a regular notice file')
+                    source = None
+                elif notice in LICENSE_SOURCES:
+                    component, source = LICENSE_SOURCES[notice]
+                else:
+                    raise ValueError('Unknown package notice: ' + notice)
+            data = local.read_bytes() if source is None else read_blob(repos[component], refs[component], source)
             total += len(data)
             if total > MAX_TOTAL:
                 raise ValueError('Tooling exceeds its size budget')
@@ -101,7 +118,7 @@ def verify(inventory, files):
 def materialize(root=ROOT):
     receipt = (root / '.github/variants-tooling/package.json').read_bytes()
     refs, inventory = read_inventory(root, receipt)
-    files = reconstruct(refs, inventory)
+    files = reconstruct(refs, inventory, root)
     verify(inventory, files)
     files = {**files, RECEIPT: receipt}
 
