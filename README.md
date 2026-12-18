@@ -75,8 +75,8 @@ CTM_VARIANTS=review quarto render pages/stack-oppgaver.qmd --profile variants-re
 ```
 
 This local preview leaves all teaching decisions unchanged. The four questions
-have 99 proposals and 25 recorded approvals, seven for triangles and six each
-for values, angle and tangent. Only approved candidates appear in the normal
+have 99 proposals and 44 approvals. These cover 7 triangles, 6 values, 25
+angles and 6 tangents. Only approved candidates appear in the normal
 student build. The GitHub review and recording workflows are currently manual.
 See [_includes/stack/README.md](_includes/stack/README.md) for the authoring
 sources and [docs/variants-approval.md](docs/variants-approval.md) for limits
