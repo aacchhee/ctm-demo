@@ -15,6 +15,12 @@ package and is one of its consumer tests.
 - **Help:** ingredients, a GitHub-adapter workflow diagram, VS Code setup,
   publishing, and troubleshooting.
 
+## Reuse
+
+The author's teaching text is available under CC BY 4.0, example code under
+CC0 1.0 and site software under AGPL-3.0-or-later. Third-party material keeps
+its own terms. See [LICENSE](LICENSE) for the scope and full licence texts.
+
 ## Run locally
 
 Install Git, Python 3.12, and Quarto 1.8.27. Open this folder in VS Code.
@@ -68,16 +74,13 @@ native pack, render their nonstudent authoring preview explicitly:
 CTM_VARIANTS=review quarto render pages/stack-oppgaver.qmd --profile variants-review
 ```
 
-This optional local preview grants no approvals. Main retains all 99 proposals
-and 25 explicit teaching approvals: seven triangles and six each for values,
-angle and tangent. Its ordinary required-mode build succeeds with those approved
-candidates; the remaining proposals require further explicit decisions. Reviewers
-use the bot's browser review links, without a CLI requirement. Hosted student
-previews now publish in the live acceptance flow. Its bot post-commit head-readiness
-correction must land in trusted default-branch tooling before the complete
-browser-only approval flow is accepted. Main ignores
-review trailers. See [_includes/stack/README.md](_includes/stack/README.md) for the
-authoring sources.
+This local preview leaves all teaching decisions unchanged. The four questions
+have 99 proposals and 25 recorded approvals, seven for triangles and six each
+for values, angle and tangent. Only approved candidates appear in the normal
+student build. The GitHub review and recording workflows are currently manual.
+See [_includes/stack/README.md](_includes/stack/README.md) for the authoring
+sources and [docs/variants-approval.md](docs/variants-approval.md) for limits
+on recording decisions.
 
 ## Coordinated dependency reviews
 
@@ -85,7 +88,7 @@ The trusted variants review tool and its pinned package are described in
 [docs/variants-tooling.md](docs/variants-tooling.md).
 
 Normal builds use the component commits pinned in the manifest of
-`ctm-assessment` at `main`. A non-main review commit can declare exact dependency
+`ctm-assessment` at the revision in `quarto-extensions.yml`. A non-main review commit can declare exact dependency
 SHAs in a `CTM-Review-Refs: {"ctm-libs":"<40-character SHA>"}` commit trailer.
 The visibly named workflow step prints those refs; the umbrella records them in
 `resolved-repos.json`. Main ignores review trailers. Merge upstream changes

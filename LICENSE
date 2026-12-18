@@ -1,0 +1,31 @@
+CTM demo licensing
+
+The following terms apply to material whose rights the course author owns.
+
+* Teaching text and documentation are licensed under Creative Commons
+  Attribution 4.0 International (CC-BY-4.0). When reusing text, credit the
+  author, link to the source and the licence, and indicate any changes.
+  https://creativecommons.org/licenses/by/4.0/
+  See LICENSES/CC-BY-4.0.txt.
+
+* Example code provided for learners to copy, run or adapt is dedicated to
+  the public domain under CC0 1.0 Universal (CC0-1.0). This includes example
+  snippets embedded in lessons.
+  https://creativecommons.org/publicdomain/zero/1.0/
+  See LICENSES/CC0-1.0.txt.
+
+* Software that implements, builds, tests or publishes this site is licensed
+  under the GNU Affero General Public License as published by the Free
+  Software Foundation, either version 3 or, at your option, any later version
+  (AGPL-3.0-or-later). It is provided without any warranty, including implied
+  warranties of merchantability or fitness for a particular purpose.
+  See LICENSES/AGPL-3.0-or-later.txt.
+
+Source and attribution link
+https://github.com/aacchhee/ctm-demo
+
+Third-party materials retain their own licences and notices. This includes
+upstream extensions and tooling, externally sourced questions, student work,
+images and other materials owned by others. Permission to display student
+work on this site does not grant permission to reuse it. Check the applicable
+terms or ask the rights holder before reusing such material.

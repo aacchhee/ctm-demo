@@ -7,8 +7,8 @@
   ".github/scripts/build-variants-tooling.py",
   ".github/scripts/ctm-variants-records.py",
   ".github/variants-tooling/package.json",
-  ".github/variants-tooling/package.tar.gz",
   ".github/workflows/variants-decide.yml",
   ".github/workflows/variants-preview.yml",
-  ".github/workflows/variants.yml"
+  ".github/workflows/variants.yml",
+  "quarto-extensions.yml"
 ]
