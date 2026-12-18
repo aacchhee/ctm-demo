@@ -1,0 +1,70 @@
+name: Publish Quarto engine binding report
+
+on:
+  push:
+    branches: [quarto-project-engine-binding-repro]
+    paths:
+      - 'pages/quarto-engine-binding.qmd'
+      - '.github/workflows/quarto-engine-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quarto-engine-binding-report
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.8.27'
+      - name: Render standalone public report
+        run: |
+          mkdir -p "$RUNNER_TEMP/engine-report" "$RUNNER_TEMP/engine-public"
+          cp pages/quarto-engine-binding.qmd "$RUNNER_TEMP/engine-report/index.qmd"
+          cd "$RUNNER_TEMP/engine-report"
+          printf 'project:\n  type: default\nformat:\n  html:\n    embed-resources: true\n' > _quarto.yml
+          quarto render index.qmd --to html
+          test -s index.html
+          test ! -e cell-executed.txt
+          grep -q 'actions/runs/50275140730' index.html
+          grep -q 'Project-level engine binding\|project-level engine binding' index.html
+          cp index.html "$RUNNER_TEMP/engine-public/index.html"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: quarto-engine-report
+          path: ${{ runner.temp }}/engine-public/
+
+  publish:
+    if: github.repository == 'aacchhee/ctm-demo' && github.ref == 'refs/heads/quarto-project-engine-binding-repro' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: ctm-pages-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: quarto-engine-report
+          path: report
+      - name: Publish only the standalone report, preserving the existing site
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./report
+          destination_dir: quarto-engine-binding
+          publish_branch: gh-pages
+          keep_files: true
+      - name: Public report link
+        run: echo '[Open the report](https://aacchhee.github.io/ctm-demo/quarto-engine-binding/)' >> "$GITHUB_STEP_SUMMARY"

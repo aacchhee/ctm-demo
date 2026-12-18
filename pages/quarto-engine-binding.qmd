@@ -10,7 +10,9 @@ from selecting Jupyter for an ordinary Python code cell?
 from 1.2.475 through 1.12.3; yes in both tested Quarto 2 releases,
 0.36.0 and 2.0.54. A document-level declaration works in all nine.
 
-This is independent of the [hyphenated-block issue](quarto-hyphen-bug.qmd).
+[**Independent CI run: all nine version jobs completed**](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730). Each job's summary gives intended versus observed binding; the downloadable JSON contains the raw commands, fixtures and logs. A green job means the pinned release reproduced its known behavior, not that the Q1 problem is fixed.
+
+This is independent of the [hyphenated-block issue](https://aacchhee.github.io/ctm-demo/pages/quarto-hyphen-bug.html).
 CTM changed its exercise examples to Pandoc classes on 15 December.
 The reproduction below uses `{python}`, not `{math-exercise}`,
 and no CTM extension, Lua filter, or other extension.
@@ -82,21 +84,22 @@ kernel successfully starts or that a Python cell executes.
 
 The following are actual local executions of official Linux x86-64
 release binaries, with Python 3.12.16 in a bare virtual environment.
+The linked GitHub Actions jobs independently reproduced all 198 outcomes.
 The release archives were checked against their published SHA-256
 digests. Versions are fixed, not moving release aliases; Q2 is
 experimental.
 
-| Version | Ordinary Python, no engine | Project `engine: markdown` | Document `engine: markdown` | Project render |
-|---|---|---|---|---|
-| [1.2.475](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.2.475) | J | J | M | J |
-| [1.7.34](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.7.34) | J | J | M | J |
-| [1.8.27](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.8.27) | J | J | M | J |
-| [1.9.38](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.9.38) | J | J | M | J |
-| [1.10.20](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.10.20) | J | J | M | J |
-| [1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9) | J | J | M | J |
-| [1.12.3](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.12.3) | J | J | M | J |
-| [Q2 0.36.0](https://github.com/quarto-dev/q2/releases/tag/v0.36.0) | J | M | M | M |
-| [Q2 2.0.54](https://github.com/quarto-dev/q2/releases/tag/v2.0.54) | J | M | M | M |
+| Version | Ordinary Python, no engine | Project `engine: markdown` | Document `engine: markdown` | Project render | CI log |
+|---|---|---|---|---|---|
+| [1.2.475](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.2.475) | J | J | M | J | [Job](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730/job/155067027695) |
+| [1.7.34](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.7.34) | J | J | M | J | [Job](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730/job/155067027289) |
+| [1.8.27](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.8.27) | J | J | M | J | [Job](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730/job/155067027730) |
+| [1.9.38](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.9.38) | J | J | M | J | [Job](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730/job/155067027888) |
+| [1.10.20](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.10.20) | J | J | M | J | [Job](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730/job/155067027882) |
+| [1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9) | J | J | M | J | [Job](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730/job/155067027786) |
+| [1.12.3](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.12.3) | J | J | M | J | [Job](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730/job/155067027681) |
+| [Q2 0.36.0](https://github.com/quarto-dev/q2/releases/tag/v0.36.0) | J | M | M | M | [Job](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730/job/155067027634) |
+| [Q2 2.0.54](https://github.com/quarto-dev/q2/releases/tag/v2.0.54) | J | M | M | M | [Job](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730/job/155067027564) |
 
 - **M:** render exits zero, HTML contains the literal probe code, no execution
   marker or Jupyter-launch diagnostic. For Q1 the non-CLI cases additionally
@@ -238,15 +241,18 @@ versions.
 
 ## Reproduce the full matrix
 
-- [Minimal files and Python runner](https://github.com/aacchhee/ctm-demo/tree/main/_quarto-engine-repro).
-- [Pinned release checksums and source revisions](https://github.com/aacchhee/ctm-demo/blob/main/_quarto-engine-repro/releases.json).
-- [Local observations](https://github.com/aacchhee/ctm-demo/blob/main/_quarto-engine-repro/observations.json)
-  and [extracted diagnostic evidence](https://github.com/aacchhee/ctm-demo/blob/main/_quarto-engine-repro/local-evidence.json).
-- [Independent CI workflow](https://github.com/aacchhee/ctm-demo/actions/workflows/quarto-engine-repro.yml):
+- [Minimal files and Python runner](https://github.com/aacchhee/ctm-demo/tree/172b322f3aa42bcbd096a2d73b9042e97580ee8c/_quarto-engine-repro).
+- [Pinned release checksums and source revisions](https://github.com/aacchhee/ctm-demo/blob/172b322f3aa42bcbd096a2d73b9042e97580ee8c/_quarto-engine-repro/releases.json).
+- [Local observations](https://github.com/aacchhee/ctm-demo/blob/172b322f3aa42bcbd096a2d73b9042e97580ee8c/_quarto-engine-repro/observations.json)
+  and [extracted diagnostic evidence](https://github.com/aacchhee/ctm-demo/blob/172b322f3aa42bcbd096a2d73b9042e97580ee8c/_quarto-engine-repro/local-evidence.json).
+- [Completed independent CI run](https://github.com/aacchhee/ctm-demo/actions/runs/50275140730) ([workflow source](https://github.com/aacchhee/ctm-demo/blob/172b322f3aa42bcbd096a2d73b9042e97580ee8c/.github/workflows/quarto-engine-repro.yml)):
   all nine exact releases, 22 generated cases per version, full fixture
   text, commands, exit statuses and logs in downloadable artifacts.
   Its assertions characterize each pinned version's known behavior;
   a successful workflow does not mean Q1 honors project binding.
 
-The measurements above are local runs, not claims that this new GitHub
-workflow has already completed.
+The recorded local measurements and the separately completed CI run agree.
+GitHub Actions artifacts may expire; the pinned local observations and
+compact diagnostics above remain in the repository.
+
+[Return to CTM demo](https://aacchhee.github.io/ctm-demo/).
