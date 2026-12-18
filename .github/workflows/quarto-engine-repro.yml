@@ -1,0 +1,58 @@
+name: Quarto project engine binding
+
+# Characterization, not a deliberately failing regression job: each pinned
+# binary must reproduce its recorded observations. Changed observations are
+# surfaced for human review, including possible fixes.
+on:
+  push:
+    paths:
+      - '_quarto-engine-repro/**'
+      - '.github/workflows/quarto-engine-repro.yml'
+  pull_request:
+    paths:
+      - '_quarto-engine-repro/**'
+      - '.github/workflows/quarto-engine-repro.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    name: Engine binding (${{ matrix.version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.2.475', '1.7.34', '1.8.27', '1.9.38', '1.10.20', '1.11.9', '1.12.3', '0.36.0', '2.0.54']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Download and verify pinned Quarto release
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          python _quarto-engine-repro/install.py "$VERSION" "$RUNNER_TEMP/quarto-engine"
+      - name: Test without Jupyter
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          set -o pipefail
+          python -m venv --without-pip "$RUNNER_TEMP/bare"
+          QUARTO_BIN="$(cat "$RUNNER_TEMP/quarto-engine/binary-path.txt")"
+          python _quarto-engine-repro/matrix.py \
+            --quarto "$QUARTO_BIN" --python "$RUNNER_TEMP/bare/bin/python" \
+            --baseline _quarto-engine-repro/observations.json \
+            --output "$RUNNER_TEMP/engine-results/results.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload complete commands, fixtures, stdout and stderr
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: engine-binding-${{ matrix.version }}
+          path: ${{ runner.temp }}/engine-results/
+          if-no-files-found: warn

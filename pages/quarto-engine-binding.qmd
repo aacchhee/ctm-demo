@@ -1,0 +1,252 @@
+---
+title: "Quarto: project-level engine binding"
+engine: markdown
+---
+
+**Question:** Does `engine: markdown` in `_quarto.yml` prevent Quarto
+from selecting Jupyter for an ordinary Python code cell?
+
+**Observed on 18 December 2026:** No in seven tested Quarto 1 releases,
+from 1.2.475 through 1.12.3; yes in both tested Quarto 2 releases,
+0.36.0 and 2.0.54. A document-level declaration works in all nine.
+
+This is independent of the [hyphenated-block issue](quarto-hyphen-bug.qmd).
+CTM changed its exercise examples to Pandoc classes on 15 December.
+The reproduction below uses `{python}`, not `{math-exercise}`,
+and no CTM extension, Lua filter, or other extension.
+
+## Two-file reproduction
+
+Save these two files together in a new directory.
+
+`_quarto.yml`:
+
+```yaml
+project:
+  type: default
+format: html
+engine: markdown
+```
+
+`probe.qmd`:
+
+````markdown
+---
+title: Engine probe
+---
+
+# Probe
+
+```{python}
+from pathlib import Path
+Path("cell-executed.txt").write_text("executed")
+raise RuntimeError("CTM_ENGINE_SENTINEL")
+```
+````
+
+Run with a Python that does not have Jupyter installed (Linux/macOS):
+
+```bash
+python3 -m venv --without-pip /tmp/ctm-engine-bare
+export QUARTO_PYTHON=/tmp/ctm-engine-bare/bin/python
+export PATH=/tmp/ctm-engine-bare/bin:$PATH
+
+quarto --version
+quarto inspect probe.qmd
+quarto render probe.qmd --to html --execute-daemon 0
+```
+
+For Q2 use `q2 get-config probe.qmd` instead of `quarto inspect`,
+and `q2 render probe.qmd --to html --execute-daemon 0`.
+
+**Expected:** the Markdown engine leaves the cell as literal text in
+`probe.html`. There should be no `cell-executed.txt`, kernel attempt,
+or Python exception.
+
+**Q1:** inspection reports `"engines": ["jupyter"]` despite the project
+setting, and render fails because Jupyter is unavailable.
+Adding `engine: markdown` to the document header (not changing the
+cell) makes both inspection and rendering succeed with Markdown.
+
+**Q2:** the project-only setting gives a successful render containing
+the literal cell; removing `engine: markdown` from the project makes
+the same cell fail with a Jupyter runtime error. `get-config` reports
+the merged setting, but that is not in itself a test of engine selection.
+
+The deliberate exception and execution marker are controls. A bare
+Python makes unintended engine discovery reproducible even for authors
+without a computational environment. We do **not** claim that a Jupyter
+kernel successfully starts or that a Python cell executes.
+
+## Version comparison
+
+The following are actual local executions of official Linux x86-64
+release binaries, with Python 3.12.16 in a bare virtual environment.
+The release archives were checked against their published SHA-256
+digests. Versions are fixed, not moving release aliases; Q2 is
+experimental.
+
+| Version | Ordinary Python, no engine | Project `engine: markdown` | Document `engine: markdown` | Project render |
+|---|---|---|---|---|
+| [1.2.475](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.2.475) | J | J | M | J |
+| [1.7.34](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.7.34) | J | J | M | J |
+| [1.8.27](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.8.27) | J | J | M | J |
+| [1.9.38](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.9.38) | J | J | M | J |
+| [1.10.20](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.10.20) | J | J | M | J |
+| [1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9) | J | J | M | J |
+| [1.12.3](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.12.3) | J | J | M | J |
+| [Q2 0.36.0](https://github.com/quarto-dev/q2/releases/tag/v0.36.0) | J | M | M | M |
+| [Q2 2.0.54](https://github.com/quarto-dev/q2/releases/tag/v2.0.54) | J | M | M | M |
+
+- **M:** render exits zero, HTML contains the literal probe code, no execution
+  marker or Jupyter-launch diagnostic. For Q1 the non-CLI cases additionally
+  report `markdown` in `inspect`; Q2 uses the render/control comparison.
+- **J:** render exits nonzero with an explicit Jupyter runtime/launch
+  diagnostic. For Q1 the non-CLI cases additionally report `jupyter` in
+  `inspect`. This does not mean that a kernel started successfully.
+- **Y:** render exits nonzero with Q2's YAML syntax error, despite emitting
+  HTML containing the literal probe. This is not a Jupyter-selection failure.
+
+Every local cell-execution marker was absent. The tests are aimed at
+binding, not notebook execution or the performance of the engines.
+
+## Configuration precedence
+
+The intended scalar precedence being probed is CLI metadata over document
+metadata over the nearest directory's metadata over the selected project
+profile/base project. Autodetection is the fallback when no binding is present.
+This is a proposed scalar-default interpretation, not a claim about Q2's
+general multi-engine sequence merge rules.
+
+All seven Q1 releases produced identical outcomes in the full matrix,
+as did the two tested Q2 releases. Consequently we can group them here
+without hiding any version differences.
+
+| Case | Intended | Q1 (all seven) | Q2 (both) |
+|---|---|---|---|
+| Ordinary Python, no declaration | J | J | J |
+| Pandoc class `{.python}`, no declaration | M | M | M |
+| Document `engine: markdown` | M | M | M |
+| Project `engine: markdown` | M | **J** | M |
+| Project setting, no document YAML | M | **J** | M |
+| Project setting, empty delimited YAML | M | **J** | Y |
+| Project setting, render whole project | M | **J** | M |
+| Directory Markdown over project Jupyter | M | **J** | M |
+| Nearest directory Markdown over parent Jupyter | M | **J** | M |
+| Document Markdown over directory Jupyter | M | M | M |
+| Document Markdown over project Jupyter | M | M | M |
+| Document Jupyter over project Markdown | J | J | J |
+| Profile Markdown over base project Jupyter | M | **J** | M |
+| CLI Markdown over document Jupyter | M | M | M |
+| CLI Markdown, no document YAML | M | **J** | M |
+| CLI Markdown, empty delimited YAML | M | **J** | Y |
+| CLI Markdown over project Jupyter | M | M | M |
+
+The remaining diagnostics are deliberately separate from the main claim:
+
+| Case | Q1 (all seven) | Q2 (both) |
+|---|---|---|
+| Project `metadata-files: [engine.yml]` supplies Markdown | J | J |
+| Project `execute.engine: markdown` (nested spelling) | J | J |
+| Document nested Markdown over project flat Jupyter | M | J |
+| Document flat Markdown over project nested Jupyter | M | M |
+| Project Jupyter, class-only fence | M (inspected) | Literal HTML; engine not established |
+
+Q2 reports `engine: markdown` in merged configuration for the project
+case. Its nested `execute.engine` diagnostic can report Markdown even
+when the render selects Jupyter. These measurements concern alternative
+configuration paths and do not establish that Q2 intends to support
+them as binding declarations. Q2 2.0.54's embedded engine guide
+documents top-level `engine:` and the merge of engine sequences, including
+`!prefer` for overriding a project sequence. We have not tested all
+sequence, shorthand, or extension-engine semantics.
+
+The empty-front-matter case uses two consecutive `---` lines, which Q2
+rejects with `Q-1-1` (no YAML document). A valid empty YAML map
+(`---`, `{}`, `---`) was also checked separately on 1.12.3 and both Q2
+versions: project-only Markdown still failed on Q1 and succeeded on Q2;
+CLI Markdown succeeded on all three. This differentiates the Q1
+CLI/front-matter guard from Q2's YAML diagnostic.
+
+## Why the Quarto 1 setting is lost
+
+This section describes **source inspection**, not a build or execution of
+the current source checkout. At [Quarto CLI commit
+`9f63ae2`](https://github.com/quarto-dev/quarto-cli/tree/9f63ae20892cc119d26d0eb790805210024be187):
+
+1. [Project context](https://github.com/quarto-dev/quarto-cli/blob/9f63ae20892cc119d26d0eb790805210024be187/src/project/project-context.ts)
+   resolves the project configuration (including profiles and project
+   metadata files). Its engine/target closure forwards render flags
+   without injecting the resolved project metadata into the document.
+2. [Render contexts](https://github.com/quarto-dev/quarto-cli/blob/9f63ae20892cc119d26d0eb790805210024be187/src/command/render/render-contexts.ts)
+   select the execution engine and target before resolving formats.
+3. [Engine selection](https://github.com/quarto-dev/quarto-cli/blob/9f63ae20892cc119d26d0eb790805210024be187/src/execute/engine.ts)
+   expands the Markdown and calls `markdownExecutionEngine`. The selector
+   reads document front matter and merges CLI metadata inside the
+   front-matter branch. It does not read the project's singular `engine`
+   declaration or directory metadata.
+4. Later format resolution merges project, directory and document
+   metadata, but the actual engine instance and target have already
+   been selected.
+
+Thus this is not simply a missing YAML field or a Pandoc metadata
+problem. The [plural `engines` change (#11807)](https://github.com/quarto-dev/quarto-cli/pull/11807)
+affects engine registration and priority, and
+[the later Pandoc merge fix (#14996)](https://github.com/quarto-dev/quarto-cli/pull/14996)
+affects later metadata. Neither addresses this binding path.
+
+If a Q1 fix is desired, resolve the explicit engine declaration from
+the relevant metadata scopes before autodetection, preserving
+document/CLI overrides and handling absent YAML. Avoid calling the
+full format resolver from the selector: the format resolver already
+depends on the selected engine/target. Test directory and profile
+precedence as well as the two-file witness. This is a design proposal,
+not a tested patch to Quarto itself.
+
+## Issue history and recommended next step
+
+The same project-default limitation was reported in November 2022 in
+[quarto-cli #3157](https://github.com/quarto-dev/quarto-cli/issues/3157),
+using project `engine: knitr` and a Python cell. On
+[1 October 2026](https://github.com/quarto-dev/quarto-cli/issues/3157#issuecomment-5938522027)
+a maintainer stated that Q2 supports the behavior and expressed
+doubt about making the equivalent metadata change in Q1. The
+new binary results independently support that position for the
+ordinary scalar `engine: markdown` scenario. #3157 is still open.
+
+[Issue #15532](https://github.com/quarto-dev/quarto-cli/issues/15532)
+concerns language recognition in hyphenated fences. Our
+[17 December comment](https://github.com/quarto-dev/quarto-cli/issues/15532#issuecomment-7815053980)
+also asked about project engine binding, but the
+[earlier hyphen reproduction CI](https://github.com/aacchhee/ctm-demo/actions/runs/50067889350)
+tested the document-level workaround; it was not a direct project-engine
+test. The ordinary Python witness above fills that gap.
+
+**Recommendation:** continue #3157 with the new page, exact versions,
+and minimal evidence. Cross-reference it from #15532 rather than
+opening a duplicate project-engine issue. If maintainers welcome a
+narrow Q1 correction, the CLI-without-front-matter behavior could merit
+its own focused regression report. Q2's separate metadata/YAML
+diagnostics should be clarified against its documented semantics
+before filing; they do not negate the ordinary project-level fix.
+
+Until then, CTM's class syntax is the right choice for non-computational
+exercise blocks. If a document intentionally contains literal
+code-cell syntax, Quarto 1 authors can use document-level
+`engine: markdown`. Do not rely on a project setting on the tested Q1
+versions.
+
+## Reproduce the full matrix
+
+- [Minimal files and Python runner](https://github.com/aacchhee/ctm-demo/tree/main/_quarto-engine-repro).
+- [Pinned release checksums and source revisions](https://github.com/aacchhee/ctm-demo/blob/main/_quarto-engine-repro/releases.json).
+- [Local observations](https://github.com/aacchhee/ctm-demo/blob/main/_quarto-engine-repro/observations.json)
+  and [extracted diagnostic evidence](https://github.com/aacchhee/ctm-demo/blob/main/_quarto-engine-repro/local-evidence.json).
+- [Independent CI workflow](https://github.com/aacchhee/ctm-demo/actions/workflows/quarto-engine-repro.yml):
+  all nine exact releases, 22 generated cases per version, full fixture
+  text, commands, exit statuses and logs in downloadable artifacts.
+  Its assertions characterize each pinned version's known behavior;
+  a successful workflow does not mean Q1 honors project binding.
+
+The measurements above are local runs, not claims that this new GitHub
+workflow has already completed.

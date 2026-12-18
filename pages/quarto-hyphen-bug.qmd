@@ -87,6 +87,8 @@ working and leaves hyphenated block names alone:
 - **Use the dot form** `{.math-exercise}` / `{.py-exercise}`. No Quarto version
   reads it as a language. CTM Assessment accepts it.
 - **Or add `engine: markdown`** to the header of each page that has such blocks.
-  Putting it in `_quarto.yml` is not enough.
+  In the tested Quarto 1 versions, putting it in `_quarto.yml` is not enough.
+  This is a separate, older issue; see [Project-level engine binding](quarto-engine-binding.qmd)
+  for the ordinary Python-cell reproduction and Quarto 2 comparison.
 - Pages written with `{pyodide-python}` have no dot form, so they need
   `engine: markdown` on newer Quarto.

@@ -1,0 +1,11 @@
+---
+title: Engine probe
+---
+
+# Probe
+
+```{python}
+from pathlib import Path
+Path("cell-executed.txt").write_text("executed")
+raise RuntimeError("CTM_ENGINE_SENTINEL")
+```

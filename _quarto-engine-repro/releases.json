@@ -1,0 +1,69 @@
+{
+  "platform": "Linux x86_64",
+  "verified_on": "2026-12-18",
+  "releases": {
+    "1.2.475": {
+      "asset": "quarto-1.2.475-linux-amd64.tar.gz",
+      "sha256": "a322a30e54cab767c8ce2aceaa0351ae9b8cedbb8d086e669a0233b4f6b6f2b6",
+      "url": "https://github.com/quarto-dev/quarto-cli/releases/download/v1.2.475/quarto-1.2.475-linux-amd64.tar.gz",
+      "source_commit": "848a2217944879d430d793b1e585ff0b622f5913",
+      "binary": "quarto-1.2.475/bin/quarto"
+    },
+    "1.7.34": {
+      "asset": "quarto-1.7.34-linux-amd64.tar.gz",
+      "sha256": "dd6b030a44b963d01f94b9696bacba71afc3178eb6d51a9cc105332b77ea6b9a",
+      "url": "https://github.com/quarto-dev/quarto-cli/releases/download/v1.7.34/quarto-1.7.34-linux-amd64.tar.gz",
+      "source_commit": "facb8d49e047f7e39aeb5189235f2e4fedbf959d",
+      "binary": "quarto-1.7.34/bin/quarto"
+    },
+    "1.8.27": {
+      "asset": "quarto-1.8.27-linux-amd64.tar.gz",
+      "sha256": "bdf689b5589789a1f21d89c3b83d78ed02a97914dd702e617294f2cc1ea7387d",
+      "url": "https://github.com/quarto-dev/quarto-cli/releases/download/v1.8.27/quarto-1.8.27-linux-amd64.tar.gz",
+      "source_commit": "3977c9d40b46fa7ab5fc4ba38315034c3c69b8e4",
+      "binary": "quarto-1.8.27/bin/quarto"
+    },
+    "1.9.38": {
+      "asset": "quarto-1.9.38-linux-amd64.tar.gz",
+      "sha256": "ea8c897368791ad9f200010c087ea3111b2e556b12a960487dd4e216902aa102",
+      "url": "https://github.com/quarto-dev/quarto-cli/releases/download/v1.9.38/quarto-1.9.38-linux-amd64.tar.gz",
+      "source_commit": "6ebb5db80eb542ac76189c3d7c33ae6f654b93d2",
+      "binary": "quarto-1.9.38/bin/quarto"
+    },
+    "1.10.20": {
+      "asset": "quarto-1.10.20-linux-amd64.tar.gz",
+      "sha256": "c43fc13454337b7ca73ee78371228e1554679053b856a4ff07f068f2c36a5202",
+      "url": "https://github.com/quarto-dev/quarto-cli/releases/download/v1.10.20/quarto-1.10.20-linux-amd64.tar.gz",
+      "source_commit": "b414394e1cb8f7fc7b065332ec29d83b6bfb4943",
+      "binary": "quarto-1.10.20/bin/quarto"
+    },
+    "1.11.9": {
+      "asset": "quarto-1.11.9-linux-amd64.tar.gz",
+      "sha256": "9d037baa3b38ffac7217edca1d2e53760b0fab4d5749220740a32056e03a1530",
+      "url": "https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-amd64.tar.gz",
+      "source_commit": "7c02421cad535e795e35d0cbb66260c7e59e334e",
+      "binary": "quarto-1.11.9/bin/quarto"
+    },
+    "1.12.3": {
+      "asset": "quarto-1.12.3-linux-amd64.tar.gz",
+      "sha256": "208a674a67fdd140cb93b87975ea87d7fe3c847f1475a4710a87dc5e78f5047e",
+      "url": "https://github.com/quarto-dev/quarto-cli/releases/download/v1.12.3/quarto-1.12.3-linux-amd64.tar.gz",
+      "source_commit": "4db1a3e403624672c68906e09e53746c607f6a44",
+      "binary": "quarto-1.12.3/bin/quarto"
+    },
+    "0.36.0": {
+      "asset": "q2-0.36.0-linux_amd64.tar.gz",
+      "sha256": "2a4aaf6e0864ff28cdb945067c862820320aac1707c396fabd3972961685f7b3",
+      "url": "https://github.com/quarto-dev/q2/releases/download/v0.36.0/q2-0.36.0-linux_amd64.tar.gz",
+      "source_commit": "4ecbd2787cbbf520fc5ef977682f2c72925a9328",
+      "binary": "q2"
+    },
+    "2.0.54": {
+      "asset": "q2-2.0.54-linux_amd64.tar.gz",
+      "sha256": "97ebb5b7f8179c57c16f1c0d3f8ee6df62b2f50d028744e21579c42de09db034",
+      "url": "https://github.com/quarto-dev/q2/releases/download/v2.0.54/q2-2.0.54-linux_amd64.tar.gz",
+      "source_commit": "5a9c7e5751375b82b311d3eb14a552c54647c520",
+      "binary": "q2"
+    }
+  }
+}

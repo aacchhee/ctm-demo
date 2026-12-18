@@ -22,6 +22,7 @@ project:
     - pages/stack-oppgaver.qmd
     - pages/help.qmd
     - pages/quarto-hyphen-bug.qmd
+    - pages/quarto-engine-binding.qmd
     - pages/step4-ui.qmd
     - pages/step4-ui-links.qmd
     - pages/step4-ui-nb.qmd
@@ -89,6 +90,8 @@ website:
         file: pages/help.qmd
       - text: "Quarto bug: hyphenated block names"
         file: pages/quarto-hyphen-bug.qmd
+      - text: "Quarto: project engine binding"
+        file: pages/quarto-engine-binding.qmd
 
 format:
   html:
