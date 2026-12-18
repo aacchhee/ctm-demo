@@ -41,11 +41,110 @@
   function simpleMarkdown(text) { return window.AIFeedback.renderMarkdown(text); }
 
   // ---------------------------------------------------------------------------
-  // Pyodide bootstrap  (reuse coatless instance if present)
+  // Pyodide bootstrap: own the grader, never the notebook's interpreter.
   // ---------------------------------------------------------------------------
 
-  async function ensurePyodide() {
-    return globalThis.MathExerciseRuntime.ensurePyodide();
+  var normalSession = null, normalEpoch = 0;
+  function cancelledError() {
+    var error = new Error('math-exercise: stopped by the learner');
+    error.cancelled = true;
+    return error;
+  }
+  function endSession(session, reason) {
+    if (!session || session.closed) return;
+    session.closed = true;
+    session.reject(reason);
+    if (session.py) session.py.terminate(reason);
+  }
+  function startSession(warmSympy) {
+    var session = {py: null, closed: false};
+    session.cancelled = new Promise(function (_, reject) { session.reject = reject; });
+    session.cancelled.catch(function () {});
+    var runtime = globalThis.MathExerciseRuntime;
+    var timer;
+    var started = Promise.resolve().then(function () {
+      if (!globalThis.CTMWorker || typeof globalThis.CTMWorker.start !== 'function') {
+        throw new Error('The Python worker dependency is missing. Reinstall CTM Assessment.');
+      }
+      if (session.closed) throw cancelledError();
+      return globalThis.CTMWorker.start({
+        indexURL: runtime.indexURL, publish: false, page: false, pagePackages: false,
+        loadTimeout: runtime.loadTimeout,
+        background: {optional: warmSympy ? ['sympy'] : []},
+        onFailure: function (error) {
+          if (prepared === session) takePrepared();
+          if (normalSession === session) normalSession = null;
+          endSession(session, error);
+        }
+      });
+    }).then(function (py) {
+      if (session.closed) { py.terminate('Math exercise startup cancelled'); throw cancelledError(); }
+      session.py = py;
+      return py;
+    });
+    var limit = new Promise(function (_, reject) {
+      timer = setTimeout(function () { reject(new Error('Python did not finish loading. Try again.')); }, runtime.loadTimeout);
+    });
+    session.ready = Promise.race([started, session.cancelled, limit]).catch(function (error) {
+      if (normalSession === session) normalSession = null;
+      endSession(session, error);
+      throw error;
+    }).finally(function () { clearTimeout(timer); });
+    return session;
+  }
+  function normalWorker(warmSympy) {
+    if (!normalSession) normalSession = startSession(warmSympy);
+    return normalSession;
+  }
+  async function ensurePyodide() { return normalWorker().ready; }
+  function stopNormal() {
+    normalEpoch++;
+    var session = normalSession;
+    normalSession = null;
+    endSession(session, cancelledError());
+  }
+  function stopCustom(attempt) {
+    attempt.stopped = true;
+    endSession(attempt.session, cancelledError());
+  }
+  // Only after a successful setup, overlap the next setup with editing.
+  // No teacher checker, answer or exercise-specific import reaches a spare.
+  var prepared = null, customReady = false;
+  var initialized = new WeakSet();
+  function takePrepared() {
+    var session = prepared;
+    prepared = null;
+    if (session) clearTimeout(session.expiry);
+    return session;
+  }
+  function releasePrepared() {
+    endSession(takePrepared(), new Error('Unused maths worker released'));
+  }
+  function prepareWhileEditing() {
+    if (!customReady || prepared || document.hidden) return;
+    var session = prepared = startSession();
+    session.ready = session.ready.then(async function (py) {
+      await initializeSympy(py);
+      return py;
+    });
+    session.ready.catch(function () {
+      if (prepared === session) releasePrepared();
+    });
+    session.expiry = setTimeout(function () {
+      if (prepared === session) releasePrepared();
+    }, 30000);
+  }
+  window.addEventListener?.('pagehide', releasePrepared);
+  async function runPrivate(run, attempt) {
+    attempt = attempt || {};
+    if (attempt.stopped) throw cancelledError();
+    var session = attempt.session = takePrepared() || startSession();
+    try {
+      return await Promise.race([session.ready.then(run), session.cancelled]);
+    } finally {
+      endSession(session, new Error('Custom math check finished'));
+      if (attempt.session === session) attempt.session = null;
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -93,25 +192,22 @@
     { left: '\\[', right: '\\]', display: true  },
   ];
 
+  // KaTeX has no \mbox, which STACK writes around the text of a comment in an equivalence reasoning argument; \text is what it means.
+  // A fresh copy goes to every call: KaTeX writes \\gdef and \\global\\def into the object it is given, and one formula must not change the next.
+  var KATEX_MACROS = { '\\mbox': '\\text{#1}' };
+
   function renderMathInQuestion(el) {
     if (!el || typeof renderMathInElementFn !== 'function') return;
-    renderMathInElementFn(el, { delimiters: KATEX_DELIMITERS, throwOnError: false });
+    renderMathInElementFn(el, { delimiters: KATEX_DELIMITERS, macros: Object.assign({}, KATEX_MACROS), throwOnError: false });
   }
 
   // ---------------------------------------------------------------------------
   // SymPy  (lazy – first Check click)
   // ---------------------------------------------------------------------------
 
-  // A Pyodide runtime can be replaced on the page (pyodide-interaktiv's Stop or
-  // restart terminates its worker). SymPy setup and package loads therefore
-  // belong to one runtime object and are repeated for a new one.
+  // Package and checker setup is cached only for the dedicated normal grader.
   var sympyRuntime = null;
   var packageLoads = new WeakMap();
-  if (typeof window !== 'undefined' && window.addEventListener) {
-    window.addEventListener('qpyodide-runtime-restart', function () {
-      sympyRuntime = null; sympyLoading = null;
-    });
-  }
 
   function parsePackageList(value) {
     var packages = Array.isArray(value) ? value : [];
@@ -129,10 +225,10 @@
       });
   }
 
-  async function ensurePackages(packages) {
+  async function ensurePackages(packages, py) {
     var requested = parsePackageList(packages);
     if (!requested.length) return;
-    var py = await ensurePyodide();
+    py = py || await ensurePyodide();
     var loads = packageLoads.get(py);
     if (!loads) { loads = Object.create(null); packageLoads.set(py, loads); }
     await Promise.all(requested.map(function (name) {
@@ -162,18 +258,15 @@
     }
     return sympyLoading;
   }
-  // The checks run in ctm-checkers, the Python checker library of CTM
-  // Assessment (its page script ctm-checkers.js, loaded by ctm-libs), not in
-  // the interpreter's global namespace: learner code in other cells on the page
-  // (for example pyodide-interaktiv) shares that namespace and may rebind names
-  // such as `symbols`, `Matrix` or `sqrt`. ctm-libs installs it once per
-  // runtime, with the guard that keeps the other components' interpreter state.
+  // Install ctm-checkers into this worker, never into the notebook.
   async function initializeSympy(py) {
+    if (initialized.has(py)) return;
     await globalThis.MathExerciseRuntime.transaction(py, async function () {
       await py.loadPackage('sympy');
       await globalThis.MathExerciseRuntime.ensureGuard(py);
     });
     await globalThis.MathExerciseRuntime.ensureCheckers(py);
+    initialized.add(py);
   }
 
   // ---------------------------------------------------------------------------
@@ -210,12 +303,43 @@
   // Convert low-level errors into localized, human-readable messages
   // ---------------------------------------------------------------------------
 
+  function runtimeUnavailable(error) {
+    return error && (error.workerFailed || error.code === 'python-runtime-unavailable' ||
+      error.code === 'python-worker-missing' || error.code === 'pyodide-timeout');
+  }
+
+  // True when the checker refused the learner's text itself (it raises before
+  // reading it), and not when the runtime was stopped, replaced or not loaded.
+  function refusedStudentText(err, generated, student) {
+    if (!err || err.cancelled || err.restarted || runtimeUnavailable(err)) return false;
+    var msg = String(err && err.message || err);
+    if (/did not finish loading|Failed to load|stopped by the learner/i.test(msg)) return false;
+    if (/ValueError: SyntaxError: unsupported input\s*$/.test(msg)) return true;
+    // Generated practice problems admit learner notation separately from keys.
+    // Only learner-specific refusals count here, not failures in the model
+    // answer, variable declaration, mode or runtime. Match the last exception,
+    // rather than text from a source line inside the Python traceback.
+    if (!generated) return false;
+    if (/ValueError: (Unsupported learner mathematics|Learner expression is too large|Unsupported mathematical name|Unsupported learner syntax)\s*$/.test(msg)) return true;
+    // This message is also used for a key; it identifies learner text only
+    // when the submitted field itself exceeds the generated answer limit.
+    return /ValueError: Invalid generated answer\s*$/.test(msg) && Array.from(student.trim()).length > 4096;
+  }
+
+  function uncheckableKeyMessage(raw) {
+    return /^(This answer cannot be checked:|the key could not be evaluated$)/.test(String(raw || ''));
+  }
+
   function friendlyError(raw) {
+    if (runtimeUnavailable(raw)) return L.errRuntime;
     var msg = String(raw || '');
     if (/did not finish loading|Failed to load: https?:/.test(msg))
       return L.errRuntime;
     if (/stopped by the learner/i.test(msg))
       return L.errStopped;
+    // The checker says the exercise itself cannot decide (the key cannot be read to the places asked for): not the learner's input.
+    if (L.errNotCheckable && uncheckableKeyMessage(msg))
+      return L.errNotCheckable;
     if (/SyntaxError/i.test(msg))
       return L.errSyntax;
     var nm = msg.match(/name ['"]([\w]+)['"] is not defined/);
@@ -248,8 +372,10 @@
     return parts;
   }
 
+  // The empty aria-label of a field becomes its accessible name once the
+  // whole question is known (see nameFields).
   function scalarFieldHtml(fid, answer, vars, underscoreCount) {
-    var base = ' id="' + fid + '"'
+    var base = ' id="' + fid + '" aria-label=""'
              + ' data-answer="' + escHtml(answer) + '"'
              + ' data-vars="'   + escHtml(vars)   + '"'
              + ' autocomplete="off" autocorrect="off" spellcheck="false"';
@@ -259,7 +385,7 @@
   }
 
   function matrixCellHtml(fid, answer, vars) {
-    return '<input type="text" id="' + fid + '"'
+    return '<input type="text" id="' + fid + '" aria-label=""'
          + ' data-answer="' + escHtml(answer) + '"'
          + ' data-vars="'   + escHtml(vars)   + '"'
          + ' autocomplete="off" autocorrect="off" spellcheck="false"'
@@ -510,13 +636,35 @@
     return inlineMarkdown(escHtml(plain)).replace(//g, function () { return maths[index++]; });
   }
 
-  function renderTaskText(text, exerciseId, vars, vecdir, mode, questionIsHtml) {
+  // The accessible name of each fixed answer field, as nameFields() in
+  // math-exercise.lua: the author's field-labels, else the component or
+  // cell, else "Answer" ("Answer field n" when there are several). ctm-libs
+  // names the cells of a dynamic matrix. With several vectors or matrices,
+  // `answers` gives each field the number of its answer (marker), which
+  // its name starts with: "Answer field 2, Component 1", and "Answer field
+  // 3" for a scalar field after them.
+  function nameFields(html, fieldIds, structuralLabels, fieldLabels, answers) {
+    fieldIds.forEach(function (fid, index) {
+      var supplied = (fieldLabels || [])[index];
+      var structural = localizeStructuralLabel(structuralLabels[index]);
+      var number = answers ? answers[index] : index + 1;
+      var name = typeof supplied === 'string' && supplied.trim() ? supplied.trim()
+        : structural && answers ? L.feedbackFieldNumbered(number) + ', ' + structural
+        : structural || (fieldIds.length === 1 ? L.feedbackFieldSingle : L.feedbackFieldNumbered(number));
+      html = html.replace(' id="' + fid + '" aria-label=""', function () {
+        return ' id="' + fid + '" aria-label="' + escHtml(name) + '"';
+      });
+    });
+    return html;
+  }
+
+  function renderTaskText(text, exerciseId, vars, vecdir, mode, questionIsHtml, fieldLabels) {
     // Generated variants have already been rendered by Pandoc; preserve their
     // markup and source annotations. Ordinary exercise bodies are plain text.
     if (!questionIsHtml) text = normalizeTaskMathDelimiters(text);
     mode = mode || 'equivalent';
     var count = 0, fieldIds = [], structuralLabels = [], output = [], position = 0, prose = '';
-    var dynamicNames = {};
+    var dynamicNames = {}, answers = [], answerCount = 0, fixedStructures = 0;
     function flush() {
       if (prose) { output.push(questionIsHtml ? prose : proseHtml(prose)); prose = ''; }
     }
@@ -545,6 +693,7 @@
         output.push(scalarFieldHtml(fid, content, vars, scalar[0].length - 1));
         fieldIds.push(fid);
         structuralLabels.push('');
+        answers.push(++answerCount);
       } else if (vector || matrix) {
         rendered = vector
           ? buildVector(exerciseId, count, content, vars, vecdir)
@@ -553,6 +702,8 @@
         fieldIds = fieldIds.concat(rendered.ids);
         structuralLabels = structuralLabels.concat(rendered.labels);
         count = rendered.count;
+        answerCount++; fixedStructures++;
+        rendered.ids.forEach(function () { answers.push(answerCount); });
       } else {
         var spec = parseDynamicMatrixSpec(content);
         if (dynamicNames[spec.name]) throw new Error('math-exercise: duplicate dynamic matrix name ' + spec.name);
@@ -561,12 +712,15 @@
         output.push(rendered.html);
         fieldIds = fieldIds.concat(rendered.ids);
         structuralLabels = structuralLabels.concat(rendered.labels);
+        answerCount++;
+        rendered.ids.forEach(function () { answers.push(answerCount); });
       }
       position += headLength - 1 + balanced.length;
     }
     flush();
     return {
-      html: output.join('').split(LITERAL_DOLLAR).join(LITERAL_DOLLAR_HTML).replace(/\n/g, '<br>\n'),
+      html: nameFields(output.join(''), fieldIds, structuralLabels, fieldLabels, fixedStructures > 1 ? answers : null)
+        .split(LITERAL_DOLLAR).join(LITERAL_DOLLAR_HTML).replace(/\n/g, '<br>\n'),
       fieldIds: fieldIds,
       structuralLabels: structuralLabels
     };
@@ -583,7 +737,7 @@
     if (!token) return '';
     if (/^v\d+$/.test(token)) return L.vecComponent(token.slice(1));
     var dynamicMatrix = /^dm:([A-Za-z][A-Za-z0-9_-]*):(\d+),(\d+)$/.exec(token);
-    if (dynamicMatrix) return L.dynamicMatCell(dynamicMatrix[1], dynamicMatrix[2], dynamicMatrix[3]);
+    if (dynamicMatrix) return L.matrixCell(dynamicMatrix[1], dynamicMatrix[2], dynamicMatrix[3]);
     var matrix = /^m(\d+),(\d+)$/.exec(token);
     return matrix ? L.matCell(matrix[1], matrix[2]) : '';
   }
@@ -776,6 +930,38 @@
     return /^(correct|dependent|partial|incorrect|empty|invalid)$/.test(status) ? status : '';
   }
 
+  // The one grade of an exercise, from the safe result of each field (see
+  // safeResult): the percentage on the screen and the result that is saved
+  // both come from here. A blank field and a field that could not be read (a
+  // typing error such as 7+) both earn zero; the other fields keep their
+  // share. The grade is invalid only when no field could be checked at all
+  // (every field blank or unreadable): that is not an attempt. `score` runs
+  // from 0 to 1 and `percent` is the rounded score.
+  function aggregateResults(results, options) {
+    options = options || {};
+    // A field whose KEY cannot be checked (`notCheckable`) is the exercise's problem, not the learner's: it is left out of the
+    // grade, as zero and in the total alike. A blank or unreadable answer earns zero.
+    var graded = results.filter(function (result) { return !(result && result.notCheckable); });
+    var checked = 0, correct = 0, total = 0;
+    graded.forEach(function (result) {
+      var status = result && result.status;
+      if (!/^(correct|partial|incorrect|dependent)$/.test(status)) return;   // blank, unreadable: zero
+      checked++;
+      var score = typeof result.score === 'number' && Number.isFinite(result.score)
+        ? Math.min(1, Math.max(0, result.score)) : status === 'correct' ? 1 : 0;
+      if (status === 'correct') correct++;
+      total += score;
+    });
+    var score = checked ? total / graded.length : 0;
+    if (checked && !options.partialCredit && !options.custom && score < 1) score = 0;
+    var status = !checked ? 'invalid' : score >= 1 ? 'correct' : score > 0 ? 'partial' : 'wrong';
+    if (checked && options.custom) {
+      status = graded[0].status === 'correct' ? 'correct' : graded[0].status === 'partial' ? 'partial' : 'wrong';
+    }
+    // `complete`: there is a grade to show (at least one field was checked).
+    return {status: status, score: score, percent: Math.round(100 * score), complete: checked > 0, correct: correct, count: graded.length};
+  }
+
   function structuredGroupStatus(assessment, name, axis, index) {
     var matrix = assessment && assessment[name];
     var values = matrix && matrix[axis];
@@ -872,6 +1058,27 @@
     var credit = Number(value);
     return Number.isFinite(credit) && credit >= 0 && credit <= 1 ? credit : 0.5;
   }
+  // check-domain: the point where the answer and the correct answer differ in being defined ("x = 1"), in plain words. The texts are in
+  // ctm-libs' catalogue; a ctm-libs from before them gets the English text.
+  // A decimal point of the checker (1.414) in the number format of the page language (1,414 on a Norwegian or German page).
+  function pointNumber(text) {
+    if (!/^-?\d+\.\d+$/.test(text)) return text;
+    try {
+      var part = new Intl.NumberFormat(ME_CFG.lang).formatToParts(1.1).filter(function (p) { return p.type === 'decimal'; })[0];
+      return part ? text.replace('.', part.value) : text;
+    } catch (error) { return text; }
+  }
+  function domainNote(res) {
+    var d = res && res.domain;
+    if (!d || !Array.isArray(d.point) || !d.point.length) return '';
+    var point = d.point.map(function (pair) { var v = String(pair[1]); return escHtml(String(pair[0])) + (v.charAt(0) === '\u2248' ? ' \u2248 ' + escHtml(pointNumber(v.slice(1).trim())) : ' = ' + escHtml(pointNumber(v))); }).join(', ');
+    var gap = L.resDomainGap, extra = L.resDomainExtra;
+    var text = d.answer_defined
+      ? (typeof extra === 'function' ? extra(point) : 'Your answer is defined at ' + point + ', but the correct answer is not.')
+      : (typeof gap === 'function' ? gap(point) : 'Your answer is not defined at ' + point + ', but the correct answer is.');
+    // Keep a space after the line break for the live region that reads this as one line.
+    return '<br> <span class="math-fb-domain">' + text + '</span>';
+  }
   function callCheckers(py, name, request, onStart) {
     return globalThis.MathExerciseRuntime.callCheckers(py, 'math_exercise.' + name, request, undefined, {onStart: onStart});
   }
@@ -882,13 +1089,17 @@
   // up no check on the next one (after a restart). The answer and the
   // options are copied when the check is asked for.
   function checkField(el, mode, opts, onStart) {var field={value:el.value,dataset:Object.assign({},el.dataset)}, options=JSON.parse(JSON.stringify(opts||{}));return checkFieldNow(field,mode,options,onStart);}
-  function checkCustom(response, opts, onStart) {var answer=JSON.parse(JSON.stringify(response)),options=JSON.parse(JSON.stringify(opts));return checkCustomNow(answer,options,onStart);}
+  function checkCustom(response, opts, onStart, attempt) {var answer=JSON.parse(JSON.stringify(response)),options=JSON.parse(JSON.stringify(opts));return checkCustomNow(answer,options,onStart,attempt);}
   async function checkFieldNow(el, mode, opts, onStart) {
     var val = el.value.trim();
-    if (!val) return { status: 'empty', score: 0.0 };
     opts = opts || {};
+    var empty = { status: 'empty', score: 0.0 };
+    var canCheckKey = !opts.generated && mode !== 'string' && mode !== 'string_ci';
+    if (!val && !(canCheckKey && opts.checkBlankKeys)) return empty;
+    if (canCheckKey && !(el.dataset.answer || '').trim())
+      return {status: 'error', message: 'the key could not be evaluated'};
     return runOnCurrentRuntime(async function (py) {
-      return JSON.parse(await callCheckers(py, 'check', {
+      var result = JSON.parse(await callCheckers(py, 'check', {
         ...(opts.generated ? {generated: true, learner: true} : {}),
         student:   val,
         correct:   el.dataset.answer || '',
@@ -901,71 +1112,156 @@
         form:      opts.form      || '',
         partial_credit: !!opts.partialCredit,
         form_credit: finiteCredit(opts.formCredit),
+        // The options that most exercises do not use are sent only when set, so that the request of every other exercise is as before.
+        ...(opts.varKinds ? {var_kinds: opts.varKinds} : {}),
+        ...(opts.checkDomain ? {check_domain: true} : {}),
+        ...(opts.decimals === 'exact' ? {decimals: 'exact'} : {}),
       }, onStart));
+      // An empty request checks the key alone. Older checkers can give a
+      // syntax error for an empty answer, which must still count as blank.
+      return val || uncheckableKeyMessage(result.message) ? result : empty;
     });
   }
 
-  // A check that was running when the runtime was replaced (Stop/restart) is
-  // repeated once on the new runtime instead of reporting a spurious error.
-  // The first check also covers SymPy's multi-second setup, so a restart
-  // during setup is retried as well.
-  // A check stopped from any button on the page (runtime.stopCount) is not repeated.
-  // `math-exercise: stop-after:` / `ctm-assessment: stop-after:` (seconds, default 20).
+  // A failed or stopped operation is not replayed: the next explicit Check
+  // uses a fresh worker after a stop or a worker failure.
   var SLOW_CHECK_MS = (typeof window !== 'undefined' && window.__mathExerciseSlowCheckMs) ||
     (Number(ME_CFG.stopAfter) > 0 ? Number(ME_CFG.stopAfter) * 1000 : 20000);
-  // Checks in progress, told when Python reloads during a retry: loading is
-  // timed by the load limit, not by stop-after. A check counts as loading while
-  // any retry reloads (its Python calls wait behind that reload).
-  var reloadHooks = new Set(), activeReloads = 0;
-  function stoppedSince(epoch) { return epoch !== globalThis.MathExerciseRuntime.stopCount(); }
-  async function runOnCurrentRuntime(run, packages) {
-    var epoch = globalThis.MathExerciseRuntime.stopCount();
-    var attempted = await ensurePyodide(), ready = null;
-    try {
-      ready = await ensureSympy();
-      return await run(ready);
-    } catch (error) {
-      if (stoppedSince(epoch)) throw new Error('math-exercise: stopped by the learner');
-      // Learner code elsewhere on the page removed the checker library or the
-      // guard (ctm-libs' callCheckers already installed ctm-checkers again
-      // once): install everything again.
-      var missing = /No module named '(_ctm_|ctm_checkers)|has no attribute 'call'/.test(String(error));
-      if (missing) {
-        globalThis.MathExerciseRuntime.forgetModules(ready || attempted);
-        sympyRuntime = null; sympyLoading = null;
-      }
-      var current;
-      activeReloads++;
-      try {
-        reloadHooks.forEach(function (hook) { hook(); });
-        current = await ensureSympy();
-        // The exercise's packages reload within the same loading window.
-        if (packages) await ensurePackages(packages);
-      } catch (reloadError) {
-        // Stop pressed (here or in another exercise) while Python reloaded.
-        if (stoppedSince(epoch)) throw new Error('math-exercise: stopped by the learner');
-        throw reloadError;
-      } finally {
-        activeReloads--;
-        reloadHooks.forEach(function (hook) { hook(); });
-      }
-      if (stoppedSince(epoch)) throw new Error('math-exercise: stopped by the learner');
-      if (current === (ready || attempted) && !missing) throw error;
-      return run(current);
-    }
+  async function runOnCurrentRuntime(run, packages, prepare) {
+    var session = normalWorker();
+    prepare = prepare || ensureSympy;
+    return Promise.race([prepare().then(function (py) {
+      if (session.closed) throw cancelledError();
+      return run(py);
+    }), session.cancelled]);
   }
-  // Prepares SymPy and the exercise's packages, with the same retry.
   function prepareRuntime(packages) {
-    return runOnCurrentRuntime(function () { return ensurePackages(packages); }, packages);
+    return runOnCurrentRuntime(function (py) { return ensurePackages(packages, py); });
   }
 
-  async function checkCustomNow(response, opts, onStart) {
+  // The drag-and-drop input is graded by ctm-checkers' pure-Python checker (parsons.check): no SymPy is loaded for it.
+  var lightRuntime = null, lightLoading = null;
+  async function ensureLight() {
+    var py = await ensurePyodide();
+    if (lightRuntime === py) return py;
+    if (!lightLoading || lightLoading.runtime !== py) {
+      var loading = globalThis.MathExerciseRuntime.transaction(py, function () { return globalThis.MathExerciseRuntime.ensureGuard(py); })
+        .then(function () { return globalThis.MathExerciseRuntime.ensureCheckers(py); })
+        .then(function () { lightRuntime = py; return py; },
+          function (error) { if (lightLoading === loading) lightLoading = null; throw error; });
+      loading.runtime = py;
+      lightLoading = loading;
+    }
+    return lightLoading;
+  }
+  function runOnLightRuntime(run) {
+    return runOnCurrentRuntime(run, undefined, ensureLight);
+  }
+  function parsonsRequest(spec, read, opts) {
+    return {
+      mode: 'parsons', student: read.json,
+      parsons: {keys: spec.items.map(function (item) { return item.key; }), columns: spec.columns || null, rows: spec.rows || null, headers: spec.headers || null, clone: !!spec.clone},
+      answer: spec.answer || '', depends: spec.depends || '', partial: !!opts.partialCredit, compare: spec.compare || ''
+    };
+  }
+  function parsonsIsEmpty(read) {
+    return !read.used.some(function (column) { return column.some(function (cell) { return cell.length > 0; }); });
+  }
+  // The arrangement of one input as plain text for the AI feedback request: what the learner sees (the items' text, TeX kept as TeX, the
+  // column headers and the row names, the order of each list) and the items not used, never the internal keys alone. An empty arrangement is ''.
+  function parsonsAnswerText(spec, read) {
+    if (!read || parsonsIsEmpty(read)) return '';
+    var byKey = {};
+    spec.items.forEach(function (item) { byKey[item.key] = item.text ? normalizeTaskMathDelimiters(item.text) : item.key; });
+    function textOf(key) { return Object.prototype.hasOwnProperty.call(byKey, key) ? byKey[key] : String(key); }
+    function listOf(keys) { return keys.map(textOf).join('; '); }
+    var lines = [], columns = read.used, headers = spec.headers || [];
+    if (read.mode === 'proof' || (!spec.columns && !spec.rows)) {
+      lines.push('Placed, in order:');
+      (columns[0] && columns[0][0] || []).forEach(function (key, i) { lines.push((i + 1) + '. ' + textOf(key)); });
+    } else if (read.mode === 'grid' || spec.rows) {
+      var index = spec.index || [];
+      var rows = columns[0] ? columns[0].length : 0;
+      for (var r = 0; r < rows; r++) {
+        var cells = columns.map(function (column, c) {
+          return (headers[c] || 'Column ' + (c + 1)) + ': ' + (column[r].length ? listOf(column[r]) : '(empty)');
+        });
+        var rowName = index[r + 1] ? ' (' + index[r + 1] + ')' : '';
+        lines.push('Row ' + (r + 1) + rowName + ' - ' + cells.join(' | '));
+      }
+    } else {
+      columns.forEach(function (column, c) {
+        var keys = column[0] || [];
+        lines.push((headers[c] || 'Column ' + (c + 1)) + ': ' + (keys.length ? listOf(keys) : '(empty)'));
+      });
+    }
+    // With clone every item stays available, so the pool says nothing about the answer.
+    if (!spec.clone && read.available && read.available.length) lines.push('Not used: ' + listOf(read.available));
+    return lines.join('\n');
+  }
+  // One input of the question against its model answer; an error of the checker is a result, as for the other inputs.
+  async function checkParsons(spec, read, opts, onStart) {
+    if (parsonsIsEmpty(read)) return {status: 'empty', score: 0};
+    var request = JSON.parse(JSON.stringify(parsonsRequest(spec, read, opts)));
+    try {
+      return await runOnLightRuntime(async function (py) {
+        return JSON.parse(await globalThis.MathExerciseRuntime.callCheckers(py, 'parsons.check', request, undefined, {onStart: onStart}));
+      });
+    } catch (error) {
+      if (error && (error.cancelled || error.restarted || error.workerFailed)) throw error;
+      return {status: 'error', score: 0, message: String(error && error.message || error)};
+    }
+  }
+  // The text of the checker's assessment in the page's language.
+  function parsonsFeedback(result) {
+    var T = parsonsLabels(), a = result.assessment || {}, out = [];
+    function say(key, values, fallback) {
+      var value = T && T[key];
+      return typeof value === 'function' ? value.apply(null, values) : fallback;
+    }
+    if (a.kind === 'order' && a.distance > 0) out.push(say('feedbackChanges', [a.distance], 'Steps to change: ' + a.distance + '.'));
+    if (a.kind === 'dependencies') (a.problems || []).forEach(function (problem) {
+      if (problem.problem === 'missing') out.push(say('feedbackMissing', [problem.keys.join(', ')], 'Missing steps: ' + problem.keys.join(', ') + '.'));
+      else if (problem.problem === 'extra') out.push(say('feedbackExtra', [problem.keys.join(', ')], 'Steps that do not belong: ' + problem.keys.join(', ') + '.'));
+      else out.push(say('feedbackMust', [problem.before, problem.after], problem.before + ' must come before ' + problem.after + '.'));
+    });
+    if (a.total && a.kind !== 'order' && a.kind !== 'dependencies' && result.status !== 'correct') {
+      out.push(say('feedbackPlaced', [a.right, a.total], 'Placed correctly: ' + a.right + ' of ' + a.total + '.'));
+    }
+    return out.join(' ');
+  }
+  var parsonsTable = null;
+  function parsonsLabels() {
+    if (!parsonsTable) { try { parsonsTable = CTMLocales.table('parsons', ME_CFG.lang); } catch (error) { parsonsTable = {}; } }
+    return parsonsTable;
+  }
+  // The item text of the input: the page's escaping and inline Markdown (proseHtml), math as in the question.
+  function renderParsonsItem(el, text) {
+    el.innerHTML = proseHtml(normalizeTaskMathDelimiters(text)).split(LITERAL_DOLLAR).join(LITERAL_DOLLAR_HTML);
+    // What a screen reader is told of the item is its text before the typesetting (the glyphs of the typeset formula make poor words), without
+    // the delimiters of the formulas. The widget reads it from data-text.
+    el.setAttribute('data-text', (el.textContent || '').replace(/\\[()[\]]|\$/g, '').replace(/\s+/g, ' ').trim());
+    renderMathInQuestion(el);
+  }
+  function parsonsWidgetSpec(spec, label) {
+    return {
+      name: spec.name, label: label, items: spec.items.map(function (item) { return {key: item.key, text: item.text}; }),
+      columns: spec.columns || undefined, rows: spec.rows || undefined, headers: spec.headers || undefined,
+      availableHeader: spec['available-header'] || undefined, index: spec.index || undefined,
+      transpose: !!spec.transpose, clone: !!spec.clone,
+      itemHeight: spec['item-height'] || undefined, itemWidth: spec['item-width'] || undefined,
+      width: spec.width || undefined, height: spec.height || undefined, aspectRatio: spec['aspect-ratio'] || undefined
+    };
+  }
+
+  async function checkCustomNow(response, opts, onStart, attempt) {
     if (opts.variant && !opts.questionContext) {
       if (!response || typeof response !== 'object' || Array.isArray(response)) throw new Error('Generated custom responses must be objects');
       response = Object.assign({}, response, {variant: opts.variant});
     }
-    return runOnCurrentRuntime(async function (py) {
-      await ensurePackages(opts.packages);
+    return runPrivate(async function (py) {
+      await prepareCustom(py, opts);
+      customReady = true;
       var request = {
         response: response,
         ...(opts.generated ? {generated: true, learner: true} : {}),
@@ -975,7 +1271,22 @@
       if (opts.questionContext) request.question_context = opts.questionContext;
       else if (opts.givens) request.givens = opts.givens;
       return JSON.parse(await callCheckers(py, 'check_custom', request, onStart));
-    }, opts.packages);
+    }, attempt);
+  }
+
+  async function prepareCustom(py, opts) {
+    await initializeSympy(py);
+    var packages = opts.packages || [];
+    // Use the build-time import scan for this exercise, not the page union.
+    try {
+      var entry = document.getElementById('ctm-python-preload');
+      var groups = entry && JSON.parse(entry.textContent).groups || {};
+      packages = packages.concat(groups['math-exercise-' + opts.packageGroup] || []);
+    } catch (error) { /* explicit packages are still loaded */ }
+    await ensurePackages(packages.filter(function (p) { return p.toLowerCase() !== 'sympy'; }), py);
+    // Older builds have no named group; the current checker can still load
+    // its ordinary imports before it executes.
+    if (py.loadPackagesFromImports && opts.checker) await py.loadPackagesFromImports(opts.checker);
   }
 
   // Domain extraction delegates shared context and math-safe serialization.
@@ -993,7 +1304,7 @@
   function resolveContexts(cell) {
     var text = '';
     try { text = JSON.parse(cell.dataset.context || '""'); } catch (_) {}
-    var materials = window.AIFeedback.contextMaterials({mode:cell.dataset.contextMode || 'auto', refs:cell.dataset.contextRefs || '', text});
+    var materials = window.AIFeedback.contextMaterials({mode:cell.dataset.contextMode || 'auto', refs:cell.dataset.contextRefs || '', text}, cell);
     var authoredContext = '';
     try { authoredContext = JSON.parse(cell.dataset.contextText || '""'); } catch (_) {}
     if (cell.dataset.contextMode !== 'none' && authoredContext) {
@@ -1072,10 +1383,14 @@
       decplaces: cell.dataset.decplaces || '',
       sigfigs:   cell.dataset.sigfigs   || '',
       form:      cell.dataset.form      || '',
+      varKinds:  cell.dataset.varKinds  || '',
+      checkDomain: cell.dataset.checkDomain === 'true',
+      decimals:  cell.dataset.decimals  || 'close',
       vars:       vars,
       checker:    checker,
       givens:     givens,
       packages:   packages,
+      packageGroup: label,
       responseSource: cell.dataset.response || '',
       partialCredit: cell.dataset.partialCredit === 'true',
       formCredit: formCredit
@@ -1189,7 +1504,7 @@
         idx = nativeVariants ? 0 : Math.floor(Math.random() * poolTasks.length);
         try { sessionStorage.setItem(poolKey, String(idx)); } catch(e) {}
       }
-      var r = renderTaskText(poolTasks[idx], cell.id, vars, vecdir, mode, !!generated && !nativeVariants);
+      var r = renderTaskText(poolTasks[idx], cell.id, vars, vecdir, mode, !!generated && !nativeVariants, configuredFieldLabels);
       var qDiv = cell.querySelector('.math-exercise-question');
       setQuestionContent(qDiv, r);
       cell.dataset.fields = JSON.stringify(r.fieldIds);
@@ -1224,13 +1539,19 @@
     var reloadBtn    = cell.querySelector('.math-pool-reload');
     var variantLabel = null, variantAnnouncement = null;
     var variantUI = L;
-    if (catalogReview && reloadBtn) reloadBtn.disabled = true;
-    if (chooser && reloadBtn) {
-      reloadBtn.textContent = variantUI.newVariant || 'New variant';
+    if (reloadBtn && poolTasks) {
+      reloadBtn.classList.add('ctm-version-switch');
+      reloadBtn.textContent = variantUI.newVariant || 'Try another version';
       reloadBtn.title = reloadBtn.textContent;
-      reloadBtn.disabled = poolTasks.length < 2;
-      variantLabel = document.createElement('span'); variantLabel.className = 'math-variant-number';
-      variantAnnouncement = document.createElement('span'); variantAnnouncement.className = 'visually-hidden math-variant-announcement';
+      reloadBtn.hidden = catalogReview || poolTasks.length < 2;
+      reloadBtn.disabled = reloadBtn.hidden;
+      var actions = cell.querySelector('.math-exercise-controls');
+      if (actions) actions.appendChild(reloadBtn);
+    }
+    if (chooser && reloadBtn) {
+      // Preserve the stable number for saved answers and the live announcement.
+      variantLabel = document.createElement('span'); variantLabel.className = 'math-variant-number'; variantLabel.hidden = true;
+      variantAnnouncement = document.createElement('span'); variantAnnouncement.className = 'visually-hidden ctm-sr-only math-variant-announcement';
       variantAnnouncement.setAttribute('role', 'status'); variantAnnouncement.setAttribute('aria-live', 'polite');
       reloadBtn.after(variantLabel, variantAnnouncement);
     }
@@ -1248,16 +1569,79 @@
     updateVariantLabel();
     var legendPanel = cell.querySelector('.math-legend-panel');
     var fbDiv       = cell.querySelector('.math-feedback-area');
+    // The short result of a check (for example "2 of 3 correct") goes to a
+    // polite live region, once per check. The detailed feedback in fbDiv is
+    // not a live region: it changes while a check runs, field by field.
+    var statusDiv   = cell.querySelector('.math-exercise-status');
+    if (!statusDiv && fbDiv) {
+      // A practice problem (math-similar.js) builds its cell without one.
+      statusDiv = document.createElement('div');
+      statusDiv.className = 'math-exercise-status';
+      statusDiv.setAttribute('role', 'status');
+      statusDiv.setAttribute('aria-live', 'polite');
+      statusDiv.setAttribute('aria-atomic', 'true');
+      fbDiv.parentNode.insertBefore(statusDiv, fbDiv);
+    }
+    // `later`: the text comes a moment after the empty one (30 ms, as the
+    // equivalence editor's own region), so that the same text twice in a row is
+    // read twice.
+    var announcementTimer = null;
+    function announce(text, later) {
+      if (!statusDiv) return;
+      if (announcementTimer !== null) clearTimeout(announcementTimer);
+      announcementTimer = null;
+      if (!text) { statusDiv.textContent = ''; return; }
+      if (later) announcementTimer = setTimeout(function () {
+        announcementTimer = null;
+        statusDiv.textContent = text;
+      }, 30);
+      else statusDiv.textContent = text;
+    }
+    // Saying the result never stops grading: a text that this ctm-libs does not
+    // have, or any other error here, leaves the check and its saved result as
+    // they are.
+    function announceResult(make, later) {
+      try { announce(make(), later); } catch (error) { console.warn('math-exercise: the result could not be announced', error); }
+    }
+    // A text of the catalogue, or the fallback when an older ctm-libs lacks it.
+    function say(key, fallback) {
+      var value = L[key];
+      var args = Array.prototype.slice.call(arguments, 2);
+      if (typeof value === 'function') return value.apply(null, args);
+      return typeof value === 'string' ? value : fallback;
+    }
+    // What a screen reader says: the text on one line, without the symbol
+    // (a tick, a cross, a warning sign) that starts a line on the screen.
+    function plain(html) {
+      var holder = document.createElement('div');
+      holder.innerHTML = String(html);
+      return holder.textContent.replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    }
+    // The short result of one check. One field: the line that is shown. Several
+    // fields: how many are correct (and the score with partial credit).
+    function summaryOf(results, grade, noScore) {
+      if (!results.length) return '';
+      if (results.length === 1) return plain(fbDiv.firstElementChild ? fbDiv.firstElementChild.textContent : fbDiv.textContent);
+      if (results.every(function (r) { return r.status === 'empty'; })) return plain(L.resEmpty);
+      if (grade.status === 'invalid') return plain(say('resNotChecked', 'The answer could not be checked.'));
+      var text = plain(say('resSummary', grade.correct + ' / ' + grade.count, grade.correct, grade.count)).replace(/[.]$/, '') + '.';
+      return checkOpts.partialCredit && grade.complete ? text + ' ' + plain(L.resScore(grade.percent)) : text;
+    }
     var legendBuilt = false;
     var questionDiv = cell.querySelector('.math-exercise-question');
     var structuralLabelById = {};
     var checkedEvidence = null;
     var feedbackHandle = null;
+    var stopOnRemoval = null;
     var revision = 0;
     var visualKey = null, visual = null;
     function invalidateFeedback() {
       revision++;
+      announce('');
       checkedEvidence = null;
+      // An edit or a change of version invalidates the result. The checker
+      // may still be busy, so keep its Stop button until the check ends.
+      if (!fbDiv.querySelector('.math-stop-btn')) fbDiv.replaceChildren();
       if (output && feedbackHandle) output.replaceChildren();
       if (feedbackHandle) feedbackHandle.cancel();
     }
@@ -1270,12 +1654,16 @@
       return JSON.stringify({ task: questionText(cell, fieldIds, fieldLabel),
         variant: poolTasks ? idx : null,
         fields: fieldIds.map(function (id, i) { return [id, fieldLabel(i), document.getElementById(id).value.trim()]; }),
-        matrices: collectDynamicMatrixInputs(questionDiv), options: identityOptions, revision: revision });
+        matrices: collectDynamicMatrixInputs(questionDiv), parsons: parsonsSpecs.map(function (spec) { return [spec.name, parsonsEditors[spec.name] ? parsonsEditors[spec.name].read().json : '']; }),
+        equiv: equivEditor ? equivEditor.read().text : null,
+        options: identityOptions, revision: revision });
     }
     function safeResult(result) {
       var status = normalizedAssessmentStatus(result.status);
       if (!status && /^(rejected|not_exact|not_form)$/.test(result.status)) status = result.score > 0 ? 'partial' : 'incorrect';
       var value = { status: status || 'invalid' };
+      // The checker says the key cannot be checked (not the answer): kept apart from an answer that cannot be read.
+      if (result.status === 'error' && uncheckableKeyMessage(result.message)) value.notCheckable = true;
       if (typeof result.score === 'number' && Number.isFinite(result.score)) value.score = result.score;
       var allowed = {};
       Object.keys(collectDynamicMatrixInputs(questionDiv)).forEach(function (name) {
@@ -1311,7 +1699,9 @@
       questionDiv.querySelectorAll('.math-input').forEach(function (input) {
         input.classList.remove('math-input-ok', 'math-input-dependent', 'math-input-partial', 'math-input-wrong', 'math-input-err');
       });
-      fbDiv.innerHTML = '';
+      questionDiv.querySelectorAll('.math-parsons, .math-equiv').forEach(function (host) {
+        host.classList.remove('math-input-ok', 'math-input-partial', 'math-input-wrong', 'math-input-err');
+      });
       if (storedAnswers) storedAnswers.changed();
     }
 
@@ -1326,6 +1716,232 @@
 
     rememberCurrentLabels();
     setupDynamicMatrices();
+
+    // Drag-and-drop inputs (docs/parsons.md): ctm-libs' widget in each host the Lua filter left in the question.
+    var parsonsSpecs = [], parsonsEditors = {}, parsonsMissing = false;
+    try { parsonsSpecs = JSON.parse(cell.dataset.parsons || '[]'); } catch (e) {}
+    function setupParsons() {
+      if (!parsonsSpecs.length) return;
+      if (!window.ParsonsInput || !window.Sortable) {
+        // A page whose ctm-libs does not have the shared widget (an older CTM Assessment): the list of the steps stays as the no-script fallback and
+        // the cell says why it cannot be answered; nothing else of the cell is affected.
+        console.warn('math-exercise: the drag-and-drop input is not loaded. Update CTM Assessment.');
+        parsonsMissing = true;
+        questionDiv.querySelectorAll('.math-parsons').forEach(function (node) {
+          var note = document.createElement('p');
+          note.className = 'math-parsons-missing'; note.setAttribute('role', 'alert');
+          note.textContent = L.parsonsMissing || 'The drag-and-drop input could not load. Update CTM Assessment.';
+          node.appendChild(note);
+        });
+        return;
+      }
+      var factory = window.ParsonsInput.create({labels: parsonsLabels(), idPrefix: cell.id + '-parsons', renderContent: renderParsonsItem,
+        onChange: function () { clearAssessmentAfterResize(); }});
+      parsonsSpecs.forEach(function (spec) {
+        var host = null;
+        questionDiv.querySelectorAll('.math-parsons').forEach(function (node) { if (node.dataset.parsonsName === spec.name) host = node; });
+        if (!host) throw new Error('math-exercise: the drag-and-drop input ' + spec.name + ' has no place in the question');
+        var editor = factory.mount(host, parsonsWidgetSpec(spec, spec.name));
+        parsonsEditors[spec.name] = editor;
+      });
+    }
+    setupParsons();
+    function parsonsReads() {
+      if (parsonsMissing) throw new Error('math-exercise: the drag-and-drop input is not loaded. Update CTM Assessment.');
+      return parsonsSpecs.map(function (spec) { return {spec: spec, read: parsonsEditors[spec.name].read()}; });
+    }
+    // What a custom checker receives for each input: the editor's reading and the input's keys (checked again in Python).
+    function collectInputs() {
+      var inputs = collectDynamicMatrixInputs(questionDiv);
+      parsonsReads().forEach(function (entry) {
+        inputs[entry.spec.name] = Object.assign({}, entry.read, {type: 'parsons', keys: entry.spec.items.map(function (item) { return item.key; })});
+      });
+      return inputs;
+    }
+
+    // Equivalence reasoning input (docs/equiv.md): ctm-libs' widget in the host the Lua filter left in the question. The argument is graded by
+    // STACK's own equivalence tests in the Maxima runtime that ctm-stack serves (CTMEquivRuntime), never in Pyodide, and the runtime is
+    // downloaded when the learner first checks.
+    var equivData = null, equivEditor = null, equivMissing = false, equivTable = null;
+    try { equivData = JSON.parse(cell.dataset.equiv || 'null'); } catch (e) {}
+    function equivLabels() {
+      if (!equivTable) { try { equivTable = CTMLocales.table('equiv', ME_CFG.lang); } catch (error) { equivTable = {}; } }
+      return equivTable;
+    }
+    function equivText(key, fallback) { var value = equivLabels()[key]; return typeof value === 'string' && value ? value : fallback; }
+    function equivTeX(element, tex) {
+      if (typeof renderMathInElementFn !== 'function') { element.textContent = tex; return; }
+      element.textContent = '\\(' + tex + '\\)';
+      renderMathInQuestion(element);
+    }
+    function setupEquiv() {
+      if (!equivData || !equivData.inputs || !equivData.inputs.length) return;
+      var spec = equivData.inputs[0];
+      var host = questionDiv.querySelector('.math-equiv');
+      if (!host) throw new Error('math-exercise: the equiv input ' + spec.name + ' has no place in the question');
+      var stackAdmission = window.CTMCheckersStack && window.CTMCheckersStack.admission;
+      if (!window.EquivInput || !window.CTMEquivRuntime || !stackAdmission || typeof stackAdmission.admitEquiv !== 'function') {
+        console.warn('math-exercise: the equivalence reasoning input is not loaded. Update CTM Assessment.');
+        equivMissing = true;
+        var note = document.createElement('p');
+        note.className = 'math-equiv-missing'; note.setAttribute('role', 'alert');
+        note.textContent = equivText('equivMissing', 'The equivalence reasoning input could not load. Update CTM Assessment.');
+        host.appendChild(note);
+        return;
+      }
+      var factory = window.EquivInput.create({labels: equivLabels(), renderTeX: equivTeX,
+        onChange: function () { clearAssessmentAfterResize(); }});
+      equivEditor = factory.mount(host, {name: spec.name, monospace: !!spec.monospace, align: spec.align,
+        lines: spec.initial && spec.initial.length ? spec.initial : ['']});
+    }
+    function equivClient() {
+      return window.CTMEquivRuntime.open({packageHash: equivData.packageHash});
+    }
+    // The verdict of the engine on the lines: the check under each line and the messages about the argument as a whole.
+    function showEquivVerdict(seq, verdict) {
+      if (!verdict) { setEquivValidation({seq: seq, state: 'error', lines: [], messages: []}); return; }
+      setEquivValidation({seq: seq, state: verdict.valid ? 'valid' : 'invalid', lines: verdict.lines || [], messages: verdict.messages || [], plainMessages: verdict.plainMessages === true});
+    }
+    // A check speaks once, in the exercise's own region. The editor speaks its
+    // own validation after setValidation (a polite region of its own), so that
+    // region is silent for the moment of the call and then restored.
+    function setEquivValidation(validation) {
+      var live = cell.querySelector('.ctm-equiv-live');
+      if (!live) { equivEditor.setValidation(validation); return; }
+      live.removeAttribute('role');
+      live.setAttribute('aria-live', 'off');
+      try { equivEditor.setValidation(validation); }
+      finally {
+        setTimeout(function () { live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); }, 100);
+      }
+    }
+    // What is said of an equivalence check: the lines of the verdict that are shown, without the argument's typeset steps.
+    function spokenOf(out) {
+      return out.filter(function (node) { return /math-fb-(ok|wrong|err|empty|note)\b/.test(node.className); })
+        .map(function (node) { return plain(node.textContent); }).join(' ');
+    }
+    // STACK's own typeset argument of a check that failed (steps that follow, steps that do not): a block of TeX that the widget's
+    // tags (!OR!, !AND!, ...) have been replaced in with the words of the page's language. Written with textContent, then typeset.
+    function equivArgument(tex) {
+      var box = document.createElement('div');
+      box.className = 'math-equiv-argument';
+      var title = document.createElement('div');
+      title.className = 'math-equiv-argument-title';
+      title.textContent = equivText('argumentTitle', 'Your argument, line by line');
+      var body = document.createElement('div');
+      body.className = 'math-equiv-argument-body';
+      var shown = window.EquivInput && window.EquivInput.applyTags ? window.EquivInput.applyTags(tex, equivLabels()) : tex;
+      if (typeof renderMathInElementFn === 'function') { body.textContent = '\\[' + shown + '\\]'; renderMathInQuestion(body); }
+      else { body.textContent = shown; body.classList.add('math-equiv-tex-raw'); }
+      box.append(title, body);
+      return box;
+    }
+    function equivMessage(className, symbol, text) {
+      var line = document.createElement('div');
+      line.className = className;
+      line.textContent = symbol + text;
+      return line;
+    }
+    async function runEquivCheck() {
+      feedbackHandle?.reset('run');
+      if (feedbackHandle) feedbackHandle.cancel();
+      checkedEvidence = null;
+      announce('');
+      var snapshot = localSnapshot(), client = null, slowTimer;
+      checkBtn.disabled = true;
+      if (feedbackBtn) feedbackBtn.disabled = true;
+      var notice = function (text) {
+        var line = document.createElement('div');
+        line.className = 'math-fb-checking';
+        line.textContent = text;
+        fbDiv.replaceChildren(line);
+        return line;
+      };
+      try {
+        if (equivMissing || !equivEditor) throw Object.assign(new Error(equivText('equivMissing', 'The equivalence reasoning input could not load. Update CTM Assessment.')), {equivMissing: true});
+        var spec = equivData.inputs[0], read = equivEditor.read(), seq = equivEditor.seq;
+        if (!read.text.trim()) {
+          fbDiv.replaceChildren(equivMessage('math-fb-empty', '', L.resEmpty));
+          setEquivValidation({seq: seq, state: 'blank', lines: [], messages: []});
+          announceResult(function () { return plain(L.resEmpty); }, true);
+          return;
+        }
+        client = equivClient();
+        var loading = !client.running;
+        notice(loading ? equivText('checkLoading', 'Loading the equivalence checker…') : L.checking);
+        // A check that takes long can be stopped: the worker is replaced at the next check. Loading the runtime has the load limit.
+        // This worker has its own Stop control even without a Python notebook.
+        slowTimer = setTimeout(function () {
+          var note = document.createElement('div');
+          note.className = 'math-fb-checking';
+          note.textContent = (loading ? L.slowLoad : L.slowCheck) + ' ';
+          var stopBtn = document.createElement('button');
+          stopBtn.type = 'button';
+          stopBtn.className = 'btn btn-sm btn-outline-danger math-stop-btn';
+          stopBtn.textContent = L.stop;
+          stopBtn.addEventListener('click', function () { client.stop('Stopped by the learner'); });
+          note.appendChild(stopBtn);
+          fbDiv.replaceChildren(note);
+        }, loading ? globalThis.MathExerciseRuntime.loadTimeout : SLOW_CHECK_MS);
+        var options = Object.assign({}, spec.options);
+        var result = await client.grade({answer: read.text, teacher: spec.answer.join('\n'), options: options});
+        if (snapshot !== localSnapshot()) return;
+        var host = equivEditor.element.parentNode || equivEditor.element;
+        host.classList.remove('math-input-ok', 'math-input-wrong', 'math-input-err');
+        var out = [];
+        if (result.status === 'blank') {
+          out.push(equivMessage('math-fb-empty', '', L.resEmpty));
+          setEquivValidation({seq: seq, state: 'blank', lines: [], messages: []});
+        } else if (result.status === 'invalid') {
+          host.classList.add('math-input-err');
+          showEquivVerdict(seq, result.input);
+          out.push(equivMessage('math-fb-err', '⚠ ', equivText('checkInvalid', 'Some lines could not be read. Correct the marked lines and check again.')));
+        } else {
+          showEquivVerdict(seq, result.input);
+          var stored = {status: result.passed ? 'correct' : 'incorrect', score: result.passed ? 1 : 0};
+          checkedEvidence = {snapshot: snapshot, results: [stored]};
+          if (result.passed) {
+            host.classList.add('math-input-ok');
+            out.push(equivMessage('math-fb-ok', '✓ ', L.resCorrect));
+          } else {
+            host.classList.add('math-input-wrong');
+            out.push(equivMessage('math-fb-wrong', '✗ ', L.resWrong));
+            if (result.ungraded) out.push(equivMessage('math-fb-err', '⚠ ', equivText('checkUngraded', 'This argument could not be graded. Check each line again.')));
+            else if (result.short) out.push(equivMessage('math-fb-note', '', result.reason === 'repeat'
+              ? equivText('checkRepeat', 'A line that only repeats a line before it (in another order, or with the sides turned) does not count as a step. Add the steps that lead from the first line to the result.')
+              : result.reason === 'start'
+                ? equivText('checkStart', 'The argument starts with the result that the exercise asks for. Start from the expression you are given, and end with the result.')
+                : equivText('checkShort', 'An argument needs at least two lines: the expression you start from, and the result, with your steps between them.')));
+            else if (result.steps === false) out.push(equivMessage('math-fb-note', '', equivText('checkSteps', 'Some steps do not follow from the line before them.')));
+            else if (result.last === false) out.push(equivMessage('math-fb-note', '', equivText('checkLast', 'The argument does not end with the result that the exercise asks for, in the form the exercise expects. The order of terms and factors does not matter, but 0.5 is not 1/2 and 2^(1/2) is not sqrt(2).')));
+            if (result.argument) out.push(equivArgument(result.argument));
+          }
+          fbDiv.replaceChildren.apply(fbDiv, out);
+          publishStoredResult([stored]);
+          announceResult(function () { return spokenOf(out); }, true);
+          return;
+        }
+        fbDiv.replaceChildren.apply(fbDiv, out);
+        announceResult(function () { return spokenOf(out); }, true);
+      } catch (error) {
+        if (snapshot !== localSnapshot()) return;
+        var stopped = /Stopped by the learner/.test(String(error && error.message));
+        var text = stopped ? L.errStopped
+          : error && error.equivMissing ? error.message
+          : error && error.code === 'equiv-call-timeout' ? equivText('checkTooLarge', 'This line is too large to check. Make it shorter or simpler, and check again.')
+          : error && error.kind === 'author' ? equivText('checkAuthor', 'The model answer of this exercise could not be read. Tell the teacher.')
+          : equivText('checkRuntime', 'The equivalence checker could not run. Reload the page and try again.');
+        if (!stopped) console.warn('math-exercise: equivalence check failed', error);
+        fbDiv.replaceChildren(equivMessage('math-fb-err', '⚠ ', text));
+        announceResult(function () { return plain(text); }, true);
+      } finally {
+        clearTimeout(slowTimer);
+        fbDiv.querySelector('.math-fb-checking')?.remove();
+        checkBtn.disabled = false;
+        if (feedbackBtn) feedbackBtn.disabled = !feedbackHandle;
+      }
+    }
+    setupEquiv();
 
     function fillInitialValues() {
       var values = JSON.parse(cell.dataset.initialValues || '[]');
@@ -1371,27 +1987,41 @@
     // ---- Check ----
     async function runCheck() {
       if (checkBtn.disabled) return;
+      if (mode === 'equiv') return runEquivCheck();
       feedbackHandle?.reset('run');
       refreshFields();
       if (feedbackHandle) feedbackHandle.cancel();
       checkedEvidence = null;
+      announce('');
       var checkSnapshot = localSnapshot();
-      var checkEpoch = globalThis.MathExerciseRuntime.stopCount();
-      var results = [];
+      var checkRevision = revision;
+      var checkEpoch = normalEpoch;
+      var customAttempt = mode === 'custom' ? {} : null;
+      function stopped() { return customAttempt ? !!customAttempt.stopped : checkEpoch !== normalEpoch; }
+      var results = [], outdated = false;
       checkBtn.disabled = true;
       if (feedbackBtn) feedbackBtn.disabled = true;
       fbDiv.innerHTML = '<div class="math-fb-checking">' + L.checking + '</div>';
+      var restoreCheckFocus = false;
       var cancelSlow = function () {}, phase = null, stopNote = null;
+      stopOnRemoval = function () {
+        // Only an active calculation owns the shared worker. Removing a
+        // waiting practice problem must leave the current question alone.
+        if (customAttempt) stopCustom(customAttempt);
+        else if (phase === false && !stopped()) stopNormal();
+      };
       var offerStop = function (loading) {
           var note = stopNote = document.createElement('div');
           note.className = 'math-fb-checking';
           note.textContent = (loading ? L.slowLoad : L.slowCheck) + ' ';
+          if (!customAttempt) note.append((L.stopScope || 'Stop also cancels other ordinary maths checks waiting on this page.') + ' ');
           var stopBtn = document.createElement('button');
           stopBtn.type = 'button';
           stopBtn.className = 'btn btn-sm btn-outline-danger math-stop-btn';
           stopBtn.textContent = L.stop;
           stopBtn.addEventListener('click', function () {
-            globalThis.MathExerciseRuntime.stop('Stopped by the learner');
+            restoreCheckFocus = document.activeElement === stopBtn;
+            if (customAttempt) stopCustom(customAttempt); else stopNormal();
           });
           note.appendChild(stopBtn);
           fbDiv.replaceChildren(note);
@@ -1406,31 +2036,104 @@
         if (stopNote && stopNote.isConnected) fbDiv.innerHTML = '<div class="math-fb-checking">' + L.checking + '</div>';
         stopNote = null;
         cancelSlow();
-        cancelSlow = globalThis.MathExerciseRuntime.whenSlow(
-          loading ? globalThis.MathExerciseRuntime.loadTimeout : SLOW_CHECK_MS,
-          function () { offerStop(loading); });
+        var timer = setTimeout(function () { offerStop(loading); },
+          loading ? globalThis.MathExerciseRuntime.loadTimeout : SLOW_CHECK_MS);
+        cancelSlow = function () { clearTimeout(timer); };
       };
-      // A reload during another check's retry ends with that check's own phase.
-      var stillLoading = true;
-      var waitingForPython = function () { cancelSlow(); phase = null; };
+      var waitingForPython = function () {
+        cancelSlow();
+        phase = null;
+        if (stopNote && stopNote.isConnected) stopNote.remove();
+        stopNote = null;
+      };
       var onRunning = function () {
+        if (checkRevision !== revision) throw cancelledError();
         fbDiv.innerHTML = '<div class="math-fb-checking">' + L.checking + '</div>';
         timePhase(false);
       };
-      var onReload = function () { if (activeReloads > 0 || stillLoading) timePhase(true); else waitingForPython(); };
-      reloadHooks.add(onReload);
       try {
         timePhase(true);
-        await prepareRuntime(checkOpts.packages);
-        stillLoading = false;
+        if (mode === 'parsons') await runOnLightRuntime(function () { return Promise.resolve(); });
+        else if (!customAttempt) await prepareRuntime(checkOpts.packages);
+        if (stopped()) throw cancelledError();
+        if (checkRevision !== revision) return;
         waitingForPython();
+        // A restored practice problem computes its saved keys again first
+        // (math-similar.js), timed and stopped as a check. False: they are
+        // outdated, and Check stays disabled; an error is reported as any
+        // check's, and the next Check tries again.
+        if (cell._similarBeforeCheck) {
+          timePhase(true);
+          // Restored practice recipes and bound givens belong to the check
+          // being shown. Do not route a custom child's Stop through the
+          // original question's (otherwise shared) normal worker.
+          var verify = async function (py) {
+            return cell._similarBeforeCheck(onRunning, async function (name, request, start) {
+              // Each restored key waits its turn in the shared queue.
+              if (phase === false) waitingForPython();
+              return JSON.parse(await callCheckers(py, name, request, start));
+            });
+          };
+          var current = customAttempt
+            ? await runPrivate(async function (py) { await initializeSympy(py); return verify(py); }, customAttempt)
+            : await runOnCurrentRuntime(verify);
+          waitingForPython();
+          if (!current) { outdated = true; fbDiv.replaceChildren(); return; }
+          delete cell._similarBeforeCheck;
+          if (checkSnapshot !== localSnapshot() || stopped()) return;
+        }
         var parts = [];
         var fieldElements = fieldIds.map(function (id) { return document.getElementById(id); });
+        if (mode === 'parsons') {
+          if (parsonsMissing) throw new Error('math-exercise: the drag-and-drop input is not loaded. Update CTM Assessment.');
+          var parsonsResults = [];
+          for (var pi = 0; pi < parsonsSpecs.length; pi++) {
+            var spec = parsonsSpecs[pi], host = parsonsEditors[spec.name].element.parentNode || parsonsEditors[spec.name].element;
+            var prefix = parsonsSpecs.length > 1 ? escHtml(spec.name) + ': ' : '';
+            waitingForPython();
+            var pres = await checkParsons(spec, parsonsEditors[spec.name].read(), checkOpts, onRunning);
+            cancelSlow();
+            if (checkSnapshot !== localSnapshot() || stopped()) return;
+            parsonsResults.push({label: spec.name, result: safeResult(pres)});
+            host.classList.remove('math-input-ok', 'math-input-partial', 'math-input-wrong', 'math-input-err');
+            var note = pres.status === 'correct' || pres.status === 'empty' || pres.status === 'error' ? '' : escHtml(parsonsFeedback(pres));
+            note = note ? ' ' + note : '';
+            if (pres.status === 'empty') parts.push('<div class="math-fb-empty">' + prefix + L.resEmpty + '</div>');
+            else if (pres.status === 'correct') { host.classList.add('math-input-ok'); parts.push('<div class="math-fb-ok">&#10003;&nbsp;' + prefix + L.resCorrect + '</div>'); }
+            else if (pres.status === 'partial') { host.classList.add('math-input-partial'); parts.push('<div class="math-fb-partial">' + prefix + L.resPartial(Math.round(pres.score * 100)) + note + '</div>'); }
+            else if (pres.status === 'wrong') { host.classList.add('math-input-wrong'); parts.push('<div class="math-fb-wrong">&#10007;&nbsp;' + prefix + L.resWrong + note + '</div>'); }
+            else { host.classList.add('math-input-err'); parts.push('<div class="math-fb-err">&#9888;&nbsp;' + prefix + friendlyError(pres.message) + '</div>'); }
+          }
+          var parsonsSafe = parsonsResults.map(function (item) { return item.result; });
+          var parsonsGrade = aggregateResults(parsonsSafe, {partialCredit: checkOpts.partialCredit});
+          if (checkOpts.partialCredit && parsonsSpecs.length > 1 && parsonsGrade.complete) {
+            parts.push('<div class="math-fb-score">' + L.resScore(parsonsGrade.percent) + '</div>');
+          }
+          checkedEvidence = {snapshot: checkSnapshot, results: parsonsResults};
+          fbDiv.innerHTML = parts.join('');
+          publishStoredResult(parsonsSafe);
+          announceResult(function () { return summaryOf(parsonsSafe, parsonsGrade); });
+          return;
+        }
         if (mode === 'custom') {
-          var transport = await collectCustomResponse(fieldIds, checkOpts, false, collectDynamicMatrixInputs(questionDiv));
-          if (checkSnapshot !== localSnapshot() || stoppedSince(checkEpoch)) return;
-          var custom = transport.empty ? { status: 'empty', score: 0 } : await checkCustom(transport.response, checkOpts, onRunning);
-          if (checkSnapshot !== localSnapshot() || stoppedSince(checkEpoch)) return;
+          var transport = await collectCustomResponse(fieldIds, checkOpts, false, collectInputs());
+          if (parsonsSpecs.length && parsonsReads().some(function (entry) { return parsonsIsEmpty(entry.read); })) transport.empty = true;
+          if (checkSnapshot !== localSnapshot() || stopped()) return;
+          timePhase(true);
+          var custom = transport.empty ? { status: 'empty', score: 0 } : await checkCustom(transport.response, checkOpts, onRunning, customAttempt);
+          cancelSlow();
+          if (checkSnapshot !== localSnapshot() || stopped()) return;
+          // The diagram lives in an iframe. Its edits are invisible to localSnapshot.
+          if (checkOpts.responseSource) {
+            var latest = await requestExternalResponse(checkOpts.responseSource, false);
+            if (checkSnapshot !== localSnapshot() || stopped()) return;
+            if (JSON.stringify(latest.response) !== JSON.stringify(transport.response)) {
+              clearAssessmentAfterResize();
+              fbDiv.textContent = L.errStopped;
+              announce(fbDiv.textContent);
+              return;
+            }
+          }
           checkedEvidence = { snapshot: checkSnapshot, graph: JSON.stringify(transport.response), results: [safeResult(custom)] };
           applyCustomAssessment(questionDiv, custom);
           var customMessage = custom.feedback ? ' ' + escHtml(custom.feedback) : '';
@@ -1448,47 +2151,72 @@
             parts.push('<div class="math-fb-err">&#9888;&nbsp;' + friendlyError(custom.message) + '</div>');
           fbDiv.innerHTML = parts.join('');
           publishStoredResult([safeResult(custom)]);
+          announceResult(function () { return summaryOf([safeResult(custom)], null); });
           return;
         }
-        var totalScore = 0;
-        var scoredFields = 0;
+        // When another answer may earn marks, a broken key must be excluded
+        // even if the student skips its field. Keep an all-blank check local.
+        var fieldOpts = Object.assign({}, checkOpts, {checkBlankKeys: fieldIds.length > 1 && fieldIds.some(function (id) {
+          var field = document.getElementById(id);
+          return field && field.value.trim();
+        })});
         for (var i = 0; i < fieldIds.length; i++) {
           var el     = document.getElementById(fieldIds[i]);
           if (!el) continue;
           var prefix = fieldIds.length > 1 ? escHtml(fieldLabel(i)) + ': ' : '';
           waitingForPython();
-          var res    = await checkField(el, mode, checkOpts, onRunning);
+          var res, submitted = el.value;
+          try { res = await checkField(el, mode, fieldOpts, onRunning); }
+          catch (fieldError) {
+            // The checker refuses some typed text before it reads it (an
+            // unclosed bracket, "x=", "@"). That is this field's own problem:
+            // it earns zero and the other fields are still checked. A stop,
+            // a restart or a failed load still ends the whole check.
+            if (!refusedStudentText(fieldError, checkOpts.generated, submitted) || stopped()) throw fieldError;
+            res = { status: 'error', score: 0, message: String(fieldError) };
+            // Admission stopped before the checker could read the key.
+            // Never send the refused text again.
+            if (fieldOpts.checkBlankKeys && !fieldOpts.generated) {
+              var key = await checkField({value: '', dataset: el.dataset}, mode, fieldOpts, onRunning);
+              if (uncheckableKeyMessage(key.message)) res = key;
+            }
+          }
           cancelSlow();
-          if (checkSnapshot !== localSnapshot() || stoppedSince(checkEpoch)) return;
+          if (checkSnapshot !== localSnapshot() || stopped()) return;
           results.push({ label: fieldLabel(i), result: safeResult(res) });
           el.classList.remove('math-input-ok', 'math-input-dependent', 'math-input-partial', 'math-input-wrong', 'math-input-err');
-          if (typeof res.score === 'number') { totalScore += res.score; scoredFields++; }
           if      (res.status === 'empty')    { parts.push('<div class="math-fb-empty">'  + prefix + L.resEmpty + '</div>'); }
           else if (res.status === 'correct')  { el.classList.add('math-input-ok');    parts.push('<div class="math-fb-ok">&#10003;&nbsp;'  + prefix + L.resCorrect + '</div>'); }
           else if (res.status === 'partial')  { el.classList.add('math-input-partial'); parts.push('<div class="math-fb-partial">' + prefix + L.resPartial(Math.round(res.score * 100)) + '</div>'); }
-          else if (res.status === 'wrong')    { el.classList.add('math-input-wrong'); parts.push('<div class="math-fb-wrong">&#10007;&nbsp;' + prefix + (cell._similarVerdict ? cell._similarVerdict(L.resWrong) : L.resWrong) + '</div>'); }
+          else if (res.status === 'wrong')    { el.classList.add('math-input-wrong'); parts.push('<div class="math-fb-wrong">&#10007;&nbsp;' + prefix + (cell._similarVerdict ? cell._similarVerdict(L.resWrong) : L.resWrong) + domainNote(res) + '</div>'); }
           else if (res.status === 'rejected') { el.classList.add('math-input-wrong'); parts.push('<div class="math-fb-wrong">&#10007;&nbsp;' + prefix + L.resRejected + '</div>'); }
           else if (res.status === 'not_exact'){ el.classList.add(res.score > 0 ? 'math-input-partial' : 'math-input-wrong'); parts.push('<div class="' + (res.score > 0 ? 'math-fb-partial' : 'math-fb-wrong') + '">' + prefix + L.resNotExact + (res.score > 0 ? ' ' + L.resPartial(Math.round(res.score * 100)) : '') + '</div>'); }
           else if (res.status === 'not_form') { el.classList.add(res.score > 0 ? 'math-input-partial' : 'math-input-wrong'); parts.push('<div class="' + (res.score > 0 ? 'math-fb-partial' : 'math-fb-wrong') + '">' + prefix + L.resNotForm(checkOpts.form) + (res.score > 0 ? ' ' + L.resPartial(Math.round(res.score * 100)) : '') + '</div>'); }
           else                                { el.classList.add('math-input-err');   parts.push('<div class="math-fb-err">&#9888;&nbsp;'    + prefix + friendlyError(res.message) + '</div>'); }
         }
-        if (checkOpts.partialCredit && fieldIds.length > 1 && scoredFields === fieldIds.length) {
-          parts.push('<div class="math-fb-score">' + L.resScore(Math.round(100 * totalScore / scoredFields)) + '</div>');
+        var fieldResults = results.map(function (item) { return item.result; });
+        var grade = aggregateResults(fieldResults, {partialCredit: checkOpts.partialCredit});
+        if (checkOpts.partialCredit && fieldIds.length > 1 && grade.complete) {
+          parts.push('<div class="math-fb-score">' + L.resScore(grade.percent) + '</div>');
         }
         checkedEvidence = { snapshot: checkSnapshot, results: results };
         fbDiv.innerHTML = parts.join('');
-        publishStoredResult(results.map(function (item) { return item.result; }));
+        publishStoredResult(fieldResults);
+        announceResult(function () { return summaryOf(fieldResults, grade); });
       } catch (err) {
+        if (checkRevision !== revision) return;
         // Cancellation/infrastructure failures are not completed grading
         // results and must not overwrite a previously completed score.
         fbDiv.innerHTML = '<div class="math-fb-err">&#9888;&nbsp;' +
-          (stoppedSince(checkEpoch) || err && (err.cancelled || err.restarted) ? escHtml(L.errStopped) : friendlyError(String(err))) + '</div>';
+          (stopped() || err && (err.cancelled || err.restarted) ? escHtml(L.errStopped) : friendlyError(err)) + '</div>';
+        announceResult(function () { return plain(fbDiv.textContent); });
       } finally {
-        reloadHooks.delete(onReload);
+        stopOnRemoval = null;
         cancelSlow();
         // A check abandoned after an edit returns early: its Stop note goes too.
-        if (stopNote && stopNote.isConnected) stopNote.remove();
-        checkBtn.disabled = false;
+        fbDiv.querySelector('.math-fb-checking')?.remove();
+        checkBtn.disabled = outdated;
+        if (restoreCheckFocus && document.activeElement === document.body) checkBtn.focus();
         if (feedbackBtn) feedbackBtn.disabled = !feedbackHandle;
       }
     }
@@ -1498,28 +2226,53 @@
         if (mode === "custom") fbDiv.textContent = cell._similarVerdict(L.resWrong);
       }
       if (!storedAnswers) return;
-      var invalid = !results.length || results.some(function (result) {
-        return !/^(correct|partial|incorrect)$/.test(result.status);
-      });
-      var score = invalid ? 0 : results.reduce(function (sum, result) {
-        return sum + (typeof result.score === 'number' ? result.score : result.status === 'correct' ? 1 : 0);
-      }, 0) / results.length;
-      if (!checkOpts.partialCredit && mode !== 'custom' && score < 1) score = 0;
-      var status = invalid ? 'invalid' : score >= 1 ? 'correct' : score > 0 ? 'partial' : 'wrong';
-      if (!invalid && mode === 'custom') status = results[0].status === 'incorrect' ? 'wrong' : results[0].status;
+      var grade = aggregateResults(results, {partialCredit: checkOpts.partialCredit, custom: mode === 'custom'});
+      var status = grade.status, score = grade.score;
       storedAnswers.result({status: status, score: score});
     }
 
     function attachKeyListeners() {
       fieldIds.forEach(function (id) {
         var el = document.getElementById(id);
-        if (el && el.tagName === 'INPUT' && el.dataset.mathEnterListener !== 'true') {
+        if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.dataset.mathEnterListener !== 'true') {
           el.dataset.mathEnterListener = 'true';
-          el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runCheck(); } });
+          // Enter in a one-line field clicks Check, so that a check a practice
+          // problem guards (see math-similar.js) runs as from the button.
+          // Plain Enter in a two-line field starts a new line. Enter that
+          // confirms an input method composition is not a request to check.
+          // Ctrl+Enter (Cmd+Enter) in any input is the key listener of the
+          // cell below.
+          var multiline = el.tagName === 'TEXTAREA';
+          el.setAttribute('aria-keyshortcuts', multiline ? 'Control+Enter Meta+Enter' : 'Enter Control+Enter Meta+Enter');
+          el.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.ctrlKey || e.metaKey) return;
+            if (multiline) return;
+            e.preventDefault(); checkBtn.click();
+          });
         }
       });
     }
+    // Ctrl+Enter (Cmd+Enter on a Mac) checks from every kind of input of the
+    // exercise: a field, a matrix cell, a line of an equivalence reasoning
+    // argument, an item of a drag-and-drop list. It is taken before the input
+    // sees the key (capture), so a check happens once and Enter's own
+    // meaning in the input (a new line, picking an item up) does not happen.
+    // The inputs that are made later carry the attribute from their first focus.
+    cell.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || e.altKey || e.isComposing || e.keyCode === 229) return;
+      if (!questionDiv.contains(e.target) || (e.target.closest && e.target.closest('button, a, summary, select'))) return;
+      e.preventDefault(); e.stopPropagation(); checkBtn.click();
+    }, true);
+    cell.addEventListener('focusin', function (e) {
+      var target = e.target;
+      if (target && target.matches && target.matches('input, textarea, [role="listitem"], [tabindex]') && questionDiv.contains(target)
+        && !target.hasAttribute('aria-keyshortcuts') && !target.matches('button, a, summary, select'))
+        target.setAttribute('aria-keyshortcuts', 'Control+Enter Meta+Enter');
+    });
 
+    if (mode === 'custom') questionDiv.addEventListener('input', function (event) {
+      if (event.isTrusted && !checkBtn.disabled) prepareWhileEditing();
+    });
     questionDiv.addEventListener('input', clearAssessmentAfterResize);
     checkBtn.addEventListener('click', runCheck);
     attachKeyListeners();
@@ -1543,14 +2296,14 @@
       if (feedbackHandle) feedbackHandle.reset();
       idx = next;
       if (!chooser && !catalogReview) { try { sessionStorage.setItem(poolKey, String(next)); } catch(e) {} }
-      var r = renderTaskText(poolTasks[next], cell.id, vars, vecdir, mode, !!generated && !nativeVariants);
+      var r = renderTaskText(poolTasks[next], cell.id, vars, vecdir, mode, !!generated && !nativeVariants, configuredFieldLabels);
       questionDiv.querySelectorAll('.math-dynamic-matrix-wrap').forEach(function (wrap) { if (wrap.matrixInput) wrap.matrixInput.destroy(); });
       setQuestionContent(questionDiv, r);
       cell.dataset.fields = JSON.stringify(r.fieldIds);
       cell.dataset.structuralFieldLabels = JSON.stringify(r.structuralLabels);
       fieldIds = r.fieldIds; structuralFieldLabels = r.structuralLabels; structuralLabelById = {};
       rememberCurrentLabels(); setupDynamicMatrices(); fillInitialValues(); warnExtraFieldLabels();
-      renderMathInQuestion(questionDiv); attachKeyListeners(); fbDiv.innerHTML = '';
+      renderMathInQuestion(questionDiv); attachKeyListeners();
       publishVariant();
       if (variantBoards) variantBoards.changed();
       updateVariantLabel();
@@ -1601,7 +2354,7 @@
           selectTask(next, true);
         },
         checkFixture: async function(record, fixture) {
-          await prepareRuntime(checkOpts.packages);
+          if(mode!=='custom') await prepareRuntime(checkOpts.packages);
           var options=Object.assign({}, checkOpts, {checker:record.checker,
             questionContext:nativeVariants ? record.context : undefined,
             variant:nativeVariants ? record.context.variant : JSON.parse(JSON.stringify({id:record.id, parameters:record.parameters, derived:record.derived, fingerprint:record.fingerprint, context:record['variant-context']}))});
@@ -1625,7 +2378,13 @@
       contexts: function () {return resolveContexts(cell);},
       options: function () {return JSON.parse(JSON.stringify(checkOpts));},
       render: renderTaskText, typeset: renderMathInQuestion, setup: setupCell,
-      call: function (name, request) {return runOnCurrentRuntime(async function (py) {return JSON.parse(await callCheckers(py, name, request));});},
+      call: function (name, request, onStart) {
+        if (name === 'check_custom') return runPrivate(async function (py) {
+          await prepareCustom(py, Object.assign({}, checkOpts, {checker: request.checker}));
+          return JSON.parse(await callCheckers(py, name, request, onStart));
+        });
+        return runOnCurrentRuntime(async function (py) {return JSON.parse(await callCheckers(py, name, request, onStart));});
+      },
       changed: function () {if (storedAnswers && storedAnswers.generatedChanged) storedAnswers.generatedChanged();}
     });
     if (window.MathExerciseStore && !catalogReview && !checkOpts.generated) {
@@ -1691,6 +2450,11 @@
           var zeroSized = Object.keys(structuredInputs).some(function (name) {
             return structuredInputs[name].rows === 0 || structuredInputs[name].cols === 0;
           });
+          if (equivEditor) responses.push({label: equivData.inputs[0].name, value: equivEditor.read().text, element: null});
+          // A drag-and-drop input: its arrangement as text, under the input's name (empty while nothing is placed).
+          parsonsSpecs.forEach(function (spec) {
+            if (parsonsEditors[spec.name]) responses.push({label: spec.name, value: parsonsAnswerText(spec, parsonsEditors[spec.name].read()), element: null});
+          });
           if (!checkOpts.responseSource && !zeroSized && !responses.some(function (field) { return field.value; })) throw new Error(L.needAnswerFirst);
           var external = checkOpts.responseSource ? await collectCustomResponse(fieldIds, checkOpts, true, structuredInputs) : null;
           if (before !== localSnapshot()) throw new Error('The response changed. Request feedback again.');
@@ -1718,7 +2482,11 @@
       questionDiv.addEventListener('input', function () { output.replaceChildren(); });
     }
     if (reconfigBtn) reconfigBtn.replaceWith(window.AIFeedback.settingsButton(L.outputLanguageCode));
-    cell._mathExerciseDispose = function () { if (feedbackHandle) feedbackHandle.dispose(); };
+    cell._mathExerciseDispose = function () {
+      revision++;
+      if (stopOnRemoval) stopOnRemoval();
+      if (feedbackHandle) feedbackHandle.dispose();
+    };
     cell._mathExerciseSetup = true;
 
   }
@@ -1742,8 +2510,11 @@
       dynamicSpecFromElement: dynamicSpecFromElement,
       initializeDynamicMatrices: initializeDynamicMatrices,
       applyCustomAssessment: applyCustomAssessment,
+      aggregateResults: aggregateResults,
       resizedDynamicMatrixShape: resizedDynamicMatrixShape,
       renderTaskText: renderTaskText,
+      useMathRenderer: function (fn) { renderMathInElementFn = fn; },
+      typesetMath: renderMathInQuestion,
       setQuestionContent: setQuestionContent,
       contextText: contextText,
       questionText: questionText,
@@ -1752,12 +2523,16 @@
       normalizeTaskMathDelimiters: normalizeTaskMathDelimiters,
       localizeStructuralLabel: localizeStructuralLabel,
       expressionAnswersXml: expressionAnswersXml,
+      parsonsAnswerText: parsonsAnswerText,
       structuredAssessmentXml: structuredAssessmentXml,
       structuredGroupStatus: structuredGroupStatus,
       parsePackageList: parsePackageList,
       ensurePackages: ensurePackages,
       ensureSympy: ensureSympy,
       checkField: checkField,
+      checkCustom: checkCustom,
+      stopNormal: stopNormal,
+      prepareWhileEditing: prepareWhileEditing,
       notifyExternalLayout: notifyExternalLayout,
       scheduleExternalLayout: scheduleExternalLayout,
     };
@@ -1785,9 +2560,14 @@
         cell.querySelectorAll('button.math-check-btn, button.math-pool-reload').forEach(function (button) { button.disabled = true; });
       }
     });
-    if (cells.length) ensurePyodide().catch(function (e) {
-      console.warn('math-exercise: Pyodide preload failed (use Retry to restart Python):', e);
-    });
+    // Warm only the private normal grader; custom attempts start fresh.
+    var modes = Array.from(cells, function (cell) { return cell.dataset.mode; });
+    var ordinary = modes.some(function (mode) { return mode !== 'equiv' && mode !== 'custom' && mode !== 'parsons'; });
+    if (ordinary || modes.includes('parsons')) {
+      normalWorker(ordinary).ready.catch(function (e) {
+        console.warn('math-exercise: Python preload failed (the next Check retries):', e);
+      });
+    }
     try { await ensureKatex(); }
     catch (error) {
       cells.forEach(function (cell) {

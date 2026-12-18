@@ -6,11 +6,14 @@
 // The page stays fully responsive during execution.
 //
 // Start-up in two stages (D2): the interpreter first, then the extra packages
-// (pyodide_http, micropip, matplotlib) in the background, without getting in
-// the way of other components' checks. This extension's cells wait for both:
-// Run buttons, the "ready" status and the startup cells follow the second
-// stage, so the learner sees what she saw before. With preload-packages:
-// false the second stage has no automatic packages; readiness still follows it.
+// in the background, without getting in the way of other components' checks.
+// This extension's cells wait for both: Run buttons, the "ready" status and
+// the startup cells follow the second stage, so the learner sees what she saw
+// before. Which packages (pyodide: preload-packages): "auto", the default,
+// pyodide_http and micropip and, from the page's list (ctm.python, which the
+// page worker reads), the packages the page's code imports; true, pyodide_http,
+// micropip and matplotlib; false, none. Readiness follows the second stage in
+// every case.
 //
 // Global interfaces for other modules/extensions (set by CTMWorker):
 //   qpyodideReady    – Promise that resolves with the Pyodide proxy (the
@@ -43,7 +46,14 @@ function qpyodideShowSetupFailed(proxy, err) {
   retry.className = "btn btn-default qpyodide-button qpyodide-button-retry";
   retry.textContent = QP_L.setupRetry;
   retry.addEventListener("click", () => {
+    const focused = document.activeElement === retry;
     qpyodideUpdateStatusHeaderSpinner(QP_L.workerInitPackages);
+    // The spinner replaces Retry. Keep keyboard focus on the persistent
+    // status paragraph and let Tab reach another Retry if setup fails again.
+    if (focused) {
+      qpyodideStartupMessage.tabIndex = -1;
+      qpyodideStartupMessage.focus();
+    }
     proxy.retrySetup().then(
       () => qpyodideUpdateStatusHeader(QP_L.engineReady),
       (again) => {
@@ -103,6 +113,19 @@ async function qpyodideFollowWorker(started, afterRestart) {
   }
 }
 
+// The second stage's packages for preload-packages "auto" (the default), true
+// and false (see qpyodide-document-settings.js). A page whose settings predate
+// "auto" has true or false and keeps its meaning.
+function qpyodideBackground() {
+  const mode = globalThis.qpyodidePreloadPackages;
+  if (mode === false) return {};
+  return {
+    packages: mode === "auto" ? ["pyodide_http", "micropip"] : ["pyodide_http", "micropip", "matplotlib"],
+    // Shim requests/urllib3 (synchronous XHR is allowed in the worker)
+    run: "import pyodide_http\npyodide_http.patch_all()"
+  };
+}
+
 function qpyodideStartWorker() {
   const script = document.querySelector?.('script[src$="/qpyodide-document-engine-initialization.js"]');
   const pluginURLs = script ? [new URL('qpyodide-worker-module.js', script.src).href] : [];
@@ -113,24 +136,38 @@ function qpyodideStartWorker() {
   // the backend the plot setup would set.
   env: { ...qpyodideCustomizedPyodideOptions.env, MPLBACKEND: "AGG" },
   packages: qpyodideSetupPythonPackages ? qpyodideInstallPythonPackagesList : [],
-  background: globalThis.qpyodidePreloadPackages === false ? {} : {
-    packages: ["pyodide_http", "micropip", "matplotlib"],
-    // Shim requests/urllib3 (synchronous XHR is allowed in the worker)
-    run: "import pyodide_http\npyodide_http.patch_all()"
-  },
+  background: qpyodideBackground(),
+  // The page's list of packages (ctm.python): only in auto. This extension's own
+  // packages (its cells' imports) are stage 2, which its Run buttons wait for;
+  // the packages other components named load after that, in the background.
+  // true keeps its fixed set (pyodide_http, micropip, matplotlib) and false is a
+  // plain Python IDE: neither reads the list. The settings script sets the same
+  // as the page-wide globalThis.__ctmPagePackages, which a component that starts
+  // the worker earlier cannot override.
+  pagePackages: globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false,
   pluginURLs,
   plugin: pluginURLs.length ? undefined : QPYODIDE_WORKER_PLUGIN,
   examOutput: globalThis.qpyodideExamOutput === true,
   stopAfter: globalThis.qpyodideStopAfter || 20,
   showStatus: globalThis.qpyodideShowStartupMessage !== false,
-  commands: { prepareCell: ["code"], runCell: ["code", "wantPickle", "examOutput"] },
+  commands: { plotEvent: ["action", "payload"], prepareCell: ["code"], runCell: ["code", "wantPickle", "examOutput", "lateNote"] },
   // Translated status texts for the worker (it doesn't know QP_L)
   messages: {
     loading:       QP_L.workerLoading,
     initPackages:  QP_L.workerInitPackages,
     extraPackages: QP_L.workerExtraPackages
   },
-  onStatus: (text) => qpyodideUpdateStatusHeaderSpinner(text),
+  // The page toolbar must stop the same run as the cell button.
+  stopActive: () => {
+    if (!globalThis.qpyodideCancelActive) return false;
+    globalThis.qpyodideCancelActive();
+    return true;
+  },
+  // The terminal reports Stop. A run must never replace setup's Retry
+  // button (or Ready) with a permanent loading indicator.
+  onStatus: (text, detail) => {
+    if (!detail?.stopState) qpyodideUpdateStatusHeaderSpinner(text);
+  },
   onFailure: (error) => {
     globalThis.qpyodideCellsReady = false;
     qpyodideSetInteractiveButtonState(QP_L.runLoading, false);

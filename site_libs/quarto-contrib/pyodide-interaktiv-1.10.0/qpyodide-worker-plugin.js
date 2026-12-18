@@ -28,7 +28,10 @@ registerPlugin(function (api) {
     "def _qpyodide_input(prompt='', _orig=_qbt.input):",
     "    import js",
     "    js._qpyodide_set_prompt(str(prompt))",
-    "    return _orig('')",
+    "    try:",
+    "        return _orig('')",
+    "    except EOFError:",
+    "        raise KeyboardInterrupt from None",
     "_qbt.input = _qpyodide_input",
     "del _qbt, _qpyodide_input"
   ].join("\n");
@@ -195,6 +198,28 @@ registerPlugin(function (api) {
     }
   }
 
+  // The safety net of preload-packages "auto" (the default): the page's list of
+  // packages comes from reading its code at render time, which cannot see an
+  // import that the code builds at run time. When a cell fails with
+  // ModuleNotFoundError for a module of a Pyodide package, load that package
+  // (Pyodide's own lock: the local subset in the offline build, never micropip
+  // or PyPI) and tell the learner to run the cell again. The cell is not run
+  // again: it may have had effects. Returns the module's name when a package was
+  // loaded, else null (no such package, a name of the learner's own).
+  async function loadMissingModule(pyodide, message) {
+    const found = [...message.matchAll(/ModuleNotFoundError: No module named '([A-Za-z_][A-Za-z0-9_.]*)'/g)];
+    if (!found.length) return null;
+    const root = found[found.length - 1][1].split(".")[0];
+    const before = new Set(Object.keys(pyodide.loadedPackages || {}));
+    try {
+      await pyodide.loadPackagesFromImports("import " + root);
+    } catch (err) {
+      console.warn("qpyodide: could not load the package for " + root, err);
+      return null;
+    }
+    return Object.keys(pyodide.loadedPackages || {}).some(name => !before.has(name)) ? root : null;
+  }
+
   // Does a return value look like (whole) HTML?
   function looksLikeHtml(text) {
     const trimmed = text.trim();
@@ -204,17 +229,18 @@ registerPlugin(function (api) {
   // Run one document cell: collect output, detect an HTML return value,
   // collect animated figures as a JS player and the remaining open
   // matplotlib figures as PNG (base64). With wantPickle, the PNG figures
-  // additionally come along as pickle, so a second Pyodide instance on the
-  // main thread can redraw them interactively.
-  async function runCell(code, wantPickle, examOutput) {
+  // include snapshots for independent interactive views of each figure.
+  async function runCell(code, wantPickle, examOutput, lateNote) {
     api.capture.start();
     const pyodide = api.pyodide();
     let resultValue;
+    let interrupted = false;
+    let loaded = null;   // the module of a package the safety net loaded
     try {
       await pyodide.loadPackagesFromImports(code);
       await ensurePlotSetup(pyodide);
       await pyodide.globals.set('_qpyodide_exam_output', !!examOutput);
-      resultValue = await pyodide.runPythonAsync(code);
+      resultValue = await pyodide.runPythonAsync(code, true);
     } catch (err) {
       // An uncaught Python exception never goes through the stdout/stderr
       // callbacks above (those only see explicit prints); runPythonAsync
@@ -223,9 +249,23 @@ registerPlugin(function (api) {
       // live stream (see runCode() in qpyodide-cell-classes.js), not from
       // this function's return value, so without this an uncaught exception
       // would silently show nothing at all in the terminal.
+      // Only a genuine interrupt with no outstanding Python tasks is
+      // safe to resume. A returned value, swallowed interrupt or failed
+      // inspection leaves the page to replace the worker on Stop.
+      interrupted = err?.interrupted === true;
       const message = String(err);
       api.capture.push({ message: message, type: "stderr" });
-
+      // lateNote (the localised text with {names}) is set only for "auto". An
+      // empty one loads the package and says nothing: the page runs the cell
+      // again by itself (a cell without a Run button, which the learner
+      // cannot run again).
+      if (typeof lateNote === "string") {
+        const module = await loadMissingModule(pyodide, message);
+        if (module) {
+          loaded = module;
+          if (lateNote) api.capture.push({ message: lateNote.replace("{names}", () => module), type: "stderr" });
+        }
+      }
     }
 
     let html = null;
@@ -263,25 +303,53 @@ registerPlugin(function (api) {
     }
 
     return {
+      interrupted,
       entries: api.capture.entries(),
       html: html,
       images: images,
       pickles: pickles,
       pickleErrors: pickleErrors,
       animations: animations,
-      animationErrors: animationErrors
+      animationErrors: animationErrors,
+      loaded: loaded
     };
   }
 
+  // Matplotlib in Pyodide 0.28 imports these names for its DOM download
+  // handler. The worker sends bytes to the page instead. Keep the temporary
+  // bindings local to the synchronous import, outside learner code.
+  let plotSession;
+  function plotEvent({action, payload}) {
+    const py = api.pyodide();
+    if (action === "version") return py.version;
+    if (action === "init") {
+      if (!plotSession) {
+        const scope = py.runPython("{}");
+        const missing = ["document", "alert"].filter(name => !(name in self));
+        try {
+          for (const name of missing) self[name] = null;
+          py.runPython(payload, {globals: scope});
+          plotSession = scope.get("_plot_event");
+        } finally {
+          for (const name of missing) delete self[name];
+          scope.destroy();
+        }
+      }
+      return plotSession("init", "{}");
+    }
+    if (!plotSession) throw Error("Plot session ended");
+    return plotSession(action, JSON.stringify(payload));
+  }
   return {
     stage1: INPUT_HOOK,
     commands: {
+      plotEvent,
       prepareCell: async msg => {
         const pyodide = api.pyodide();
         await pyodide.loadPackagesFromImports(msg.code);
         await ensurePlotSetup(pyodide);
       },
-      runCell: (msg) => runCell(msg.code, msg.wantPickle, msg.examOutput)
+      runCell: (msg) => runCell(msg.code, msg.wantPickle, msg.examOutput, msg.lateNote)
     }
   };
 });

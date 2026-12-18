@@ -1,29 +1,7 @@
-// qpyodide-canvas-plots.js – interactive matplotlib plots via a second Pyodide instance
-//
-// Starting point: in this extension, Python runs in a Web Worker. There is no
-// DOM there, so matplotlib can only render with the AGG backend, i.e. it can
-// only deliver PNG images. WebAgg (toolbar with zoom, pan, reset and save),
-// by contrast, needs the browser DOM and therefore runs in a second Pyodide
-// instance on the main thread.
-//
-// WebAgg needs Pyodide 0.28 or later (the default). A project that pins an
-// older Pyodide via `pyodide: base-url:` keeps the html5_canvas_backend path
-// of pyodide-interaktiv 1.6/1.7 instead; see QPC_PY_BACKEND_HTML5_CANVAS.
-//
-// The interactive plot pipeline:
-//   1. The worker computes as before and additionally sends each open
-//      figure along as `pickle` bytes (Base64) with the PNG.
-//   2. The PNG is displayed immediately – the page therefore doesn't feel
-//      slower.
-//   3. On the page's first plot, a second, lightweight Pyodide instance
-//      (matplotlib only) is loaded in the background on the main thread.
-//   4. Once it's ready, the figure is restored there from the pickle,
-//      drawn as canvas, and replaces the PNG. From the second plot onward
-//      this happens without any wait.
-//
-// If any step fails (pickling not possible, second instance doesn't load,
-// restoration fails), the PNG stays as is – the page then works exactly as
-// before.
+// The notebook worker draws the initial PNG and handles WebAgg events.
+// Browser controls send events through the same queue as notebook cells.
+// A project pinned below Pyodide 0.28 retains its legacy HTML5 canvas
+// interpreter. If the interactive upgrade fails, the PNG stays visible.
 //
 // Deliberately NOT affected:
 //   * Animations: plt.show() outputs an animated figure as a JS player and
@@ -310,7 +288,7 @@ const QPC_PY_BACKEND_HTML5_CANVAS = [
 
 // Shared by both backends. Each backend prelude defines _qpc_new_manager()
 // and _qpc_after_show().
-const QPC_PY_COMMON = [
+const QPC_PY_CURSOR = [
   "from matplotlib import pyplot as plt",
   "import matplotlib._pylab_helpers as _qpc_helpers",
   "",
@@ -470,6 +448,8 @@ const QPC_PY_COMMON = [
   "        fig.canvas.mpl_connect('motion_notify_event', cursor.on_move)",
   "        _qpc_keep.append(cursor)",
   "",
+];
+const QPC_PY_COMMON = [...QPC_PY_CURSOR,
   "# --- Restore and show the figure from the worker ---------------------------",
   "",
   "def _qpc_show(payload, snap=True):",
@@ -538,10 +518,51 @@ function qpyodideCanvasSetup(backend) {
 // ---------------------------------------------------------------------------
 
 /**
+ * Wheels that the page's worker has already fetched and verified. The worker
+ * (ctm-libs' runtime/pyodide-worker.js) keeps every wheel it prefetched, once
+ * its SHA-256 equals the lock file's, in the Cache Storage "ctm-pyodide-wheels",
+ * and it fetches them past the HTTP cache (cache: no-store), so the HTTP cache
+ * does not have them: this instance used to download matplotlib and its
+ * dependencies a second time (13 MB). This fetch serves a wheel from that
+ * Cache Storage, after checking its SHA-256 against the lock file again; a wheel
+ * the Cache Storage does not have, or that does not verify, comes from the
+ * network as before, with the integrity check Pyodide asks for.
+ */
+function qpyodideCachedWheelFetch(indexURL, networkFetch) {
+  let hashes = null;
+  const lock = () => hashes || (hashes = (async () => {
+    const data = await (await networkFetch(indexURL + "pyodide-lock.json")).json();
+    const known = new Map();
+    for (const entry of Object.values(data.packages || {})) {
+      if (entry.file_name && entry.sha256) known.set(new URL(entry.file_name, indexURL).href, String(entry.sha256).toLowerCase());
+    }
+    return known;
+  })());
+  return async function (input, init) {
+    const url = typeof input === "string" ? input : (input && (input.href || input.url)) || String(input);
+    if (url.startsWith(indexURL) && url.endsWith(".whl") && globalThis.caches && globalThis.crypto && crypto.subtle) {
+      try {
+        const kept = await (await caches.open("ctm-pyodide-wheels")).match(url);
+        const sha = (await lock()).get(url);
+        if (kept && sha) {
+          const bytes = new Uint8Array(await kept.arrayBuffer());
+          const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (b) => b.toString(16).padStart(2, "0")).join("");
+          if (digest === sha) return new Response(bytes, { status: 200, headers: { "Content-Type": "application/octet-stream" } });
+        }
+      } catch (err) {
+        // Whatever goes wrong here, the network is the way it was.
+      }
+    }
+    return networkFetch(input, init);
+  };
+}
+
+/**
  * Loads the canvas instance on first call and always returns the same one
- * afterward. The download comes almost entirely from the HTTP cache,
- * because the worker has already fetched the same files; the time is spent
- * on WebAssembly instantiation and unpacking matplotlib.
+ * afterward. Its wheels come from the worker's verified copies in the Cache
+ * Storage when it has them (qpyodideCachedWheelFetch), else from the network;
+ * the rest of the time is spent on WebAssembly instantiation and unpacking
+ * matplotlib.
  */
 function qpyodideCanvasEngine() {
   const state = globalThis.qpyodideCanvasPlots;
@@ -550,7 +571,10 @@ function qpyodideCanvasEngine() {
   state.status = "booting";
   state.bootPromise = (async () => {
     const started = performance.now();
-    const indexURL = qpyodideCustomizedPyodideOptions.indexURL;
+    // In a local-assets build the worker takes Pyodide from the build's own folder (an
+    // absolute URL); a relative path in the settings would resolve against this script.
+    const local = globalThis.CTM_ASSETS && globalThis.CTM_ASSETS.mode === "local" && globalThis.CTMAssets;
+    const indexURL = local ? globalThis.CTMAssets.url("pyodide") : qpyodideCustomizedPyodideOptions.indexURL;
     const mod = await import(indexURL + "pyodide.mjs");
 
     const py = await mod.loadPyodide({
@@ -563,7 +587,15 @@ function qpyodideCanvasEngine() {
       stderr: (text) => console.warn("qpyodide/canvas:", text)
     });
 
-    await py.loadPackage("matplotlib");
+    // The fetch of this load only: other requests of the page go through unchanged.
+    const networkFetch = globalThis.fetch;
+    const cachedFetch = qpyodideCachedWheelFetch(indexURL, networkFetch);
+    globalThis.fetch = cachedFetch;
+    try {
+      await py.loadPackage("matplotlib");
+    } finally {
+      if (globalThis.fetch === cachedFetch) globalThis.fetch = networkFetch;
+    }
     state.backend = qpyodideCanvasBackendFor(py.version, state.backend);
     await py.runPythonAsync(qpyodideCanvasSetup(state.backend));
 
@@ -649,6 +681,17 @@ globalThis.qpyodideCanvasWanted = function (options) {
  * @param {Object}   options   cell options (for fig-cap)
  */
 globalThis.qpyodideCanvasUpgrade = async function (targetDiv, pickles, options) {
+  const worker = globalThis.mainPyodide;
+  if (worker?.plotEvent && globalThis.qpyodideWebAgg) {
+    const initial = targetDiv.querySelector(":scope > figure");
+    let version;
+    try { version = await worker.plotEvent("version"); }
+    catch { return; } // The notebook was stopped or restarted.
+    if (!initial?.isConnected || worker !== globalThis.mainPyodide) return;
+    if (qpyodideCanvasBackendFor(version, globalThis.qpyodideCanvasBackend) === "webagg") {
+      return workerPlots(worker, targetDiv, pickles, options);
+    }
+  }
   // Only target our own PNG output: in the same cell, an animation player
   // (.qpyodide-html-output) may sit above it, whose markup must not be
   // touched. The PNG <figure> is always a direct child.
@@ -737,3 +780,215 @@ globalThis.qpyodideCanvasUpgrade = async function (targetDiv, pickles, options) 
   globalThis.qpyodideCanvasPlots.renderSeconds.push(seconds);
   console.log("qpyodide: canvas figure(s) drawn in " + seconds.toFixed(2) + "s");
 };
+
+const QPC_WORKER = `import io, json, mimetypes
+from collections import OrderedDict
+from pathlib import Path
+from matplotlib.backends import backend_webagg_core as core
+
+class Manager(core.FigureManagerWebAgg):
+    _toolbar2_class = core.NavigationToolbar2WebAgg
+
+class Connection:
+    supports_binary = True
+
+    def __init__(self, key, encoded, snap):
+        # Unpickling may register a figure with pyplot. Never change the
+        # active figure of another cell, even when restoring a plot fails.
+        previous = _qpc_helpers.Gcf.figs
+        _qpc_helpers.Gcf.figs = OrderedDict()
+        try:
+            fig = pickle.loads(base64.b64decode(encoded))
+        finally:
+            _qpc_helpers.Gcf.figs = previous
+        self.manager = Manager(core.FigureCanvasWebAggCore(fig), key)
+        try:
+            fig.tight_layout()
+        except Exception:
+            pass
+        if snap:
+            _qpc_attach_snap(fig)
+        self.cursors = _qpc_keep[:]
+        _qpc_keep.clear()
+        self.frames = []
+        self.manager.add_web_socket(self)
+
+    def send_json(self, value):
+        self.frames.append(value)
+
+    def send_binary(self, data):
+        self.frames.append(dict(png=base64.b64encode(data).decode('ascii')))
+
+    def handle(self, event):
+        if event['type'] in ('supports_binary', 'ack'):
+            return
+        if event['type'] == 'save':
+            fmt = event['format']
+            buf = io.BytesIO()
+            try:
+                self.manager.canvas.figure.savefig(buf, format=fmt)
+            except Exception as exc:
+                self.frames.append(dict(exportError=fmt + ': ' + str(exc)))
+                return
+            self.frames.append(dict(download=base64.b64encode(buf.getvalue()).decode('ascii'),
+                                    format=fmt, mime=mimetypes.guess_type('plot.'+fmt)[0]))
+        else:
+            self.manager.handle_json(event)
+
+_connections = {}
+
+def _plot_event(action, payload):
+    data = json.loads(payload)
+    if action == 'init':
+        tools = [(a or '', b or '', c or '', d or '') for a,b,c,d in core.NavigationToolbar2WebAgg.toolitems]
+        folder = Path(matplotlib.get_data_path()) / 'images'
+        icons = {c:base64.b64encode((folder/(c+'.png')).read_bytes()).decode('ascii')
+                 for a,b,c,d in tools if c}
+        return json.dumps(dict(toolbar_items=tools, icons=icons,
+            extensions=[ext[0] for _,ext in sorted(core.FigureCanvasWebAggCore.get_supported_filetypes_grouped().items())
+                        if ext[0] != "pgf"],  # PGF needs a local LaTeX process.
+            default_extension=core.FigureCanvasWebAggCore.get_default_filetype()))
+    key = data['id']
+    if action == 'close':
+        item = _connections.pop(key, None)
+        if item:
+            item.manager.remove_web_socket(item)
+            item.manager.destroy()
+        return '[]'
+    if action == 'open':
+        _connections[key] = Connection(key, data['figure'], data['snap'])
+    item = _connections[key]
+    for event in data.get('events', []):
+        item.handle(event)
+    frames, item.frames = item.frames, []
+    return json.dumps(frames)
+`;
+
+// One WebAgg session per notebook worker. Each figure has a separate
+// connection. Only the most recent unsent pointer move is useful.
+const plotSessions = new WeakMap();
+let nextPlot = 0;
+
+function plotBytes(base64) {
+  return Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+}
+
+async function workerPlots(worker, container, pickles, options) {
+  const state = globalThis.qpyodideCanvasPlots;
+  const client = globalThis.qpyodideWebAgg;
+  const png = container.querySelector(":scope > figure");
+  const started = performance.now();
+  const figure = document.createElement("figure");
+  figure.className = "qpyodide-canvas-figure";
+  figure.hidden = true;
+  container.appendChild(figure);
+  const connections = [];
+  const observer = new MutationObserver(() => {
+    if (!figure.isConnected) close();
+  });
+  observer.observe(container, {childList: true});
+  function onRestart(event) {
+    if (event.detail?.proxy === worker) fallback();
+  }
+  function fallback() {
+    close();
+    if (!figure.isConnected) return;
+    const note = document.createElement("p");
+    note.setAttribute("role", "status");
+    note.textContent = QP_L.plotRestart;
+    figure.replaceWith(...(png && !png.isConnected ? [png, note] : [note]));
+  }
+  window.addEventListener("qpyodide-runtime-restart", onRestart);
+  function close() {
+    window.removeEventListener("qpyodide-runtime-restart", onRestart);
+    observer.disconnect();
+    for (const dispose of connections.splice(0)) dispose();
+  }
+  try {
+    if (!plotSessions.has(worker)) {
+      const setup = [...QPC_PY_HEADER, ...QPC_PY_CURSOR, QPC_WORKER].join("\n");
+      plotSessions.set(worker, worker.plotEvent("init", setup).then(result => {
+        const settings = JSON.parse(result);
+        for (const key of Object.keys(settings.icons)) settings.icons[key] = plotBytes(settings.icons[key]);
+        Object.assign(client, settings);
+        state.bootSeconds = (performance.now() - started) / 1000;
+      }).catch(error => { plotSessions.delete(worker); throw error; }));
+    }
+    await plotSessions.get(worker);
+    for (const payload of pickles) {
+      if (!figure.isConnected) return close();
+      const id = ++nextPlot;
+      let busy = false, closed = false;
+      const events = [];
+      const socket = {binaryType: "blob", readyState: 1, close() {}, send(event) {
+        if (closed || event.type === "ack") return;
+        if (event.type === "motion_notify" && events.at(-1)?.type === event.type) events.pop();
+        events.push(event);
+        if (!busy) queueMicrotask(flush);
+      }};
+      const view = new client.figure(id, socket, null, figure);
+      const exportStatus = document.createElement("span");
+      exportStatus.setAttribute("role", "alert");
+      view.format_dropdown.after(exportStatus);
+      connections.push(() => {
+        closed = true;
+        view.resizeObserverInstance.disconnect();
+        for (const image of [view.imageObj, ...view._toolbar_images]) URL.revokeObjectURL(image.src);
+        worker.plotEvent("close", {id}).catch(() => {});
+      });
+      function receive(reply) {
+        if (closed || !figure.isConnected) return;
+        for (const frame of JSON.parse(reply)) {
+          if (frame.exportError) {
+            exportStatus.textContent = frame.exportError;
+          } else if (frame.download) {
+            exportStatus.textContent = "";
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(new Blob([plotBytes(frame.download)], {type: frame.mime || "application/octet-stream"}));
+            link.download = "figure." + frame.format;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+          } else {
+            const data = frame.png ? new Blob([plotBytes(frame.png)], {type: "image/png"}) : JSON.stringify(frame);
+            socket.onmessage({data});
+          }
+        }
+      }
+      async function flush() {
+        if (busy || closed || !events.length) return;
+        busy = true;
+        try {
+          while (events.length && !closed) {
+            receive(await worker.plotEvent("events", {id, events: events.splice(0)}));
+          }
+        } catch (error) {
+          fallback();
+          console.warn("qpyodide: plot interaction ended", error);
+        } finally { busy = false; }
+      }
+      busy = true;
+      receive(await worker.plotEvent("open", {id, figure: payload, snap: qpyodideCanvasSnapWanted(options)}));
+      socket.onopen();
+      busy = false;
+      await flush();
+      if (closed || !view.imageObj.src) throw Error("No plot frame");
+      await view.imageObj.decode();
+    }
+    if (!figure.isConnected) return close();
+    if (options?.["fig-cap"]) {
+      const caption = document.createElement("figcaption");
+      caption.textContent = options["fig-cap"];
+      figure.appendChild(caption);
+    }
+    figure.hidden = false;
+    png?.remove();
+    container.classList.add("has-content");
+    state.backend = "webagg";
+    state.status = "ready";
+    state.renderSeconds.push((performance.now() - started) / 1000);
+  } catch (error) {
+    close();
+    figure.remove();
+    console.warn("qpyodide: keeping the static plot", error);
+  }
+}
