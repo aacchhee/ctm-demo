@@ -24,7 +24,7 @@ jobs:
         run: python -m pip install --requirement .github/ctm-variants-requirements.txt
       - name: Verify and materialize the exact frozen tooling
         run: python -I .github/scripts/bootstrap-variants.py
-      - name: Verify archive tamper controls and the producer closure
+      - name: Verify source pins, installed files and producer inventory
         run: python -I scripts/test-variants-installation.py
       - name: Exercise generation, automatic approval and student publication
         run: python -I scripts/test-variants-pipeline.py
