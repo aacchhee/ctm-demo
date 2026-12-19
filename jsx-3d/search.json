@@ -1,0 +1,65 @@
+[
+  {
+    "objectID": "authoring.html",
+    "href": "authoring.html",
+    "title": "Use a figure in a lesson",
+    "section": "",
+    "text": "The development build pairs a JSXGraph plugin with a Quarto filter. With the built extension installed, set filters: [jsxgraph] in the document. One empty code block creates each figure."
+  },
+  {
+    "objectID": "authoring.html#an-editable-explorer",
+    "href": "authoring.html#an-editable-explorer",
+    "title": "Use a figure in a lesson",
+    "section": "An editable explorer",
+    "text": "An editable explorer\n```{.jsxgraph scene=\"explorer\" expression=\"x^2+y^2\" x=\"1\" y=\"1\" overlays=\"direction\"}\n```"
+  },
+  {
+    "objectID": "authoring.html#a-constrained-walk",
+    "href": "authoring.html#a-constrained-walk",
+    "title": "Use a figure in a lesson",
+    "section": "A constrained walk",
+    "text": "A constrained walk\n```{.jsxgraph scene=\"road\" x=\"0.8\"}\n```\nOther scenes include slope, saddle, plane, level, clock, circuit and horizontal. The plain JavaScript example uses the same mathematics and graphics."
+  },
+  {
+    "objectID": "authoring.html#what-the-displays-mean",
+    "href": "authoring.html#what-the-displays-mean",
+    "title": "Use a figure in a lesson",
+    "section": "What the displays mean",
+    "text": "What the displays mean\nThe surface uses a sampled mesh with depth testing. Section curves and the selected point remain visible through it. Derivatives are numerical estimates. The gradient arrow shows direction, with components in the readout. Small features and discontinuities can fall between samples.\nAt a horizontal tangent plane both partial derivatives vanish. For the practice question they are 4x(x² − 1) and 2y. The three solutions are (−1, 0), (0, 0) and (1, 0). The middle point is a saddle. The browser checks distance in the domain, with a tolerance of 0.08 for pointing.\nThe local parent page requests only the selected coordinates through the JSXGraph assessment bridge. This demonstration does not submit grades to CTM Assessment.\nJSXGraph licence · Quarto extension licence"
+  },
+  {
+    "objectID": "signals.html",
+    "href": "signals.html",
+    "title": "One time, two views",
+    "section": "",
+    "text": "ClockCircuit\n\n\nThe signals are t and t − a for a ≤ t &lt; 4. Both vanish outside the interval. Compare the open and filled endpoints at t = 4.\nFor a ≤ t &lt; 4 the signals are t and t − a. Both are zero outside this interval. The left endpoint belongs to the rising segment and the right endpoint to the zero segment.\n\n\nFollow the voltage V and current I. When the voltage reaches a peak, where is the point on the phase curve?\nThe voltage trace and phase plot share t between 0 and 2π. V = 5 − 5 exp(−t)(sin t + cos t) and I = 10 exp(−t) sin t. Both start at zero.\nV = 5 − 5e−t(sin t + cos t) and I = 10e−tsin t for 0 ≤ t ≤ 2π."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "How steep is the surface?",
+    "section": "",
+    "text": "Choose a point, then turn on Directional derivative. Drag the handle on the map to find the steepest way uphill."
+  },
+  {
+    "objectID": "index.html#try-the-opposite-direction",
+    "href": "index.html#try-the-opposite-direction",
+    "title": "How steep is the surface?",
+    "section": "Try the opposite direction",
+    "text": "Try the opposite direction\nAdd 180° to your angle. What happens to the sign of the slope? Turn on Gradient and look for the direction where the two arrows align.\nTo rotate the surface, drag it or focus it and use the arrow keys. Use + and − to zoom. The dashed line is a tangent. The ≈ symbol marks numerical estimates.\nCompare a road, saddle and hemisphere, or try a question in Norwegian."
+  },
+  {
+    "objectID": "lessons.html",
+    "href": "lessons.html",
+    "title": "Sections and level curves",
+    "section": "",
+    "text": "RoadSlopeSaddlePlaneLevel\n\n\nWhere along the road y = 2 − x is the distance to the origin smallest? Watch the level circle as it touches the road.\nThe road y = 2 − x on the bowl lifts to z = 2(x − 1)² + 2. At (1, 1) the level circle is tangent to the road. The minimum distance is √2 km.\n\n\nStarting at (2, −1), compare the slopes at 45° and 225°. The profile traces height against signed distance in the chosen direction.\nFor z = sin(xy) at (2, −1), the profile along u is sin((2 + t cos θ)(−1 + t sin θ)). Its slope at t = 0 is cos(−2)(−cos θ + 2 sin θ).\n\n\nCompare the profiles at 0°, 45° and 90°. Does a horizontal tangent guarantee a minimum?\nThrough the saddle at the origin the profile is t² cos(2θ). It bends up at 0°, is flat at 45° and bends down at 90°.\n\n\nMove along (a, a) to a = 2. Increasing a by one moves the point √2 units in the base plane. How does this affect the two slopes?\nOn the hemisphere the diagonal has height √(9 − 2a²). At a = 2 the parameter slope is −4 and the unit slope is −2√2.\n\n\nThe intersection with z = c has radius √c. What remains at c = 0?\nIntersect z = x² + y² with z = c. The radius is √c for c &gt; 0 and the intersection is the origin for c = 0."
+  },
+  {
+    "objectID": "question.html",
+    "href": "question.html",
+    "title": "Vannrett tangentplan",
+    "section": "",
+    "text": "Velg et punkt på flaten der tangentplanet er vannrett. Du kan velge punktet på flaten eller i nivåkurvekartet.\nAvstanden fra svaret til et riktig punkt kan være høyst 0,08 i xy-planet.\nVelg et punkt på flaten z = (x² − 1)² + y² der tangentplanet er vannrett. Begge koordinatene må ligge mellom −1,5 og 1,5.\nSvaret sjekkes i nettleseren. Ingen svar lagres eller sendes inn."
+  }
+]
