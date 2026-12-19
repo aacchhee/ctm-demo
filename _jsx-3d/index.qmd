@@ -1,0 +1,16 @@
+---
+title: "How steep is the surface?"
+---
+
+Choose a point, then turn on **Directional derivative**. Drag the handle on the map to find the steepest way uphill.
+
+```{.jsxgraph scene="explorer" assessment_id="walk"}
+```
+
+## Try the opposite direction
+
+Add 180° to your angle. What happens to the sign of the slope? Turn on **Gradient** and look for the direction where the two arrows align.
+
+To rotate the surface, drag it or focus it and use the arrow keys. Use + and − to zoom. The dashed line is a tangent. The ≈ symbol marks numerical estimates.
+
+Compare a [road, saddle and hemisphere](lessons.qmd), or [try a question in Norwegian](question.qmd).

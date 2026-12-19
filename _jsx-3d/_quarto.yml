@@ -1,0 +1,28 @@
+project:
+  type: website
+  render: [index.qmd, lessons.qmd, signals.qmd, question.qmd, authoring.qmd]
+website:
+  title: "Surface explorer"
+  search: false
+  navbar:
+    logo: mesh.svg
+    left:
+      - text: Explore
+        href: index.qmd
+      - text: Sections
+        href: lessons.qmd
+      - text: Time plots
+        href: signals.qmd
+      - text: Try a question
+        href: question.qmd
+      - text: For teachers
+        href: authoring.qmd
+format:
+  html:
+    theme: default
+    css: style.css
+    toc: false
+    anchor-sections: false
+    grid:
+      body-width: 1080px
+filters: [jsxgraph]

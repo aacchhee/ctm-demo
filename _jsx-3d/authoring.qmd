@@ -1,0 +1,31 @@
+---
+title: "Use a figure in a lesson"
+---
+
+The [development build](build.json) pairs a JSXGraph plugin with a Quarto filter. With the built extension installed, set `filters: [jsxgraph]` in the document. One empty code block creates each figure.
+
+## An editable explorer
+
+````markdown
+```{.jsxgraph scene="explorer" expression="x^2+y^2" x="1" y="1" overlays="direction"}
+```
+````
+
+## A constrained walk
+
+````markdown
+```{.jsxgraph scene="road" x="0.8"}
+```
+````
+
+Other scenes include `slope`, `saddle`, `plane`, `level`, `clock`, `circuit` and `horizontal`. The [plain JavaScript example](extensions/surface/index.html) uses the same mathematics and graphics.
+
+## What the displays mean
+
+The surface uses a sampled mesh with depth testing. Section curves and the selected point remain visible through it. Derivatives are numerical estimates. The gradient arrow shows direction, with components in the readout. Small features and discontinuities can fall between samples.
+
+At a horizontal tangent plane both partial derivatives vanish. For the [practice question](question.qmd) they are 4x(x² − 1) and 2y. The three solutions are (−1, 0), (0, 0) and (1, 0). The middle point is a saddle. The browser checks distance in the domain, with a tolerance of 0.08 for pointing.
+
+The local parent page requests only the selected coordinates through the JSXGraph assessment bridge. This demonstration does not submit grades to CTM Assessment.
+
+[JSXGraph licence](licenses/LICENSE.MIT.txt) · [Quarto extension licence](licenses/extension.txt)

@@ -1,0 +1,23 @@
+body { background: #f4f7f9; color: #172e45; font-family: system-ui,sans-serif }
+.navbar { background: white; border-bottom: 1px solid #d9e2e9; padding: 8px 0 }
+.navbar-container { max-width: 1160px; margin: auto }
+.navbar-brand { font-weight: 700; letter-spacing: -.04em; color: #172e45 }
+.navbar-logo { max-height: 36px; width: 36px }
+.navbar-nav .nav-link.active, a, .nav-link { color: #086d71 }
+.navbar-nav .nav-link.active { font-weight: 650 }
+.navbar-nav { margin-left: auto; gap: .5rem }
+#title-block-header { margin: 0 0 .45rem }
+h1.title { font-size: clamp(1.45rem,3vw,1.85rem); letter-spacing: -.035em }
+h2 { font-size: 1.35rem }
+main.content { margin-top: 1.1rem }
+p { max-width: 74ch; line-height: 1.55 }
+.panel-tabset>.nav-tabs { border-color: #d9e2e9 }
+.tab-content { background: white }
+.btn-primary { background: #076e72; border: 0; margin-top:.6rem }
+output { display: inline; color: #164560 }
+@media(max-width:600px) {
+  .tab-content { padding: .45rem }
+  .nav-link { padding:.5rem; font-size: .92rem }
+  main.content { margin-top: .65rem }
+  p { font-size:1rem }
+}

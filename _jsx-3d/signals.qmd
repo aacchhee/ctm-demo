@@ -1,0 +1,23 @@
+---
+title: "One time, two views"
+---
+
+::: {.panel-tabset}
+
+## Clock
+
+The signals are t and t − a for a ≤ t < 4. Both vanish outside the interval. Compare the open and filled endpoints at t = 4.
+
+```{.jsxgraph scene="clock" a="1" t="2"}
+```
+
+## Circuit
+
+Follow the voltage V and current I. When the voltage reaches a peak, where is the point on the phase curve?
+
+```{.jsxgraph scene="circuit" t="0"}
+```
+
+V = 5 − 5e^−t^(sin t + cos t) and I = 10e^−t^sin t for 0 ≤ t ≤ 2π.
+
+:::

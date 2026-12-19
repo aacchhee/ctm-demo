@@ -1,0 +1,59 @@
+name: JSXGraph 3D demo
+on:
+  push:
+    branches: [feature/linked-surface]
+    paths: ['_jsx-3d/**', 'scripts/build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
+  pull_request:
+    paths: ['_jsx-3d/**', 'scripts/build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jsx-3d-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.19.0'
+          package-manager-cache: false
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
+        with:
+          version: '1.8.27'
+      - run: python3 scripts/build-jsx-3d.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: jsx-3d
+          path: _jsx-3d/_site
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: github.repository == 'aacchhee/ctm-demo' && github.event_name != 'pull_request' && github.ref == 'refs/heads/feature/linked-surface'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: ctm-pages-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: jsx-3d
+          path: site
+      - name: Publish only the separate development demo
+        uses: peaceiris/actions-gh-pages@329bcc8f12caed2cefe5a5b80781499a6f3b361b # v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: site
+          destination_dir: jsx-3d
+          keep_files: true

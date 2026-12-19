@@ -22,3 +22,5 @@ __pycache__/
 /work/native-review/
 
 **/*.quarto_ipynb
+/_jsx-3d/_site/
+/_jsx-3d/.quarto/
