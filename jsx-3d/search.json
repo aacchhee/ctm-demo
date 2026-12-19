@@ -7,6 +7,13 @@
     "text": "The surface plugin uses the standard JSXGraph build. JSXGraph draws the contour map, height profile and time plots. A separate WebGL 2 canvas draws the shaded surface. Both the plain example and the Quarto lessons run the same plugin. The prototype leaves JSXGraph core unchanged."
   },
   {
+    "objectID": "maintainers.html#try-the-plugin-without-quarto",
+    "href": "maintainers.html#try-the-plugin-without-quarto",
+    "title": "How the linked plots work",
+    "section": "Try the plugin without Quarto",
+    "text": "Try the plugin without Quarto\nOpen the standalone explorer and run this in the browser console. It replaces the current figure with the same function and point as the Slope lesson. The HTML source shows the local scripts and styles in load order.\nconst walk = SurfaceExplorer.mount('#figure', {\n    expression: 'sin(x*y)',\n    domain: [[-3, 3], [-3, 3]],\n    point: [2, -1],\n    angle: -45,\n    overlays: ['direction', 'gradient']\n})\nChange the angle to 135°. The slope changes from +0.883 to −0.883. Click the map and inspect walk.answer(). Call walk.destroy() to release the board, listeners, observers and graphics resources. Reload to restore the original example."
+  },
+  {
     "objectID": "maintainers.html#follow-a-direction-change",
     "href": "maintainers.html#follow-a-direction-change",
     "title": "How the linked plots work",
@@ -32,7 +39,14 @@
     "href": "maintainers.html#quarto-and-the-answer-bridge",
     "title": "How the linked plots work",
     "section": "Quarto and the answer bridge",
-    "text": "Quarto and the answer bridge\nThe Lua filter reads a scene block and emits a sandboxed frame for HTML or a text description for other formats. The page loader fetches local resources once per page. Each frame waits for a positive layout width, then creates its own state, camera and board. The time plots load only the 2D modules. Fixed formulas can use native MathML, as the hemisphere does for its square root.\nSurfaceExplorer.mount() returns a handle with answer(), restore(), clear(), onChange() and destroy(). The practice question registers a single answer provider for both views. It returns {\"point\":null} or {\"point\":[x,y]}. A change invalidates a pending check. The demo parent grades locally. The integration notes document the remaining CTM offline limitation."
+    "text": "Quarto and the answer bridge\nThe Lua filter reads a scene block and emits a sandboxed frame for HTML or a text description for other formats. The page loader fetches local resources once per page. Each frame waits for a positive layout width, then creates its own state, camera and board. The time plots load only the 2D modules. Fixed formulas can use native MathML, as the hemisphere does for its square root.\nSurfaceExplorer.mount() returns a handle with answer(), restore(), clear(), onChange() and destroy(). The practice question registers a single answer provider for both views. It returns {\"point\":null} or {\"point\":[x,y]}. Editing either coordinate clears the previous point and invalidates pending checks. Press Enter or use the point button to commit the new pair. The demo parent grades locally. The integration notes document the remaining CTM offline limitation."
+  },
+  {
+    "objectID": "maintainers.html#questions-for-jsxgraph-maintainers",
+    "href": "maintainers.html#questions-for-jsxgraph-maintainers",
+    "title": "How the linked plots work",
+    "section": "Questions for JSXGraph maintainers",
+    "text": "Questions for JSXGraph maintainers\n\nWhich parts of the View3D example could use existing JSXGraph APIs more effectively? In particular, how should a caller select the nearest point when several folds project onto the same pixel?\nWould an optional depth-tested surface renderer fit the View3D design? The current prototype owns its camera, projection and hit testing. Sharing those with View3D would let other 3D elements use the same view.\nWhich parts of the linked board and section examples would be useful as standalone JSXGraph examples? The lesson presets and Quarto packaging can stay separate.\n\nThe browser tests and measurements cover Chromium on Linux, including narrow layouts and interactions after the page loads offline. Hardware on phones, other browser engines and full CTM offline integration still need testing."
   },
   {
     "objectID": "maintainers.html#reproduce-this-build",
@@ -89,6 +103,13 @@
     "title": "Use a figure in a lesson",
     "section": "An editable explorer",
     "text": "An editable explorer\n```{.jsxgraph scene=\"explorer\" expression=\"x^2+y^2\" x=\"1\" y=\"1\" overlays=\"direction\"}\n```"
+  },
+  {
+    "objectID": "authoring.html#a-signed-direction",
+    "href": "authoring.html#a-signed-direction",
+    "title": "Use a figure in a lesson",
+    "section": "A signed direction",
+    "text": "A signed direction\n```{.jsxgraph scene=\"slope\" angle=\"-45\"}\n```\nThe slider opens at 315°, the same direction as −45°. Select 135° to reverse the direction. P stays at (2, −1)."
   },
   {
     "objectID": "authoring.html#a-constrained-walk",
