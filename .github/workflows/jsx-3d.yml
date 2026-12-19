@@ -78,8 +78,11 @@ jobs:
             curl --max-time 15 -fsSL "$base/$file?revision=$GITHUB_SHA" -o remote &&
               cmp -s "site/$file" remote
           }
+          assets=site_libs/quarto-contrib/jsxgraph-linked-1
           for attempt in {1..24}; do
-            if verify index.html && verify build.json && verify style.css && verify site_libs/quarto-contrib/jsxgraph-linked-1/jsxgraphcore.js; then
+            if verify index.html && verify build.json && verify style.css && verify lessons.html &&
+              verify "$assets/jsxgraphcore.js" && verify "$assets/surface.js" &&
+              verify "$assets/explorer.js" && verify "$assets/presets.js"; then
               echo "Verified $base/ and both pinned dependencies" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi

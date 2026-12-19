@@ -13,7 +13,7 @@ Where along the road y = 2 − x is the distance to the origin smallest? Watch t
 
 ## Slope
 
-Starting at (2, −1), compare the slopes at 45° and 225°. The profile traces height against signed distance in the chosen direction.
+Starting at (2, −1), compare the slopes at 45° and 225°. The profile traces height against signed distance in the chosen direction. Rotate the surface to see where the solid section and dashed tangent pass behind a ridge.
 
 ```{.jsxgraph scene="slope" angle="45"}
 ```
@@ -34,7 +34,7 @@ Move along (a, a) to a = 2. Increasing a by one moves the point √2 units in th
 
 ## Level
 
-The intersection with z = c has radius √c. What remains at c = 0?
+The intersection with z = c has radius √c. Rotate the bowl and watch which parts of the circle fade behind its wall. What remains at c = 0?
 
 ```{.jsxgraph scene="level" c="1"}
 ```
