@@ -21,3 +21,14 @@ output { display: inline; color: #164560 }
   main.content { margin-top: .65rem }
   p { font-size:1rem }
 }
+@media (max-width: 991px) {
+  #quarto-header .navbar-brand-container { max-width: calc(100% - 48px) }
+  #quarto-header .navbar-brand { font-size: 1.08rem; margin-right: .3rem }
+  #quarto-header .navbar-toggler { color: #17304a }
+  #quarto-header .navbar-toggler-icon {
+    background: linear-gradient(#17304a 0 0) center / 23px 2px no-repeat,
+                linear-gradient(#17304a 0 0) center 8px / 23px 2px no-repeat,
+                linear-gradient(#17304a 0 0) center bottom 8px / 23px 2px no-repeat;
+    height: 32px;
+  }
+}

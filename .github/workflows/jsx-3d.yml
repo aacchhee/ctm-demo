@@ -57,3 +57,33 @@ jobs:
           publish_dir: site
           destination_dir: jsx-3d
           keep_files: true
+  verify:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: jsx-3d
+          path: site
+      - name: Check the live Pages files against the artifact
+        shell: bash
+        run: |
+          set -eu
+          base=https://aacchhee.github.io/ctm-demo/jsx-3d
+          verify() {
+            file=$1
+            curl --max-time 15 -fsSL "$base/$file?revision=$GITHUB_SHA" -o remote &&
+              cmp -s "site/$file" remote
+          }
+          for attempt in {1..24}; do
+            if verify index.html && verify build.json && verify style.css && verify site_libs/quarto-contrib/jsxgraph-linked-1/jsxgraphcore.js; then
+              echo "Verified $base/ and both pinned dependencies" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "The Pages deployment has not served the expected revision." >&2
+          exit 1

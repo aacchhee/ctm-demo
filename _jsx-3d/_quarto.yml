@@ -4,8 +4,11 @@ project:
 website:
   title: "Surface explorer"
   search: false
+  favicon: mesh.svg
   navbar:
     logo: mesh.svg
+    background: light
+    foreground: dark
     left:
       - text: Explore
         href: index.qmd
