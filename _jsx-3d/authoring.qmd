@@ -11,6 +11,15 @@ The [development build](build.json) pairs a JSXGraph plugin with a Quarto filter
 ```
 ````
 
+## A signed direction
+
+````markdown
+```{.jsxgraph scene="slope" angle="-45"}
+```
+````
+
+The slider opens at 315°, the same direction as −45°. Select 135° to reverse the direction. P stays at (2, −1).
+
 ## A constrained walk
 
 ````markdown

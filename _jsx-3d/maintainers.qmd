@@ -18,6 +18,22 @@ The [surface plugin][plugin] uses the standard JSXGraph build. JSXGraph draws th
    The surface and the JSXGraph board draw from the same samples.
 :::
 
+## Try the plugin without Quarto
+
+Open the [standalone explorer](extensions/surface/index.html) and run this in the browser console. It replaces the current figure with the same function and point as the Slope lesson. The [HTML source][entry] shows the local scripts and styles in load order.
+
+```js
+const walk = SurfaceExplorer.mount('#figure', {
+    expression: 'sin(x*y)',
+    domain: [[-3, 3], [-3, 3]],
+    point: [2, -1],
+    angle: -45,
+    overlays: ['direction', 'gradient']
+})
+```
+
+Change the angle to 135°. The slope changes from +0.883 to −0.883. Click the map and inspect `walk.answer()`. Call `walk.destroy()` to release the board, listeners, observers and graphics resources. Reload to restore the original example.
+
 ## Follow a direction change
 
 In [Sections](lessons.qmd), open **Slope** and switch from 45° to 225°. The geometric section stays in place. Its arrow reverses and the profile reflects across the vertical axis.
@@ -55,7 +71,15 @@ The gradient estimate uses finite differences. Opposing one-sided estimates and 
 
 The [Lua filter][filter] reads a scene block and emits a sandboxed frame for HTML or a text description for other formats. The [page loader][loader] fetches local resources once per page. Each frame waits for a positive layout width, then creates its own state, camera and board. The time plots load only the 2D modules. Fixed formulas can use native MathML, as the hemisphere does for its square root.
 
-[`SurfaceExplorer.mount()`][api] returns a handle with `answer()`, `restore()`, `clear()`, `onChange()` and `destroy()`. The [practice question](question.qmd) registers a single answer provider for both views. It returns `{"point":null}` or `{"point":[x,y]}`. A change invalidates a pending check. The [demo parent][parent] grades locally. The [integration notes][integration] document the remaining CTM offline limitation.
+[`SurfaceExplorer.mount()`][api] returns a handle with `answer()`, `restore()`, `clear()`, `onChange()` and `destroy()`. The [practice question](question.qmd) registers a single answer provider for both views. It returns `{"point":null}` or `{"point":[x,y]}`. Editing either coordinate clears the previous point and invalidates pending checks. Press Enter or use the point button to commit the new pair. The [demo parent][parent] grades locally. The [integration notes][integration] document the remaining CTM offline limitation.
+
+## Questions for JSXGraph maintainers
+
+- Which parts of the [View3D example][native] could use existing JSXGraph APIs more effectively? In particular, how should a caller select the nearest point when several folds project onto the same pixel?
+- Would an optional depth-tested surface renderer fit the View3D design? The current prototype owns its camera, projection and hit testing. Sharing those with View3D would let other 3D elements use the same view.
+- Which parts of the linked board and section examples would be useful as standalone JSXGraph examples? The lesson presets and Quarto packaging can stay separate.
+
+The [browser tests and measurements][integration] cover Chromium on Linux, including narrow layouts and interactions after the page loads offline. Hardware on phones, other browser engines and full CTM offline integration still need testing.
 
 ## Reproduce this build
 
@@ -78,6 +102,7 @@ The [build script][build] fetches both commits, runs `npm ci` and `make core`, v
 2. Update [`surface-runtime.json`][runtime] in the Quarto fork, run the sync and browser tests, then push the tested revision.
 3. Update both full commit IDs in [`_jsx-3d/pins.json`][pins]. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
 
+[entry]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/index.html
 [plugin]: https://github.com/aacchhee/jsxgraph/tree/JSXGRAPH_REV/extensions/surface
 [api]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/README.md
 [math]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/math.js
