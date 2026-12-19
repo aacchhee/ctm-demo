@@ -1,0 +1,98 @@
+---
+title: "How the linked plots work"
+subtitle: "A guide for JSXGraph maintainers"
+toc: true
+toc-title: "On this page"
+toc-depth: 2
+html-math-method: mathml
+---
+
+The [surface plugin][plugin] uses the standard JSXGraph build. JSXGraph draws the contour map, height profile and time plots. A separate WebGL 2 canvas draws the shaded surface. Both the [plain example](extensions/surface/index.html) and the [Quarto lessons](lessons.qmd) run the same plugin. The prototype leaves JSXGraph core unchanged.
+
+::: {.flow}
+1. **Input**
+   A click, drag or field edit selects a point or direction.
+2. **Shared state**
+   One controller computes the height, section and slope.
+3. **Two views**
+   The surface and the JSXGraph board draw from the same samples.
+:::
+
+## Follow a direction change
+
+In [Sections](lessons.qmd), open **Slope** and switch from 45° to 225°. The geometric section stays in place. Its arrow reverses and the profile reflects across the vertical axis.
+
+[`presets.js`][presets] sets $f(x,y)=\sin(xy)$ and $P=(2,-1)$. In [`explorer.js`][explorer], `turn()` updates the angle in degrees and `render()` computes the unit direction $u=(\cos\theta,\sin\theta)$. At signed distance $t$, the height is $g(t)=f(P+tu)$. The slope at P is $g'(0)=\nabla f(P)\cdot u$.
+
+| Angle | Unit direction | Slope at P |
+|:--|:--|:--|
+| 45° | (0.707, 0.707) | −0.294 downhill |
+| 225° | (−0.707, −0.707) | +0.294 uphill |
+
+[`math.js`][math] samples the section in increasing $t$. Each sample holds `[x, y, z, t]`. A `null` separates disconnected pieces. The surface uses the first three entries, while the profile plots height against $t$.
+
+The red arrow follows increasing $t$ along the **solid curve**. It can turn uphill after passing a minimum even when the slope at P is negative. The **dashed tangent** gives the local slope at P. Near a boundary the arrow can approach P from negative $t$. If the projected section is too short to fit the arrow, rotate the view.
+
+## Rendering and picking
+
+[`surface.js`][surface] stacks three canvases. A 2D back layer draws the axes, WebGL draws the mesh with depth testing, and a 2D front layer draws curves, markers and the translucent tangent plane. The orthographic camera supplies the same right, up and eye vectors for all three. A camera drag changes only the projection.
+
+**Which point did the user click?** A screen position may cover several folds. The renderer groups projected triangles into 12-pixel cells, interpolates depth with barycentric coordinates and chooses the nearest triangle. The controller evaluates the original function at the interpolated domain coordinates. A new camera projection invalidates the index.
+
+**Which parts of a curve are hidden?** The front layer tests points along each projected segment at intervals of at most one CSS pixel. It uses the same triangle lookup as picking. A small depth tolerance accounts for the difference between a smooth curve and a faceted mesh. Hidden spans fade, the dash pattern continues and an obscured P becomes hollow. The tangent plane stays translucent.
+
+**Why separate the surface renderer?** The [View3D experiment][native] measured the cost of updating thousands of SVG elements and found multiple surface points at a single screen position. The prototype uses a GPU depth buffer for shading and one explicit visibility rule for picking and overlays. With WebGL 2 unavailable the map and input controls still work.
+
+## JSXGraph boards and numerical limits
+
+[`boards.js`][boards] wraps `initBoard` and groups related JSXGraph objects. It suspends updates while replacing a group, observes container size and calls `freeBoard` on disposal. [`map.js`][map] keeps the sampled colour field on a canvas beneath the vector geometry. Moving P replaces the selection group without rebuilding the field.
+
+The expression parser builds functions from a restricted grammar. A 96 × 96 grid supplies the triangles for the surface, contour intersections and picking. Midpoint tests reject suspected jumps. A small allowance at unclipped extrema keeps a smooth section connected when its minimum lies between grid points. Narrow features and poles can still escape sampling.
+
+The gradient estimate uses finite differences. Opposing one-sided estimates and oblique directions are checked for consistency. A failed check suppresses the tangent. A passing check cannot establish differentiability.
+
+## Quarto and the answer bridge
+
+The [Lua filter][filter] reads a scene block and emits a sandboxed frame for HTML or a text description for other formats. The [page loader][loader] fetches local resources once per page. Each frame waits for a positive layout width, then creates its own state, camera and board. The time plots load only the 2D modules. Fixed formulas can use native MathML, as the hemisphere does for its square root.
+
+[`SurfaceExplorer.mount()`][api] returns a handle with `answer()`, `restore()`, `clear()`, `onChange()` and `destroy()`. The [practice question](question.qmd) registers a single answer provider for both views. It returns `{"point":null}` or `{"point":[x,y]}`. A change invalidates a pending check. The [demo parent][parent] grades locally. The [integration notes][integration] document the remaining CTM offline limitation.
+
+## Reproduce this build
+
+The [build manifest](build.json) records the two source commits and core file hashes. With Git, Node 24.19.0, GNU Make, Python 3.12 and Quarto 1.8.27 installed, run these commands in a fresh directory.
+
+```sh
+git clone --branch feature/linked-surface https://github.com/aacchhee/ctm-demo.git
+cd ctm-demo
+python3 scripts/build-jsx-3d.py
+python3 -m http.server 4321 --bind 127.0.0.1 --directory _jsx-3d/_site
+```
+
+Open `http://127.0.0.1:4321/`. The command builds the checked-out demo revision. To reproduce an older deployment, first check out the corresponding demo commit and compare its [pins][pins] with the saved manifest.
+
+The [build script][build] fetches both commits, runs `npm ci` and `make core`, verifies the hashes, stages the plugin, runs the Node tests and renders the site. For browser tests, follow the [sibling checkout instructions][integration] and run [`python3 tests/linked.py`][tests] from the Quarto checkout after rendering its three example pages. The suite needs Python Playwright and Chromium.
+
+### Updating a dependency
+
+1. Commit and push the plugin on the JSXGraph fork. If the standard build output changed, review the new hashes.
+2. Update [`surface-runtime.json`][runtime] in the Quarto fork, run the sync and browser tests, then push the tested revision.
+3. Update both full commit IDs in [`_jsx-3d/pins.json`][pins]. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
+
+[plugin]: https://github.com/aacchhee/jsxgraph/tree/JSXGRAPH_REV/extensions/surface
+[api]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/README.md
+[math]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/math.js
+[surface]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/surface.js
+[boards]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/boards.js
+[map]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/map.js
+[presets]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/presets.js
+[explorer]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/explorer.js
+[native]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/native.py
+[filter]: https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/_extensions/jsxgraph/lua/linked.lua
+[loader]: https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/_extensions/jsxgraph/linked-loader.js
+[parent]: https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/examples/parent.js
+[integration]: https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/docs/surface.md
+[tests]: https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/tests/linked.py
+[runtime]: https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/surface-runtime.json
+[pins]: https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/_jsx-3d/pins.json
+[build]: https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/scripts/build-jsx-3d.py
+[workflow]: https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/.github/workflows/jsx-3d.yml

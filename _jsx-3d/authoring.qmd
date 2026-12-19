@@ -28,4 +28,6 @@ At a horizontal tangent plane both partial derivatives vanish. For the [practice
 
 The local parent page requests only the selected coordinates through the JSXGraph assessment bridge. This demonstration does not submit grades to CTM Assessment.
 
+For implementation details and build instructions, see [the JSXGraph maintainer guide](maintainers.qmd).
+
 [JSXGraph licence](licenses/LICENSE.MIT.txt) · [Quarto extension licence](licenses/extension.txt)

@@ -1,6 +1,6 @@
 project:
   type: website
-  render: [index.qmd, lessons.qmd, signals.qmd, question.qmd, authoring.qmd]
+  render: [index.qmd, lessons.qmd, signals.qmd, question.qmd, authoring.qmd, maintainers.qmd]
 website:
   title: "Surface explorer"
   search: false
@@ -20,6 +20,8 @@ website:
         href: question.qmd
       - text: For teachers
         href: authoring.qmd
+      - text: Maintainers
+        href: maintainers.qmd
 format:
   html:
     theme: default

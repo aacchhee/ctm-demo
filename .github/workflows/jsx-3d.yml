@@ -81,6 +81,7 @@ jobs:
           assets=site_libs/quarto-contrib/jsxgraph-linked-1
           for attempt in {1..24}; do
             if verify index.html && verify build.json && verify style.css && verify lessons.html &&
+              verify maintainers.html && verify "$assets/math.js" &&
               verify "$assets/jsxgraphcore.js" && verify "$assets/surface.js" &&
               verify "$assets/explorer.js" && verify "$assets/presets.js"; then
               echo "Verified $base/ and both pinned dependencies" >> "$GITHUB_STEP_SUMMARY"

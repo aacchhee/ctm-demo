@@ -1,5 +1,6 @@
 ---
 title: "Sections and level curves"
+html-math-method: mathml
 ---
 
 ::: {.panel-tabset}
@@ -13,7 +14,7 @@ Where along the road y = 2 − x is the distance to the origin smallest? Watch t
 
 ## Slope
 
-Starting at (2, −1), compare the slopes at 45° and 225°. The profile traces height against signed distance in the chosen direction. Rotate the surface to see where the solid section and dashed tangent pass behind a ridge.
+Starting at (2, −1), compare the slopes at 45° and 225°. The arrow on the red curve shows increasing signed distance $t$, which runs to the right on the profile. Compare the dashed tangents at $t=0$.
 
 ```{.jsxgraph scene="slope" angle="45"}
 ```
@@ -27,14 +28,14 @@ Compare the profiles at 0°, 45° and 90°. Does a horizontal tangent guarantee 
 
 ## Plane
 
-Move along (a, a) to a = 2. Increasing a by one moves the point √2 units in the base plane. How does this affect the two slopes?
+Move along (a, a) to a = 2. Increasing a by one moves the point $\sqrt{2}$ units in the base plane. How does this affect the two slopes?
 
 ```{.jsxgraph scene="plane" a="1"}
 ```
 
 ## Level
 
-The intersection with z = c has radius √c. Rotate the bowl and watch which parts of the circle fade behind its wall. What remains at c = 0?
+The intersection with z = c has radius $\sqrt{c}$. Rotate the bowl and watch which parts of the circle fade behind its wall. What remains at c = 0?
 
 ```{.jsxgraph scene="level" c="1"}
 ```

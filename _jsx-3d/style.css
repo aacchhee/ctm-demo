@@ -32,3 +32,25 @@ output { display: inline; color: #164560 }
     height: 32px;
   }
 }
+.flow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.5rem 0;
+  list-style: none;
+  counter-reset: stage;
+}
+.flow li {
+  counter-increment: stage;
+  border-top: 3px solid #087f83;
+  padding: .85rem 1rem 1rem;
+  background: #fff;
+  font-size: .94rem;
+}
+.flow strong { display: block; margin-bottom: .35rem }
+.flow strong::before { content: "0" counter(stage) " / "; color: #086d71 }
+@media(max-width: 720px) {
+  .flow ol { grid-template-columns: 1fr; gap: .5rem }
+  .flow li { border-top: none; border-left: 3px solid #087f83 }
+}

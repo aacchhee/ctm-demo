@@ -47,6 +47,10 @@ def assemble(work):
     for pattern in ('*.qmd','*.yml','*.svg','*.css'):
         for file in pages.glob(pattern):
             shutil.copy2(file,lesson)
+    # Link the maintainer guide to the source behind this specific build.
+    guide = lesson/'maintainers.qmd'
+    guide.write_text(guide.read_text().replace('JSXGRAPH_REV', pins['jsxgraph'])
+                     .replace('QUARTO_REV', pins['jsxgraph-quarto']))
     shutil.copytree(ext/'_extensions/jsxgraph',lesson/'_extensions/jsxgraph')
     (lesson/'examples').mkdir()
     for name in ('parent.lua','parent.js'):
@@ -72,12 +76,18 @@ def assemble(work):
             raise ValueError(f'Failed runtime identity check: {file}')
     record = dict(pins, runtime=runtime['sha256'],quarto=subprocess.check_output(['quarto','--version'],text=True).strip())
     (site/'build.json').write_text(json.dumps(record,indent=2)+'\n')
-    for page, count in {'index':1,'lessons':5,'question':1,'signals':2,'authoring':0}.items():
+    for page, count in {'index':1,'lessons':5,'question':1,'signals':2,'authoring':0,'maintainers':0}.items():
         html = (site/(page+'.html')).read_text()
-        if html.count('data-linked=')!=count or html.count('linked-loader.js')!=int(bool(count)):
+        loaders = re.findall(r'<script\b[^>]*src="[^"]*linked-loader\.js"', html)
+        if html.count('data-linked=') != count or len(loaders) != int(bool(count)):
             raise ValueError('Unexpected scene count on '+page)
         if re.search(r'<(?:script|link)\b[^>]*(?:href|src)="(?:https?:)?//',html):
             raise ValueError('External page dependency on '+page)
+    guide_html = (site/'maintainers.html').read_text()
+    if not all(revision in guide_html for revision in pins.values()):
+        raise ValueError('Missing pinned source links in the maintainer guide')
+    if (site/'lessons.html').read_text().count('<msqrt>') < 2:
+        raise ValueError('Missing MathML radicals in the lessons')
     if not list((site/'site_libs').rglob('parent.js')):
         raise ValueError('Missing local checker')
     return site
