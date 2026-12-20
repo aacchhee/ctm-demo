@@ -77,7 +77,21 @@ CTM_VARIANTS=review quarto render pages/stack-oppgaver.qmd --profile variants-re
 This local preview leaves all teaching decisions unchanged. The four questions
 have 99 proposals and 44 approvals. These cover 7 triangles, 6 values, 25
 angles and 6 tangents. Only approved candidates appear in the normal
-student build. The GitHub review and recording workflows are currently manual.
+student build.
+
+After a push to main, the Pages workflow checks the generated questions
+before publication. If a decision is needed it opens a review with the proposed
+questions. The previous website stays online. Read the questions and the
+answers before approving the review. Approval applies to the whole proposal.
+Wait for the history files to appear in the review, then merge it. Use the
+individual review pages for a partial decision or rejection.
+
+To inspect the proposed questions locally after setup, run
+`python .github/ctm/course_review.py scan review-output` with an empty
+output folder. This does not record any decisions. The GitHub workflow needs
+permission to create pull requests. The site continues to publish from
+`gh-pages` so the separate previews remain available. The older manual tools
+remain available for individual decisions.
 See [_includes/stack/README.md](_includes/stack/README.md) for the authoring
 sources and [docs/variants-approval.md](docs/variants-approval.md) for limits
 on recording decisions.
