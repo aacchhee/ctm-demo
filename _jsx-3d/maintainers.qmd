@@ -7,7 +7,9 @@ toc-depth: 2
 html-math-method: mathml
 ---
 
-The [surface plugin][plugin] runs on the standard JSXGraph build and leaves `src/` unchanged. The 3D side is View3D. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.
+The [surface plugin][plugin] works with standard JSXGraph. This demo also includes three proposed View3D patches in its [pinned build](build.json). The 3D side is View3D. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.
+
+The demo integration branch takes the extension from the handoff branch and adds three independent changes to core. A trackball movement applies once, even if another update runs while the button is down. A single 3D attribute change can set several styles and the sample count in one redraw. Hidden finite planes can opt out of mesh and face creation with `type: 'none'`. The plugin keeps its hidden wireframe setting for compatibility with older builds.
 
 ::: {.flow}
 1. **Input**
@@ -81,9 +83,9 @@ The folder [`gl3d/`][gl3d] is the part meant for JSXGraph itself. It knows nothi
 
 **The GL layer.** Each view has one `GLLayer`: a canvas inserted before the board's SVG root. It reads `view.matrix3D` and `view.projectionType` on every draw, so the trackball, central projection, `setView` and keyboard navigation apply unchanged. The display proportions are a view attribute, `boxAspect`, passed to the shader as a uniform. Uniform locations are cached and canvas sizes are rounded to whole pixels.
 
-**GPU readback.** For each camera, the layer renders the occluding surfaces once more into an offscreen framebuffer and reads it back. One RGBA8 target holds the 24-bit depth and the surface id. A second holds the surface parameters (u, v) at 16 bits each. WebGL 2 writes both in one pass with two colour attachments, and WebGL 1 draws twice. `layer.pickScale` sets the buffer pixels per CSS pixel and `layer.renderScale` the colour canvas resolution. Both drop while the user drags and return to 1 afterwards.
+**Depth and picking.** At rest the layer normally renders the occluding surfaces into an offscreen framebuffer and reads it back. One RGBA8 target holds the 24-bit depth and the surface id. A second holds the surface parameters (u, v) at 16 bits each. WebGL 2 writes both in one pass with two colour attachments, and WebGL 1 draws twice. `layer.pickScale` sets the buffer pixels per CSS pixel and `layer.renderScale` the colour canvas resolution. During an orbit preview, colour is rendered at half scale. The CPU rasterises the same mesh into a quarter-scale depth buffer for the current camera. Both return to full resolution on release. If the WebGL 2 queue is still busy, the CPU supplies the full-resolution pick buffer for that pose.
 
-**Picking and occlusion.** Three view methods read that buffer, so they agree with what the GPU drew:
+**Picking and occlusion.** Three view methods share the same depth and surface data.
 
 ```js
 view.pick([sx, sy])          // {element, uv, xyz, screen, depth} of the front-most surface, or null
@@ -108,13 +110,13 @@ A pick reads (u, v) from the buffer and refines it with Newton steps in screen s
 
 **Spec validation.** [`scene-spec.js`][spec] validates the whole spec before anything is built. Every formula goes through the restricted parser of [`math.js`][math], so a spec cannot run JavaScript. A cost budget also bounds the work of the whole spec, since each object's own limits do not bound their sum. Each type's `cost` hook reports its mesh vertices and contoured grid cells. Every surface counts at full resolution, because the resolution control and shared links can raise it. The budget is at most 1 000 000 vertices and 4 000 000 cells, that is about 15 surfaces and 64 level curves or 8 intersections. The shipped scenes use under a third of it. Errors carry the path of the faulty field, for example `objects[2].of`, and appear in a `role=alert` element. The automatic box samples every object and widens each axis to a round range with round tick values.
 
-**Parameters and animation.** [`params.js`][params] holds up to six parameters per scene or explorer, with a slider each. An animated parameter gets **Play**, which bounces, loops or runs once. The parser reads parameter values through live getters, so a slider updates surfaces in place. While a parameter plays, the surfaces that use it render at no more than 64 × 64. Autoplay respects `prefers-reduced-motion`. Parameter changes never fire `onChange`, because the answer is the points.
+**Parameters and animation.** [`params.js`][params] holds up to six parameters per scene or explorer, with a slider each. An animated parameter gets **Play**, which bounces, loops or runs once. The parser reads parameter values through live getters, so a slider updates surfaces in place. While a parameter plays, the surfaces that use it render at no more than 32 × 32. Pausing restores the selected resolution. Autoplay respects `prefers-reduced-motion`. Parameter changes never fire `onChange`, because the answer is the points.
 
 ## The explorer and its state
 
 [`state.js`][state] is pure: it takes plain data and returns new objects, with no DOM, JSXGraph or WebGL. It holds the answer logic, the validation of points and the notes, and it is tested in Node. [`explorer.js`][explorer] is the DOM shell. It wires events to the state functions and writes the derived state into the 3D panel ([`panel3d.js`][panel]) and the map ([`map.js`][map]).
 
-The map uses persistent JSXGraph elements with function-valued coordinates and draggable points. JSXGraph handles the dragging, snapping, keyboard and events. Map drags are batched per animation frame. While a map drag moves P, the 3D overlays test visibility against a quarter-resolution depth buffer, and full precision returns on release. The heat field is a board `image`, so an export includes it.
+The map uses persistent JSXGraph elements with function-valued coordinates and draggable points. The explorer handles map pointer input, applies the latest coordinates once per animation frame and flushes the last move on release. While a map drag moves P, the 3D overlays test visibility against a quarter-resolution depth buffer, and full precision returns on release. The heat field is a board `image`, so an export includes it.
 
 [`analysis.js`][analysis] is pure too. It finds critical points with Newton's method from a grid of seeds and classifies them with the second-derivative test, including the inconclusive case D ≈ 0. For a constraint g(x, y) = c it finds the constrained extrema from ∇f = λ∇g and returns λ at P, or a least-squares λ when the gradients are not parallel. The analysis runs 150 ms after the last change, not on every frame. The [optimisation page](optimize.qmd) shows both.
 
@@ -144,6 +146,7 @@ The [walk explorer](index.qmd) and the [practice question](question.qmd) are eag
 
 | layer | where | covers |
 |:--|:--|:--|
+| Karma and Jasmine | `npm test` in the pinned JSXGraph checkout | standalone GL3D in its own iframe, trackball motion, 3D attribute updates and optional plane rendering |
 | Node unit | `extensions/surface/test/*.test.js` | parser, parameters, share encoding and limits, ticks, mesh, contours, depth buffer and runs, projection, scene specs and object types, Frenet frames, plane and line geometry, critical points and Lagrange multipliers, explorer state, scenes.json |
 | Node browser | `extensions/surface/test/browser/*.browser.js` | headless Chromium with SwiftShader: GL modes and fallbacks, picking precision, occlusion, the objects of every scene, Play, sharing round trips, the plain pages |
 | Quarto | `tests/linked.py` in the Quarto checkout | rendered pages: frame modes, the assessment bridge, inline loading, the gallery windows, the share bridge, phone layouts, offline use after load, drag timings |
@@ -190,7 +193,7 @@ CI runs `python3 scripts/build-jsx-3d.py --browser`. After the page checks it ru
 
 ### Updating a dependency
 
-1. Commit and push the plugin on the JSXGraph fork. Build it with `make core surface` and review the new hashes.
+1. Commit and push the plugin on the JSXGraph fork. For this demo, use `integration/view3d-demo` as the pinned JSXGraph checkout. Merge extension updates into that branch, keeping the handoff branch free of core edits. Run `npm test` and build with `make core surface`. Review the new hashes.
 2. Update [`surface-runtime.json`][runtime] in the Quarto fork, run the sync and the browser tests, then push the tested revision.
 3. Update both full commit IDs in [`_jsx-3d/pins.json`][pins]. With both siblings clean at those commits, `python3 scripts/build-jsx-3d.py --local --require-pins` must finish without a WARNING before you push. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
 
