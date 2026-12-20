@@ -274,6 +274,25 @@ def check_pages(site, revisions):
         raise ValueError('Missing scenes in scenes.json: ' + ', '.join(missing))
 
 
+def build_site(local, require_pins, browser):
+    dest = pages / '_site'
+    # Keep both directory renames on the destination filesystem.
+    with tempfile.TemporaryDirectory(prefix='.surface-', dir=pages) as tmp:
+        work = Path(tmp)
+        output, drift = assemble(work, local, require_pins, browser)
+        previous = work / 'previous-build'
+        try:
+            if dest.exists():
+                dest.rename(previous)
+            output.rename(dest)
+        finally:
+            if previous.exists() and not dest.exists():
+                previous.rename(dest)
+        print('Built', dest, '(local working trees)' if local else '')
+        if drift:
+            warn_drift(drift)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--local', action='store_true',
@@ -285,12 +304,4 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.require_pins and not args.local:
         parser.error('--require-pins needs --local; the default build always checks the pins')
-    with tempfile.TemporaryDirectory(prefix='surface-') as tmp:
-        output, drift = assemble(Path(tmp), args.local, args.require_pins, args.browser)
-        dest = pages / '_site'
-        if dest.exists():
-            dest.rename(Path(tmp) / 'previous-build')
-        shutil.copytree(output, dest)
-        print('Built', dest, '(local working trees)' if args.local else '')
-        if drift:
-            warn_drift(drift)
+    build_site(args.local, args.require_pins, args.browser)

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Tests for scripts/build-jsx-3d.py without network, Quarto or a browser.
 
-Pin drift reported by --local and enforced by --require-pins, the --browser gate
-and its workflow step, and the check for spec blocks without fallback.
+Pin drift reported by --local and enforced by --require-pins, site replacement,
+the --browser gate and its workflow step, and the check for spec blocks without fallback.
 
 Run: python3 -I scripts/test-build-jsx-3d.py   (BUILD_SCRIPT / WORKFLOW override the files under test)
 """
 from hashlib import sha256
+import errno
 import importlib.util
 import io
 import json
@@ -18,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 try:
     import yaml
@@ -132,6 +134,56 @@ class LocalAssemble(Siblings):
             self.build.assemble(work, True, require_pins=True)
         self.assertNotIsInstance(raised.exception, SystemExit)
         self.assertTrue([c for c in self.calls if 'scripts/sync-surface.py' in c], self.calls)
+
+
+class ReplaceSite(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.build = load()
+        self.build.pages = Path(temp.name)
+        self.dest = self.build.pages / '_site'
+        self.dest.mkdir()
+        (self.dest / 'old.html').write_text('old site')
+
+        def assemble(work, local, require_pins, browser):
+            output = work / 'lesson' / '_site'
+            output.mkdir(parents=True)
+            (output / 'index.html').write_text('new site')
+            return output, []
+
+        self.build.assemble = assemble
+
+    def test_rebuild_with_system_temp_on_another_filesystem(self):
+        rename = Path.rename
+
+        def same_filesystem(source, target):
+            # Emulate a separate device regardless of where the test actually runs.
+            if source.is_relative_to(self.build.pages) != target.is_relative_to(self.build.pages):
+                raise OSError(errno.EXDEV, 'Invalid cross-device link', source, None, target)
+            return rename(source, target)
+
+        with patch.object(Path, 'rename', same_filesystem), contextlib.redirect_stdout(io.StringIO()):
+            self.build.build_site(True, False, False)
+
+        self.assertEqual((self.dest / 'index.html').read_text(), 'new site')
+        self.assertFalse((self.dest / 'old.html').exists())
+        self.assertEqual(list(self.build.pages.iterdir()), [self.dest])
+
+    def test_failed_install_keeps_the_previous_site(self):
+        rename = Path.rename
+
+        def fail_install(source, target):
+            if source.name == '_site' and target == self.dest:
+                raise OSError(errno.EACCES, 'Cannot install new site')
+            return rename(source, target)
+
+        with patch.object(Path, 'rename', fail_install), self.assertRaisesRegex(OSError, 'Cannot install'):
+            self.build.build_site(True, False, False)
+
+        self.assertEqual((self.dest / 'old.html').read_text(), 'old site')
+        self.assertFalse((self.dest / 'index.html').exists())
+        self.assertEqual(list(self.build.pages.iterdir()), [self.dest])
 
 
 class Cli(unittest.TestCase):

@@ -24,3 +24,4 @@ __pycache__/
 **/*.quarto_ipynb
 /_jsx-3d/_site/
 /_jsx-3d/.quarto/
+/_jsx-3d/.surface-*/
