@@ -1,5 +1,7 @@
 ---
 title: "One time, two views"
+jsxgraph:
+  scene-frame: inline
 ---
 
 ::: {.panel-tabset}

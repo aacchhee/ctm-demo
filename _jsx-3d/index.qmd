@@ -13,4 +13,4 @@ The arrow on the red curve shows the direction of travel. Add 180° to your angl
 
 To rotate the surface, drag it or focus it and use the arrow keys. Use + and − to zoom. The dashed line is a tangent. The ≈ symbol marks numerical estimates.
 
-Compare a [road, saddle and hemisphere](lessons.qmd), or [try a question in Norwegian](question.qmd).
+Compare a [road, saddle and hemisphere](lessons.qmd), find [critical points and constrained extrema](optimize.qmd), browse the [3D gallery](gallery.qmd), or [try a question in Norwegian](question.qmd).

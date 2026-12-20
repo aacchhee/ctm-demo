@@ -4,6 +4,17 @@ The public development site is https://aacchhee.github.io/ctm-demo/jsx-3d/ .
 The source lives on `feature/linked-surface`. The regular site, main branch,
 CTM pins and course materials are independent.
 
+| page | scenes | mode |
+| --- | --- | --- |
+| index.qmd | `explorer` (assessment id `walk`) | eager frame |
+| lessons.qmd | `road`, `slope`, `saddle`, `plane`, `level` | inline |
+| signals.qmd | `clock`, `circuit` | inline |
+| question.qmd | `horizontal` (assessed, Norwegian) | eager frame |
+| plot3d.qmd | `plot3d` with a spec, `parametric` | inline |
+| gallery.qmd | `mobius`, `intersect`, `vectors`, `wave`, `coordinates`, `planes`, `frenet` | inline, shared links |
+| optimize.qmd | `critical`, `lagrange` | inline, shared links |
+| authoring.qmd, maintainers.qmd | none | |
+
 Use Python 3.12, GNU Make, Node 24.19.0 and Quarto 1.8.27. From ctm-demo:
 
 ```sh
@@ -12,23 +23,52 @@ python3 -m http.server 4321 --directory _jsx-3d/_site --bind 127.0.0.1
 ```
 
 The build fetches the exact two Git objects in pins.json into temporary
-checkouts. It runs npm ci, make core, the extension staging and test commands,
-and a standalone Quarto website render. The site uses the compiled local
-runtime in both the plain and Quarto demos. build.json records the selected
-revisions and the runtime digests. Only the local HTTP server is needed to
-browse the finished site. No npm or Quarto tools run in a visitor's browser.
+checkouts. It runs npm ci, make core, make surface, the plugin's Node tests
+(`node --test 'extensions/surface/test/*.test.js'`), the strict extension
+staging with its hash check, and a standalone Quarto website render. The site
+uses the compiled local runtime in both the plain and Quarto demos: the
+plugin bundles `jsxgraph-surface.js` and `jsxgraph-time.js` next to
+`jsxgraphcore.js`, `explorer.css` and `scenes.json`. build.json records the
+selected revisions and the runtime digests. Only the local HTTP server is
+needed to browse the finished site. No npm or Quarto tools run in a visitor's
+browser.
+
+The build then checks every page: the number of scenes, that inline pages
+have no frames, that each gallery and optimisation window has a heading, a
+task paragraph, a shared inline scene and a fallback text, that no page loads
+anything from another host, the MathML radicals in the lessons, the local
+checker and the runtime digests.
+
+## Local build
+
+With sibling checkouts `../jsxgraph` and `../jsxgraph-quarto`, this builds
+the site from their working trees as they are, including uncommitted files:
+
+```sh
+python3 scripts/build-jsx-3d.py --local
+```
+
+It copies both trees (`git ls-files -co --exclude-standard`, plus
+`distrib/`), links `node_modules` instead of running npm ci, stages with
+`sync-surface.py --dev` and checks the served runtime against the files it
+built instead of the pins. Every page check still runs. build.json then says
+`"local": true`. Use it only for development. CI never passes `--local`.
 
 ## Updates
 
 1. Push the plugin changes to the JSXGraph fork. Build that commit with
-   `npm ci && make core`. Update the JSXGraph revision and verify the JS and CSS
-   digests in the Quarto fork's surface-runtime.json. Stage and test its scenes.
+   `npm ci && make core surface`. Update the JSXGraph revision and the
+   digests in the Quarto fork's surface-runtime.json. Stage and test its
+   scenes.
 2. Push the tested Quarto revision. Update both full commit IDs in pins.json
    here. A dependency repository push by itself cannot change a pinned site.
 3. Relevant pull requests run the separate read-only demo build. Changes to
    the pages, pins, builder or workflow pushed to feature/linked-surface also
    publish the built output to the jsx-3d directory of gh-pages. Both publishers
-   use the same Pages concurrency group and retain other directories.
+   use the same Pages concurrency group and retain other directories. The
+   workflow then compares the live pages, `build.json` and the runtime files
+   (`linked-loader.js`, `jsxgraphcore.js`, `jsxgraph-surface.js`,
+   `jsxgraph-time.js`, `explorer.css`, `scenes.json`) with the artifact.
 
 For a manual rebuild, use **Re-run all jobs** on the most recent successful
 feature-branch push in the JSXGraph 3D demo workflow. With GitHub CLI:
@@ -42,5 +82,6 @@ gh run watch RUN_ID --exit-status
 Choose the current head's JSXGraph 3D demo run. GitHub only exposes the
 workflow_dispatch button for a workflow on the default branch.
 The Norwegian practice question uses a local checker and a sandboxed
-assessment bridge. No answers are uploaded. See the pinned Quarto checkout's
-docs/surface.md for the separate CTM offline limitation.
+assessment bridge. No answers are uploaded. Shared links keep figure states
+only in the page address. See the pinned Quarto checkout's docs/surface.md
+for the separate CTM offline limitation.

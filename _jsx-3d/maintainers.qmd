@@ -7,20 +7,32 @@ toc-depth: 2
 html-math-method: mathml
 ---
 
-The [surface plugin][plugin] uses the standard JSXGraph build. JSXGraph draws the contour map, height profile and time plots. A separate WebGL 2 canvas draws the shaded surface. Both the [plain example](extensions/surface/index.html) and the [Quarto lessons](lessons.qmd) run the same plugin. The prototype leaves JSXGraph core unchanged.
+The [surface plugin][plugin] runs on the standard JSXGraph build and leaves `src/` unchanged. The 3D side is View3D. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.
 
 ::: {.flow}
 1. **Input**
-   A click, drag or field edit selects a point or direction.
-2. **Shared state**
-   One controller computes the height, section and slope.
-3. **Two views**
-   The surface and the JSXGraph board draw from the same samples.
+   A drag, key, slider or formula edit changes a point, the camera or a parameter.
+2. **State**
+   A pure state module or a validated scene spec turns the input into data.
+3. **One View3D**
+   The GL layer and the SVG elements draw from the same camera and the same samples.
 :::
+
+## Modules and bundles
+
+The plugin is ES modules under [`extensions/surface/`][plugin]. JSXGraph's own webpack setup builds them into three classic scripts with `make surface`. Two consecutive builds give identical bytes. Only the three `index-*.js` entry files assign globals, and each throws if `jsxgraphcore.js` was not loaded first.
+
+| bundle | contents | globals |
+|:--|:--|:--|
+| `jsxgraph-surface.js` | `gl3d/`, the explorer, `SurfaceScene`, presets, `scenes.json`, sharing | `SurfaceExplorer`, `SurfaceScene`, `mountSurfaceLesson`, `SurfaceMath`, `LinkedBoards`, `SurfaceLessons`, `SurfaceShare` |
+| `jsxgraph-time.js` | the 2D time lessons | `mountTimeLesson`, `LinkedBoards` |
+| `jsxgraph-gl3d.js` | only `gl3d/`, the upstream candidate | `JXG.GL3D` |
+
+[`scenes.json`][scenes] holds the data of every scene: its module (`surface` or `time`), the Quarto attributes it accepts, its language, its description in English and Norwegian, the UI translations (`labels.nb`) and the loader messages. The Lua filter, the page loader and [`presets.js`][presets] all read this one file, so no scene name or lesson string is hard-coded in the Quarto extension. `presets.js` holds the behaviour: explorer options in `scenes` and 3D scene specs in `sceneSpecs`.
 
 ## Try the plugin without Quarto
 
-Open the [standalone explorer](extensions/surface/index.html) and run this in the browser console. It replaces the current figure with the same function and point as the Slope lesson. The [HTML source][entry] shows the local scripts and styles in load order.
+Open the [standalone explorer](extensions/surface/index.html) and run this in the browser console. It replaces the current figure with the same function and point as the Slope lesson.
 
 ```js
 const walk = SurfaceExplorer.mount('#figure', {
@@ -32,58 +44,136 @@ const walk = SurfaceExplorer.mount('#figure', {
 })
 ```
 
-Change the angle to 135°. The slope changes from +0.883 to −0.883. Click the map and inspect `walk.answer()`. Call `walk.destroy()` to release the board, listeners, observers and graphics resources. Reload to restore the original example.
+Change the angle to 135°. The slope changes from +0.883 to −0.883. Click the map and inspect `walk.answer()`. Call `walk.destroy()` to release the board, listeners, observers and the GL context. Reload to restore the original example.
+
+A 3D scene is a spec of objects. Open the [scene page](extensions/surface/scene.html) and run:
+
+```js
+const scene = SurfaceScene.mount(document.body.appendChild(document.createElement('div')), {
+    objects: [
+        {id: 'S', type: 'graph', z: 'a*sin(x)*cos(y)', x: [-3, 3], y: [-3, 3]},
+        {id: 'P', type: 'point', at: {on: 'S', uv: [1, 0.5]}, name: 'P'}
+    ],
+    params: [{name: 'a', min: 0, max: 2, value: 1, animate: true}]
+})
+```
+
+Press **Play**, drag P, then read `scene.answer()` and `scene.shareState()`.
 
 ## Follow a direction change
 
 In [Sections](lessons.qmd), open **Slope** and switch from 45° to 225°. The geometric section stays in place. Its arrow reverses and the profile reflects across the vertical axis.
 
-[`presets.js`][presets] sets $f(x,y)=\sin(xy)$ and $P=(2,-1)$. In [`explorer.js`][explorer], `turn()` updates the angle in degrees and `render()` computes the unit direction $u=(\cos\theta,\sin\theta)$. At signed distance $t$, the height is $g(t)=f(P+tu)$. The slope at P is $g'(0)=\nabla f(P)\cdot u$.
+[`presets.js`][presets] sets $f(x,y)=\sin(xy)$ and $P=(2,-1)$. In [`explorer.js`][explorer], `turn()` updates the angle in degrees and `render()` writes the derived state into the page. The unit direction is $u=(\cos\theta,\sin\theta)$. At signed distance $t$, the height is $g(t)=f(P+tu)$. The slope at P is $g'(0)=\nabla f(P)\cdot u$.
 
 | Angle | Unit direction | Slope at P |
 |:--|:--|:--|
 | 45° | (0.707, 0.707) | −0.294 downhill |
 | 225° | (−0.707, −0.707) | +0.294 uphill |
 
-[`math.js`][math] samples the section in increasing $t$. Each sample holds `[x, y, z, t]`. A `null` separates disconnected pieces. The surface uses the first three entries, while the profile plots height against $t$.
+[`math.js`][math] samples the section in increasing $t$. Each sample holds `[x, y, z, t]`. A `null` separates disconnected pieces. The 3D view uses the first three entries, while the profile plots height against $t$.
 
-The red arrow follows increasing $t$ along the **solid curve**. It can turn uphill after passing a minimum even when the slope at P is negative. The **dashed tangent** gives the local slope at P. Near a boundary the arrow can approach P from negative $t$. If the projected section is too short to fit the arrow, rotate the view.
+## gl3d: a WebGL backend for View3D
 
-## Rendering and picking
+The folder [`gl3d/`][gl3d] is the part meant for JSXGraph itself. It knows nothing about lessons. `install(JXG)` registers elements with `JXG.registerElement` and adds methods to `JXG.View3D.prototype` only where they do not exist yet.
 
-[`surface.js`][surface] stacks three canvases. A 2D back layer draws the axes, WebGL draws the mesh with depth testing, and a 2D front layer draws curves, markers and the translucent tangent plane. The orthographic camera supplies the same right, up and eye vectors for all three. A camera drag changes only the projection.
+**Elements.** `view.create('glsurface3d', [F, [x0, x1], [y0, y1]], attrs)` draws a graph, and the five-argument form draws a parametric surface. `functiongraph3d` and `parametricsurface3d` create the same element when given `renderer: 'webgl'`. Attributes include `resolution` (up to 250, or `'auto'`), `colorMap`, `colorRange`, `backColor` for two-sided shading, `seam` for glued edges, `fillOpacity` and `zClip`. Further elements are `glbox3d` (floor and back walls), `polyline3d`, `arrow3d` and `contour3d` (marching triangles chained into polylines, on the surface or the floor).
 
-**Which point did the user click?** A screen position may cover several folds. The renderer groups projected triangles into 12-pixel cells, interpolates depth with barycentric coordinates and chooses the nearest triangle. The controller evaluates the original function at the interpolated domain coordinates. A new camera projection invalidates the index.
+**The GL layer.** Each view has one `GLLayer`: a canvas inserted before the board's SVG root. It reads `view.matrix3D` and `view.projectionType` on every draw, so the trackball, central projection, `setView` and keyboard navigation apply unchanged. The display proportions are a view attribute, `boxAspect`, passed to the shader as a uniform. Uniform locations are cached and canvas sizes are rounded to whole pixels.
 
-**Which parts of a curve are hidden?** The front layer tests points along each projected segment at intervals of at most one CSS pixel. It uses the same triangle lookup as picking. A small depth tolerance accounts for the difference between a smooth curve and a faceted mesh. Hidden spans fade, the dash pattern continues and an obscured P becomes hollow. The tangent plane stays translucent.
+**GPU readback.** For each camera, the layer renders the occluding surfaces once more into an offscreen framebuffer and reads it back. One RGBA8 target holds the 24-bit depth and the surface id. A second holds the surface parameters (u, v) at 16 bits each. WebGL 2 writes both in one pass with two colour attachments, and WebGL 1 draws twice. `layer.pickScale` sets the buffer pixels per CSS pixel and `layer.renderScale` the colour canvas resolution. Both drop while the user drags and return to 1 afterwards.
 
-**Why separate the surface renderer?** The [View3D experiment][native] measured the cost of updating thousands of SVG elements and found multiple surface points at a single screen position. The prototype uses a GPU depth buffer for shading and one explicit visibility rule for picking and overlays. With WebGL 2 unavailable the map and input controls still work.
+**Picking and occlusion.** Three view methods read that buffer, so they agree with what the GPU drew:
 
-## JSXGraph boards and numerical limits
+```js
+view.pick([sx, sy])          // {element, uv, xyz, screen, depth} of the front-most surface, or null
+view.isOccluded([x, y, z])   // is this point hidden behind a surface?
+view.occlusionInfo(p, opts)  // {occluded, by, depth, test: 'uv' | 'depth'}
+```
 
-[`boards.js`][boards] wraps `initBoard` and groups related JSXGraph objects. It suspends updates while replacing a group, observes container size and calls `freeBoard` on disposal. [`map.js`][map] keeps the sampled colour field on a canvas beneath the vector geometry. Moving P replaces the selection group without rebuilding the field.
+A pick reads (u, v) from the buffer and refines it with Newton steps in screen space on the analytic surface. A point on a surface is visible when its own (u, v) appears among the neighbouring pixels, so no depth tolerance is needed. The test knows the seams, so a curve that crosses the glued edge of a torus or Möbius strip does not flicker. A point in free space is compared with the neighbouring depths. On `point3d`, `curve3d`, `line3d` and `text3d` the attribute `occlusion: {opacity, width, dash, hide}` uses these tests. Hidden spans of curves fade or dash, a hidden point becomes hollow and an arrow head fades with its tip.
 
-The expression parser builds functions from a restricted grammar. A 96 × 96 grid supplies the triangles for the surface, contour intersections and picking. Midpoint tests reject suspected jumps. A small allowance at unclipped extrema keeps a smooth section connected when its minimum lies between grid points. Narrow features and poles can still escape sampling.
+**Fallbacks.** The layer reports its mode as `webgl2`, `webgl1` (with `OES_standard_derivatives` and 16-bit indices) or `cpu`. In `cpu` mode a CPU rasteriser fills the same depth and uv buffer, and an SVG hidden-line wireframe replaces the shaded surface. Contexts are created when a figure first comes near the viewport. At most six are live per window. The least recently visible offscreen figure gives up its context and shows a snapshot until it returns. A lost context shows the wireframe until it is restored. SVG export and printing include the surface.
 
-The gradient estimate uses finite differences. Opposing one-sided estimates and oblique directions are checked for consistency. A failed check suppresses the tangent. A passing check cannot establish differentiability.
+## SurfaceScene: several objects in one view
 
-## Quarto and the answer bridge
+[`scene.js`][scene] mounts a 3D scene from a declarative spec. Each object type is one module in [`scene-objects/`][objects]. The header of `scene-objects/index.js` is the contract. A type lists its keys and the kinds it provides (`surface`, `field`, `curve`, `point`, `plane`). It also has a build phase: surfaces first, then curves, points and vectors, then derived objects such as intersections and frames. Its hooks are `normalize` (pure validation), `bounds` (samples for the automatic box), `build`, `update` and `path`. Adding a type means one module and one line in the registry. The validation, the controls, the box and sharing then work unchanged.
 
-The [Lua filter][filter] reads a scene block and emits a sandboxed frame for HTML or a text description for other formats. The [page loader][loader] fetches local resources once per page. Each frame waits for a positive layout width, then creates its own state, camera and board. The time plots load only the 2D modules. Fixed formulas can use native MathML, as the hemisphere does for its square root.
+| type | use case |
+|:--|:--|
+| `graph`, `parametric`, `cylindrical`, `spherical` | z = f(x, y), x = f(y, z), y = f(x, z); parametric surfaces with seams; z = f(r, θ) and ρ = f(θ, φ) |
+| `plane`, `line`, `intersection` | a plane from a point and a normal, a line from a point and a direction, the curve where two surfaces meet |
+| `curve`, `frame` | space curves, and the unit tangent, normal, binormal, osculating circle and κ, τ at a moving point |
+| `vector`, `gradient`, `normal`, `point`, `levels` | arrows, ∇f and the surface normal at a point, gliders on a surface, level curves on the surface or the floor |
 
-[`SurfaceExplorer.mount()`][api] returns a handle with `answer()`, `restore()`, `clear()`, `onChange()` and `destroy()`. The [practice question](question.qmd) registers a single answer provider for both views. It returns `{"point":null}` or `{"point":[x,y]}`. Editing either coordinate clears the previous point and invalidates pending checks. Press Enter or use the point button to commit the new pair. The [demo parent][parent] grades locally. The [integration notes][integration] document the remaining CTM offline limitation.
+**Spec validation.** [`scene-spec.js`][spec] validates the whole spec before anything is built. Every formula goes through the restricted parser of [`math.js`][math], so a spec cannot run JavaScript. That is what makes the Quarto `spec` attribute and shared links safe. Errors carry the path of the faulty field, for example `objects[2].of`, and appear in a `role=alert` element. The automatic box samples every object and widens each axis to a round range with round tick values.
+
+**Parameters and animation.** [`params.js`][params] holds up to six parameters per scene or explorer, with a slider each. An animated parameter gets **Play**, which bounces, loops or runs once. The parser reads parameter values through live getters, so a slider updates surfaces in place. While a parameter plays, the surfaces that use it render at no more than 64 × 64. Autoplay respects `prefers-reduced-motion`. Parameter changes never fire `onChange`, because the answer is the points.
+
+## The explorer and its state
+
+[`state.js`][state] is pure: it takes plain data and returns new objects, with no DOM, JSXGraph or WebGL. It holds the answer logic, the validation of points and the notes, and it is tested in Node. [`explorer.js`][explorer] is the DOM shell. It wires events to the state functions and writes the derived state into the 3D panel ([`panel3d.js`][panel]) and the map ([`map.js`][map]).
+
+The map uses persistent JSXGraph elements with function-valued coordinates and draggable points. JSXGraph handles the dragging, snapping, keyboard and events. Map drags are batched per animation frame. While a map drag moves P, the 3D overlays test visibility against a quarter-resolution depth buffer, and full precision returns on release. The heat field is a board `image`, so an export includes it.
+
+[`analysis.js`][analysis] is pure too. It finds critical points with Newton's method from a grid of seeds and classifies them with the second-derivative test, including the inconclusive case D ≈ 0. For a constraint g(x, y) = c it finds the constrained extrema from ∇f = λ∇g and returns λ at P, or a least-squares λ when the gradients are not parallel. The analysis runs 150 ms after the last change, not on every frame. The [optimisation page](optimize.qmd) shows both.
+
+## Shareable links
+
+[`share.js`][share] keeps the state of a figure in the page address as `#sx.<key>=<payload>`. The payload is base64url JSON. For a scene it holds the camera, parameter values, glider positions, hidden objects and control settings. For an explorer it holds the point, angle, overlays, parameters, camera, constraint level and an edited formula. Other parts of the hash are kept. The address changes with `history.replaceState`, so the back button is unaffected.
+
+A shared link is untrusted input, so the limits are strict. A payload over 4000 characters or a hash over 8000 is ignored. Decoding accepts only a small plain JSON object: nesting depth at most 6, at most 256 keys, strings of at most 512 characters, and no `__proto__`, `constructor` or `prototype` keys. Each field is then validated on its own. Camera values are clamped, parameters go through their slider ranges, ids must exist and a formula goes through the restricted parser. A bad field is skipped and the rest still apply. A custom spec in a link mounts through the same spec validation. Assessed figures are never shared, so a link cannot carry an answer.
+
+## Quarto: frames, inline scenes and bridges
+
+The [Lua filter][filter] turns an empty `.jsxgraph` code block with a `scene` attribute into a host element and a `<noscript>` fallback with the scene's description. Other formats get the description as text. The [page loader][loader] fetches each file once per page and knows no scene names.
+
+| mode | when | the page gets |
+|:--|:--|:--|
+| eager frame | `assessment_id`, `iframe_id` or `frame="eager"` | a sandboxed `srcdoc` iframe with the assessment bridge, filled at once |
+| lazy frame | the default | the same iframe, filled within 300 px of the viewport |
+| inline | `jsxgraph: {scene-frame: inline}` or `frame="inline"` | a `div` in the page. One copy of JSXGraph and the bundle serves every figure |
+
+The [walk explorer](index.qmd) and the [practice question](question.qmd) are eager frames. Assessment hosts address an `<iframe id>`, and the frame registers its answer with `JXG.QuartoAssessment.register`. The [Sections](lessons.qmd), [Time plots](signals.qmd), [3D plots](plot3d.qmd), [gallery](gallery.qmd) and [optimisation](optimize.qmd) pages are inline.
+
+**Assessment bridge.** [`SurfaceExplorer.mount()`][api] returns a handle with `answer()`, `restore()`, `clear()`, `onChange()` and `destroy()`. The practice question registers one answer provider for both views. It returns `{"point":null}` or `{"point":[x,y]}`. Editing either coordinate clears the previous point and invalidates pending checks. The [demo parent][parent] grades locally. The [integration notes][integration] describe the remaining CTM offline limitation.
+
+**Share bridge.** With `share="true"` or `jsxgraph: {scene-share: true}`, the filter gives each block a key: its `#id`, else the scene name with `-2`, `-3` for repeats. The loader passes on only a payload that matches `^[A-Za-z0-9_-]{1,4000}$`. Inline figures write the hash themselves. A sandboxed frame posts `{type: 'jsxgraph-share', key, payload}` to the page. The loader accepts the message only from that frame's window, for that key and with a valid payload. It then writes the hash and returns the page address for the frame's **Copy link** button.
+
+## Tests
+
+| layer | where | covers |
+|:--|:--|:--|
+| Node unit | `extensions/surface/test/*.test.js` | parser, parameters, share encoding and limits, ticks, mesh, contours, depth buffer and runs, projection, scene specs and object types, Frenet frames, plane and line geometry, critical points and Lagrange multipliers, explorer state, scenes.json |
+| Node browser | `extensions/surface/test/browser/*.browser.js` | headless Chromium with SwiftShader: GL modes and fallbacks, picking precision, occlusion, the objects of every scene, Play, sharing round trips, the plain pages |
+| Quarto | `tests/linked.py` in the Quarto checkout | rendered pages: frame modes, the assessment bridge, inline loading, the gallery windows, the share bridge, phone layouts, offline use after load, drag timings |
+| build | [`build-jsx-3d.py`][build] | scene counts per page, inline pages without frames, one task paragraph and a fallback per gallery window, no external dependencies, runtime digests |
+
+### Known test amendments
+
+- M9 (visibility on the `level` lesson). The visible far-arc point is [1, 0, 1], not [0, 1, 1] as first specified. At the reset camera (azimuth −0.55, elevation 0.52, z shown at 0.74 of the box), the sight line from (0, 1, 1) re-enters the bowl near (−1.70, −1.77, 6.0), inside the domain. So that point really is hidden. The explorer's browser test ray-casts through the displayed box and agrees with `isOccluded`.
+- The scene page is now one window with a preset menu, so the old two-window test of `scene.html` is replaced by `pages.browser.js`.
+
+### How it was built
+
+The work was split into packages that each owned a disjoint set of files in the shared checkouts. Shared names were fixed in advance as cross-package imports. Builds and Quarto runs were serialised with file locks, and each package was accepted only by its own tests. SCENE_CORE owned the parser, parameters, sharing and `SurfaceScene`. SCENE_OBJECTS owned the object types and `gl3d/`. EXPLORER owned the explorer, the map and the analysis. CONTENT owned the presets, texts, plain pages and the Quarto extension. PUBLIC owned this site. Only the coordinator changed the bundle entries and pins, and only the coordinator committed.
 
 ## Questions for JSXGraph maintainers
 
-- Which parts of the [View3D example][native] could use existing JSXGraph APIs more effectively? In particular, how should a caller select the nearest point when several folds project onto the same pixel?
-- Would an optional depth-tested surface renderer fit the View3D design? The current prototype owns its camera, projection and hit testing. Sharing those with View3D would let other 3D elements use the same view.
-- Which parts of the linked board and section examples would be useful as standalone JSXGraph examples? The lesson presets and Quarto packaging can stay separate.
+The pieces below ship from the plugin today. Each could move into JSXGraph. The [gl3d README][gl3d] lists them with what moving them would mean.
 
-The [browser tests and measurements][integration] cover Chromium on Linux, including narrow layouts and interactions after the page loads offline. Hardware on phones, other browser engines and full CTM offline integration still need testing.
+- **A WebGL renderer for View3D surfaces.** Would `glsurface3d`, or `renderer: 'webgl'` on `functiongraph3d` and `parametricsurface3d`, fit core? It would mean a `src/3d/glsurface3d.js`, a WebGL layer in the renderer and its options in `options3d.js`.
+- **Picking and occlusion as view services.** Should `view.pick`, `view.isOccluded` and `view.occlusionInfo` become View3D methods, and `occlusion` an attribute of `point3d`, `curve3d`, `line3d` and `text3d`? Today they depend on the GL depth buffer, with a CPU rasteriser as fallback.
+- **Display proportions.** Would `boxAspect` belong in View3D's matrices and in `getCameraDistance`, which should then use the displayed diagonal? The plugin now wraps `update`, `worldToFocal` and `getCameraDistance`.
+- **Export of foreign layers.** Could the SVG renderer keep a list of foreign layers that `dumpToDataURI` rasterises? The plugin wraps `dumpToDataURI` per board so that exports include the GL canvas.
+- **Keyboard and pointer state in View3D.** `_azEventHandler` and `_elEventHandler` return early unless `board._change3DView` is set, and the keydown handler never sets it, so keyboard rotation does not fire. `pointerDownHandler` sets the flag even when pointer navigation is off, and there is no `pointercancel` handling. ArrowUp lowers the elevation. Are these intended? The plugin has its own orbit handler for now.
+- **Smaller elements.** Are `polyline3d` (with breaks and dash phase), `arrow3d`, `contour3d` and `glbox3d` useful in core, or better kept as an extension?
+
+The browser tests cover Chromium on Linux with SwiftShader, including narrow layouts and interactions after the page loads offline. Phone GPUs, other browser engines and full CTM offline integration still need testing.
 
 ## Reproduce this build
 
-The [build manifest](build.json) records the two source commits and core file hashes. With Git, Node 24.19.0, GNU Make, Python 3.12 and Quarto 1.8.27 installed, run these commands in a fresh directory.
+The [build manifest](build.json) records the two source commits and the runtime file hashes. With Git, Node 24.19.0, GNU Make, Python 3.12 and Quarto 1.8.27 installed, run these commands in a fresh directory.
 
 ```sh
 git clone --branch feature/linked-surface https://github.com/aacchhee/ctm-demo.git
@@ -94,24 +184,30 @@ python3 -m http.server 4321 --bind 127.0.0.1 --directory _jsx-3d/_site
 
 Open `http://127.0.0.1:4321/`. The command builds the checked-out demo revision. To reproduce an older deployment, first check out the corresponding demo commit and compare its [pins][pins] with the saved manifest.
 
-The [build script][build] fetches both commits, runs `npm ci` and `make core`, verifies the hashes, stages the plugin, runs the Node tests and renders the site. For browser tests, follow the [sibling checkout instructions][integration] and run [`python3 tests/linked.py`][tests] from the Quarto checkout after rendering its three example pages. The suite needs Python Playwright and Chromium.
+The [build script][build] fetches both commits, runs `npm ci`, `make core` and `make surface`, the plugin's Node tests, the strict staging with its hash check and the Quarto render. Then it checks every page. With sibling checkouts `../jsxgraph` and `../jsxgraph-quarto`, `python3 scripts/build-jsx-3d.py --local` builds from those working trees instead, including uncommitted files. That build is for development only, and its manifest says `"local": true`. For the browser tests, follow the [sibling checkout instructions][integration] and run [`python3 tests/linked.py`][tests] from the Quarto checkout after rendering its example pages. The suite needs Python Playwright and Chromium.
 
 ### Updating a dependency
 
-1. Commit and push the plugin on the JSXGraph fork. If the standard build output changed, review the new hashes.
-2. Update [`surface-runtime.json`][runtime] in the Quarto fork, run the sync and browser tests, then push the tested revision.
+1. Commit and push the plugin on the JSXGraph fork. Build it with `make core surface` and review the new hashes.
+2. Update [`surface-runtime.json`][runtime] in the Quarto fork, run the sync and the browser tests, then push the tested revision.
 3. Update both full commit IDs in [`_jsx-3d/pins.json`][pins]. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
 
-[entry]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/index.html
 [plugin]: https://github.com/aacchhee/jsxgraph/tree/JSXGRAPH_REV/extensions/surface
+[gl3d]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/gl3d/README.md
 [api]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/README.md
-[math]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/math.js
-[surface]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/surface.js
-[boards]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/boards.js
-[map]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/map.js
+[scenes]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/scenes.json
 [presets]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/presets.js
+[math]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/math.js
 [explorer]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/explorer.js
-[native]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/native.py
+[state]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/state.js
+[panel]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/panel3d.js
+[map]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/map.js
+[analysis]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/analysis.js
+[scene]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/scene.js
+[spec]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/scene-spec.js
+[objects]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/scene-objects/index.js
+[params]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/params.js
+[share]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/share.js
 [filter]: https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/_extensions/jsxgraph/lua/linked.lua
 [loader]: https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/_extensions/jsxgraph/linked-loader.js
 [parent]: https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/examples/parent.js

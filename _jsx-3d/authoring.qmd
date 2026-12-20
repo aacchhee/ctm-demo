@@ -2,7 +2,7 @@
 title: "Use a figure in a lesson"
 ---
 
-The [development build](build.json) pairs a JSXGraph plugin with a Quarto filter. With the built extension installed, set `filters: [jsxgraph]` in the document. One empty code block creates each figure.
+The [development build](build.json) pairs a JSXGraph plugin with a Quarto filter. With the built extension installed, set `filters: [jsxgraph]` in the document. One empty code block creates each figure. No JavaScript goes into the lesson.
 
 ## An editable explorer
 
@@ -27,11 +27,35 @@ The slider opens at 315°, the same direction as −45°. Select 135° to revers
 ```
 ````
 
-Other scenes include `slope`, `saddle`, `plane`, `level`, `clock`, `circuit` and `horizontal`. The [plain JavaScript example](extensions/surface/index.html) uses the same mathematics and graphics.
+Other explorer scenes include `slope`, `saddle`, `plane`, `level`, `critical`, `lagrange` and `horizontal`. The time plots are `clock` and `circuit`. The [plain JavaScript example](extensions/surface/index.html) uses the same mathematics and graphics, and the [plain scene page](extensions/surface/scene.html) shows every 3D scene with an editor for your own spec.
+
+## A 3D plot of your own
+
+````markdown
+```{.jsxgraph scene="plot3d" spec='{"objects":[{"id":"S","type":"graph","z":"x^2-y^2","x":[-1.5,1.5],"y":[-1.5,1.5]},{"id":"L","type":"levels","of":"S","levels":7,"on":"floor"}]}'}
+```
+````
+
+Write the JSON in single quotes. The object types are `graph` (also x = f(y, z) and y = f(x, z) with `"axis"`), `parametric`, `cylindrical`, `spherical`, `plane`, `curve`, `line`, `vector`, `point`, `levels`, `intersection`, `gradient`, `normal` and `frame`. Formulas are strings for the same restricted parser as the explorer. A mistake in the spec shows a message with the path of the faulty field, for example `objects[1].of`. The ready-made 3D scenes are `plot3d`, `parametric`, `mobius`, `intersect`, `vectors`, `wave`, `coordinates`, `planes` and `frenet`. The [gallery](gallery.qmd) shows them.
+
+## Parameters
+
+````markdown
+```{.jsxgraph scene="wave" a="1.5"}
+```
+````
+
+A spec can declare up to six parameters with sliders, for example `"params":[{"name":"a","min":0,"max":2,"value":1,"animate":true}]`. Every formula of the scene can use them. An animated parameter gets a **Play** button. Autoplay is off when the reader prefers reduced motion. On `wave` and `frenet` the attributes `a` and `s` set the starting value.
+
+## Frames, inline scenes and links
+
+By default each figure is a sandboxed frame that loads when it comes near the screen. With `jsxgraph: {scene-frame: inline}` in the front matter, all figures of the page share one copy of JSXGraph, as on [Sections](lessons.qmd) and the [gallery](gallery.qmd). A block with `assessment_id` is always a frame, so the assessment host can address it.
+
+With `share="true"` on a block, or `jsxgraph: {scene-share: true}` in the front matter, a figure keeps its camera, sliders and points in the page address and gets a **Copy link** button. Assessed blocks are never shared, because a link must not carry an answer. Add `lang="nb"` to a block for Norwegian labels and fallback text.
 
 ## What the displays mean
 
-The surface uses a sampled mesh with depth testing. When the surface blocks your view, curves and tangents turn thin and pale, and P becomes a hollow circle. Rotate the surface to reveal them. The tangent plane stays translucent. Derivatives are numerical estimates. The gradient arrow shows direction, with components in the readout. Small features and discontinuities can fall between samples.
+The surface uses a sampled mesh with depth testing. When the surface blocks your view, curves, vectors and tangents turn thin and pale, and P becomes a hollow circle. Rotate the surface to reveal them. The tangent plane stays translucent. Derivatives, critical points and constrained extrema are numerical estimates. The gradient arrow shows direction, with components in the readout. Small features and discontinuities can fall between samples.
 
 At a horizontal tangent plane both partial derivatives vanish. For the [practice question](question.qmd) they are 4x(x² − 1) and 2y. The three solutions are (−1, 0), (0, 0) and (1, 0). The middle point is a saddle. The browser checks distance in the domain, with a tolerance of 0.08 for pointing.
 

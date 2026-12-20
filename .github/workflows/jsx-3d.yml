@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -81,10 +81,11 @@ jobs:
           assets=site_libs/quarto-contrib/jsxgraph-linked-1
           for attempt in {1..24}; do
             if verify index.html && verify build.json && verify style.css && verify lessons.html &&
+              verify signals.html && verify plot3d.html && verify gallery.html && verify optimize.html &&
               verify maintainers.html && verify authoring.html && verify question.html &&
-              verify "$assets/linked-loader.js" && verify "$assets/map.js" && verify "$assets/math.js" &&
-              verify "$assets/jsxgraphcore.js" && verify "$assets/surface.js" &&
-              verify "$assets/explorer.js" && verify "$assets/presets.js"; then
+              verify "$assets/linked-loader.js" && verify "$assets/jsxgraphcore.js" &&
+              verify "$assets/jsxgraph-surface.js" && verify "$assets/jsxgraph-time.js" &&
+              verify "$assets/explorer.css" && verify "$assets/scenes.json"; then
               echo "Verified $base/ and both pinned dependencies" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi

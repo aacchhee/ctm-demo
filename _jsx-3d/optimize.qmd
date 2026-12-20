@@ -1,0 +1,22 @@
+---
+title: "Critical points and constraints"
+jsxgraph:
+  scene-frame: inline
+  scene-share: true
+---
+
+Both figures link a surface to its contour map, like the [explorer](index.qmd). The points are found numerically from the formula, so you can type your own function. **Copy link** saves the formula, the point and the camera in the page address.
+
+## Critical points
+
+At a critical point ∇f = 0. The figure finds these points numerically and classifies them with D = f_xx f_yy − f_xy². Check the classification at (1, 1) by hand. Then choose **Monkey saddle** or **Flat bowl** in the menu: the test is inconclusive there. With **Fold family**, move a through 0 and watch two critical points merge and disappear.
+
+```{.jsxgraph scene="critical"}
+```
+
+## Lagrange multipliers
+
+Find the largest and smallest values of f(x, y) = xy on the circle x² + y² = 1. Drag P along the circle until the level curve of f through P touches the circle. There ∇f and ∇g are parallel and the readout gives λ in ∇f = λ∇g. Turn on **Extrema** to check your four points, then change c. How does λ depend on c?
+
+```{.jsxgraph scene="lagrange"}
+```

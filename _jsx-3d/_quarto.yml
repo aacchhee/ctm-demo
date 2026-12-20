@@ -1,6 +1,7 @@
 project:
   type: website
-  render: [index.qmd, lessons.qmd, signals.qmd, question.qmd, authoring.qmd, maintainers.qmd]
+  render: [index.qmd, lessons.qmd, signals.qmd, question.qmd, plot3d.qmd, gallery.qmd, optimize.qmd,
+           authoring.qmd, maintainers.qmd]
 website:
   title: "Surface explorer"
   search: false
@@ -14,6 +15,14 @@ website:
         href: index.qmd
       - text: Sections
         href: lessons.qmd
+      - text: 3D scenes
+        menu:
+          - text: 3D plots
+            href: plot3d.qmd
+          - text: Gallery
+            href: gallery.qmd
+          - text: Optimisation
+            href: optimize.qmd
       - text: Time plots
         href: signals.qmd
       - text: Try a question

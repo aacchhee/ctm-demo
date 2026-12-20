@@ -1,6 +1,8 @@
 ---
 title: "Sections and level curves"
 html-math-method: mathml
+jsxgraph:
+  scene-frame: inline
 ---
 
 ::: {.panel-tabset}

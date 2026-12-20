@@ -1,0 +1,57 @@
+---
+title: "3D gallery"
+jsxgraph:
+  scene-frame: inline
+  scene-share: true
+---
+
+Each window below is one ready-made scene with a short task. Drag a figure to turn it, or focus it and use the arrow keys, + and −. Every window keeps its state (camera, sliders and points) in the page address. **Copy link** gives a link that opens the page with the figure as you left it. Optimisation with [critical points and Lagrange multipliers](optimize.qmd) has its own page.
+
+## A parametric surface: the Möbius strip
+
+The strip is shaded blue on the front of each patch and orange on the back. Follow the colours once around the strip. Where do they swap? The red edge goes around twice before it closes. Turn the strip and check that the faded parts of the edge are exactly the parts behind it, also where the strip is glued to itself.
+
+```{.jsxgraph scene="mobius"}
+```
+
+## Several surfaces: a paraboloid cut by a plane
+
+The paraboloid z = x² + y² and the plane z = 1 + x/2 are two graphs in one scene. The red curve is where they meet. Show that its shadow on the floor is the circle with centre (1/4, 0) and radius √17/4. P starts on the paraboloid under the plane, so the plane hides it and it is drawn faded. Drag P outside the red curve. When does it become solid?
+
+```{.jsxgraph scene="intersect"}
+```
+
+## Vectors: gradient and normal at a point
+
+Drag P on the surface. The gradient ∇f on the floor points uphill, and the normal n stands perpendicular to the surface. Where is ∇f shortest? Turn the view until an arrow passes behind the surface and watch it fade. In the corner, check that a × b is perpendicular to both a and b.
+
+```{.jsxgraph scene="vectors"}
+```
+
+## A parameter with Play
+
+The surface is z = a sin x cos y with a slider for a. Press **Play** and watch the surface rise and fall. The colours stand for fixed heights. For which value of a is the surface flat? Why do the level curves on the floor keep their places?
+
+```{.jsxgraph scene="wave"}
+```
+
+## Other coordinate systems
+
+The ball is a graph in spherical coordinates, ρ = f(θ, φ). The dish below it is a graph in cylindrical coordinates, z = f(r, θ). The two walls are graphs x = f(y, z) and y = f(x, z). Which formula gives a sphere when you remove its small wave term, and what is the radius?
+
+```{.jsxgraph scene="coordinates"}
+```
+
+## Planes, lines and the trace curve
+
+The orange plane is given by the point (0, 0, 2) and the normal vector (1, 1, 2). Write its equation. The dashed line through Q has the direction of the normal, so it meets the plane at a right angle. The red trace curve is where the plane cuts the paraboloid z = 4 − x² − y².
+
+```{.jsxgraph scene="planes"}
+```
+
+## A space curve and its moving frame
+
+Press **Play** to move the point along Viviani's curve. It carries the unit tangent T, the principal normal N, the binormal B and the osculating circle. Watch the readout. Where is the curvature κ largest? Where does the torsion τ change sign?
+
+```{.jsxgraph scene="frenet"}
+```
