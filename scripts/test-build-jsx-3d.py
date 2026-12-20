@@ -202,6 +202,28 @@ class Cli(unittest.TestCase):
 
 
 class BrowserGate(unittest.TestCase):
+    def test_linked_uses_the_same_default_headless_browser_as_node(self):
+        build = load()
+        calls = []
+        build.run = lambda cwd, *cmd, env=None: calls.append((cwd, cmd, env or {}))
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ):
+            os.environ.pop('CHROMIUM', None)
+            core = Path(tmp)
+            package = core / 'node_modules/playwright'
+            package.mkdir(parents=True)
+            (package / 'index.js').write_text("""
+                exports.chromium = {
+                    executablePath: () => '/full/chrome',
+                    launchServer: async () => ({
+                        process: () => ({spawnfile: '/headless/chrome-headless-shell'}),
+                        close: async () => require('node:fs').writeFileSync('closed', 'yes')
+                    })
+                };
+            """)
+            build.browser_tests(core, Path('/ext'))
+            self.assertEqual(calls[-1][2]['CHROMIUM'], '/headless/chrome-headless-shell')
+            self.assertEqual((core / 'closed').read_text(), 'yes')
+
     def test_browser_tests_require_playwright_and_run_linked(self):
         build = load()
         calls = []

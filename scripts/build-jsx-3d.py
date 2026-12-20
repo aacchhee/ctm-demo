@@ -19,7 +19,7 @@ and records the list as "drift" in build.json. --require-pins makes that an erro
 JXG_REQUIRE_BROWSER=1, so a missing Playwright fails instead of skipping, and
 render the Quarto extension's example pages and run its tests/linked.py. Needs
 Node Playwright with Chromium (NODE_PATH) and Python Playwright. tests/linked.py
-uses $CHROMIUM, else the Chromium of Node Playwright.
+uses $CHROMIUM, else the default headless Chromium launched by Node Playwright.
 """
 import argparse
 from hashlib import sha256
@@ -118,14 +118,29 @@ def warn_drift(drift):
           'describes, then build without --local.\n', sep='\n', file=sys.stderr, flush=True)
 
 
+def headless_chromium(core):
+    """Resolve the actual default browser without assuming a particular Playwright cache layout."""
+    # chromium.executablePath() points at full Chrome even when launch() uses
+    # chrome-headless-shell. The two composite SwiftShader frames differently.
+    return subprocess.check_output(['node', '-e', """
+        require('playwright').chromium.launchServer({headless: true}).then(async server => {
+            try {
+                console.log(server.process().spawnfile);
+            } finally {
+                await server.close();
+            }
+        });
+    """], cwd=core, text=True).strip()
+
+
 def browser_tests(core, ext):
     """The JSXGraph browser suite, then the extension's rendered pages through tests/linked.py."""
     run(core, 'node', '--test', '--test-concurrency=1', 'extensions/surface/test/browser/*.browser.js',
         env=dict(os.environ, JXG_REQUIRE_BROWSER='1'))
     for page in LINKED_PAGES:
         run(ext, 'quarto', 'render', page + '.qmd')
-    chromium = os.environ.get('CHROMIUM') or subprocess.check_output(
-        ['node', '-p', "require('playwright').chromium.executablePath()"], cwd=core, text=True).strip()
+    chromium = os.environ.get('CHROMIUM') or headless_chromium(core)
+    print('Linked tests using', chromium, flush=True)
     run(ext, sys.executable, 'tests/linked.py', env=dict(os.environ, CHROMIUM=chromium))
 
 
