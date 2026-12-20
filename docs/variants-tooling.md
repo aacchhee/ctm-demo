@@ -6,7 +6,7 @@ The student site and the review tools use the CTM Assessment commit in
 `.github/variants-tooling/package.json` is the package builder's
 `resolved-repos.json` receipt, including the SHA-256 digest of each file.
 
-The trusted workflows take these files and the bootstrap from the default
+The manual checklist workflows take these files and the bootstrap from the default
 branch. The bootstrap fetches four public Git revisions into temporary bare
 repositories. It reads the CTM Assessment, CTM checkers, CTM libraries and
 maths extension files without checking out or executing the downloaded code.

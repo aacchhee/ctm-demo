@@ -1,6 +1,23 @@
 # Review and approve variants in GitHub
 
-**Automatic review and decision recording are paused.** A maintainer can start
+## Review a proposed set before publication
+
+After a push to main, **Publish the course** checks the proposed questions.
+If a decision is needed the current site stays online. Open **Check the
+proposed question variants** and follow the link in the pull request.
+Check each question, answer and explanation. Check any diagrams in the
+rendered preview too.
+
+Use **Review changes** and **Approve** only if you accept the whole set.
+A teacher with write access must do this. Wait until the proposed changes
+show the saved histories in `_variants/`. Check those files before merging.
+If a question changes, close the old proposal and review the new one.
+For a partial decision use the individual question tools in the
+[authoring guide](../_includes/stack/README.md).
+
+## Older manual checklists
+
+A maintainer can still start
 **Variants** manually on the pull request's branch with its current commit and
 pull request number. The preview workflow listens for completed runs. Editing
 a bot checklist alone will not start **Variants record decisions**. That
@@ -21,8 +38,7 @@ bot comment identifiers. Verify the resulting history before merging.
 - **Generate 25 more** opens GitHub's Actions form with the exact branch, pull
   request, head and question inputs to use. New candidates need their own approval.
 
-**Until the approval workflow is reworked (AC, 26 October), decisions can be
-lost.** Avoid it as follows:
+When using these manual checklists, check that each decision was saved.
 
 - Only ticks in the bot's comment on an **open** pull request record
   decisions. The review page previews and exports; it records nothing. Ticks

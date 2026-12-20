@@ -1,8 +1,6 @@
-name: Build and publish
+name: Check the course
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -16,7 +14,6 @@ concurrency:
 jobs:
   build:
     # This isolated candidate has its own source checks and artifact-only render.
-    # The existing manual build (including STACK) and main publication stay available.
     if: github.ref != 'refs/heads/consolidation/2026-10-demo-native-authoring' && github.head_ref != 'consolidation/2026-10-demo-native-authoring' && (github.event_name != 'pull_request' || github.head_ref != 'consolidation/2026-10-saving-quiz-candidate' && github.head_ref != 'consolidation/2026-10-merged-package-demo')
     runs-on: ubuntu-latest
     permissions:
@@ -62,27 +59,3 @@ jobs:
         with:
           name: ctm-demo-site
           path: _site
-  publish:
-    concurrency:
-      group: ctm-pages-${{ github.repository }}
-      cancel-in-progress: false
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.head_ref != 'consolidation/2026-10-demo-native-authoring'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Download the read-only build output
-        uses: actions/download-artifact@v7
-        with:
-          name: ctm-demo-site
-          path: _site
-      - name: Publish to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
-          publish_branch: gh-pages
-          keep_files: true
-
-
