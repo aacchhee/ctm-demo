@@ -37,11 +37,15 @@
         history.replaceState(history.state, '', location.href.replace(/#.*$/, '') + '#' + hash);
         return true;
     }
-    // cfg.share.initial: the payload in the page hash when the scene mounts, or null.
-    function withShare(cfg) {
-        if (cfg.share && typeof cfg.share.key === 'string') cfg.share.initial = readEntry(cfg.share.key);
-        else delete cfg.share;
-        return cfg;
+    // Used in both documents. Release the share listener and any pending write with its figure.
+    function attach(figure, options) {
+        const share = SurfaceShare.attach(figure, options);
+        const destroy = figure.destroy;
+        figure.destroy = function (...args) {
+            share.detach();
+            return destroy.apply(this, args);
+        };
+        return share;
     }
     // Lesson attributes plus the scene language (labels, locale, number format).
     const lessonAttrs = (cfg) => ({ ...cfg.attrs, lang: cfg.lang });
@@ -121,8 +125,82 @@
         observer.observe(el);
     }
 
-    async function frame(el) {
-        const cfg = withShare(read(el));
+    // A sandboxed frame has its own GLBudget. Start it without a slot and acknowledge a
+    // revocation only after its live context has been released. This function also runs in srcdoc.
+    function frameBudget(id) {
+        const budget = globalThis.JXG?.GL3D?.GLBudget;
+        if (!budget) return;
+        budget.max = 0;
+        function onBudget({ source, data }) {
+            if (source !== parent || data?.type !== 'jsxgraph-gl-budget' || data.id !== id) return;
+            if (data.max !== 0 && data.max !== 1) return;
+            budget.max = data.max;
+            if (data.max === 0 && budget.live() === 0)
+                parent.postMessage({ type: 'jsxgraph-gl-released', id }, '*');
+        }
+        addEventListener('message', onBudget);
+        addEventListener('pagehide', event => {
+            if (!event.persisted) removeEventListener('message', onBudget);
+        });
+    }
+
+    // Page-wide GL limit. Only active on pages that can exceed it across windows. Frames
+    // outside the viewport return their slot immediately. Inline figures share the remainder.
+    function pageBudget(frames, hosts) {
+        const limit = 6;
+        const surface = el => read(el).module === 'surface';
+        const candidates = frames.filter(surface);
+        if (!candidates.length || candidates.length + hosts.filter(surface).length <= limit) return null;
+        const visible = new Set(), active = new Set(), releasing = new Set();
+        let inlineBudget;
+        const post = (frame, max) =>
+            frame.contentWindow.postMessage({ type: 'jsxgraph-gl-budget', id: frame.id, max }, '*');
+
+        function update() {
+            const wanted = new Set([...visible].filter(f => f.contentWindow && f.dataset.loaded !== undefined)
+                .slice(0, limit));
+            for (const f of active) {
+                if (!f.contentWindow) {
+                    active.delete(f);
+                    releasing.delete(f);
+                } else if (!wanted.has(f) && !releasing.has(f)) {
+                    releasing.add(f);
+                    post(f, 0);
+                }
+            }
+            // Keep counting outgoing slots until their owners acknowledge the release.
+            const grants = [...wanted].filter(f => !active.has(f)).slice(0, limit - active.size);
+            if (inlineBudget) inlineBudget.max = limit - active.size - grants.length;
+            for (const f of grants) {
+                active.add(f);
+                post(f, 1);
+            }
+        }
+        const observer = new IntersectionObserver(entries => {
+            for (const { target, isIntersecting } of entries) {
+                if (isIntersecting) visible.add(target);
+                else visible.delete(target);
+            }
+            update();
+        });
+        for (const frame of candidates) observer.observe(frame);
+        return {
+            update,
+            setInline(budget) {
+                inlineBudget = budget;
+                update();
+            },
+            released(frame, id) {
+                if (frame.id !== id || !releasing.delete(frame)) return;
+                active.delete(frame);
+                update();
+            },
+            disconnect() { observer.disconnect(); }
+        };
+    }
+
+    async function frame(el, share, budget) {
+        const cfg = read(el);
         const js = ['jsxgraphcore.js', bundle(cfg)];
         const files = ['jsxgraph.css', 'explorer.css', ...js];
         let sources;
@@ -135,6 +213,10 @@
         const url = (name) => sources[files.indexOf(name)];
         const lang = String(cfg.lang ?? 'en').replace(/[^\w-]/g, '');
         cfg.lessonAttrs = lessonAttrs(cfg);
+        if (share) {
+            // Navigation can happen while the frame is waiting for its local files.
+            cfg.share.initial = share.sent = share.entry;
+        }
         // A description in the page cannot describe a view in the frame's document: the frame
         // gets its own copy.
         cfg.description = document.getElementById(el.getAttribute('aria-describedby'))?.textContent ?? '';
@@ -149,6 +231,7 @@
                 <script src="data:text/javascript;base64,${el.dataset.bridge}"></script>
                 <script>
                 const cfg=${JSON.stringify(cfg).replaceAll('<', '\\u003c')};
+                ${budget && cfg.module === 'surface' ? `(${frameBudget})(cfg.id);` : ''}
                 const lesson=document.getElementById('lesson');
                 let figure;
                 const observer=new ResizeObserver(()=>{
@@ -179,7 +262,7 @@
                 // Shared state goes to the parent, which writes its own URL hash.
                 if(cfg.share&&globalThis.SurfaceShare&&typeof figure.shareState==='function'){
                     const key=cfg.share.key;
-                    SurfaceShare.attach(figure,{key,initial:SurfaceShare.decode(cfg.share.initial),button:true,
+                    (${attach})(figure,{key,initial:SurfaceShare.decode(cfg.share.initial),button:true,
                         post:payload=>parent.postMessage({type:'jsxgraph-share',id:cfg.id,key,payload},'*')});
                 }
                 }
@@ -223,7 +306,7 @@
     }
     const mounted = new Set();
     function inline(host, ready) {
-        const cfg = withShare(read(host));
+        const cfg = read(host);
         let started = false;
         const resize = new ResizeObserver(() => {
             if (started || !host.clientWidth) return;
@@ -250,9 +333,9 @@
                 if (description) describe(host, host.figure, description.id);
                 mounted.add(host);
                 if (cfg.share && window.SurfaceShare && typeof host.figure.shareState === 'function')
-                    host.share = window.SurfaceShare.attach(host.figure, {
+                    host.share = attach(host.figure, {
                         key: cfg.share.key,
-                        initial: window.SurfaceShare.decode(cfg.share.initial),
+                        initial: window.SurfaceShare.decode(readEntry(cfg.share.key)),
                         button: true,
                     });
             } catch (error) {
@@ -264,27 +347,63 @@
     function initialize() {
         const frames = [...document.querySelectorAll('iframe[data-linked]')];
         const hosts = [...document.querySelectorAll('div.jsxgraph-scene[data-linked]')];
-        // Tells a shared frame the page URL, which its Copy link button uses.
-        const sendURL = (frame, key) =>
+        const budget = pageBudget(frames, hosts);
+        const shared = new Map();
+        for (const frame of frames) {
+            const key = read(frame).share?.key;
+            if (key) shared.set(frame, { key, entry: readEntry(key) });
+        }
+        function syncFrame(frame, share) {
+            if (frame.dataset.loaded === undefined) return;
+            const { key, entry } = share;
+            if (entry && entry !== share.sent) {
+                frame.contentWindow?.postMessage({ type: 'jsxgraph-share-restore', key, entry }, '*');
+                share.sent = entry;
+            }
             frame.contentWindow?.postMessage({ type: 'jsxgraph-share-url', key, url: location.href }, '*');
-        window.addEventListener('message', (event) => {
+        }
+        function onHashChange() {
+            // A heading replaces the whole fragment. Keep entries for lazy frames as well.
+            for (const share of shared.values()) {
+                const entry = readEntry(share.key);
+                if (entry) share.entry = entry;
+                else if (share.entry) writeEntry(share.key, share.entry);
+            }
+            shared.forEach((share, frame) => syncFrame(frame, share));
+        }
+        if (shared.size) window.addEventListener('hashchange', onHashChange);
+        function onMessage(event) {
             const type = event.data?.type;
-            if (type !== 'jsxgraph-linked-size' && type !== 'jsxgraph-share') return;
-            const frame = frames.find((f) => event.source === f.contentWindow);
+            if (type !== 'jsxgraph-linked-size' && type !== 'jsxgraph-share' && type !== 'jsxgraph-gl-released') return;
+            const frame = event.source && frames.find((f) => event.source === f.contentWindow);
             if (!frame) return;
-            const share = read(frame).share;
+            if (type === 'jsxgraph-gl-released') return budget?.released(frame, event.data.id);
+            const share = shared.get(frame);
             if (type === 'jsxgraph-share') {
-                // Only the frame's own key and a plain base64url payload; the frame's plugin and the
-                // next reader validate the content.
+                // Only the frame's own key and a plain base64url payload.
                 const { key, payload } = event.data;
                 if (!share || key !== share.key || typeof payload !== 'string' || !PAYLOAD.test(payload)) return;
-                if (writeEntry(key, payload)) sendURL(frame, key);
+                if (writeEntry(key, payload)) {
+                    share.entry = share.sent = payload;
+                    shared.forEach((item, host) => syncFrame(host, item));
+                }
                 return;
             }
             const height = event.data.height;
-            if (Number.isFinite(height) && height > 0 && height < 10000) frame.height = Math.ceil(height) + 2;
-            frame.dataset.loaded = '';
-            if (share) sendURL(frame, share.key);
+            if (!(Number.isFinite(height) && height > 0 && height < 10000)) return;
+            frame.height = Math.ceil(height) + 2;
+            if (frame.dataset.loaded === undefined) {
+                frame.dataset.loaded = '';
+                budget?.update();
+            }
+            if (share) syncFrame(frame, share);
+        }
+        window.addEventListener('message', onMessage);
+        window.addEventListener('pagehide', (event) => {
+            if (event.persisted) return;
+            budget?.disconnect();
+            window.removeEventListener('message', onMessage);
+            window.removeEventListener('hashchange', onHashChange);
         });
         // Start every transfer at load, so lazy scenes need no network later.
         const modules = new Set([...frames, ...hosts].map((el) => read(el).module ?? 'surface'));
@@ -293,12 +412,15 @@
                 blob(name).catch(() => {});
         for (const el of frames) {
             // Explicit ids are addressed by assessment hosts: load those at once.
-            if (read(el).mode === 'lazy') whenVisible(el, () => frame(el));
-            else frame(el);
+            const start = () => frame(el, shared.get(el), budget);
+            if (read(el).mode === 'lazy') whenVisible(el, start);
+            else start();
         }
         if (hosts.length) {
             const inlineModules = new Set(hosts.map((el) => read(el).module ?? 'surface'));
-            const ready = inlineRuntime(inlineModules);
+            const ready = inlineRuntime(inlineModules).then(() => {
+                if (inlineModules.has('surface')) budget?.setInline(window.JXG?.GL3D?.GLBudget);
+            });
             ready.catch(() => {});
             for (const host of hosts) inline(host, ready);
             addEventListener('pagehide', (event) => {

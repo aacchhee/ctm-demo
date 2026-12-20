@@ -1,11 +1,11 @@
 {
-  "jsxgraph": "d525f3e2123b0f512b2657db976b25b8b31e8fff",
-  "jsxgraph-quarto": "44dae45ab443a0c5475efa5b16f7dd3220d1672a",
+  "jsxgraph": "9570e7cf810be169e2c960cd8df279d095b7b770",
+  "jsxgraph-quarto": "47b5263993bc7652e3655fb5d2d9dbf5dbb4dac5",
   "runtime": {
-    "jsxgraphcore.js": "109a1b4bc0d486017aa278ee9b29bb62471b5cce5491248984455db62c4c54f0",
+    "jsxgraphcore.js": "8bb72475de17e887e7540ef3825c9decba2594c74a2c9f4a076b20fd819f4c9c",
     "jsxgraph.css": "03899cf509a058c131b898f3ffaf01e99f26bd91c681515647c76ded470562ee",
-    "jsxgraph-surface.js": "7cf9b19da7161bd6b84245760d227e1abbf1f412c65f6cbe927bc761a49d6797",
-    "jsxgraph-time.js": "d5d8db405aac8dc9ee2b3a286a6a7d64ad96f8bdb95573dcf725ae8fc0a10830"
+    "jsxgraph-surface.js": "08b817c9595317a3b821d9e66fb80a55d04efc6cc0c8bc5ab7f83db87f8eccbe",
+    "jsxgraph-time.js": "80955c020adc93eecb31910745aea80ba55b5660bcc081bde30a423a53aabc2f"
   },
   "quarto": "1.8.27"
 }
