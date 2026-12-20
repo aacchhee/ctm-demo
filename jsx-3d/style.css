@@ -54,3 +54,26 @@ output { display: inline; color: #164560 }
   .flow ol { grid-template-columns: 1fr; gap: .5rem }
   .flow li { border-top: none; border-left: 3px solid #087f83 }
 }
+/* The navbar menu of the 3D pages uses the site colours. */
+.navbar-nav .nav-link.dropdown-toggle, .navbar-nav .nav-link.dropdown-toggle:hover,
+.navbar-nav .nav-link.dropdown-toggle.show { color: #086d71 }
+.navbar .dropdown-menu { border-color: #d9e2e9; border-radius: 8px }
+.navbar .dropdown-item { color: #172e45 }
+.navbar .dropdown-item.active, .navbar .dropdown-item:active { background: #e6f2f2; color: #086d71; font-weight: 650 }
+/* Each 3D scene window of the gallery and 3D plots pages is a card of its own, small enough for
+   the view and its controls to fit on one screen. Explorer windows already have their own cards. */
+section.level2 > div.jsxgraph-scene:has(> .sx-scene) {
+  max-width: 820px;
+  margin: 1.1rem auto 1.8rem;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #d9e2e9;
+  border-radius: 14px;
+}
+section.level2 > div.jsxgraph-scene:has(> .sx-scene) .sx-controls { border-color: #e6edf2 }
+section.level2 + section.level2 { margin-top: 2.2rem }
+@media(max-width:600px) {
+  section.level2 > div.jsxgraph-scene:has(> .sx-scene) { padding: 6px; border-radius: 10px }
+}
+/* Long code names in table cells (the maintainer guide) wrap instead of widening a phone page. */
+main table code { overflow-wrap: anywhere }

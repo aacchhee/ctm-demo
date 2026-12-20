@@ -120,6 +120,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./lessons.html"> 
 <span class="menu-text">Sections</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-d-scenes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">3D scenes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-d-scenes">    
+        <li>
+    <a class="dropdown-item" href="./plot3d.html">
+ <span class="dropdown-text">3D plots</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./gallery.html">
+ <span class="dropdown-text">Gallery</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./optimize.html">
+ <span class="dropdown-text">Optimisation</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./signals.html"> 
 <span class="menu-text">Time plots</span></a>
@@ -152,11 +171,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#try-the-plugin-without-quarto" id="toc-try-the-plugin-without-quarto" class="nav-link active" data-scroll-target="#try-the-plugin-without-quarto">Try the plugin without Quarto</a></li>
+  <li><a href="#modules-and-bundles" id="toc-modules-and-bundles" class="nav-link active" data-scroll-target="#modules-and-bundles">Modules and bundles</a></li>
+  <li><a href="#try-the-plugin-without-quarto" id="toc-try-the-plugin-without-quarto" class="nav-link" data-scroll-target="#try-the-plugin-without-quarto">Try the plugin without Quarto</a></li>
   <li><a href="#follow-a-direction-change" id="toc-follow-a-direction-change" class="nav-link" data-scroll-target="#follow-a-direction-change">Follow a direction change</a></li>
-  <li><a href="#rendering-and-picking" id="toc-rendering-and-picking" class="nav-link" data-scroll-target="#rendering-and-picking">Rendering and picking</a></li>
-  <li><a href="#jsxgraph-boards-and-numerical-limits" id="toc-jsxgraph-boards-and-numerical-limits" class="nav-link" data-scroll-target="#jsxgraph-boards-and-numerical-limits">JSXGraph boards and numerical limits</a></li>
-  <li><a href="#quarto-and-the-answer-bridge" id="toc-quarto-and-the-answer-bridge" class="nav-link" data-scroll-target="#quarto-and-the-answer-bridge">Quarto and the answer bridge</a></li>
+  <li><a href="#gl3d-a-webgl-backend-for-view3d" id="toc-gl3d-a-webgl-backend-for-view3d" class="nav-link" data-scroll-target="#gl3d-a-webgl-backend-for-view3d">gl3d: a WebGL backend for View3D</a></li>
+  <li><a href="#surfacescene-several-objects-in-one-view" id="toc-surfacescene-several-objects-in-one-view" class="nav-link" data-scroll-target="#surfacescene-several-objects-in-one-view">SurfaceScene: several objects in one view</a></li>
+  <li><a href="#the-explorer-and-its-state" id="toc-the-explorer-and-its-state" class="nav-link" data-scroll-target="#the-explorer-and-its-state">The explorer and its state</a></li>
+  <li><a href="#shareable-links" id="toc-shareable-links" class="nav-link" data-scroll-target="#shareable-links">Shareable links</a></li>
+  <li><a href="#quarto-frames-inline-scenes-and-bridges" id="toc-quarto-frames-inline-scenes-and-bridges" class="nav-link" data-scroll-target="#quarto-frames-inline-scenes-and-bridges">Quarto: frames, inline scenes and bridges</a></li>
+  <li><a href="#tests" id="toc-tests" class="nav-link" data-scroll-target="#tests">Tests</a></li>
   <li><a href="#questions-for-jsxgraph-maintainers" id="toc-questions-for-jsxgraph-maintainers" class="nav-link" data-scroll-target="#questions-for-jsxgraph-maintainers">Questions for JSXGraph maintainers</a></li>
   <li><a href="#reproduce-this-build" id="toc-reproduce-this-build" class="nav-link" data-scroll-target="#reproduce-this-build">Reproduce this build</a></li>
   </ul>
@@ -185,17 +208,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>The <a href="https://github.com/aacchhee/jsxgraph/tree/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface">surface plugin</a> uses the standard JSXGraph build. JSXGraph draws the contour map, height profile and time plots. A separate WebGL 2 canvas draws the shaded surface. Both the <a href="extensions/surface/index.html">plain example</a> and the <a href="./lessons.html">Quarto lessons</a> run the same plugin. The prototype leaves JSXGraph core unchanged.</p>
+<p>The <a href="https://github.com/aacchhee/jsxgraph/tree/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface">surface plugin</a> runs on the standard JSXGraph build and leaves <code>src/</code> unchanged. The 3D side is View3D. A WebGL layer draws the surfaces with View3D’s own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The <a href="extensions/surface/scene.html">plain pages</a>, the <a href="./lessons.html">Quarto lessons</a> and the <a href="./gallery.html">3D gallery</a> all run the same bundles.</p>
 <div class="flow">
 <ol type="1">
-<li><strong>Input</strong> A click, drag or field edit selects a point or direction.</li>
-<li><strong>Shared state</strong> One controller computes the height, section and slope.</li>
-<li><strong>Two views</strong> The surface and the JSXGraph board draw from the same samples.</li>
+<li><strong>Input</strong> A drag, key, slider or formula edit changes a point, the camera or a parameter.</li>
+<li><strong>State</strong> A pure state module or a validated scene spec turns the input into data.</li>
+<li><strong>One View3D</strong> The GL layer and the SVG elements draw from the same camera and the same samples.</li>
 </ol>
 </div>
+<section id="modules-and-bundles" class="level2">
+<h2 data-anchor-id="modules-and-bundles">Modules and bundles</h2>
+<p>The plugin is ES modules under <a href="https://github.com/aacchhee/jsxgraph/tree/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface"><code>extensions/surface/</code></a>. JSXGraph’s own webpack setup builds them into three classic scripts with <code>make surface</code>. Two consecutive builds give identical bytes. Only the three <code>index-*.js</code> entry files assign globals, and each throws if <code>jsxgraphcore.js</code> was not loaded first.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">bundle</th>
+<th style="text-align: left;">contents</th>
+<th style="text-align: left;">globals</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>jsxgraph-surface.js</code></td>
+<td style="text-align: left;"><code>gl3d/</code>, the explorer, <code>SurfaceScene</code>, presets, <code>scenes.json</code>, sharing</td>
+<td style="text-align: left;"><code>SurfaceExplorer</code>, <code>SurfaceScene</code>, <code>mountSurfaceLesson</code>, <code>SurfaceMath</code>, <code>LinkedBoards</code>, <code>SurfaceLessons</code>, <code>SurfaceShare</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jsxgraph-time.js</code></td>
+<td style="text-align: left;">the 2D time lessons</td>
+<td style="text-align: left;"><code>mountTimeLesson</code>, <code>LinkedBoards</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jsxgraph-gl3d.js</code></td>
+<td style="text-align: left;">only <code>gl3d/</code>, the upstream candidate</td>
+<td style="text-align: left;"><code>JXG.GL3D</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/scenes.json"><code>scenes.json</code></a> holds the data of every scene: its module (<code>surface</code> or <code>time</code>), the Quarto attributes it accepts, its language, its description in English and Norwegian, the UI translations (<code>labels.nb</code>) and the loader messages. The Lua filter, the page loader and <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/presets.js"><code>presets.js</code></a> all read this one file, so no scene name or lesson string is hard-coded in the Quarto extension. <code>presets.js</code> holds the behaviour: explorer options in <code>scenes</code> and 3D scene specs in <code>sceneSpecs</code>.</p>
+</section>
 <section id="try-the-plugin-without-quarto" class="level2">
 <h2 data-anchor-id="try-the-plugin-without-quarto">Try the plugin without Quarto</h2>
-<p>Open the <a href="extensions/surface/index.html">standalone explorer</a> and run this in the browser console. It replaces the current figure with the same function and point as the Slope lesson. The <a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/index.html">HTML source</a> shows the local scripts and styles in load order.</p>
+<p>Open the <a href="extensions/surface/index.html">standalone explorer</a> and run this in the browser console. It replaces the current figure with the same function and point as the Slope lesson.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> walk <span class="op">=</span> SurfaceExplorer<span class="op">.</span><span class="fu">mount</span>(<span class="st">'#figure'</span><span class="op">,</span> {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">expression</span><span class="op">:</span> <span class="st">'sin(x*y)'</span><span class="op">,</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">domain</span><span class="op">:</span> [[<span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="dv">3</span>]]<span class="op">,</span></span>
@@ -203,12 +262,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">angle</span><span class="op">:</span> <span class="op">-</span><span class="dv">45</span><span class="op">,</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">overlays</span><span class="op">:</span> [<span class="st">'direction'</span><span class="op">,</span> <span class="st">'gradient'</span>]</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Change the angle to 135°. The slope changes from +0.883 to −0.883. Click the map and inspect <code>walk.answer()</code>. Call <code>walk.destroy()</code> to release the board, listeners, observers and graphics resources. Reload to restore the original example.</p>
+<p>Change the angle to 135°. The slope changes from +0.883 to −0.883. Click the map and inspect <code>walk.answer()</code>. Call <code>walk.destroy()</code> to release the board, listeners, observers and the GL context. Reload to restore the original example.</p>
+<p>A 3D scene is a spec of objects. Open the <a href="extensions/surface/scene.html">scene page</a> and run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> scene <span class="op">=</span> SurfaceScene<span class="op">.</span><span class="fu">mount</span>(<span class="bu">document</span><span class="op">.</span><span class="at">body</span><span class="op">.</span><span class="fu">appendChild</span>(<span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">'div'</span>))<span class="op">,</span> {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">objects</span><span class="op">:</span> [</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        {<span class="dt">id</span><span class="op">:</span> <span class="st">'S'</span><span class="op">,</span> <span class="dt">type</span><span class="op">:</span> <span class="st">'graph'</span><span class="op">,</span> <span class="dt">z</span><span class="op">:</span> <span class="st">'a*sin(x)*cos(y)'</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> [<span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [<span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="dv">3</span>]}<span class="op">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        {<span class="dt">id</span><span class="op">:</span> <span class="st">'P'</span><span class="op">,</span> <span class="dt">type</span><span class="op">:</span> <span class="st">'point'</span><span class="op">,</span> <span class="dt">at</span><span class="op">:</span> {<span class="dt">on</span><span class="op">:</span> <span class="st">'S'</span><span class="op">,</span> <span class="dt">uv</span><span class="op">:</span> [<span class="dv">1</span><span class="op">,</span> <span class="fl">0.5</span>]}<span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="st">'P'</span>}</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">params</span><span class="op">:</span> [{<span class="dt">name</span><span class="op">:</span> <span class="st">'a'</span><span class="op">,</span> <span class="dt">min</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">animate</span><span class="op">:</span> <span class="kw">true</span>}]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Press <strong>Play</strong>, drag P, then read <code>scene.answer()</code> and <code>scene.shareState()</code>.</p>
 </section>
 <section id="follow-a-direction-change" class="level2">
 <h2 data-anchor-id="follow-a-direction-change">Follow a direction change</h2>
 <p>In <a href="./lessons.html">Sections</a>, open <strong>Slope</strong> and switch from 45° to 225°. The geometric section stays in place. Its arrow reverses and the profile reflects across the vertical axis.</p>
-<p><a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/presets.js"><code>presets.js</code></a> sets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x,y)=\sin(xy)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P=(2,-1)</annotation></semantics></math>. In <a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/explorer.js"><code>explorer.js</code></a>, <code>turn()</code> updates the angle in degrees and <code>render()</code> computes the unit direction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mi>θ</mi><mo>,</mo><mo>sin</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u=(\cos\theta,\sin\theta)</annotation></semantics></math>. At signed distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, the height is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>t</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(t)=f(P+tu)</annotation></semantics></math>. The slope at P is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>∇</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">g'(0)=\nabla f(P)\cdot u</annotation></semantics></math>.</p>
+<p><a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/presets.js"><code>presets.js</code></a> sets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x,y)=\sin(xy)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P=(2,-1)</annotation></semantics></math>. In <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/explorer.js"><code>explorer.js</code></a>, <code>turn()</code> updates the angle in degrees and <code>render()</code> writes the derived state into the page. The unit direction is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mi>θ</mi><mo>,</mo><mo>sin</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u=(\cos\theta,\sin\theta)</annotation></semantics></math>. At signed distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, the height is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>t</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(t)=f(P+tu)</annotation></semantics></math>. The slope at P is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>∇</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">g'(0)=\nabla f(P)\cdot u</annotation></semantics></math>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -230,51 +298,180 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p><a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/math.js"><code>math.js</code></a> samples the section in increasing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. Each sample holds <code>[x, y, z, t]</code>. A <code>null</code> separates disconnected pieces. The surface uses the first three entries, while the profile plots height against <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
-<p>The red arrow follows increasing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> along the <strong>solid curve</strong>. It can turn uphill after passing a minimum even when the slope at P is negative. The <strong>dashed tangent</strong> gives the local slope at P. Near a boundary the arrow can approach P from negative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. If the projected section is too short to fit the arrow, rotate the view.</p>
+<p><a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/math.js"><code>math.js</code></a> samples the section in increasing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. Each sample holds <code>[x, y, z, t]</code>. A <code>null</code> separates disconnected pieces. The 3D view uses the first three entries, while the profile plots height against <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
 </section>
-<section id="rendering-and-picking" class="level2">
-<h2 data-anchor-id="rendering-and-picking">Rendering and picking</h2>
-<p><a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/surface.js"><code>surface.js</code></a> stacks three canvases. A 2D back layer draws the axes, WebGL draws the mesh with depth testing, and a 2D front layer draws curves, markers and the translucent tangent plane. The orthographic camera supplies the same right, up and eye vectors for all three. A camera drag changes only the projection.</p>
-<p><strong>Which point did the user click?</strong> A screen position may cover several folds. The renderer groups projected triangles into 12-pixel cells, interpolates depth with barycentric coordinates and chooses the nearest triangle. The controller evaluates the original function at the interpolated domain coordinates. A new camera projection invalidates the index.</p>
-<p><strong>Which parts of a curve are hidden?</strong> The front layer tests points along each projected segment at intervals of at most one CSS pixel. It uses the same triangle lookup as picking. A small depth tolerance accounts for the difference between a smooth curve and a faceted mesh. Hidden spans fade, the dash pattern continues and an obscured P becomes hollow. The tangent plane stays translucent.</p>
-<p><strong>Why separate the surface renderer?</strong> The <a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/native.py">View3D experiment</a> measured the cost of updating thousands of SVG elements and found multiple surface points at a single screen position. The prototype uses a GPU depth buffer for shading and one explicit visibility rule for picking and overlays. With WebGL 2 unavailable the map and input controls still work.</p>
+<section id="gl3d-a-webgl-backend-for-view3d" class="level2">
+<h2 data-anchor-id="gl3d-a-webgl-backend-for-view3d">gl3d: a WebGL backend for View3D</h2>
+<p>The folder <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/gl3d/README.md"><code>gl3d/</code></a> is the part meant for JSXGraph itself. It knows nothing about lessons. <code>install(JXG)</code> registers elements with <code>JXG.registerElement</code> and adds methods to <code>JXG.View3D.prototype</code> only where they do not exist yet.</p>
+<p><strong>Elements.</strong> <code>view.create('glsurface3d', [F, [x0, x1], [y0, y1]], attrs)</code> draws a graph, and the five-argument form draws a parametric surface. <code>functiongraph3d</code> and <code>parametricsurface3d</code> create the same element when given <code>renderer: 'webgl'</code>. Attributes include <code>resolution</code> (up to 250, or <code>'auto'</code>), <code>colorMap</code>, <code>colorRange</code>, <code>backColor</code> for two-sided shading, <code>seam</code> for glued edges, <code>fillOpacity</code> and <code>zClip</code>. Further elements are <code>glbox3d</code> (floor and back walls), <code>polyline3d</code>, <code>arrow3d</code> and <code>contour3d</code> (marching triangles chained into polylines, on the surface or the floor).</p>
+<p><strong>The GL layer.</strong> Each view has one <code>GLLayer</code>: a canvas inserted before the board’s SVG root. It reads <code>view.matrix3D</code> and <code>view.projectionType</code> on every draw, so the trackball, central projection, <code>setView</code> and keyboard navigation apply unchanged. The display proportions are a view attribute, <code>boxAspect</code>, passed to the shader as a uniform. Uniform locations are cached and canvas sizes are rounded to whole pixels.</p>
+<p><strong>GPU readback.</strong> For each camera, the layer renders the occluding surfaces once more into an offscreen framebuffer and reads it back. One RGBA8 target holds the 24-bit depth and the surface id. A second holds the surface parameters (u, v) at 16 bits each. WebGL 2 writes both in one pass with two colour attachments, and WebGL 1 draws twice. <code>layer.pickScale</code> sets the buffer pixels per CSS pixel and <code>layer.renderScale</code> the colour canvas resolution. Both drop while the user drags and return to 1 afterwards.</p>
+<p><strong>Picking and occlusion.</strong> Three view methods read that buffer, so they agree with what the GPU drew:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>view<span class="op">.</span><span class="fu">pick</span>([sx<span class="op">,</span> sy])          <span class="co">// {element, uv, xyz, screen, depth} of the front-most surface, or null</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>view<span class="op">.</span><span class="fu">isOccluded</span>([x<span class="op">,</span> y<span class="op">,</span> z])   <span class="co">// is this point hidden behind a surface?</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>view<span class="op">.</span><span class="fu">occlusionInfo</span>(p<span class="op">,</span> opts)  <span class="co">// {occluded, by, depth, test: 'uv' | 'depth'}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A pick reads (u, v) from the buffer and refines it with Newton steps in screen space on the analytic surface. A point on a surface is visible when its own (u, v) appears among the neighbouring pixels, so no depth tolerance is needed. The test knows the seams, so a curve that crosses the glued edge of a torus or Möbius strip does not flicker. A point in free space is compared with the neighbouring depths. On <code>point3d</code>, <code>curve3d</code>, <code>line3d</code> and <code>text3d</code> the attribute <code>occlusion: {opacity, width, dash, hide}</code> uses these tests. Hidden spans of curves fade or dash, a hidden point becomes hollow and an arrow head fades with its tip.</p>
+<p><strong>Fallbacks.</strong> The layer reports its mode as <code>webgl2</code>, <code>webgl1</code> (with <code>OES_standard_derivatives</code> and 16-bit indices) or <code>cpu</code>. In <code>cpu</code> mode a CPU rasteriser fills the same depth and uv buffer, and an SVG hidden-line wireframe replaces the shaded surface. Contexts are created when a figure first comes near the viewport. At most six are live per window. The least recently visible offscreen figure gives up its context and shows a snapshot until it returns. A lost context shows the wireframe until it is restored. SVG export and printing include the surface.</p>
 </section>
-<section id="jsxgraph-boards-and-numerical-limits" class="level2">
-<h2 data-anchor-id="jsxgraph-boards-and-numerical-limits">JSXGraph boards and numerical limits</h2>
-<p><a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/boards.js"><code>boards.js</code></a> wraps <code>initBoard</code> and groups related JSXGraph objects. It suspends updates while replacing a group, observes container size and calls <code>freeBoard</code> on disposal. <a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/map.js"><code>map.js</code></a> keeps the sampled colour field on a canvas beneath the vector geometry. Moving P replaces the selection group without rebuilding the field.</p>
-<p>The expression parser builds functions from a restricted grammar. A 96 × 96 grid supplies the triangles for the surface, contour intersections and picking. Midpoint tests reject suspected jumps. A small allowance at unclipped extrema keeps a smooth section connected when its minimum lies between grid points. Narrow features and poles can still escape sampling.</p>
-<p>The gradient estimate uses finite differences. Opposing one-sided estimates and oblique directions are checked for consistency. A failed check suppresses the tangent. A passing check cannot establish differentiability.</p>
+<section id="surfacescene-several-objects-in-one-view" class="level2">
+<h2 data-anchor-id="surfacescene-several-objects-in-one-view">SurfaceScene: several objects in one view</h2>
+<p><a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/scene.js"><code>scene.js</code></a> mounts a 3D scene from a declarative spec. Each object type is one module in <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/scene-objects/index.js"><code>scene-objects/</code></a>. The header of <code>scene-objects/index.js</code> is the contract. A type lists its keys and the kinds it provides (<code>surface</code>, <code>field</code>, <code>curve</code>, <code>point</code>, <code>plane</code>). It also has a build phase: surfaces first, then curves, points and vectors, then derived objects such as intersections and frames. Its hooks are <code>normalize</code> (pure validation), <code>bounds</code> (samples for the automatic box), <code>build</code>, <code>update</code> and <code>path</code>. Adding a type means one module and one line in the registry. The validation, the controls, the box and sharing then work unchanged.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">type</th>
+<th style="text-align: left;">use case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>graph</code>, <code>parametric</code>, <code>cylindrical</code>, <code>spherical</code></td>
+<td style="text-align: left;">z = f(x, y), x = f(y, z), y = f(x, z); parametric surfaces with seams; z = f(r, θ) and ρ = f(θ, φ)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>plane</code>, <code>line</code>, <code>intersection</code></td>
+<td style="text-align: left;">a plane from a point and a normal, a line from a point and a direction, the curve where two surfaces meet</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>curve</code>, <code>frame</code></td>
+<td style="text-align: left;">space curves, and the unit tangent, normal, binormal, osculating circle and κ, τ at a moving point</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vector</code>, <code>gradient</code>, <code>normal</code>, <code>point</code>, <code>levels</code></td>
+<td style="text-align: left;">arrows, ∇f and the surface normal at a point, gliders on a surface, level curves on the surface or the floor</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Spec validation.</strong> <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/scene-spec.js"><code>scene-spec.js</code></a> validates the whole spec before anything is built. Every formula goes through the restricted parser of <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/math.js"><code>math.js</code></a>, so a spec cannot run JavaScript. A cost budget also bounds the work of the whole spec, since each object’s own limits do not bound their sum. Each type’s <code>cost</code> hook reports its mesh vertices and contoured grid cells. Every surface counts at full resolution, because the resolution control and shared links can raise it. The budget is at most 1 000 000 vertices and 4 000 000 cells, that is about 15 surfaces and 64 level curves or 8 intersections. The shipped scenes use under a third of it. Errors carry the path of the faulty field, for example <code>objects[2].of</code>, and appear in a <code>role=alert</code> element. The automatic box samples every object and widens each axis to a round range with round tick values.</p>
+<p><strong>Parameters and animation.</strong> <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/params.js"><code>params.js</code></a> holds up to six parameters per scene or explorer, with a slider each. An animated parameter gets <strong>Play</strong>, which bounces, loops or runs once. The parser reads parameter values through live getters, so a slider updates surfaces in place. While a parameter plays, the surfaces that use it render at no more than 64 × 64. Autoplay respects <code>prefers-reduced-motion</code>. Parameter changes never fire <code>onChange</code>, because the answer is the points.</p>
 </section>
-<section id="quarto-and-the-answer-bridge" class="level2">
-<h2 data-anchor-id="quarto-and-the-answer-bridge">Quarto and the answer bridge</h2>
-<p>The <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/de8bbe61bb581c254f22aa7860a830b78e172116/_extensions/jsxgraph/lua/linked.lua">Lua filter</a> reads a scene block and emits a sandboxed frame for HTML or a text description for other formats. The <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/de8bbe61bb581c254f22aa7860a830b78e172116/_extensions/jsxgraph/linked-loader.js">page loader</a> fetches local resources once per page. Each frame waits for a positive layout width, then creates its own state, camera and board. The time plots load only the 2D modules. Fixed formulas can use native MathML, as the hemisphere does for its square root.</p>
-<p><a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/README.md"><code>SurfaceExplorer.mount()</code></a> returns a handle with <code>answer()</code>, <code>restore()</code>, <code>clear()</code>, <code>onChange()</code> and <code>destroy()</code>. The <a href="./question.html">practice question</a> registers a single answer provider for both views. It returns <code>{"point":null}</code> or <code>{"point":[x,y]}</code>. Editing either coordinate clears the previous point and invalidates pending checks. Press Enter or use the point button to commit the new pair. The <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/de8bbe61bb581c254f22aa7860a830b78e172116/examples/parent.js">demo parent</a> grades locally. The <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/de8bbe61bb581c254f22aa7860a830b78e172116/docs/surface.md">integration notes</a> document the remaining CTM offline limitation.</p>
+<section id="the-explorer-and-its-state" class="level2">
+<h2 data-anchor-id="the-explorer-and-its-state">The explorer and its state</h2>
+<p><a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/state.js"><code>state.js</code></a> is pure: it takes plain data and returns new objects, with no DOM, JSXGraph or WebGL. It holds the answer logic, the validation of points and the notes, and it is tested in Node. <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/explorer.js"><code>explorer.js</code></a> is the DOM shell. It wires events to the state functions and writes the derived state into the 3D panel (<a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/panel3d.js"><code>panel3d.js</code></a>) and the map (<a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/map.js"><code>map.js</code></a>).</p>
+<p>The map uses persistent JSXGraph elements with function-valued coordinates and draggable points. JSXGraph handles the dragging, snapping, keyboard and events. Map drags are batched per animation frame. While a map drag moves P, the 3D overlays test visibility against a quarter-resolution depth buffer, and full precision returns on release. The heat field is a board <code>image</code>, so an export includes it.</p>
+<p><a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/analysis.js"><code>analysis.js</code></a> is pure too. It finds critical points with Newton’s method from a grid of seeds and classifies them with the second-derivative test, including the inconclusive case D ≈ 0. For a constraint g(x, y) = c it finds the constrained extrema from ∇f = λ∇g and returns λ at P, or a least-squares λ when the gradients are not parallel. The analysis runs 150 ms after the last change, not on every frame. The <a href="./optimize.html">optimisation page</a> shows both.</p>
+</section>
+<section id="shareable-links" class="level2">
+<h2 data-anchor-id="shareable-links">Shareable links</h2>
+<p><a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/share.js"><code>share.js</code></a> keeps the state of a figure in the page address as <code>#sx.&lt;key&gt;=&lt;payload&gt;</code>. The payload is base64url JSON. For a scene it holds the camera, parameter values, glider positions, hidden objects and control settings. For an explorer it holds the point, angle, overlays, parameters, camera, constraint level and an edited formula. Other parts of the hash are kept. The address changes with <code>history.replaceState</code>, so the back button is unaffected.</p>
+<p>A shared link is untrusted input, so the limits are strict. A payload over 4000 characters or a hash over 8000 is ignored. Decoding accepts only a small plain JSON object: nesting depth at most 6, at most 256 keys, strings of at most 512 characters, and no <code>__proto__</code>, <code>constructor</code> or <code>prototype</code> keys. Encoding checks the same limits, so a state that a link could not restore is not shared: <strong>Copy link</strong> says it is too large. Each field is then validated on its own. Camera values are clamped, parameters go through their slider ranges, ids must exist and a formula goes through the restricted parser. A bad field is skipped and the rest still apply, in one board update. A custom spec in a link mounts through the same spec validation and cost budget, so a crafted link loads in seconds at worst. Its <code>labels</code> are dropped, because they could replace any text of the page. Assessed figures are never shared, so a link cannot carry an answer.</p>
+</section>
+<section id="quarto-frames-inline-scenes-and-bridges" class="level2">
+<h2 data-anchor-id="quarto-frames-inline-scenes-and-bridges">Quarto: frames, inline scenes and bridges</h2>
+<p>The <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/44dae45ab443a0c5475efa5b16f7dd3220d1672a/_extensions/jsxgraph/lua/linked.lua">Lua filter</a> turns an empty <code>.jsxgraph</code> code block with a <code>scene</code> attribute into a host element and a <code>&lt;noscript&gt;</code> fallback with the scene’s description. Other formats get the description as text. The <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/44dae45ab443a0c5475efa5b16f7dd3220d1672a/_extensions/jsxgraph/linked-loader.js">page loader</a> fetches each file once per page and knows no scene names.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">mode</th>
+<th style="text-align: left;">when</th>
+<th style="text-align: left;">the page gets</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">eager frame</td>
+<td style="text-align: left;"><code>assessment_id</code>, <code>iframe_id</code> or <code>frame="eager"</code></td>
+<td style="text-align: left;">a sandboxed <code>srcdoc</code> iframe with the assessment bridge, filled at once</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lazy frame</td>
+<td style="text-align: left;">the default</td>
+<td style="text-align: left;">the same iframe, filled within 300 px of the viewport</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">inline</td>
+<td style="text-align: left;"><code>jsxgraph: {scene-frame: inline}</code> or <code>frame="inline"</code></td>
+<td style="text-align: left;">a <code>div</code> in the page. One copy of JSXGraph and the bundle serves every figure</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="./index.html">walk explorer</a> and the <a href="./question.html">practice question</a> are eager frames. Assessment hosts address an <code>&lt;iframe id&gt;</code>, and the frame registers its answer with <code>JXG.QuartoAssessment.register</code>. The <a href="./lessons.html">Sections</a>, <a href="./signals.html">Time plots</a>, <a href="./plot3d.html">3D plots</a>, <a href="./gallery.html">gallery</a> and <a href="./optimize.html">optimisation</a> pages are inline.</p>
+<p><strong>Assessment bridge.</strong> <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/README.md"><code>SurfaceExplorer.mount()</code></a> returns a handle with <code>answer()</code>, <code>restore()</code>, <code>clear()</code>, <code>onChange()</code> and <code>destroy()</code>. The practice question registers one answer provider for both views. It returns <code>{"point":null}</code> or <code>{"point":[x,y]}</code>. Editing either coordinate clears the previous point and invalidates pending checks. The <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/44dae45ab443a0c5475efa5b16f7dd3220d1672a/examples/parent.js">demo parent</a> grades locally. The <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/44dae45ab443a0c5475efa5b16f7dd3220d1672a/docs/surface.md">integration notes</a> describe the remaining CTM offline limitation.</p>
+<p><strong>Share bridge.</strong> With <code>share="true"</code> or <code>jsxgraph: {scene-share: true}</code>, the filter gives each block a key: its <code>#id</code>, else the scene name with <code>-2</code>, <code>-3</code> for repeats. The loader passes on only a payload that matches <code>^[A-Za-z0-9_-]{1,4000}$</code>. Inline figures write the hash themselves. A sandboxed frame posts <code>{type: 'jsxgraph-share', key, payload}</code> to the page. The loader accepts the message only from that frame’s window, for that key and with a valid payload. It then writes the hash and returns the page address for the frame’s <strong>Copy link</strong> button.</p>
+</section>
+<section id="tests" class="level2">
+<h2 data-anchor-id="tests">Tests</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">layer</th>
+<th style="text-align: left;">where</th>
+<th style="text-align: left;">covers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Node unit</td>
+<td style="text-align: left;"><code>extensions/surface/test/*.test.js</code></td>
+<td style="text-align: left;">parser, parameters, share encoding and limits, ticks, mesh, contours, depth buffer and runs, projection, scene specs and object types, Frenet frames, plane and line geometry, critical points and Lagrange multipliers, explorer state, scenes.json</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Node browser</td>
+<td style="text-align: left;"><code>extensions/surface/test/browser/*.browser.js</code></td>
+<td style="text-align: left;">headless Chromium with SwiftShader: GL modes and fallbacks, picking precision, occlusion, the objects of every scene, Play, sharing round trips, the plain pages</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quarto</td>
+<td style="text-align: left;"><code>tests/linked.py</code> in the Quarto checkout</td>
+<td style="text-align: left;">rendered pages: frame modes, the assessment bridge, inline loading, the gallery windows, the share bridge, phone layouts, offline use after load, drag timings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">build</td>
+<td style="text-align: left;"><a href="https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/scripts/build-jsx-3d.py"><code>build-jsx-3d.py</code></a></td>
+<td style="text-align: left;">scene counts per page, inline pages without frames, one task paragraph and a fallback per gallery window, an authored fallback for every block with a spec, no external dependencies, runtime digests</td>
+</tr>
+</tbody>
+</table>
+<section id="known-test-amendments" class="level3">
+<h3 data-anchor-id="known-test-amendments">Known test amendments</h3>
+<ul>
+<li>M9 (visibility on the <code>level</code> lesson). The visible far-arc point is [1, 0, 1], not [0, 1, 1] as first specified. At the reset camera (azimuth −0.55, elevation 0.52, z shown at 0.74 of the box), the sight line from (0, 1, 1) re-enters the bowl near (−1.70, −1.77, 6.0), inside the domain. So that point really is hidden. The explorer’s browser test ray-casts through the displayed box and agrees with <code>isOccluded</code>.</li>
+<li>The scene page is now one window with a preset menu, so the old two-window test of <code>scene.html</code> is replaced by <code>pages.browser.js</code>.</li>
+</ul>
+</section>
+<section id="how-it-was-built" class="level3">
+<h3 data-anchor-id="how-it-was-built">How it was built</h3>
+<p>The work was split into packages that each owned a disjoint set of files in the shared checkouts. Shared names were fixed in advance as cross-package imports. Builds and Quarto runs were serialised with file locks, and each package was accepted only by its own tests. SCENE_CORE owned the parser, parameters, sharing and <code>SurfaceScene</code>. SCENE_OBJECTS owned the object types and <code>gl3d/</code>. EXPLORER owned the explorer, the map and the analysis. CONTENT owned the presets, texts, plain pages and the Quarto extension. PUBLIC owned this site. Only the coordinator changed the bundle entries and pins, and only the coordinator committed.</p>
+</section>
 </section>
 <section id="questions-for-jsxgraph-maintainers" class="level2">
 <h2 data-anchor-id="questions-for-jsxgraph-maintainers">Questions for JSXGraph maintainers</h2>
+<p>The pieces below ship from the plugin today. Each could move into JSXGraph. The <a href="https://github.com/aacchhee/jsxgraph/blob/d525f3e2123b0f512b2657db976b25b8b31e8fff/extensions/surface/gl3d/README.md">gl3d README</a> lists them with what moving them would mean.</p>
 <ul>
-<li>Which parts of the <a href="https://github.com/aacchhee/jsxgraph/blob/3a5fb3d219e94cef6ad8286a867120d22873df05/extensions/surface/native.py">View3D example</a> could use existing JSXGraph APIs more effectively? In particular, how should a caller select the nearest point when several folds project onto the same pixel?</li>
-<li>Would an optional depth-tested surface renderer fit the View3D design? The current prototype owns its camera, projection and hit testing. Sharing those with View3D would let other 3D elements use the same view.</li>
-<li>Which parts of the linked board and section examples would be useful as standalone JSXGraph examples? The lesson presets and Quarto packaging can stay separate.</li>
+<li><strong>A WebGL renderer for View3D surfaces.</strong> Would <code>glsurface3d</code>, or <code>renderer: 'webgl'</code> on <code>functiongraph3d</code> and <code>parametricsurface3d</code>, fit core? It would mean a <code>src/3d/glsurface3d.js</code>, a WebGL layer in the renderer and its options in <code>options3d.js</code>.</li>
+<li><strong>Picking and occlusion as view services.</strong> Should <code>view.pick</code>, <code>view.isOccluded</code> and <code>view.occlusionInfo</code> become View3D methods, and <code>occlusion</code> an attribute of <code>point3d</code>, <code>curve3d</code>, <code>line3d</code> and <code>text3d</code>? Today they depend on the GL depth buffer, with a CPU rasteriser as fallback.</li>
+<li><strong>Display proportions.</strong> Would <code>boxAspect</code> belong in View3D’s matrices and in <code>getCameraDistance</code>, which should then use the displayed diagonal? The plugin now wraps <code>update</code>, <code>worldToFocal</code> and <code>getCameraDistance</code>.</li>
+<li><strong>Export of foreign layers.</strong> Could the SVG renderer keep a list of foreign layers that <code>dumpToDataURI</code> rasterises? The plugin wraps <code>dumpToDataURI</code> per board so that exports include the GL canvas.</li>
+<li><strong>Keyboard and pointer state in View3D.</strong> <code>_azEventHandler</code> and <code>_elEventHandler</code> return early unless <code>board._change3DView</code> is set, and the keydown handler never sets it, so keyboard rotation does not fire. <code>pointerDownHandler</code> sets the flag even when pointer navigation is off, and there is no <code>pointercancel</code> handling. ArrowUp lowers the elevation. Are these intended? The plugin has its own orbit handler for now.</li>
+<li><strong>Smaller elements.</strong> Are <code>polyline3d</code> (with breaks and dash phase), <code>arrow3d</code>, <code>contour3d</code> and <code>glbox3d</code> useful in core, or better kept as an extension?</li>
 </ul>
-<p>The <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/de8bbe61bb581c254f22aa7860a830b78e172116/docs/surface.md">browser tests and measurements</a> cover Chromium on Linux, including narrow layouts and interactions after the page loads offline. Hardware on phones, other browser engines and full CTM offline integration still need testing.</p>
+<p>The browser tests cover Chromium on Linux with SwiftShader, including narrow layouts and interactions after the page loads offline. Phone GPUs, other browser engines and full CTM offline integration still need testing.</p>
 </section>
 <section id="reproduce-this-build" class="level2">
 <h2 data-anchor-id="reproduce-this-build">Reproduce this build</h2>
-<p>The <a href="build.json">build manifest</a> records the two source commits and core file hashes. With Git, Node 24.19.0, GNU Make, Python 3.12 and Quarto 1.8.27 installed, run these commands in a fresh directory.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> feature/linked-surface https://github.com/aacchhee/ctm-demo.git</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ctm-demo</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/build-jsx-3d.py</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server 4321 <span class="at">--bind</span> 127.0.0.1 <span class="at">--directory</span> _jsx-3d/_site</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <a href="build.json">build manifest</a> records the two source commits and the runtime file hashes. With Git, Node 24.19.0, GNU Make, Python 3.12 and Quarto 1.8.27 installed, run these commands in a fresh directory.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> feature/linked-surface https://github.com/aacchhee/ctm-demo.git</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ctm-demo</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/build-jsx-3d.py</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server 4321 <span class="at">--bind</span> 127.0.0.1 <span class="at">--directory</span> _jsx-3d/_site</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Open <code>http://127.0.0.1:4321/</code>. The command builds the checked-out demo revision. To reproduce an older deployment, first check out the corresponding demo commit and compare its <a href="https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/_jsx-3d/pins.json">pins</a> with the saved manifest.</p>
-<p>The <a href="https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/scripts/build-jsx-3d.py">build script</a> fetches both commits, runs <code>npm ci</code> and <code>make core</code>, verifies the hashes, stages the plugin, runs the Node tests and renders the site. For browser tests, follow the <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/de8bbe61bb581c254f22aa7860a830b78e172116/docs/surface.md">sibling checkout instructions</a> and run <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/de8bbe61bb581c254f22aa7860a830b78e172116/tests/linked.py"><code>python3 tests/linked.py</code></a> from the Quarto checkout after rendering its three example pages. The suite needs Python Playwright and Chromium.</p>
+<p>The <a href="https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/scripts/build-jsx-3d.py">build script</a> fetches both commits, runs <code>npm ci</code>, <code>make core</code> and <code>make surface</code>, the plugin’s Node tests, the strict staging with its hash check and the Quarto render. Then it checks every page. With sibling checkouts <code>../jsxgraph</code> and <code>../jsxgraph-quarto</code>, <code>python3 scripts/build-jsx-3d.py --local</code> builds from those working trees instead, including uncommitted files. That build is for development only, and its manifest says <code>"local": true</code>. A local build also compares itself with the pins. When <code>pins.json</code> does not name the sibling HEADs, a sibling has uncommitted changes to tracked files, or the built bundles differ from <code>surface-runtime.json</code>, it prints a WARNING that lists each mismatch and records the list as <code>"drift"</code> in the manifest. With <code>--local --require-pins</code> any mismatch is an error. Run that before pushing, with both siblings clean at the pinned commits.</p>
+<p>CI runs <code>python3 scripts/build-jsx-3d.py --browser</code>. After the page checks it runs the plugin’s browser suite with <code>JXG_REQUIRE_BROWSER=1</code>, so a missing Playwright fails the build instead of skipping every test. Then it renders the Quarto extension’s example pages and runs <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/44dae45ab443a0c5475efa5b16f7dd3220d1672a/tests/linked.py"><code>tests/linked.py</code></a>. <code>--browser</code> needs Node Playwright with Chromium (on <code>NODE_PATH</code>) and Python Playwright, and it also works with <code>--local</code>. To run the suites by hand, follow the <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/44dae45ab443a0c5475efa5b16f7dd3220d1672a/docs/surface.md">sibling checkout instructions</a>.</p>
 <section id="updating-a-dependency" class="level3">
 <h3 data-anchor-id="updating-a-dependency">Updating a dependency</h3>
 <ol type="1">
-<li>Commit and push the plugin on the JSXGraph fork. If the standard build output changed, review the new hashes.</li>
-<li>Update <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/de8bbe61bb581c254f22aa7860a830b78e172116/surface-runtime.json"><code>surface-runtime.json</code></a> in the Quarto fork, run the sync and browser tests, then push the tested revision.</li>
-<li>Update both full commit IDs in <a href="https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/_jsx-3d/pins.json"><code>_jsx-3d/pins.json</code></a>. The <a href="https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/.github/workflows/jsx-3d.yml">demo workflow</a> builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.</li>
+<li>Commit and push the plugin on the JSXGraph fork. Build it with <code>make core surface</code> and review the new hashes.</li>
+<li>Update <a href="https://github.com/aacchhee/jsxgraph-quarto/blob/44dae45ab443a0c5475efa5b16f7dd3220d1672a/surface-runtime.json"><code>surface-runtime.json</code></a> in the Quarto fork, run the sync and the browser tests, then push the tested revision.</li>
+<li>Update both full commit IDs in <a href="https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/_jsx-3d/pins.json"><code>_jsx-3d/pins.json</code></a>. With both siblings clean at those commits, <code>python3 scripts/build-jsx-3d.py --local --require-pins</code> must finish without a WARNING before you push. The <a href="https://github.com/aacchhee/ctm-demo/blob/feature/linked-surface/.github/workflows/jsx-3d.yml">demo workflow</a> builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.</li>
 </ol>
 
 

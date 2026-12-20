@@ -120,6 +120,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./lessons.html"> 
 <span class="menu-text">Sections</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-d-scenes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">3D scenes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-d-scenes">    
+        <li>
+    <a class="dropdown-item" href="./plot3d.html">
+ <span class="dropdown-text">3D plots</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./gallery.html">
+ <span class="dropdown-text">Gallery</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./optimize.html">
+ <span class="dropdown-text">Optimisation</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./signals.html"> 
 <span class="menu-text">Time plots</span></a>
@@ -170,7 +189,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>The <a href="build.json">development build</a> pairs a JSXGraph plugin with a Quarto filter. With the built extension installed, set <code>filters: [jsxgraph]</code> in the document. One empty code block creates each figure.</p>
+<p>The <a href="build.json">development build</a> pairs a JSXGraph plugin with a Quarto filter. With the built extension installed, set <code>filters: [jsxgraph]</code> in the document. One empty code block creates each figure. No JavaScript goes into the lesson.</p>
 <section id="an-editable-explorer" class="level2">
 <h2 data-anchor-id="an-editable-explorer">An editable explorer</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{.jsxgraph scene="explorer" expression="x^2+y^2" x="1" y="1" overlays="direction"}</span></span>
@@ -186,11 +205,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-anchor-id="a-constrained-walk">A constrained walk</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{.jsxgraph scene="road" x="0.8"}</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Other scenes include <code>slope</code>, <code>saddle</code>, <code>plane</code>, <code>level</code>, <code>clock</code>, <code>circuit</code> and <code>horizontal</code>. The <a href="extensions/surface/index.html">plain JavaScript example</a> uses the same mathematics and graphics.</p>
+<p>Other explorer scenes include <code>slope</code>, <code>saddle</code>, <code>plane</code>, <code>level</code>, <code>critical</code>, <code>lagrange</code> and <code>horizontal</code>. The time plots are <code>clock</code> and <code>circuit</code>. The <a href="extensions/surface/index.html">plain JavaScript example</a> uses the same mathematics and graphics, and the <a href="extensions/surface/scene.html">plain scene page</a> shows every 3D scene with an editor for your own spec.</p>
+</section>
+<section id="a-3d-plot-of-your-own" class="level2">
+<h2 data-anchor-id="a-3d-plot-of-your-own">A 3D plot of your own</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{.jsxgraph scene="plot3d" spec='{"objects":[{"id":"S","type":"graph","z":"x^2-y^2","x":[-1.5,1.5],"y":[-1.5,1.5]},{"id":"L","type":"levels","of":"S","levels":7,"on":"floor"}]}' fallback="The saddle z = x² − y² with seven level curves on the floor."}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Write the JSON in single quotes, and give the block a <code>fallback</code> that describes your figure: it is the text for readers without JavaScript, for print and for screen readers. Without it the page gets a generic text that only names the object types. The object types are <code>graph</code> (also x = f(y, z) and y = f(x, z) with <code>"axis"</code>), <code>parametric</code>, <code>cylindrical</code>, <code>spherical</code>, <code>plane</code>, <code>curve</code>, <code>line</code>, <code>vector</code>, <code>point</code>, <code>levels</code>, <code>intersection</code>, <code>gradient</code>, <code>normal</code> and <code>frame</code>. Formulas are strings for the same restricted parser as the explorer. A mistake in the spec shows a message with the path of the faulty field, for example <code>objects[1].of</code>. An <code>id</code> starts with a letter. A spec has a work budget: up to 32 objects, about 15 curved surfaces, and 64 level curves (a level on <code>"both"</code> counts twice) or 8 intersections at the highest resolution. A larger spec shows a message at <code>objects</code> that says what to reduce. The ready-made 3D scenes are <code>plot3d</code>, <code>parametric</code>, <code>mobius</code>, <code>intersect</code>, <code>vectors</code>, <code>wave</code>, <code>coordinates</code>, <code>planes</code> and <code>frenet</code>. The <a href="./gallery.html">gallery</a> shows them.</p>
+</section>
+<section id="parameters" class="level2">
+<h2 data-anchor-id="parameters">Parameters</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{.jsxgraph scene="wave" a="1.5"}</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A spec can declare up to six parameters with sliders, for example <code>"params":[{"name":"a","min":0,"max":2,"value":1,"animate":true}]</code>. Every formula of the scene can use them. An animated parameter gets a <strong>Play</strong> button. Autoplay is off when the reader prefers reduced motion. On <code>wave</code> and <code>frenet</code> the attributes <code>a</code> and <code>s</code> set the starting value.</p>
+</section>
+<section id="frames-inline-scenes-and-links" class="level2">
+<h2 data-anchor-id="frames-inline-scenes-and-links">Frames, inline scenes and links</h2>
+<p>By default each figure is a sandboxed frame that loads when it comes near the screen. With <code>jsxgraph: {scene-frame: inline}</code> in the front matter, all figures of the page share one copy of JSXGraph, as on <a href="./lessons.html">Sections</a> and the <a href="./gallery.html">gallery</a>. A block with <code>assessment_id</code> is always a frame, so the assessment host can address it.</p>
+<p>With <code>share="true"</code> on a block, or <code>jsxgraph: {scene-share: true}</code> in the front matter, a figure keeps its camera, sliders and points in the page address and gets a <strong>Copy link</strong> button. Assessed blocks are never shared, because a link must not carry an answer. Add <code>lang="nb"</code> to a block for Norwegian labels and fallback text.</p>
 </section>
 <section id="what-the-displays-mean" class="level2">
 <h2 data-anchor-id="what-the-displays-mean">What the displays mean</h2>
-<p>The surface uses a sampled mesh with depth testing. When the surface blocks your view, curves and tangents turn thin and pale, and P becomes a hollow circle. Rotate the surface to reveal them. The tangent plane stays translucent. Derivatives are numerical estimates. The gradient arrow shows direction, with components in the readout. Small features and discontinuities can fall between samples.</p>
+<p>The surface uses a sampled mesh with depth testing. When the surface blocks your view, curves, vectors and tangents turn thin and pale, and P becomes a hollow circle. Rotate the surface to reveal them. The tangent plane stays translucent. Derivatives, critical points and constrained extrema are numerical estimates. The gradient arrow shows direction, with components in the readout. Small features and discontinuities can fall between samples.</p>
 <p>At a horizontal tangent plane both partial derivatives vanish. For the <a href="./question.html">practice question</a> they are 4x(x² − 1) and 2y. The three solutions are (−1, 0), (0, 0) and (1, 0). The middle point is a saddle. The browser checks distance in the domain, with a tolerance of 0.08 for pointing.</p>
 <p>The local parent page requests only the selected coordinates through the JSXGraph assessment bridge. This demonstration does not submit grades to CTM Assessment.</p>
 <p>For implementation details and build instructions, see <a href="./maintainers.html">the JSXGraph maintainer guide</a>.</p>

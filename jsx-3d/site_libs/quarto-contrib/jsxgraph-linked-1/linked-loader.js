@@ -1,69 +1,152 @@
 // Resolve from Quarto's dependency directory, including on nested lesson pages.
+// Knows no scene names: linked.lua writes everything a scene needs into its cfg
+// (module, lang, messages, mode), read from scenes.json at render time.
 (() => {
     const base = new URL('.', document.currentScript.src);
-    // Opaque sandbox origins have separate caches. Fetch each local file once
-    // here, then let each isolated document instantiate the same bytes.
-    const cache = new Map();
-    function resource(name) {
-        if (!cache.has(name))
-            cache.set(
-                name,
-                (async () => {
-                    const response = await fetch(new URL(name, base));
-                    if (!response.ok) throw Error('Cannot load ' + name);
-                    const blob = await response.blob();
-                    return new Promise((resolve, reject) => {
-                        const reader = new FileReader();
-                        reader.onload = () => resolve(reader.result);
-                        reader.onerror = () => reject(reader.error);
-                        reader.readAsDataURL(blob);
-                    });
-                })(),
-            );
-        return cache.get(name);
+    const english = {
+        loadError: 'The figure could not load its local files. Reload the page to try again.',
+        displayError: 'Cannot display this figure. ',
+    };
+    const text = (cfg, key) => cfg.messages?.[key] ?? english[key];
+
+    // Shareable links (FEATURES §4.4): entries sx.<key>=<payload> of this page's hash. The loader
+    // only moves payloads that match PAYLOAD; the plugin decodes and validates them field by field.
+    const PAYLOAD = /^[A-Za-z0-9_-]{1,4000}$/;
+    const MAX_HASH = 8000;
+    const hashParts = () => {
+        const hash = location.hash.replace(/^#/, '');
+        if (hash.length > MAX_HASH) return null;
+        return hash ? hash.split('&') : [];
+    };
+    function readEntry(key) {
+        const head = 'sx.' + key + '=',
+            part = hashParts()?.find((p) => p.startsWith(head)),
+            payload = part?.slice(head.length);
+        return payload && PAYLOAD.test(payload) ? payload : null;
     }
-    function initialize() {
-        const frames = [...document.querySelectorAll('iframe[data-linked]')];
-        window.addEventListener('message', (event) => {
-            if (event.data?.type !== 'jsxgraph-linked-size') return;
-            const frame = frames.find((f) => event.source === f.contentWindow);
-            const height = event.data.height;
-            if (frame && Number.isFinite(height) && height > 0 && height < 10000)
-                frame.height = Math.ceil(height) + 2;
+    // Replaces (or appends) this key's entry with replaceState; false when the hash would be too long.
+    function writeEntry(key, payload) {
+        const parts = hashParts();
+        if (!parts) return false;
+        const head = 'sx.' + key + '=',
+            i = parts.findIndex((p) => p.startsWith(head));
+        if (i >= 0) parts[i] = head + payload;
+        else parts.push(head + payload);
+        const hash = parts.join('&');
+        if (hash.length > MAX_HASH) return false;
+        history.replaceState(history.state, '', location.href.replace(/#.*$/, '') + '#' + hash);
+        return true;
+    }
+    // cfg.share.initial: the payload in the page hash when the scene mounts, or null.
+    function withShare(cfg) {
+        if (cfg.share && typeof cfg.share.key === 'string') cfg.share.initial = readEntry(cfg.share.key);
+        else delete cfg.share;
+        return cfg;
+    }
+    // Lesson attributes plus the scene language (labels, locale, number format).
+    const lessonAttrs = (cfg) => ({ ...cfg.attrs, lang: cfg.lang });
+    // The figure's text description (A11Y-10, the hidden paragraph linked.lua emits after the
+    // figure): the lesson's views (.sx-view: explorer and 3D scene; .sx-board: the time plots)
+    // point to it. Freeing a JSXGraph board removes the element that its container's
+    // aria-describedby names, so the figure's destroy drops the reference first. Frames run this
+    // function's source too, so it uses nothing outside itself.
+    function describe(root, figure, id) {
+        const views = [...root.querySelectorAll('.sx-view, .sx-board')];
+        for (const view of views) view.setAttribute('aria-describedby', id);
+        const destroy = figure?.destroy;
+        if (typeof destroy !== 'function') return;
+        figure.destroy = function (...args) {
+            for (const view of views)
+                if (view.getAttribute('aria-describedby') === id) view.removeAttribute('aria-describedby');
+            return destroy.apply(this, args);
+        };
+    }
+    // One bundle per module, built by `make surface` in ../jsxgraph.
+    const bundle = (cfg) => (cfg.module === 'time' ? 'jsxgraph-time.js' : 'jsxgraph-surface.js');
+    const read = (el) => JSON.parse(el.dataset.linked);
+    // Hold the place of a scene that is not mounted yet, so lazy mounting has something to observe.
+    const placeholder = document.createElement('style');
+    // Print (CRIT-2): a figure that never mounted (an inline host or a lazy frame not yet scrolled
+    // to) prints its description instead of an empty 620 px box.
+    placeholder.textContent =
+        '.jsxgraph-scene{display:flow-root}.jsxgraph-scene:not([data-mounted]){min-height:620px}' +
+        '@media print{.jsxgraph-scene:not([data-mounted]),iframe[data-linked]:not([data-loaded]){display:none!important}' +
+        '.jsxgraph-scene:not([data-mounted])+noscript+.jsxgraph-description,' +
+        'iframe[data-linked]:not([data-loaded])+noscript+.jsxgraph-description{display:block!important}}';
+    document.head.append(placeholder);
+
+    // Fetch each local file once per page. Opaque sandbox origins have separate
+    // caches, so frames get the same bytes as data: URLs; inline scenes get blob: URLs.
+    const cache = new Map();
+    function memo(key, make) {
+        if (!cache.has(key)) cache.set(key, make());
+        return cache.get(key);
+    }
+    const blob = (name) =>
+        memo(name, async () => {
+            const response = await fetch(new URL(name, base));
+            if (!response.ok) throw Error('Cannot load ' + name);
+            return response.blob();
         });
-        frames.forEach(async (frame) => {
-            const cfg = JSON.parse(frame.dataset.linked);
-            const js = [
-                'jsxgraphcore.js',
-                'boards.js',
-                ...(cfg.flat
-                    ? ['time.js']
-                    : ['math.js', 'surface.js', 'map.js', 'explorer.js', 'presets.js']),
-            ];
-            const files = ['jsxgraph.css', 'explorer.css', ...js];
-            let sources;
-            try {
-                sources = await Promise.all(files.map(resource));
-            } catch (error) {
-                const message = document.createElement('p');
-                message.setAttribute('role', 'alert');
-                message.textContent = cfg.scene === 'horizontal'
-                    ? 'Figuren kunne ikke lastes inn. Last siden på nytt.'
-                    : 'The figure could not load its local files. Reload the page to try again.';
-                frame.hidden = true;
-                frame.before(message);
-                console.error(error);
-                return;
-            }
-            const url = (name) => sources[files.indexOf(name)];
-            frame.srcdoc = `<!doctype html><html lang="${cfg.scene === 'horizontal' ? 'nb' : 'en'}">
+    const dataURL = (name) =>
+        memo('data:' + name, async () => {
+            const bytes = await blob(name);
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(bytes);
+            });
+        });
+    // Report a load or mount failure in the scene's language, in place of the scene.
+    function alert(host, cfg, message, error) {
+        const node = document.createElement(host.tagName === 'IFRAME' ? 'p' : 'div');
+        node.setAttribute('role', 'alert');
+        if (cfg.lang) node.lang = cfg.lang;
+        node.textContent = message;
+        host.hidden = true;
+        host.before(node);
+        if (error) console.error(error);
+    }
+    // Run `start` once the element comes near the viewport. Hidden elements (tabs) never intersect.
+    function whenVisible(el, start) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                observer.disconnect();
+                start();
+            },
+            { rootMargin: '300px' },
+        );
+        observer.observe(el);
+    }
+
+    async function frame(el) {
+        const cfg = withShare(read(el));
+        const js = ['jsxgraphcore.js', bundle(cfg)];
+        const files = ['jsxgraph.css', 'explorer.css', ...js];
+        let sources;
+        try {
+            sources = await Promise.all(files.map(dataURL));
+        } catch (error) {
+            alert(el, cfg, text(cfg, 'loadError'), error);
+            return;
+        }
+        const url = (name) => sources[files.indexOf(name)];
+        const lang = String(cfg.lang ?? 'en').replace(/[^\w-]/g, '');
+        cfg.lessonAttrs = lessonAttrs(cfg);
+        // A description in the page cannot describe a view in the frame's document: the frame
+        // gets its own copy.
+        cfg.description = document.getElementById(el.getAttribute('aria-describedby'))?.textContent ?? '';
+        el.srcdoc = `<!doctype html><html lang="${lang}">
                 <meta charset="utf-8">
                 <link rel="stylesheet" href="${url('jsxgraph.css')}">
                 <link rel="stylesheet" href="${url('explorer.css')}">
                 <style>body{margin:4px;display:flow-root}</style>
                 <div id="lesson"></div>
+                <p id="jsxgraph-description" hidden></p>
                 ${js.map((file) => '<script src="' + url(file) + '"></script>').join('')}
-                <script src="data:text/javascript;base64,${frame.dataset.bridge}"></script>
+                <script src="data:text/javascript;base64,${el.dataset.bridge}"></script>
                 <script>
                 const cfg=${JSON.stringify(cfg).replaceAll('<', '\\u003c')};
                 const lesson=document.getElementById('lesson');
@@ -76,23 +159,154 @@
                         } catch (error) {
                             observer.disconnect();
                             lesson.setAttribute('role','alert');
-                            lesson.textContent = 'Cannot display this figure. ' + error.message;
+                            lesson.textContent = cfg.messages?.displayError ?? ${JSON.stringify(english.displayError)};
+                            lesson.textContent += error.message;
                         }
                     }
                     parent.postMessage({type:'jsxgraph-linked-size',height:document.body.offsetHeight+8},'*');
                 });
                 observer.observe(document.body);
                 function start(){
-                figure=(cfg.flat?mountTimeLesson:mountSurfaceLesson)(lesson,cfg.scene,cfg.attrs);
+                figure=(cfg.module==='time'?mountTimeLesson:mountSurfaceLesson)(lesson,cfg.scene,cfg.lessonAttrs);
+                const description=document.getElementById('jsxgraph-description');
+                description.textContent=cfg.description;
+                if(cfg.description)(${describe})(lesson,figure,description.id);
                 let revision=0;
                 if(figure.answer){
                     JXG.QuartoAssessment.register({response:figure.answer});
                     figure.onChange(()=>parent.postMessage({type:'jsxgraph-selection',assessmentId:cfg.id,revision:++revision},'*'));
                 }
+                // Shared state goes to the parent, which writes its own URL hash.
+                if(cfg.share&&globalThis.SurfaceShare&&typeof figure.shareState==='function'){
+                    const key=cfg.share.key;
+                    SurfaceShare.attach(figure,{key,initial:SurfaceShare.decode(cfg.share.initial),button:true,
+                        post:payload=>parent.postMessage({type:'jsxgraph-share',id:cfg.id,key,payload},'*')});
+                }
                 }
                 addEventListener('pagehide',e=>{if(!e.persisted){observer.disconnect();figure?.destroy();}});
                 </script>`;
+    }
+
+    // Inline scenes share one runtime per page: the fetched CSS as <style> and the
+    // fetched scripts as blob: URLs, in order (async=false), each injected once.
+    let runtime;
+    function inlineRuntime(modules) {
+        runtime ??= (async () => {
+            const scripts = ['jsxgraphcore.js', ...[...modules].sort().map((m) => bundle({ module: m }))];
+            const [css, js] = await Promise.all([
+                Promise.all(['jsxgraph.css', 'explorer.css'].map(async (name) => (await blob(name)).text())),
+                Promise.all(scripts.map(blob)),
+            ]);
+            for (const sheet of css) {
+                const style = document.createElement('style');
+                style.textContent = sheet;
+                document.head.append(style);
+            }
+            const loads = js.map((bytes, i) => {
+                const script = document.createElement('script');
+                script.async = false;
+                script.src = URL.createObjectURL(bytes.slice(0, bytes.size, 'text/javascript'));
+                script.dataset.jsxgraphRuntime = scripts[i];
+                const loaded = new Promise((resolve, reject) => {
+                    script.onload = () => {
+                        URL.revokeObjectURL(script.src);
+                        resolve();
+                    };
+                    script.onerror = () => reject(Error('Cannot run ' + scripts[i]));
+                });
+                document.head.append(script);
+                return loaded;
+            });
+            await Promise.all(loads);
+        })();
+        return runtime;
+    }
+    const mounted = new Set();
+    function inline(host, ready) {
+        const cfg = withShare(read(host));
+        let started = false;
+        const resize = new ResizeObserver(() => {
+            if (started || !host.clientWidth) return;
+            started = true;
+            resize.disconnect();
+            mount();
         });
+        whenVisible(host, () => resize.observe(host));
+        async function mount() {
+            try {
+                await ready;
+            } catch (error) {
+                alert(host, cfg, text(cfg, 'loadError'), error);
+                return;
+            }
+            try {
+                const lesson = cfg.module === 'time' ? window.mountTimeLesson : window.mountSurfaceLesson;
+                // Mount into a child: lessons own their root's class list and children.
+                const node = document.createElement('div');
+                host.replaceChildren(node);
+                host.figure = lesson(node, cfg.scene, lessonAttrs(cfg));
+                host.dataset.mounted = '';
+                const description = host.dataset.description && document.getElementById(host.dataset.description);
+                if (description) describe(host, host.figure, description.id);
+                mounted.add(host);
+                if (cfg.share && window.SurfaceShare && typeof host.figure.shareState === 'function')
+                    host.share = window.SurfaceShare.attach(host.figure, {
+                        key: cfg.share.key,
+                        initial: window.SurfaceShare.decode(cfg.share.initial),
+                        button: true,
+                    });
+            } catch (error) {
+                alert(host, cfg, text(cfg, 'displayError') + error.message, error);
+            }
+        }
+    }
+
+    function initialize() {
+        const frames = [...document.querySelectorAll('iframe[data-linked]')];
+        const hosts = [...document.querySelectorAll('div.jsxgraph-scene[data-linked]')];
+        // Tells a shared frame the page URL, which its Copy link button uses.
+        const sendURL = (frame, key) =>
+            frame.contentWindow?.postMessage({ type: 'jsxgraph-share-url', key, url: location.href }, '*');
+        window.addEventListener('message', (event) => {
+            const type = event.data?.type;
+            if (type !== 'jsxgraph-linked-size' && type !== 'jsxgraph-share') return;
+            const frame = frames.find((f) => event.source === f.contentWindow);
+            if (!frame) return;
+            const share = read(frame).share;
+            if (type === 'jsxgraph-share') {
+                // Only the frame's own key and a plain base64url payload; the frame's plugin and the
+                // next reader validate the content.
+                const { key, payload } = event.data;
+                if (!share || key !== share.key || typeof payload !== 'string' || !PAYLOAD.test(payload)) return;
+                if (writeEntry(key, payload)) sendURL(frame, key);
+                return;
+            }
+            const height = event.data.height;
+            if (Number.isFinite(height) && height > 0 && height < 10000) frame.height = Math.ceil(height) + 2;
+            frame.dataset.loaded = '';
+            if (share) sendURL(frame, share.key);
+        });
+        // Start every transfer at load, so lazy scenes need no network later.
+        const modules = new Set([...frames, ...hosts].map((el) => read(el).module ?? 'surface'));
+        for (const module of modules)
+            for (const name of ['jsxgraph.css', 'explorer.css', 'jsxgraphcore.js', bundle({ module })])
+                blob(name).catch(() => {});
+        for (const el of frames) {
+            // Explicit ids are addressed by assessment hosts: load those at once.
+            if (read(el).mode === 'lazy') whenVisible(el, () => frame(el));
+            else frame(el);
+        }
+        if (hosts.length) {
+            const inlineModules = new Set(hosts.map((el) => read(el).module ?? 'surface'));
+            const ready = inlineRuntime(inlineModules);
+            ready.catch(() => {});
+            for (const host of hosts) inline(host, ready);
+            addEventListener('pagehide', (event) => {
+                if (event.persisted) return;
+                for (const host of mounted) host.figure?.destroy?.();
+                mounted.clear();
+            });
+        }
     }
     if (document.readyState === 'loading')
         document.addEventListener('DOMContentLoaded', initialize, { once: true });
