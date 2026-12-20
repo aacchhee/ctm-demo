@@ -2,9 +2,9 @@ name: JSXGraph 3D demo
 on:
   push:
     branches: [feature/linked-surface]
-    paths: ['_jsx-3d/**', 'scripts/build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
+    paths: ['_jsx-3d/**', 'scripts/build-jsx-3d.py', 'scripts/test-build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
   pull_request:
-    paths: ['_jsx-3d/**', 'scripts/build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
+    paths: ['_jsx-3d/**', 'scripts/build-jsx-3d.py', 'scripts/test-build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
   workflow_dispatch:
 
 permissions:
@@ -17,11 +17,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # The browser suite and tests/linked.py run in software WebGL (SwiftShader).
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - run: python3 -I scripts/test-build-jsx-3d.py
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.19.0'
@@ -29,7 +31,19 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
         with:
           version: '1.8.27'
-      - run: python3 scripts/build-jsx-3d.py
+      - name: Install Playwright and Chromium for the browser tests
+        shell: bash
+        run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/playwright" --no-audit --no-fund playwright@1.63.0
+          "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet playwright==1.66.1
+          echo "NODE_PATH=$RUNNER_TEMP/playwright/node_modules" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      # --browser: the JSXGraph browser suite (JXG_REQUIRE_BROWSER=1, so it cannot pass by
+      # skipping) and the extension's tests/linked.py gate the artifact that publish deploys.
+      - run: python3 scripts/build-jsx-3d.py --browser
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: jsx-3d

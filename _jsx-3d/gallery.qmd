@@ -30,7 +30,7 @@ Drag P on the surface. The gradient ∇f on the floor points uphill, and the nor
 
 ## A parameter with Play
 
-The surface is z = a sin x cos y with a slider for a. Press **Play** and watch the surface rise and fall. The colours stand for fixed heights. For which value of a is the surface flat? Why do the level curves on the floor keep their places?
+The surface is z = a sin x cos y with a slider for a. Press **Play** and watch the surface rise and fall. The colours and the level curves on the floor stand for fixed heights. For which value of a is the surface flat? Why do the floor curves move as a changes, and why do some of them disappear?
 
 ```{.jsxgraph scene="wave"}
 ```

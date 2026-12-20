@@ -9,16 +9,28 @@ its hash check, and the Quarto render. Every page check below applies.
 The trees are copied (git ls-files -co --exclude-standard, plus distrib/),
 node_modules is symlinked instead of npm ci, the staging runs with --dev and
 the site_libs copies are checked against the locally built distrib files
-instead of the pins. build.json then records "local": true.
+instead of the pins. build.json then records "local": true. A local build
+also compares itself with the pins: when pins.json does not name the sibling
+HEADs, a sibling has uncommitted changes to tracked files, or the built bundles
+differ from surface-runtime.json, it prints a warning that lists each mismatch
+and records the list as "drift" in build.json. --require-pins makes that an error.
+
+--browser (CI passes it): also run the JSXGraph browser suite with
+JXG_REQUIRE_BROWSER=1, so a missing Playwright fails instead of skipping, and
+render the Quarto extension's example pages and run its tests/linked.py. Needs
+Node Playwright with Chromium (NODE_PATH) and Python Playwright. tests/linked.py
+uses $CHROMIUM, else the Chromium of Node Playwright.
 """
 import argparse
 from hashlib import sha256
 from html import unescape
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
@@ -33,11 +45,15 @@ INLINE = {'lessons', 'signals', 'plot3d', 'gallery', 'optimize'}
 WINDOWS = {'gallery': ['mobius', 'intersect', 'vectors', 'wave', 'coordinates', 'planes', 'frenet'],
            'optimize': ['critical', 'lagrange']}
 PLAIN = ('.html', '.css', '.json')
+# The text linked.lua writes for a block with spec but no fallback (it also warns at render time).
+GENERIC_FALLBACK = r'<noscript>\s*(?:An interactive 3D figure with |En interaktiv 3D-figur med )'
+# The extension pages tests/linked.py expects to be rendered (see its docstring).
+LINKED_PAGES = ('surface', 'horizontal', 'clock', 'inline', 'scene3d', 'gallery')
 
 
-def run(cwd, *cmd):
+def run(cwd, *cmd, env=None):
     print('+', *cmd, flush=True)
-    subprocess.run(cmd, cwd=cwd, check=True)
+    subprocess.run(cmd, cwd=cwd, check=True, env=env)
 
 
 def digest(path):
@@ -75,7 +91,46 @@ def head(path):
     return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=path, text=True).strip()
 
 
-def assemble(work, local):
+def pin_drift(core, sources, runtime):
+    """Why the strict build of the pins would not reproduce this local build, one line per mismatch."""
+    drift = []
+    for name, path in sources.items():
+        if head(path) != pins[name]:
+            drift.append(f'_jsx-3d/pins.json names {name} {pins[name]}, but ../{name} is at {head(path)}')
+        changed = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'],
+                                          cwd=path, text=True).splitlines()
+        if changed:
+            drift.append(f'../{name} has uncommitted changes to {len(changed)} tracked files')
+    if runtime['commit'] != pins['jsxgraph']:
+        drift.append(f"surface-runtime.json names jsxgraph {runtime['commit']}, "
+                     f"but pins.json names {pins['jsxgraph']}")
+    for name, value in runtime['sha256'].items():
+        built = digest(core / 'distrib' / name)
+        if built != value:
+            drift.append(f'surface-runtime.json records {name} as {value}, but this build made {built}')
+    return drift
+
+
+def warn_drift(drift):
+    print('\nWARNING: this local build is not what the pins build. The strict build (CI) would '
+          'fail or differ:', *('  - ' + line for line in drift),
+          'Commit, update surface-runtime.json and _jsx-3d/pins.json as the maintainer guide '
+          'describes, then build without --local.\n', sep='\n', file=sys.stderr, flush=True)
+
+
+def browser_tests(core, ext):
+    """The JSXGraph browser suite, then the extension's rendered pages through tests/linked.py."""
+    run(core, 'node', '--test', '--test-concurrency=1', 'extensions/surface/test/browser/*.browser.js',
+        env=dict(os.environ, JXG_REQUIRE_BROWSER='1'))
+    for page in LINKED_PAGES:
+        run(ext, 'quarto', 'render', page + '.qmd')
+    chromium = os.environ.get('CHROMIUM') or subprocess.check_output(
+        ['node', '-p', "require('playwright').chromium.executablePath()"], cwd=core, text=True).strip()
+    run(ext, sys.executable, 'tests/linked.py', env=dict(os.environ, CHROMIUM=chromium))
+
+
+def assemble(work, local, require_pins=False, browser=False):
+    drift = []
     if local:
         source = {name: root.parent / name for name in ('jsxgraph', 'jsxgraph-quarto')}
         core = copy_tree(source['jsxgraph'], work, extra=['distrib'])
@@ -95,6 +150,11 @@ def assemble(work, local):
     run(core, 'make', 'surface')
     run(core, 'node', '--test', 'extensions/surface/test/*.test.js')
     if local:
+        drift = pin_drift(core, source, runtime)
+        if drift and require_pins:
+            raise SystemExit('The local build does not match the pins:\n  ' + '\n  '.join(drift))
+        if drift:
+            warn_drift(drift)
         run(ext, 'python3', 'scripts/sync-surface.py', '--dev')
     else:
         run(ext, 'python3', 'scripts/sync-surface.py')
@@ -139,9 +199,13 @@ def assemble(work, local):
                   quarto=subprocess.check_output(['quarto', '--version'], text=True).strip())
     if local:
         record['local'] = True
+    if drift:
+        record['drift'] = drift
     (site / 'build.json').write_text(json.dumps(record, indent=2) + '\n')
     check_pages(site, revisions)
-    return site
+    if browser:
+        browser_tests(core, ext)
+    return site, drift
 
 
 def hosts(html):
@@ -194,6 +258,9 @@ def check_pages(site, revisions):
             raise ValueError('Expected an eager assessed frame on ' + page)
         if page in WINDOWS:
             check_windows(page, html, WINDOWS[page])
+        if re.search(GENERIC_FALLBACK, html):
+            raise ValueError(f'A scene block with spec on {page} has no fallback="…": its text only lists '
+                             'the object types')
     guide_html = (site / 'maintainers.html').read_text()
     if not all(revision in guide_html for revision in revisions.values()):
         raise ValueError('Missing pinned source links in the maintainer guide')
@@ -211,11 +278,19 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--local', action='store_true',
                         help='build from ../jsxgraph and ../jsxgraph-quarto as they are (development only)')
+    parser.add_argument('--require-pins', action='store_true',
+                        help='with --local: fail unless the build matches pins.json and surface-runtime.json')
+    parser.add_argument('--browser', action='store_true',
+                        help='also run the browser suite and tests/linked.py (needs Playwright and Chromium)')
     args = parser.parse_args()
+    if args.require_pins and not args.local:
+        parser.error('--require-pins needs --local; the default build always checks the pins')
     with tempfile.TemporaryDirectory(prefix='surface-') as tmp:
-        output = assemble(Path(tmp), args.local)
+        output, drift = assemble(Path(tmp), args.local, args.require_pins, args.browser)
         dest = pages / '_site'
         if dest.exists():
             dest.rename(Path(tmp) / 'previous-build')
         shutil.copytree(output, dest)
         print('Built', dest, '(local working trees)' if args.local else '')
+        if drift:
+            warn_drift(drift)

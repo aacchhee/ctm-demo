@@ -147,7 +147,7 @@ The [walk explorer](index.qmd) and the [practice question](question.qmd) are eag
 | Node unit | `extensions/surface/test/*.test.js` | parser, parameters, share encoding and limits, ticks, mesh, contours, depth buffer and runs, projection, scene specs and object types, Frenet frames, plane and line geometry, critical points and Lagrange multipliers, explorer state, scenes.json |
 | Node browser | `extensions/surface/test/browser/*.browser.js` | headless Chromium with SwiftShader: GL modes and fallbacks, picking precision, occlusion, the objects of every scene, Play, sharing round trips, the plain pages |
 | Quarto | `tests/linked.py` in the Quarto checkout | rendered pages: frame modes, the assessment bridge, inline loading, the gallery windows, the share bridge, phone layouts, offline use after load, drag timings |
-| build | [`build-jsx-3d.py`][build] | scene counts per page, inline pages without frames, one task paragraph and a fallback per gallery window, no external dependencies, runtime digests |
+| build | [`build-jsx-3d.py`][build] | scene counts per page, inline pages without frames, one task paragraph and a fallback per gallery window, an authored fallback for every block with a spec, no external dependencies, runtime digests |
 
 ### Known test amendments
 
@@ -184,13 +184,15 @@ python3 -m http.server 4321 --bind 127.0.0.1 --directory _jsx-3d/_site
 
 Open `http://127.0.0.1:4321/`. The command builds the checked-out demo revision. To reproduce an older deployment, first check out the corresponding demo commit and compare its [pins][pins] with the saved manifest.
 
-The [build script][build] fetches both commits, runs `npm ci`, `make core` and `make surface`, the plugin's Node tests, the strict staging with its hash check and the Quarto render. Then it checks every page. With sibling checkouts `../jsxgraph` and `../jsxgraph-quarto`, `python3 scripts/build-jsx-3d.py --local` builds from those working trees instead, including uncommitted files. That build is for development only, and its manifest says `"local": true`. For the browser tests, follow the [sibling checkout instructions][integration] and run [`python3 tests/linked.py`][tests] from the Quarto checkout after rendering its example pages. The suite needs Python Playwright and Chromium.
+The [build script][build] fetches both commits, runs `npm ci`, `make core` and `make surface`, the plugin's Node tests, the strict staging with its hash check and the Quarto render. Then it checks every page. With sibling checkouts `../jsxgraph` and `../jsxgraph-quarto`, `python3 scripts/build-jsx-3d.py --local` builds from those working trees instead, including uncommitted files. That build is for development only, and its manifest says `"local": true`. A local build also compares itself with the pins. When `pins.json` does not name the sibling HEADs, a sibling has uncommitted changes to tracked files, or the built bundles differ from `surface-runtime.json`, it prints a WARNING that lists each mismatch and records the list as `"drift"` in the manifest. With `--local --require-pins` any mismatch is an error. Run that before pushing, with both siblings clean at the pinned commits.
+
+CI runs `python3 scripts/build-jsx-3d.py --browser`. After the page checks it runs the plugin's browser suite with `JXG_REQUIRE_BROWSER=1`, so a missing Playwright fails the build instead of skipping every test. Then it renders the Quarto extension's example pages and runs [`tests/linked.py`][tests]. `--browser` needs Node Playwright with Chromium (on `NODE_PATH`) and Python Playwright, and it also works with `--local`. To run the suites by hand, follow the [sibling checkout instructions][integration].
 
 ### Updating a dependency
 
 1. Commit and push the plugin on the JSXGraph fork. Build it with `make core surface` and review the new hashes.
 2. Update [`surface-runtime.json`][runtime] in the Quarto fork, run the sync and the browser tests, then push the tested revision.
-3. Update both full commit IDs in [`_jsx-3d/pins.json`][pins]. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
+3. Update both full commit IDs in [`_jsx-3d/pins.json`][pins]. With both siblings clean at those commits, `python3 scripts/build-jsx-3d.py --local --require-pins` must finish without a WARNING before you push. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
 
 [plugin]: https://github.com/aacchhee/jsxgraph/tree/JSXGRAPH_REV/extensions/surface
 [gl3d]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/gl3d/README.md

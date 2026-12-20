@@ -32,11 +32,11 @@ Other explorer scenes include `slope`, `saddle`, `plane`, `level`, `critical`, `
 ## A 3D plot of your own
 
 ````markdown
-```{.jsxgraph scene="plot3d" spec='{"objects":[{"id":"S","type":"graph","z":"x^2-y^2","x":[-1.5,1.5],"y":[-1.5,1.5]},{"id":"L","type":"levels","of":"S","levels":7,"on":"floor"}]}'}
+```{.jsxgraph scene="plot3d" spec='{"objects":[{"id":"S","type":"graph","z":"x^2-y^2","x":[-1.5,1.5],"y":[-1.5,1.5]},{"id":"L","type":"levels","of":"S","levels":7,"on":"floor"}]}' fallback="The saddle z = x² − y² with seven level curves on the floor."}
 ```
 ````
 
-Write the JSON in single quotes. The object types are `graph` (also x = f(y, z) and y = f(x, z) with `"axis"`), `parametric`, `cylindrical`, `spherical`, `plane`, `curve`, `line`, `vector`, `point`, `levels`, `intersection`, `gradient`, `normal` and `frame`. Formulas are strings for the same restricted parser as the explorer. A mistake in the spec shows a message with the path of the faulty field, for example `objects[1].of`. The ready-made 3D scenes are `plot3d`, `parametric`, `mobius`, `intersect`, `vectors`, `wave`, `coordinates`, `planes` and `frenet`. The [gallery](gallery.qmd) shows them.
+Write the JSON in single quotes, and give the block a `fallback` that describes your figure: it is the text for readers without JavaScript, for print and for screen readers. Without it the page gets a generic text that only names the object types. The object types are `graph` (also x = f(y, z) and y = f(x, z) with `"axis"`), `parametric`, `cylindrical`, `spherical`, `plane`, `curve`, `line`, `vector`, `point`, `levels`, `intersection`, `gradient`, `normal` and `frame`. Formulas are strings for the same restricted parser as the explorer. A mistake in the spec shows a message with the path of the faulty field, for example `objects[1].of`. The ready-made 3D scenes are `plot3d`, `parametric`, `mobius`, `intersect`, `vectors`, `wave`, `coordinates`, `planes` and `frenet`. The [gallery](gallery.qmd) shows them.
 
 ## Parameters
 

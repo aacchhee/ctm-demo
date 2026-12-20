@@ -35,8 +35,9 @@ browser.
 
 The build then checks every page: the number of scenes, that inline pages
 have no frames, that each gallery and optimisation window has a heading, a
-task paragraph, a shared inline scene and a fallback text, that no page loads
-anything from another host, the MathML radicals in the lessons, the local
+task paragraph, a shared inline scene and a fallback text, that every block
+with a spec has its own fallback text, that no page loads anything from
+another host, the MathML radicals in the lessons, the local
 checker and the runtime digests.
 
 ## Local build
@@ -53,6 +54,29 @@ It copies both trees (`git ls-files -co --exclude-standard`, plus
 `sync-surface.py --dev` and checks the served runtime against the files it
 built instead of the pins. Every page check still runs. build.json then says
 `"local": true`. Use it only for development. CI never passes `--local`.
+
+A local build also compares itself with the pins. When pins.json does not
+name the sibling HEADs, a sibling has uncommitted changes to tracked files,
+or the built bundles differ from surface-runtime.json, it prints a WARNING
+that lists each mismatch and records the list as `"drift"` in build.json.
+Before pushing, with both siblings clean at the pinned commits, run
+
+```sh
+python3 scripts/build-jsx-3d.py --local --require-pins
+```
+
+which fails on any mismatch.
+
+## Browser tests
+
+CI runs `python3 scripts/build-jsx-3d.py --browser`. After the page checks it
+runs the plugin's browser suite with `JXG_REQUIRE_BROWSER=1`, so a missing
+Playwright fails instead of skipping, then renders the Quarto extension's
+example pages and runs its `tests/linked.py`. It needs Node Playwright with
+Chromium (on `NODE_PATH`) and Python Playwright. `--browser` also works with
+`--local`. Before the build, CI runs `python3 -I scripts/test-build-jsx-3d.py`,
+which tests the pin checks, the browser gate and the fallback check of the
+build script without network, Quarto or a browser.
 
 ## Updates
 
