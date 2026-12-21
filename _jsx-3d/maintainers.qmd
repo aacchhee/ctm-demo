@@ -6,11 +6,11 @@ toc-title: "On this page"
 toc-depth: 2
 ---
 
-The [surface plugin][plugin] works with standard JSXGraph. The [pinned demo build](build.json) includes [16 proposed core changes][patches]. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.
+The [surface plugin][plugin] works with standard JSXGraph. The [pinned demo build](build.json) includes the [original 16 core changes][patches], the [Point3D callback fix](https://github.com/jsxgraph/jsxgraph/pull/897) and [37 changes from the issue review][review]. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.
 
 Try the [one-board example](extensions/surface/gl3d.html). Drag the orange point along the saddle, then move the 2D slider to change its height. Drag the background to rotate the view. The [source](https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/gl3d.html) calls `initBoard` once. View3D supplies the camera. The SVG point receives the drag and the surface maps the pointer to a visible 3D position. This example loads just JSXGraph core and GL3D.
 
-The integration branch combines the extension with the core fixes. For example, each trackball movement applies once, even if the board updates again while the button is down. A single 3D attribute change can set several styles and the sample count in one redraw. Curves that lose samples no longer keep invisible points in their bounds and hit tests. The [patch index][patches] links each change to its Karma tests and shows which checks failed on the original core.
+The integration branch combines the extension with the core fixes. For example, each trackball movement applies once, even if the board updates again while the button is down. A single 3D attribute change can set several styles and the sample count in one redraw. Curves that lose samples no longer keep invisible points in their bounds and hit tests. When a plane rotates, its intersection circle with a sphere stays in the plane. The [patch index][patches] and [issue review][review] link to the Karma tests and show which checks failed on the original core.
 
 The Quarto build includes JSXGraph 1.14.4 and [four changes to ordinary board frames](https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/docs/QUARTO-PRS.md). Summary callbacks get a separate copy of the answer, each request keeps its original assessment provider, and a block can turn off a document's reload button with `reload=false`. A board that shrinks immediately after loading keeps the full requested view, including any pan made before the resize.
 
@@ -155,7 +155,7 @@ After publishing a correction, check the live lesson and tell students what chan
 
 | layer | where | covers |
 |:--|:--|:--|
-| Karma and Jasmine | `npm test` in the pinned JSXGraph checkout | standalone GL3D and SurfaceScene, plus regressions for all 16 core changes |
+| Karma and Jasmine | `npm test` in the pinned JSXGraph checkout | standalone GL3D, SurfaceScene and tests for all 54 core changes |
 | Node unit | `extensions/surface/test/*.test.js` | parser, parameters, share encoding and limits, ticks, mesh, contours, depth buffer and runs, projection, scene specs and object types, Frenet frames, plane and line geometry, critical points and Lagrange multipliers, explorer state, scenes.json |
 | Node browser | `extensions/surface/test/browser/*.browser.js` | headless Chromium with SwiftShader: GL modes and fallbacks, picking precision, occlusion, the objects of every scene, Play, sharing round trips, the plain pages |
 | Quarto | `tests/linked.py` in the Quarto checkout | rendered pages: frame modes, the assessment bridge, inline loading, the gallery windows, the share bridge, phone layouts, offline use after load, drag timings |
@@ -213,9 +213,10 @@ CI runs `python3 scripts/build-jsx-3d.py --browser`. After the page checks it ru
 
 1. Commit and push the plugin on the JSXGraph fork. For this demo, use `integration/view3d-demo` as the pinned JSXGraph checkout. Merge extension updates into that branch, keeping the handoff branch free of core edits. Run `npm test` and build with `make core surface`. Review the new hashes.
 2. Update [`surface-runtime.json`][runtime] in the Quarto fork, run the sync and the browser tests, then push the tested revision.
-3. Update both full commit IDs in [`_jsx-3d/pins.json`][pins]. With both siblings clean at those commits, `python3 scripts/build-jsx-3d.py --local --require-pins` must finish without a WARNING before you push. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
+3. Update both full commit IDs and the two STACK hashes in [`_jsx-3d/pins.json`][pins]. The standalone hash covers `jsxgraph-gl3d.js`. The combined hash covers the bytes of `jsxgraphcore.js`, the separator `\n;\n` and the bytes of `jsxgraph-gl3d.js`, in that order. With both siblings clean at those commits, `python3 scripts/build-jsx-3d.py --local --require-pins` must finish without a WARNING before you push. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
 
 [patches]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/BOUNDARY-AUDIT-2026-12-21.md#core-patch-index
+[review]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/UPSTREAM-ISSUES-2026-12-21.md
 [plugin]: https://github.com/aacchhee/jsxgraph/tree/JSXGRAPH_REV/extensions/surface
 [gl3d]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/gl3d/README.md
 [api]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/README.md
