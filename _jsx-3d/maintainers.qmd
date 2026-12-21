@@ -7,9 +7,11 @@ toc-depth: 2
 html-math-method: mathml
 ---
 
-The [surface plugin][plugin] works with standard JSXGraph. This demo also includes three proposed View3D patches in its [pinned build](build.json). The 3D side is View3D. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.
+The [surface plugin][plugin] works with standard JSXGraph. The [pinned demo build](build.json) includes [14 proposed core fixes][patches]. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.
 
-The demo integration branch takes the extension from the handoff branch and adds three independent changes to core. A trackball movement applies once, even if another update runs while the button is down. A single 3D attribute change can set several styles and the sample count in one redraw. Hidden finite planes can opt out of mesh and face creation with `type: 'none'`. The plugin keeps its hidden wireframe setting for compatibility with older builds.
+The integration branch combines the extension with the core fixes. For example, each trackball movement applies once, even if the board updates again while the button is down. A single 3D attribute change can set several styles and the sample count in one redraw. Curves that lose samples no longer keep invisible points in their bounds and hit tests. The [patch index][patches] links each change to its Karma tests and shows which checks failed on the original core.
+
+The Quarto build includes JSXGraph 1.14.4 and three changes to ordinary board frames. Summary callbacks get a separate copy of the answer, each request keeps its original assessment provider, and a block can turn off a document's reload button with `reload=false`.
 
 ::: {.flow}
 1. **Input**
@@ -83,7 +85,7 @@ The folder [`gl3d/`][gl3d] is the part meant for JSXGraph itself. It knows nothi
 
 **The GL layer.** Each view has one `GLLayer`: a canvas inserted before the board's SVG root. It reads `view.matrix3D` and `view.projectionType` on every draw, so the trackball, central projection, `setView` and keyboard navigation apply unchanged. The display proportions are a view attribute, `boxAspect`, passed to the shader as a uniform. Uniform locations are cached and canvas sizes are rounded to whole pixels.
 
-**Depth and picking.** At rest the layer normally renders the occluding surfaces into an offscreen framebuffer and reads it back. One RGBA8 target holds the 24-bit depth and the surface id. A second holds the surface parameters (u, v) at 16 bits each. WebGL 2 writes both in one pass with two colour attachments, and WebGL 1 draws twice. `layer.pickScale` sets the buffer pixels per CSS pixel and `layer.renderScale` the colour canvas resolution. During an orbit preview, colour is rendered at half scale. The CPU rasterises the same mesh into a quarter-scale depth buffer for the current camera. Both return to full resolution on release. If the WebGL 2 queue is still busy, the CPU supplies the full-resolution pick buffer for that pose.
+**Depth and picking.** At rest the layer normally renders the occluding surfaces into an offscreen framebuffer and reads it back. One RGBA8 target holds the 24-bit depth and the surface id. A second holds the surface parameters (u, v) at 16 bits each. WebGL 2 writes both in one pass with two colour attachments, and WebGL 1 draws twice. `layer.pickScale` sets the buffer pixels per CSS pixel and `layer.renderScale` the colour canvas resolution. During an orbit preview, colour is rendered at half scale. The colour and depth passes use the same preview mesh, usually with up to 32 steps per axis. The CPU rasterises it into a quarter-scale depth buffer for the current camera. The preview retains extra samples or the full mesh where needed to preserve holes. Both return to full resolution on release. If the WebGL 2 queue is still busy, the CPU supplies the full-resolution pick buffer for that pose.
 
 **Picking and occlusion.** Three view methods share the same depth and surface data.
 
@@ -146,7 +148,7 @@ The [walk explorer](index.qmd) and the [practice question](question.qmd) are eag
 
 | layer | where | covers |
 |:--|:--|:--|
-| Karma and Jasmine | `npm test` in the pinned JSXGraph checkout | standalone GL3D in its own iframe, trackball motion, 3D attribute updates and optional plane rendering |
+| Karma and Jasmine | `npm test` in the pinned JSXGraph checkout | standalone GL3D and SurfaceScene, plus regressions for all 14 core changes |
 | Node unit | `extensions/surface/test/*.test.js` | parser, parameters, share encoding and limits, ticks, mesh, contours, depth buffer and runs, projection, scene specs and object types, Frenet frames, plane and line geometry, critical points and Lagrange multipliers, explorer state, scenes.json |
 | Node browser | `extensions/surface/test/browser/*.browser.js` | headless Chromium with SwiftShader: GL modes and fallbacks, picking precision, occlusion, the objects of every scene, Play, sharing round trips, the plain pages |
 | Quarto | `tests/linked.py` in the Quarto checkout | rendered pages: frame modes, the assessment bridge, inline loading, the gallery windows, the share bridge, phone layouts, offline use after load, drag timings |
@@ -169,7 +171,7 @@ The pieces below ship from the plugin today. Each could move into JSXGraph. The 
 - **Picking and occlusion as view services.** Should `view.pick`, `view.isOccluded` and `view.occlusionInfo` become View3D methods, and `occlusion` an attribute of `point3d`, `curve3d`, `line3d` and `text3d`? Today they depend on the GL depth buffer, with a CPU rasteriser as fallback.
 - **Display proportions.** Would `boxAspect` belong in View3D's matrices and in `getCameraDistance`, which should then use the displayed diagonal? The plugin now wraps `update`, `worldToFocal` and `getCameraDistance`.
 - **Export of foreign layers.** Could the SVG renderer keep a list of foreign layers that `dumpToDataURI` rasterises? The plugin wraps `dumpToDataURI` per board so that exports include the GL canvas.
-- **Keyboard and pointer state in View3D.** `_azEventHandler` and `_elEventHandler` return early unless `board._change3DView` is set, and the keydown handler never sets it, so keyboard rotation does not fire. `pointerDownHandler` sets the flag even when pointer navigation is off, and there is no `pointercancel` handling. ArrowUp lowers the elevation. Are these intended? The plugin has its own orbit handler for now.
+- **Keyboard and pointer state in View3D.** The [core fixes][patches] restore the rotation shortcuts and release the active pointer on cancellation or view removal. The explorer still handles its own orbit gestures. Which parts of that interaction belong in View3D?
 - **Smaller elements.** Are `polyline3d` (with breaks and dash phase), `arrow3d`, `contour3d` and `glbox3d` useful in core, or better kept as an extension?
 
 The browser tests cover Chromium on Linux with SwiftShader, including narrow layouts and interactions after the page loads offline. Phone GPUs, other browser engines and full CTM offline integration still need testing.
@@ -206,6 +208,7 @@ CI runs `python3 scripts/build-jsx-3d.py --browser`. After the page checks it ru
 2. Update [`surface-runtime.json`][runtime] in the Quarto fork, run the sync and the browser tests, then push the tested revision.
 3. Update both full commit IDs in [`_jsx-3d/pins.json`][pins]. With both siblings clean at those commits, `python3 scripts/build-jsx-3d.py --local --require-pins` must finish without a WARNING before you push. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
 
+[patches]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/BOUNDARY-AUDIT-2026-12-21.md#core-patch-index
 [plugin]: https://github.com/aacchhee/jsxgraph/tree/JSXGRAPH_REV/extensions/surface
 [gl3d]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/gl3d/README.md
 [api]: https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/README.md
