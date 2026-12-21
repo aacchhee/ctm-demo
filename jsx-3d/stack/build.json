@@ -10,7 +10,7 @@
   "mathjax": "3.2.2",
   "mathjaxSHA256": "1b9c0a1c44df864e915690558e72adb9cc5203360daefd385084ced3b6c64c09",
   "board": "site_libs/quarto-contrib/ctm-stack-jsxgraph-0.4.0/board.html",
-  "bundleSHA256": "7d201693eb6fd02c64ae0b47df1e9873673f027718bc3f6ac7b8e815c0527a76",
+  "bundleSHA256": "bde57e648e1da174e316097f8d49ff5b7f214c94fab9c2944c936a4119d78903",
   "sourceOffer": "site_libs/quarto-contrib/ctm-stack-runtime-0.4.0/runtime-v4/SOURCE-OFFER.txt",
   "questions": {
     "flood": "4486cfa9b98b2301177193ad3413b15360360c5c7c615b327c790f797bca7dc8",
