@@ -1,0 +1,6 @@
+Runtime-v4 source archives, exact build recipe and licence notices:
+https://github.com/Erasmus-CTM/stack-wasm-maxima/releases/tag/runtime-v4
+Source archive: maxima-runtime-v4-sources.tar.gz
+SHA-256: d522c0a552150d3c6f066ec506828a366e385a2a638acac6b37d7bade33e3124
+STACK source revision (STACK states GPL version 3 or later): 33383047af39c204bf4442802a058f8b918b2b1b
+https://github.com/maths/moodle-qtype_stack/tree/33383047af39c204bf4442802a058f8b918b2b1b

@@ -1,0 +1,76 @@
+https://github.com/aacchhee/ctm-demo/tree/099879c97565648d69d858a434fb64fa1acb89d7
+CTM demo licensing
+
+The following terms apply to material whose rights the course author owns.
+
+* Teaching text and documentation are licensed under Creative Commons
+  Attribution 4.0 International (CC-BY-4.0). When reusing text, credit the
+  author, link to the source and the licence, and indicate any changes.
+  https://creativecommons.org/licenses/by/4.0/
+  See licenses/ctm-demo/LICENSES/CC-BY-4.0.txt.
+
+* Example code provided for learners to copy, run or adapt is dedicated to
+  the public domain under CC0 1.0 Universal (CC0-1.0). This includes example
+  snippets embedded in lessons.
+  https://creativecommons.org/publicdomain/zero/1.0/
+  See licenses/ctm-demo/LICENSES/CC0-1.0.txt.
+
+* Software that implements, builds, tests or publishes this site is licensed
+  under the GNU Affero General Public License as published by the Free
+  Software Foundation, either version 3 or, at your option, any later version
+  (AGPL-3.0-or-later). It is provided without any warranty, including implied
+  warranties of merchantability or fitness for a particular purpose.
+  See licenses/ctm-demo/LICENSES/AGPL-3.0-or-later.txt.
+
+Source and attribution link
+https://github.com/aacchhee/ctm-demo
+
+Third-party materials retain their own licences and notices. This includes
+upstream extensions and tooling, externally sourced questions, student work,
+images and other materials owned by others. Permission to display student
+work on this site does not grant permission to reuse it. Check the applicable
+terms or ask the rights holder before reusing such material.
+
+Third-party sources and licences
+
+https://github.com/Erasmus-CTM/ctm-stack/tree/bbe53e36fae1192d5bdbcfd3812333409016452e
+licenses/ctm-stack/LICENSE
+licenses/ctm-stack/native/COPYING-STACK.txt
+licenses/ctm-stack/native/NOTICE
+licenses/ctm-stack/stack-board/COPYING.GPL-3.0.txt
+licenses/ctm-stack/stack-board/COPYING.LGPL-3.0.txt
+licenses/ctm-stack/stack-board/LICENSE.MIT.txt
+licenses/ctm-stack/stack-board/NOTICE
+https://github.com/Erasmus-CTM/ctm-checkers/tree/d3a698dc7d0e58922de1f962f9a4a507eefe98de
+licenses/ctm-checkers/GPL-3.0-STACK.txt
+licenses/ctm-checkers/LICENSE
+licenses/ctm-checkers/NOTICE
+licenses/ctm-checkers/native-authoring/LICENSE
+https://github.com/Erasmus-CTM/ctm-libs/tree/0c21aa4414d0de22706e40969afddf14a134c51f
+licenses/ctm-libs/LICENSE
+licenses/ctm-libs/LICENSES/anthropic-sdk-MIT.txt
+licenses/ctm-libs/LICENSES/anthropic-sdk-host-environment-MIT.txt
+licenses/ctm-libs/LICENSES/anthropic-sdk-partial-json-parser-MIT.txt
+licenses/ctm-libs/LICENSES/anthropic-sdk-qs-BSD-3-Clause.txt
+licenses/ctm-libs/LICENSES/coi-serviceworker-MIT.txt
+licenses/ctm-libs/LICENSES/fast-sha256-Unlicense.txt
+licenses/ctm-libs/LICENSES/opentelemetry-api-Apache-2.0.txt
+licenses/ctm-libs/LICENSES/stablelib-base64-MIT.txt
+licenses/ctm-libs/LICENSES/standardwebhooks-MIT.txt
+licenses/ctm-libs/NOTICE
+
+The demo frame loads jsxgraph-3d.js in place of the stock JSXGraph core.
+The pinned source follows. See ../build.json for any local changes.
+https://github.com/aacchhee/jsxgraph/tree/96c3c3a59ebad77421d52383ce819deaa5c4e259
+../licenses/LICENSE.MIT.txt
+../licenses/LICENSE.LGPL.txt
+../licenses/COPYRIGHT.txt
+MathJax 3.2.2
+mathjax/LICENSE.txt
+
+Runtime-v4 source archives, exact build recipe and licence notices:
+https://github.com/Erasmus-CTM/stack-wasm-maxima/releases/tag/runtime-v4
+Source archive: maxima-runtime-v4-sources.tar.gz
+SHA-256: d522c0a552150d3c6f066ec506828a366e385a2a638acac6b37d7bade33e3124
+STACK source revision (STACK states GPL version 3 or later): 33383047af39c204bf4442802a058f8b918b2b1b
+https://github.com/maths/moodle-qtype_stack/tree/33383047af39c204bf4442802a058f8b918b2b1b
