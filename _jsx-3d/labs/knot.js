@@ -122,6 +122,7 @@ export default {
     intro: "Follow a guide as it lays thread around a torus. Compare windings (2, 3) and (2, 4), and trace the phase map across its paired edges.",
     model: "The longitude θ circles the hole and the meridian φ circles the tube. For windings p and q with d = gcd(p, q), each closed thread makes p/d longitude turns and q/d meridian turns. The d components start at the same longitude and at meridian angles spaced by 360°/p.",
     prediction: {
+        result: 'There are two threads. Each makes one turn around the hole and two around the tube. A single guide retraces its own thread if it keeps going.',
         prompt: "What will a complete torus link with windings (2, 4) look like?",
         options: ["One closed thread", "Two distinct closed threads", "Four distinct closed threads"]
     },
@@ -227,7 +228,7 @@ export default {
             options: [
                 "The two windings have no common divisor greater than 1.",
                 "The first angle returns to zero halfway through the trace.",
-                "The larger winding is an odd number."
+                "Any two unequal windings give just one thread."
             ],
             answer: 0,
             hint: "Compare the divisors of 2 and 3.",

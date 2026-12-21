@@ -193,7 +193,7 @@ def assemble(work, local, require_pins=False, browser=False):
     (lesson / 'examples').mkdir()
     for name in ('parent.lua', 'parent.js'):
         shutil.copy2(ext / 'examples' / name, lesson / 'examples')
-    run(root, 'node', '--test', 'scripts/labs/*.test.mjs')
+    run(root, 'node', '--test', '--test-isolation=none', 'scripts/labs/*.test.mjs')
     run(root, 'node', 'scripts/labs/pages.mjs', str(lesson))
     run(lesson, 'quarto', 'render')
     site = lesson / '_site'
@@ -230,6 +230,9 @@ def assemble(work, local, require_pins=False, browser=False):
     check_pages(site, revisions)
     if browser:
         browser_tests(core, ext)
+        for suite in ('browser.py', 'assessment.py'):
+            run(root, sys.executable, 'scripts/labs/' + suite, str(site),
+                env=dict(os.environ, CHROMIUM=os.environ.get('CHROMIUM') or headless_chromium(core)))
     return site, drift
 
 
@@ -289,7 +292,8 @@ def check_pages(site, revisions):
     catalog = (site / 'labs.html').read_text()
     for lab in LABS:
         content = (site / f'lab-{lab}.html').read_text()
-        if (f'lab-{lab}.html' not in catalog or f'./labs/{lab}.js' not in content
+        if (content.count('<h1') != 1 or f'lab-{lab}.html' not in catalog
+                or f'./labs/{lab}.js' not in content or not (site / 'labs' / f'{lab}.js').is_file()
                 or 'distrib/jsxgraph-surface.js' not in content or '<noscript>' not in content):
             raise ValueError('Incomplete lab page ' + lab)
     guide_html = (site / 'maintainers.html').read_text()

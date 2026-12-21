@@ -75,6 +75,7 @@ export default {
     intro: 'Mark your predicted meeting point on the contour map. Raise the water and compare the outlines at 0.9, 1 and 1.1.',
     model: 'H(x, y) = (x² − 1)² + y² on −1.5 ≤ x, y ≤ 1.5. All quantities are dimensionless. Both pools cover H ≤ w at the same imposed water level w. This model ignores flow.',
     prediction: {
+        result: 'The pools first touch on the ridge between the basins. Compare the shoreline just before and just after the two loops meet.',
         prompt: 'Where do you expect the pools to meet first as the water rises?',
         options: ['At the bottom of one basin', 'On the ridge between the basins', 'At the edge of the map']
     },

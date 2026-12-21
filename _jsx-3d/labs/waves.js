@@ -184,6 +184,7 @@ export default {
     intro: 'Move the buoy P on the tank map or enter its coordinates. Follow it for one cycle, then move a source or reverse B and see where the water stays still.',
     model: 'The sources lie on y = 0. Each sends out a 1 cm wave at 2 m/s. Add cos(2π(r − 2t)/λ) for the two path lengths r in metres, subtracting B when reversed. The ideal waves have no spreading loss or reflections. Heights are exaggerated.',
     prediction: {
+        result: 'At half a wavelength of path difference every crest meets a trough. The buoy remains still even as the two component waves change.',
         prompt: 'With equal in-phase waves, the buoy is exactly half a wavelength farther from A than from B. What will it do over one cycle?',
         options: ['Stay at zero height', 'Cross zero twice', 'Cross zero four times']
     },
@@ -257,7 +258,7 @@ export default {
             prompt: 'Reverse B by π with equal amplitudes and λ = 2 m. What is the smallest strictly positive absolute path difference that gives a node?',
             unit: 'm', answer: 2,
             hint: 'The reversal supplies the half-cycle offset. Which path difference preserves that offset?',
-            explanation: 'The new nodes satisfy |rA − rB| = nλ. The first positive difference is 2 m. Equal paths also cancel.'
+            explanation: 'The new nodes satisfy |rA − rB| = nλ. The first positive difference is 2 m.'
         },
         {
             prompt: 'Two equal in-phase sources are 4 m apart with λ = 2 m. What happens on the perpendicular bisector when B is reversed by π?',

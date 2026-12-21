@@ -81,6 +81,7 @@ export default {
   intro: 'Play the release from (−1.1, 0) at h = 2. Compare the arrows at 2 and 2.1, then try Sweep and reverse or vary a at zero tilt.',
   model: 'In dimensionless units the bead B follows dx/dt = f(x) = ax − x³ + h and dy/dt = −y. Its energy is V = x⁴/4 − ax²/2 − hx + y²/2. At f = 0 a negative slope a − 3x² attracts and a positive slope repels. If the slope vanishes, inspect the arrows.',
   prediction: {
+        result: 'At h = 2 the force is (2 − x)(x + 1)². The bead approaches −1 from the left and takes infinitely long to reach it. Change h to 2.1 to see it escape.',
     prompt: 'With a = 3, release the bead just left of x = −1 at h = 2. What happens as you hold the tilt fixed?',
     options: ['It crosses −1 in finite time', 'It approaches −1 from the left', 'It travels farther left']
   },

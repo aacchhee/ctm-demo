@@ -171,6 +171,7 @@ export default {
     intro: 'Scan each sample from bottom to top or drag along the area graph. Guess its shape before revealing the solid, then compare the estimated masses.',
     model: 'Each solid has maximum radius R and spans −R ≤ z ≤ R in cm, with the z-axis through its centre. A slice of radius r has area A = πr². For uniform density ρ, mass is ρ∫A(z) dz in grams.',
     prediction: {
+        result: 'Sample A is a sphere. Equal slices above and below the centre rule out the cone. The changing area rules out the cylinder.',
         prompt: 'Sample A has equal slice areas 1 cm above and below its middle. Both are smaller than the middle slice. Which upright solid fits?',
         options: ['A right circular cone', 'A right circular cylinder', 'A sphere']
     },

@@ -1,0 +1,319 @@
+"""Exercise the nine physics labs in the rendered Quarto site using Chromium."""
+
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from math import exp, isclose, pi, sqrt
+import os
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+class Experiment:
+    def __init__(self, page):
+        self.page = page
+        self.root = page.locator('#lab')
+        self.clock = self.root.locator('.lab-clock input[type=range]')
+        self.board = self.root.locator('.lab-board')
+        self.plot = self.root.locator('.lab-graphic svg')
+        self.caption = self.root.locator('.lab-caption')
+
+    def choose(self, key, option):
+        self.root.locator(f'#lab-{key}').select_option(option)
+
+    def enter(self, key, value):
+        self.root.locator(f'#lab-{key} + input[type=number]').fill(str(value))
+
+    def scrub(self, value):
+        self.clock.evaluate('''(slider, value) => {
+            slider.valueAsNumber = value;
+            slider.dispatchEvent(new Event('input', { bubbles: true }));
+        }''', value)
+        self.measure_time(value)
+
+    def measure_time(self, value, tolerance=0.001):
+        near(float(self.clock.input_value()), value, tolerance)
+
+    def click_plot(self, x, y):
+        self.plot.scroll_into_view_if_needed()
+        screen_x, screen_y = self.plot.evaluate('''(svg, [x, y]) => {
+            const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM());
+            return [point.x, point.y];
+        }''', [x, y])
+        self.page.mouse.click(screen_x, screen_y)
+
+    def metric(self, name):
+        term = self.root.locator('.lab-metrics dt').get_by_text(name, exact=True)
+        return term.locator('xpath=following-sibling::dd').inner_text()
+
+    def number(self, name):
+        return float(self.metric(name).replace('−', '-').split()[0])
+
+    def x(self):
+        return float(self.metric('Bead (x, y)').split(',')[0][1:].replace('−', '-'))
+
+    def plot_value(self, selector, attr):
+        return float(self.plot.locator(selector).get_attribute(attr))
+
+    def scene(self):
+        return self.board.screenshot(animations='disabled')
+
+
+def near(actual, expected, tolerance):
+    assert isclose(actual, expected, rel_tol=0, abs_tol=tolerance), (actual, expected, tolerance)
+
+
+def pendulums(lab):
+    lab.enter('upper', 120)
+    lab.enter('lower', 10.1)
+    lab.scrub(0.61)
+    before = lab.number('Gap at 120°')
+    lab.scrub(0.71)
+    minimum = lab.number('Gap at 120°')
+    near(minimum, 0.247, 0.001)
+    scene = lab.scene()
+    marker = 'circle[r="4"]'
+    near(lab.plot_value(marker + ' >> nth=0', 'cx'), 129.784, 0.001)
+    lab.scrub(0.81)
+    after = lab.number('Gap at 120°')
+    assert minimum < min(before, after), (before, minimum, after)
+    lab.clock.press('End')
+    assert lab.metric('Gap at 120°') == '21.48 cm'
+    assert lab.metric('Gap at 5°') == '1.015 mm'
+    near(lab.plot_value(marker + ' >> nth=0', 'cx'), 346, 0.001)
+    assert lab.scene() != scene, 'the time slice and pendulum tips stayed still'
+
+
+def valley(lab):
+    lab.choose('mode', 'sweep')
+    lab.scrub(1.95)
+    near(lab.x(), -sqrt(3), 0.001)
+    assert lab.metric('Shape a, tilt h') == '3, 0'
+    before = lab.scene()
+    lab.scrub(10.95)
+    assert lab.x() < -1
+    lab.scrub(19)
+    near(lab.x(), sqrt(3), 0.001)
+    assert lab.metric('Shape a, tilt h') == '3, 0'
+    # At the same tilt, the time plot records the right-hand well.
+    near(lab.plot_value('circle[r="6.5"]:last-child', 'cy'), 209 - 14 * sqrt(3), 0.01)
+    assert lab.scene() != before, 'the bead stayed at its original well'
+    lab.scrub(38)
+    near(lab.x(), -sqrt(3), 0.001)
+    near(lab.plot_value('circle[r="6.5"]:last-child', 'cy'), 209 + 14 * sqrt(3), 0.01)
+
+
+def bifurcation(lab):
+    lab.choose('mode', 'hold')
+    lab.enter('h', 2)
+    lab.choose('release', 'approaching')
+    lab.scrub(10)
+    near(lab.x(), -1.025, 0.005)
+    expect(lab.caption).to_contain_text('−1 (fold), 2 (stable)')
+    before = lab.scene()
+    lab.enter('h', 2.1)
+    lab.measure_time(0)
+    assert lab.x() < -1
+    lab.scrub(1)
+    assert lab.x() < 0, 'the bead escaped without the fold delay'
+    lab.scrub(9)
+    near(lab.x(), 2.011, 0.003)
+    near(lab.plot_value('circle[r="6.5"][stroke="#c64828"] >> nth=1', 'cy'), 121 - 38 * 2.011, 0.12)
+    expect(lab.caption).to_contain_text('2.011 (stable)')
+    assert lab.scene() != before, 'the bead stayed on the disappearing branch'
+
+
+def flood(lab):
+    lab.click_plot(150, 114)
+    x, y = lab.metric('Mark P').strip('()').split(', ')
+    near(float(x), 0, 0.02)
+    near(float(y), 0, 0.02)
+    shore = lab.plot.locator('path[stroke="#154e9a"]')
+    lab.scrub(0.9)
+    expect(lab.caption).to_contain_text('0.45')
+    before = lab.scene()
+    below = shore.get_attribute('d')
+    assert below.count('M') == 2 and '150.0,114.0' not in below
+    lab.scrub(1)
+    at_contact = shore.get_attribute('d')
+    assert at_contact.count('M') == 2 and at_contact.count('150.0,114.0') >= 2
+    lab.scrub(1.1)
+    expect(lab.caption).to_contain_text('covers the path between the basin bottoms')
+    assert shore.get_attribute('d').count('M') == 1
+    assert lab.scene() != before, 'raising the water left the 3D shoreline unchanged'
+
+
+def springs(lab):
+    lab.enter('b', 2)
+    lab.enter('pull', 0.6)
+    lab.enter('force', 0)
+    near(lab.number('Free frequency'), sqrt(3), 0.001)
+    lab.scrub(1.81)
+    near(lab.number('Position x'), -0.6 * exp(-1.81), 0.001)
+    near(lab.plot_value('circle', 'cx'), 43 + 300 * 1.81 / 15, 0.001)
+    before = lab.scene()
+    lab.enter('force', 1)
+    lab.enter('omega', 1.41)
+    near(lab.number('Peak ω'), sqrt(2), 0.001)
+    peak = lab.number('Steady A')
+    near(peak, 1 / sqrt(12), 0.001)
+    expect(lab.plot.locator('polyline')).to_have_count(4)
+    lab.enter('omega', 2)
+    near(lab.number('Steady A'), 0.25, 0.001)
+    assert peak > lab.number('Steady A')
+    assert lab.scene() != before, 'the response surface did not replace the free spring'
+
+
+def knot(lab):
+    lab.enter('p', 2)
+    lab.enter('q', 4)
+    lab.scrub(25)
+    assert lab.metric('Longitude advanced') == '90°'
+    assert lab.metric('Meridian advanced') == '180°'
+    assert lab.metric('Closed threads in full link') == '2'
+    near(lab.plot_value('circle', 'cx'), 128.75, 0.001)
+    near(lab.plot_value('circle', 'cy'), 97.5, 0.001)
+    expect(lab.plot.locator('path[stroke-dasharray="6 4"]')).to_have_count(1)
+    before = lab.scene()
+    lab.clock.press('End')
+    assert lab.metric('Longitude advanced') == '360°'
+    assert lab.metric('Meridian advanced') == '720°'
+    near(lab.plot_value('circle', 'cx'), 63, 0.001)
+    assert lab.scene() != before, 'the thread stopped growing before closure'
+    lab.enter('q', 3)
+    lab.clock.press('End')
+    assert lab.metric('Closed threads in full link') == '1'
+    expect(lab.plot.locator('path[stroke-dasharray="6 4"]')).to_have_count(0)
+
+
+def railway(lab):
+    lab.choose('ribbon', 'mobius')
+    before = lab.scene()
+    lab.click_plot(191.5, 146)
+    lab.measure_time(1, 0.01)
+    near(lab.number('Normal · starting normal'), -1, 0.001)
+    near(lab.plot_value('circle[fill="#c64828"]', 'cy'), 182, 0.03)
+    assert lab.scene() != before, 'the Möbius cart marker failed to reverse'
+    lab.clock.press('End')
+    near(lab.number('Normal · starting normal'), 1, 0.001)
+    near(lab.plot_value('circle[fill="#c64828"]', 'cy'), 110, 0.001)
+    lab.choose('ribbon', 'ring')
+    lab.scrub(1)
+    near(lab.number('Normal · starting normal'), 1, 0.001)
+    near(lab.plot_value('circle[fill="#c64828"]', 'cy'), 110, 0.001)
+
+
+def scan(lab):
+    lab.choose('sample', 'C')
+    lab.enter('radius', 2)
+    lab.enter('density', 1.5)
+    before = lab.scene()
+    lab.click_plot(249, 101)
+    near(lab.number('Height z'), 0, 0.03)
+    near(lab.number('Slice radius'), 1, 0.02)
+    near(lab.number('Slice area'), pi, 0.11)
+    expect(lab.plot.locator('rect[fill="#bce5de"]')).to_have_count(12)
+    near(lab.plot_value('circle[r="4"]', 'cy'), 162 - 117 / 4, 1)
+    assert lab.scene() != before, 'moving the scanner did not move the section'
+    lab.clock.press('End')
+    near(lab.number('Slice area'), 0, 0.001)
+    near(lab.number('Estimated total mass'), 8 * pi * (1 - 1 / (4 * 12 ** 2)), 0.005)
+
+
+def waves(lab):
+    cursor = 'circle[fill="#c64828"][stroke="white"][r="4.5"]'
+    lab.choose('phase', 'same')
+    lab.enter('a', -2)
+    lab.enter('b', 2)
+    lab.enter('wavelength', 2)
+    lab.enter('x', 0.5)
+    lab.enter('y', 0)
+    lab.scrub(0.25)
+    near(lab.number('Path difference'), 1, 0.001)
+    near(lab.number('Buoy amplitude'), 0, 0.001)
+    near(lab.plot_value(cursor, 'cy'), 106, 0.001)
+    before = lab.scene()
+    lab.choose('phase', 'reverse')
+    near(lab.number('Buoy amplitude'), 2, 0.001)
+    near(lab.number('Buoy height'), 2, 0.001)
+    near(lab.plot_value(cursor, 'cy'), 34, 0.001)
+    assert lab.scene() != before, 'reversing B left the wave surface unchanged'
+    lab.enter('x', 0)
+    lab.scrub(0.5)
+    near(lab.number('Buoy amplitude'), 0, 0.001)
+    near(lab.number('Buoy height'), 0, 0.001)
+    near(lab.plot_value(cursor, 'cy'), 106, 0.001)
+
+
+CHECKS = (pendulums, valley, bifurcation, flood, springs, knot, railway, scan, waves)
+
+
+def check_mobile_width(page):
+    width, total = page.evaluate('''() => [
+        document.documentElement.clientWidth, document.documentElement.scrollWidth
+    ]''')
+    assert width == 360 and total == width, f'mobile viewport {width}px, document {total}px'
+
+
+def run(site):
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=site))
+    thread = Thread(target=server.serve_forever, daemon=True)
+    origin = f'http://127.0.0.1:{server.server_port}'
+    thread.start()
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(
+                executable_path=os.environ.get('CHROMIUM'),
+                args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+            )
+            context = browser.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+            context.route('**/*', lambda route: (
+                route.continue_() if route.request.url.startswith(origin + '/') else route.abort()
+            ))
+            page = context.new_page()
+            page.set_default_timeout(5000)
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            lab = Experiment(page)
+            for check in CHECKS:
+                slug = check.__name__
+                try:
+                    if check is waves:
+                        page.set_viewport_size({'width': 360, 'height': 800})
+                    response = page.goto(f'{origin}/lab-{slug}.html')
+                    assert response and response.ok, f'failed to load lab-{slug}.html'
+                    expect(lab.root).to_have_attribute('data-ready', 'true')
+                    expect(lab.board.locator('canvas').first).to_be_visible()
+                    if check is waves:
+                        check_mobile_width(page)
+                    lab.root.get_by_role('button', name='Skip prediction', exact=True).click()
+                    expect(lab.plot).to_be_visible()
+                    check(lab)
+                    if check is waves:
+                        check_mobile_width(page)
+                    assert not errors, '\n'.join(errors)
+                except Exception as error:
+                    error.add_note(f'Physics browser regression on lab-{slug}.html')
+                    raise
+                print(f'Passed lab-{slug}.html', flush=True)
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('site', type=Path, help='Directory containing the rendered lab-*.html pages')
+    args = parser.parse_args()
+    if not args.site.is_dir():
+        parser.error(f'Site directory does not exist: {args.site}')
+    run(args.site.resolve())

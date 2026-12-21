@@ -31,8 +31,8 @@ export function questions(container, lab, {mark, review}) {
     let point;
     const sections = [];
     for (const [id, title, lead] of [
-        ['practice', 'Check your reasoning', 'Use the model above. Each question gives the settings to use.'],
-        ['transfer', 'Try a new case', 'Make a first attempt before asking for a hint. The values here may differ from the experiment.']
+        ['practice', 'Check your reasoning', 'Use the settings in each question. For numbers you can enter a decimal, a fraction, 3pi or sqrt(2).'],
+        ['transfer', 'Try a new case', 'Each new question opens after a first attempt or a solution. Use the settings in the question.']
     ]) {
         const section = el('section', 'lab-checks');
         section.id = id;
@@ -40,6 +40,7 @@ export function questions(container, lab, {mark, review}) {
         const tally = el('span', 'lab-tally');
         const intro = el('p', '', lead);
         const results = [];
+        const staged = id === 'transfer';
         heading.append(tally);
         section.append(heading, intro);
         const update = () => {
@@ -50,6 +51,12 @@ export function questions(container, lab, {mark, review}) {
             results.push(result);
             const form = el('form', 'lab-item');
             form.autocomplete = 'off';
+            // Later transfer prompts can contain an earlier problem's key.
+            // Show the next only after a first attempt or explicit reveal.
+            form.hidden = staged && i > 0;
+            const advance = () => {
+                if (staged && form.nextElementSibling) form.nextElementSibling.hidden = false;
+            };
             const fields = el('fieldset');
             fields.append(el('legend', '', (i + 1) + '. ' + q.prompt));
             const actions = el('div', 'lab-actions');
@@ -57,6 +64,7 @@ export function questions(container, lab, {mark, review}) {
             feedback.setAttribute('role', 'status');
             const first = el('p', 'lab-first');
             const reveal = el('p', 'lab-solution');
+            reveal.setAttribute('aria-live','polite');
             let assisted = false;
             let attempted = false;
             const raw = () => String(new FormData(form).get('response') ?? '').trim();
@@ -111,7 +119,10 @@ export function questions(container, lab, {mark, review}) {
             }), button('Show solution', () => {
                 assisted = true;
                 reveal.textContent = q.explanation;
-                if (id === 'transfer') review();
+                if (staged) {
+                    review();
+                    advance();
+                }
             }, 'link'));
             form.addEventListener('submit', event => {
                 event.preventDefault();
@@ -124,10 +135,11 @@ export function questions(container, lab, {mark, review}) {
                 result.correct = score === 'correct';
                 form.dataset.result = score;
                 if (!attempted && id === 'transfer') {
-                    first.textContent = (assisted ? 'First try with help' : 'First try without help') +
+                    first.textContent = (assisted ? 'First try after a hint or solution' : 'First try before hints on this question') +
                         ' · ' + asText(text) + (result.correct ? ' · correct' : ' · revise');
                 }
                 attempted = true;
+                advance();
                 feedback.textContent = result.correct ? 'Correct. ' + q.explanation : 'Try again. ' + hint();
                 reveal.textContent = '';
                 update();

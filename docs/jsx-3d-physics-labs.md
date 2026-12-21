@@ -1,10 +1,14 @@
 # Physics and mathematics in the same experiment
 
-**Draft for discussion · Nine CTM labs · No implementation scheduled**
+**[Open the nine interactive labs](https://aacchhee.github.io/ctm-demo/jsx-3d/labs.html)**
+
+All nine labs run in the Quarto demo. Each uses one live JSXGraph View3D and a linked diagram. The [site modules](../_jsx-3d/labs/) provide 29 practice questions and 20 transfer questions. The checker runs in the browser for immediate formative feedback. Scores and predictions stay on the current page. New attempt or reload clears them.
+
+This document records the reviewed lesson designs and proposals for deeper CTM integration. The deployed demo uses its own small assessment component. A CTM Assessment course package, saved grades, teacher reporting and optional Python programming activities remain future work. The [build and test guide](../_jsx-3d/README.md) describes the running version.
 
 A student predicts what a physical system will do, tests it in a 3D scene, and uses mathematics to explain the result. A final question changes one condition. Success means the student can use the model on the new case.
 
-The first five labs below make up the proposed collection. The other four are candidates for a second round. These are original lesson designs inspired in part by the [CalcPlot3D project’s GeoGebra catalogue](https://sites.monroecc.edu/multivariablecalculus/geogebra-visualizations/) and [differential equations materials](https://sites.monroecc.edu/multivariablecalculus/visualizing-differential-equations/). They use CTM, Quarto and JSXGraph without a GeoGebra runtime.
+The first five labs have detailed lesson plans below. The table summarises the remaining four. These are original lesson designs inspired in part by the [CalcPlot3D project’s GeoGebra catalogue](https://sites.monroecc.edu/multivariablecalculus/geogebra-visualizations/) and [differential equations materials](https://sites.monroecc.edu/multivariablecalculus/visualizing-differential-equations/). They use Quarto and JSXGraph without a GeoGebra runtime.
 
 ## How a lesson works
 
@@ -29,7 +33,7 @@ Use the prediction for discussion. Score the mathematical check and the transfer
 
 **Reference check.** For the two upper angles above, numerical integration gives tip separations of about 1.015 mm and 21.48 cm respectively at 5 s. These values agreed between two independent integrations using RK45 and DOP853 and after reducing the maximum time step. Use supplied data at adequate precision for scoring. Keep the simulation free to explore nearby angles.
 
-**New work.** Implement the coupled equations, deterministic replay and a bounded trail. Verify energy drift and short-time agreement after halving the integration step. Test small oscillations before selecting a sensitive large-angle example. Never grade the exact time at which chaotic trajectories separate.
+**Implementation notes.** Implement the coupled equations, deterministic replay and a bounded trail. Verify energy drift and short-time agreement after halving the integration step. Test small oscillations before selecting a sensitive large-angle example. Never grade the exact time at which chaotic trajectories separate.
 
 ### 2. Split the Valley
 
@@ -57,7 +61,7 @@ The motion follows $\dot x=ax-x^3+h$ and $\dot y=-y$. Hold $a,h$ fixed during ea
 
 **Assessment.** Starting in the left well with $a=3$, ask where the stable and unstable branches meet as $h$ increases. They meet at $x=-1,h=2$. At this threshold $f=(2-x)(x+1)^2$. From the left the bead approaches $-1$ asymptotically. A bead exactly there remains at rest. Show that $x=2$ is the other equilibrium, then increase $h$ past 2 to observe escape to the positive branch. The observed jump depends on the time allowed for relaxation. For transfer, reverse the sweep and find the opposite fold at $x=1,h=-2$. Compare $\dot y=y^2+2y+q$ at $q=1$. It has a similar one-sided equilibrium at $-1$, with no second finite equilibrium to the right.
 
-**Shared new work for 2 and 3.** One potential, one force law and one equilibrium calculation drive both labs. Resolve double roots and the symmetric triple root analytically. A sampled sign change alone misses a tangent root. Test rest, nudge, slow reversal and parameter reset.
+**Shared model for 2 and 3.** One potential, one force law and one equilibrium calculation drive both labs. Resolve double roots and the symmetric triple root analytically. A sampled sign change alone misses a tangent root. Test rest, nudge, slow reversal and parameter reset.
 
 ### 4. Spring Lab
 
@@ -75,7 +79,7 @@ The positive-frequency peak is at $\sqrt{k/m-b^2/(2m^2)}$ when $b^2<2mk$. Otherw
 
 **Assessment.** With $m=1$ kg, $k=4$ N/m and $b=2$ N·s/m, compare the undamped natural frequency $2$, the damped free oscillation frequency $\sqrt3$ and the driven displacement peak $\sqrt2$, all in rad/s. Ask students to identify which value they can measure from the free trace and which from the ridge of the response surface. If they give 2 for both, ask which term dissipates energy. For transfer, set $b=3$ N·s/m and ask why there is no positive-frequency peak even though the free motion is underdamped.
 
-**New work.** Synchronise the time solution with the analytic response surface. Compare the steady response after transients with the formula. Test the zero-force, critical damping and resonant limits.
+**Implementation notes.** Synchronise the time solution with the analytic response surface. Compare the steady response after transients with the formula. Test the zero-force, critical damping and resonant limits.
 
 ### 5. Flood the Pass
 
@@ -87,7 +91,7 @@ The positive-frequency peak is at $\sqrt{k/m-b^2/(2m^2)}$ when $b^2<2mk$. Otherw
 
 **Assessment.** Use a graphical point check, then a separate numeric height check. A student selecting a minimum gets the hint “You found the bottom of a lake. What is the lowest point on the ridge between the lakes?” For transfer, change just $c$ in $H_c=(x^2-c)^2+y^2$ from 1 to 0.8. The pass stays at the origin and its height becomes $c^2=0.64$. Keep the existing $[-1.5,1.5]^2$ domain. Update the displayed equation and the checker together. Give separate credit for proving that any connecting path crosses $x=0$ at height at least $c^2$ and for exhibiting a path between the minima that never exceeds that height.
 
-**New work.** Build a Flood preset using the explorer’s terrain and point response. Replace the horizontal-tangent prompt with the pass question. Add a controllable horizontal plane and corresponding contour. At the saddle, draw and check the analytical contact even if the sampled contour splits differently at a mesh vertex.
+**Implementation notes.** Build a Flood preset using the explorer’s terrain and point response. Replace the horizontal-tangent prompt with the pass question. Add a controllable horizontal plane and corresponding contour. At the saddle, draw and check the analytical contact even if the sampled contour splits differently at a mesh vertex.
 
 ## Four further applications
 
@@ -98,7 +102,7 @@ The positive-frequency peak is at $\sqrt{k/m-b^2/(2m^2)}$ when $b^2<2mk$. Otherw
 | Knot Lab | Two geared rotations guide a thread around a torus. Link the two phase angles to the 3D winding. | For positive integer windings $p,q$, distinguish one traced loop from the full torus link with $\gcd(p,q)$ components. Compare $(2,3)$ and $(2,4)$. The app must draw the missing phase-offset components explicitly. |
 | One-Sided Railway | Attach an orientation marker to a cart following the centre line of a Möbius ribbon. Follow a continuously transported local surface normal. | Predict reversal after one lap and recovery after two. Change to an untwisted ribbon and ask which identification of the edges changed. |
 
-## CTM assessment design
+## Proposed CTM course integration
 
 - **Current tools.** Use `math-exercise` for equivalent expressions, numeric answers with displayed units and tolerances, and trusted custom Python checks. Use a separate response per scored question. A short `py-exercise` can test a particular calculation against unseen inputs. Keep integration, dragging and drawing in the browser without a Python call per frame.
 - **Existing bridge.** The [Quarto horizontal example](https://github.com/aacchhee/jsxgraph-quarto/blob/c4f2ac031bc57940335d48905b5373fd3690d65d/examples/ctm-horizontal.qmd) pairs an `assessment_id` with `response: jsxgraph:horizontal` and a custom checker. It accepts any horizontal tangent point. Flood the Pass needs a different checker accepting only the pass. The [demo question](../_jsx-3d/question.qmd) uses a local example parent. Verify the complete CTM Assessment render separately.
@@ -122,11 +126,11 @@ The [demo builder](../scripts/build-jsx-3d.py) currently pins two commits, JSXGr
 2. In a clean staging directory install one compatible Quarto extension. The generated `resources/linked/` files are excluded from Git. Stage the verified runtime with `scripts/sync-surface.py` and `--check` from the corresponding Quarto checkout and verify the installed copies after packaging. Avoid loading the filter twice.
 3. Extend the demo builder and manifest to record the CTM checkout, resolved component commits and served runtime hashes. Render a real exercise, check it in a browser and repeat with the previous pins as a rollback test. Keep the pilot separate from the public site until these checks pass. A moving branch name alone is insufficient to reproduce a lesson.
 
-## Proposed sequence after the current work
+## Proposed sequence for a packaged CTM course
 
 1. Pilot **Flood the Pass** end to end. Use a fresh CTM Assessment page with a prediction, linked point, height check, wrong-basin hint and changed-terrain question. Test the real Quarto filter combination, including the required linked-scene extension version.
 2. Develop **Split the Valley** and **Bifurcation Lab** together. Compare students’ explanations of the disappearing equilibrium before and after viewing the branches.
 3. Build **Spring Lab**, then **Twin Pendulums**. Establish numerical reference cases, bounded work on each animation frame and reproducible playback before adding classroom scenarios.
-4. Choose the next lab after the pilot. Use the same tests for geometry, mathematical correctness, assessment messages and accessibility. Keep hardware observations separate from software-renderer measurements.
+4. Package the other four labs after the pilot. Use the same tests for geometry, mathematical correctness, assessment messages and accessibility. Keep hardware observations separate from software-renderer measurements.
 
 Authoring references include [CTM Assessment](https://github.com/Erasmus-CTM/ctm-assessment/blob/main/docs/authoring.md), [math-exercise checks](https://github.com/Erasmus-CTM/math-exercise/blob/main/docs/reference.md) and [JSXGraph responses](https://github.com/Erasmus-CTM/math-exercise/blob/main/docs/jsxgraph-integration.md).

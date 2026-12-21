@@ -42,7 +42,9 @@ for (const [i, [id,tag,view,chart]] of courses.entries()) {
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>${n} / 09 &nbsp; · &nbsp; ${tag}</span></div>
   <h1>${esc(lab.title)}</h1>
   <p class="lab-lead">${esc(lab.question)}</p>
-  <noscript><p>${esc(lab.intro)}</p><p>${esc(lab.model)}</p><p>Enable JavaScript to run the experiment and check answers.</p></noscript>
+  <aside class="lab-fallback"><p>${esc(lab.prediction.prompt)}</p><p>${esc(lab.model)}</p>
+  <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
+  <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
   <div class="lab-prediction"></div>
   <div class="lab-work">
     <div class="lab-visuals">
@@ -62,6 +64,7 @@ for (const [i, [id,tag,view,chart]] of courses.entries()) {
       <p class="lab-intro">${esc(lab.intro)}</p>
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
+      <details class="lab-reflection"><summary>Compare with your prediction</summary><p></p><p></p></details>
       <details><summary>Mathematical model</summary><p>${esc(lab.model)}</p></details>
     </div>
   </div>

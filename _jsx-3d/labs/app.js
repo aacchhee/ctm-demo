@@ -64,7 +64,7 @@ export function mount(lab) {
         play?.removeAttribute('data-playing');
     }
     function tick(now) {
-        const dt = Math.min(0.12, seconds(now - last)) * (clock.speed ?? 1);
+        const dt = Math.max(0, Math.min(0.12, seconds(now - last))) * (clock.speed ?? 1);
         last = now;
         const previous = {...s};
         const limit = maxTime();
@@ -75,7 +75,7 @@ export function mount(lab) {
         const steps = Math.floor(elapsed / clock.step + 1e-9);
         s.t = Math.min(limit, +(steps * clock.step).toFixed(8));
         if (s.t !== previous.t) update('t', previous);
-        if (s.t >= limit || limit <= 0) pause();
+        if ((!clock.loop && s.t >= limit) || limit <= 0) pause();
         else animation = requestAnimationFrame(tick);
     }
     function set(key, value) {
@@ -96,6 +96,10 @@ export function mount(lab) {
         s.predicted = true;
         const copy = choice ? 'Your prediction · ' + choice : 'Exploring without a prediction';
         predictionBox.replaceChildren(el('span', '', copy), button('New attempt', start, 'link'));
+        const reflection = $('.lab-reflection');
+        reflection.open = false;
+        reflection.querySelector('p').textContent = lab.prediction.prompt + ' ' + copy + '.';
+        reflection.querySelector('p + p').textContent = lab.prediction.result;
         predictionBox.classList.add('recorded');
         controls.disabled = false;
         panel.hidden = false;
@@ -199,15 +203,41 @@ export function mount(lab) {
     };
     graphic.addEventListener('pointerdown', event => {
         if (!s.predicted || !model.interact || !event.isPrimary || event.button !== 0) return;
-        pause();
-        contact = {id:event.pointerId, target:event.target};
+        const touch = event.pointerType === 'touch';
+        contact = {id:event.pointerId, target:event.target, x:event.clientX, y:event.clientY, pending:touch};
         graphic.setPointerCapture(event.pointerId);
-        drag(event);
+        if (!touch) {
+            pause();
+            drag(event);
+        }
     });
     graphic.addEventListener('pointermove', event => {
-        if (contact?.id === event.pointerId) drag(event);
+        if (contact?.id !== event.pointerId) return;
+        // A touch can become page scroll or pinch. Wait for a horizontal
+        // gesture or a completed tap before changing a student's answer.
+        if (contact.pending) {
+            const dx = Math.abs(event.clientX - contact.x);
+            const dy = Math.abs(event.clientY - contact.y);
+            if (Math.max(dx,dy) < 8) return;
+            if (dy >= dx) {
+                contact = null;
+                return;
+            }
+            pause();
+            contact.pending = false;
+        }
+        drag(event);
     });
-    graphic.addEventListener('lostpointercapture', () => {contact = null;});
+    graphic.addEventListener('pointerup', event => {
+        if (contact?.id === event.pointerId && contact.pending) {
+            pause();
+            drag(event);
+        }
+        contact = null;
+    });
+    for (const action of ['pointercancel','lostpointercapture']) {
+        graphic.addEventListener(action, () => {contact = null;});
+    }
     document.addEventListener('visibilitychange', () => {if (document.hidden) pause();});
     window.addEventListener('pagehide', e => {
         pause();

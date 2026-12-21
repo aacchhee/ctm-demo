@@ -14,6 +14,7 @@ CTM pins and course materials are independent.
 | gallery.qmd | `mobius`, `intersect`, `vectors`, `wave`, `coordinates`, `planes`, `frenet` | inline, shared links |
 | optimize.qmd | `critical`, `lagrange` | inline, shared links |
 | authoring.qmd, maintainers.qmd | none | |
+| labs.html and lab-*.html | nine physics experiments | static catalogue and one local View3D per experiment |
 
 Use Python 3.12, GNU Make, Node 24.19.0 and Quarto 1.8.27. From ctm-demo:
 
@@ -39,6 +40,24 @@ task paragraph, a shared inline scene and a fallback text, that every block
 with a spec has its own fallback text, that no page loads anything from
 another host, the MathML radicals in the lessons, the local
 checker and the runtime digests.
+
+## Physics labs
+
+The [gallery](https://aacchhee.github.io/ctm-demo/jsx-3d/labs.html) links directly to each experiment. The builder runs `scripts/labs/pages.mjs` inside the staging process. It writes the catalogue and nine Quarto sources in the temporary lesson project. Always use the demo builder to render this project. Edit the [modules](labs/) and the [page generator](../scripts/labs/pages.mjs) in the repository. Generated files in `_site/` are disposable.
+
+The demo loads the already pinned core, stylesheet and surface bundle from `distrib/`. It makes no changes to the course extensions. The browser creates one board per page and uses the SVG fallback if WebGL is unavailable. The second diagram is a local SVG projection of the same state. The separate lab module and stylesheet hashes are in `build.json` under `labs`.
+
+Each module exports the initial controls, a simulation clock, a per-attempt model and fixed questions. A frame contains 3D geometry, SVG, current values and a text description. The prediction is ungraded. Students can skip it, scrub without playback and enter numerical answers by keyboard. Check, Hint and Show solution operate locally. Transfer questions open in sequence. The first transfer response stays visible when an answer is edited. Reset experiment restores physical parameters and clears a map selection. New attempt clears responses, grades and the prediction. No results are posted, saved across reloads or encoded into links.
+
+From the repository root, after a build, run the following checks. The browser scripts accept the path to a staged site. They use Python Playwright and the Chromium executable selected by `CHROMIUM`, or Playwright's bundled Chromium when it is unset.
+
+```sh
+node --test --test-isolation=none 'scripts/labs/*.test.mjs'
+python3 scripts/labs/browser.py _jsx-3d/_site
+python3 scripts/labs/assessment.py _jsx-3d/_site
+```
+
+The strict build runs the model tests every time. With `--browser` it also runs the two scripts against the actual output before installation. The [lesson design notes](../docs/jsx-3d-physics-labs.md) include assumptions and remaining CTM integration work.
 
 ## Local build
 

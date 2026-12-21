@@ -150,6 +150,7 @@ export default {
     intro: "Watch the cart carry a marker that stays perpendicular to the local ribbon. Stop at each whole lap and compare the Möbius track with the untwisted ring.",
     model: "The cart travels along the centreline. At angle u in radians, the across-ribbon direction turns by ku/2 in the radial plane, where k counts half twists. The marker follows the local unit normal, whose dot product with its starting direction is cos(ku/2).",
     prediction: {
+        result: 'One trip around the Möbius ribbon brings the marker back pointing downward. A second lap restores the initial orientation.',
         prompt: "The marker starts upright on the Möbius track. Which way will it point after exactly one lap?",
         options: ["Upward", "Downward", "Horizontally"]
     },
@@ -195,7 +196,7 @@ export default {
                         ["Marker orientation", heading]
                     ],
                     graphic: splitRibbonMap(s.t, twists),
-                    caption: `The seam joins matching letters. At ${s.t.toFixed(2)} laps, the marker is ${heading.toLowerCase()}.`,
+                    caption: `The seam joins matching letters. ${twists ? "A is above B on the left, below B on the right." : "A is above B at both ends."} At ${s.t.toFixed(2)} laps, the marker is ${heading.toLowerCase()}.`,
                     note: s.t === 0
                         ? "The arrow marks the cart’s local normal. Select a lap in the plot to move the cart."
                         : "The orange arrow moves with the cart. The gray arrow shows its starting orientation."

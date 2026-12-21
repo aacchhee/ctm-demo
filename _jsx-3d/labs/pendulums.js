@@ -219,6 +219,7 @@ export default {
     intro: 'Release both pendulums from rest with the upper rods at 5°, then repeat at 120°. Scrub the plots to find a stretch when the tips draw closer again.',
     model: 'Each pendulum has two rigid, massless 1 m rods and two 1 kg point masses. Gravity is 9.81 m/s² with no friction. Measure the upper angle a and lower angle b from downward vertical. The tip is (sin a + sin b, −cos a − cos b) m. The gap is the straight-line distance between tips. One large gap alone cannot establish chaos.',
     prediction: {
+        result: 'Only the 120° release crosses the 10 cm threshold at five seconds. The 5° pair is still about a millimetre apart. The large gap in the second trial alone cannot establish chaos.',
         prompt: 'Release both pendulums from rest with lower rods at 10° and 10.1°. Which common upper angle gives a tip gap above 10 cm at 5 s?',
         options: ['Only 5°', 'Only 120°', 'Both angles', 'Neither angle']
     },

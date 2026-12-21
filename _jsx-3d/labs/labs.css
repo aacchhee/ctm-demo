@@ -142,3 +142,6 @@
   .lab-work > .lab-clock { padding:.5rem .7rem; gap:.4rem; font-size:.86rem }
   #lab .lab-clock button:first-child { min-width:4.8rem }
 }
+#lab:not([data-ready]) .lab-work { visibility:hidden; height:0; overflow:hidden }
+#lab[data-ready] .lab-fallback { display:none }
+#lab .lab-fallback p { max-width:72ch; margin-bottom:.75rem }

@@ -44,9 +44,10 @@ export default {
   id: 'valley',
   title: 'Split the Valley',
   question: 'Can a tilt make a bead jump to the other valley? Will it jump back at the same tilt?',
-  intro: 'Play the sweep. Watch y during the first two seconds, then watch x as the tilt changes. Compare where the bead settles at zero tilt before and after each jump.',
+  intro: 'Play the sweep. Watch y until t = 2, then watch x as the tilt changes. Compare where the bead settles at zero tilt before and after each jump.',
   model: 'An overdamped bead B moves on V = x⁴/4 − ax²/2 − hx + y²/2. All quantities are dimensionless. During each hold, dx/dt = ax − x³ + h, dy/dt = −y and dV/dt = −|∇V|². Changing the tilt can add energy.',
   prediction: {
+        result: 'The bead starts directly above the left minimum. Its x velocity is zero, so only y changes until the tilt begins. Compare the holds with h = 0 before and after the jump.',
     prompt: 'The sweep starts at (−√3, 1) with a = 3 and h = 0. Which way will the bead move first?',
     options: ['Straight toward y = 0', 'Left toward more negative x', 'Right toward the other valley', 'It stays still']
   },

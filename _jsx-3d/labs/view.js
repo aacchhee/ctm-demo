@@ -28,8 +28,9 @@ export function viewport(width, height, scene, zoom = 1) {
 export function createView(root) {
     const { JSXGraph, GL3D } = window.JXG;
     const host = document.createElement('div');
-    do host.id = 'physics-view-' + ++serial;
-    while (document.getElementById(host.id));
+    do {
+        host.id = 'physics-view-' + ++serial;
+    } while (document.getElementById(host.id));
     host.style.cssText = 'position:absolute;inset:0;pointer-events:none';
     host.setAttribute('aria-hidden', 'true');
     root.append(host);
@@ -40,7 +41,7 @@ export function createView(root) {
     }
     const events = new AbortController();
     const on = (name, fn) => root.addEventListener(name, fn, { signal: events.signal });
-    let board, view, axes, scene, drag, pending, disposed = false;
+    let board, view, axes, scene, drag, pending, depthTimer, disposed = false;
     let azimuth, elevation, magnification = 1;
     const surfaces = [], lines = [], arrows = [], points = [];
 
@@ -77,7 +78,7 @@ export function createView(root) {
     }
 
     function createAxes() {
-        const labels = GL3D.createBoxAxes(view, {
+        const boxAxes = GL3D.createBoxAxes(view, {
             names: scene.axes, ticks: 8, edgeColor: '#93aeb7',
             fmt: tick,
             labelStyle: { fontSize: 12, strokeColor: '#486471', cssStyle: outline },
@@ -87,26 +88,39 @@ export function createView(root) {
         // Hide its labels as soon as there's too little room between them.
         function fits(k) {
             const aspect = scene.aspect ?? defaultAspect;
-            const eye = labels.state().eye[k];
+            const eye = boxAxes.state().eye[k];
             const projected = 2 * board.unitX * aspect[k] / aspect[0] * Math.sqrt(1 - eye * eye);
-            return projected >= (k === 2 ? 30 : 75);
+            const minWidth = scene.axes?.[k]?.length > 2 ? 75 : 55;
+            return projected >= (k === 2 ? 30 : minWidth);
         }
-        labels.names.forEach((el, k) => el.setAttribute({ visible: () => fits(k) }));
-        labels.labels.z.forEach(el => el.setAttribute({ visible: () => fits(2) }));
+        boxAxes.names.forEach((el, k) => el.setAttribute({ visible: () => fits(k) }));
+        boxAxes.labels.z.forEach(el => el.setAttribute({ visible: () => fits(2) }));
         // The near corner belongs to both horizontal axes. Give both values
         // there when they differ (e.g. frequency and damping).
-        labels.labels.y.forEach((el, i) => el.setAttribute({
-            visible: () => fits(1) && (i !== labels.state().iy || !fits(0))
+        boxAxes.labels.y.forEach((el, i) => el.setAttribute({
+            visible: () => fits(1) && (i !== boxAxes.state().iy || !fits(0))
         }));
-        labels.labels.x.forEach((el, i) => {
+        boxAxes.labels.x.forEach((el, i) => {
             el.setAttribute({ visible: () => fits(0) });
             el.setText(() => {
-                const { ix, nearX, nearY } = labels.state();
+                const { ix, nearX, nearY } = boxAxes.state();
                 return i === ix && fits(1) && nearX !== nearY
                     ? '(' + tick(nearX) + ', ' + tick(nearY) + ')' : tick(scene.box[0][i]);
             });
         });
-        return labels;
+        return boxAxes;
+    }
+
+    // A moving surface invalidates the depth buffer used for hidden lines.
+    // Keep full colour detail, but avoid a synchronous GPU readback per frame.
+    function previewDepth() {
+        const layer = view.glLayer();
+        layer.setMotion(true, { overlayOnly: true });
+        clearTimeout(depthTimer);
+        depthTimer = setTimeout(() => {
+            layer.setMotion(false);
+            board.update();
+        }, 150);
     }
 
     function syncSurfaces(items = []) {
@@ -114,13 +128,22 @@ export function createView(root) {
         items.forEach(({ key, parents, attrs = {} }, i) => {
             const old = surfaces[i];
             if (old && key != null && key === old.key) return;
+            if (old && scene.occlusion && !drag?.active) previewDepth();
+            // Keep the SVG fallback sparse enough for fine curves to remain
+            // readable. A cutting plane needs only a few grid lines.
+            const wireframe = {
+                lines: attrs.resolution === 2 ? 4 : Math.min(16, attrs.wire?.lines ?? 12),
+                strokeColor: typeof attrs.colorMap === 'string' && attrs.colorMap.startsWith('#')
+                    ? attrs.colorMap : '#47758c'
+            };
+            const style = { wireframe, ...attrs };
             let el = old?.el;
             if (el && Object.keys(old.attrs).every(k => k in attrs)) {
-                el.setAttribute(attrs);
+                el.setAttribute(style);
                 el.setData(parents);
             } else {
                 if (el) view.removeObject(el);
-                el = view.create('glsurface3d', parents, attrs);
+                el = view.create('glsurface3d', parents, style);
             }
             surfaces[i] = { key, attrs, el };
         });
@@ -234,6 +257,7 @@ export function createView(root) {
         if (!drag.active) {
             if (Math.hypot(dx, dy) < 5 || (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx))) return;
             drag.active = true;
+            clearTimeout(depthTimer);
             view.glLayer().setMotion(true);
         }
         azimuth = drag.azimuth + dx * 0.012;
@@ -258,6 +282,7 @@ export function createView(root) {
         disposed = true;
         observer.disconnect();
         events.abort();
+        clearTimeout(depthTimer);
         cancelAnimationFrame(pending);
         if (board) {
             board.suspendUpdate();

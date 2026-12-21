@@ -185,6 +185,7 @@ export default {
     intro: 'Set F₀ and b to zero and release the mass from rest. Add damping, turn on the drive, then sweep ω to find the largest steady amplitude.',
     model: 'm x″ + b x′ + kx = F₀ cos(ωt), with m = 1 kg and k = 4 N/m. For b > 0 and F₀ > 0 the response surface shows A = F₀ / √((k − mω²)² + b²ω²) in metres. With either zero, the 3D view shows the mass instead. The trace rescales to fit each run.',
     prediction: {
+        result: 'The displacement peaks below 2 rad/s. Compare the steady response at √2 and 2 rad/s with damping fixed at 2 N·s/m.',
         prompt: 'A 1 kg mass has k = 4 N/m and b = 2 N·s/m. Where will its steady displacement peak under a sinusoidal drive?',
         options: ['Below 2 rad/s', 'At 2 rad/s', 'Above 2 rad/s']
     },
