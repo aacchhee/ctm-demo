@@ -1,24 +1,24 @@
 {
-  "jsxgraph": "a46eba1b641a6943c7b54a1d5f7f077fb658bdf3",
-  "jsxgraph-quarto": "ad9c134cd88706b448b7a7011342dbaf6d7acf9e",
+  "jsxgraph": "3d7fc20ac80685165b9b25a7d2f625231d107a37",
+  "jsxgraph-quarto": "931594ad0df96d3406ecd4d5cb78fd294ac3c760",
   "runtime": {
     "jsxgraphcore.js": "d5e83d4664e9c241747384be8308c687c4c4e25d8e810d76a3d604554fed60c4",
     "jsxgraph.css": "03899cf509a058c131b898f3ffaf01e99f26bd91c681515647c76ded470562ee",
-    "jsxgraph-surface.js": "27cd2aef514ca1768d3ff8092460794b57b09292a4ac28d8204b58da76ddb624",
+    "jsxgraph-surface.js": "f231d2563ea40dd18720d466da133f298313a691054a49ca1c03946e3ed9c509",
     "jsxgraph-time.js": "d22827a7ccefe86dc4ca26264ad6b8d09ea6d91c8729d86322d1c85f11666edc"
   },
   "standalone": {
-    "jsxgraph-gl3d.js": "50cef3e930dd62aa3e918049f8ce458383ed983cdf1953ab7734dfc22a3a0739"
+    "jsxgraph-gl3d.js": "8d8963c114fceeeeb61957c5538c5ea10f43a8a361420456b8ca06ee993348c2"
   },
   "stack": {
-    "jsxgraph-3d.js": "3e0307daf9b9e8a29ef549cc159c4b9f0bc2327704a56756aad3cfcfa4f48265",
-    "build.json": "e3387c812128ae5b52ce78c38f96f46f36d7aa463c3239573ccb677ae576123c",
-    "flood.xml": "08c307f1bec56b99d3e1ca7a4c235fd2526507647634766914f245d71b87c85f",
-    "fold.xml": "0893159ba77da5c9ddbe74926c9c7edd9b50e3f93191f82eca34ace8e4d7a896",
-    "moodle/flood.xml": "60c5d054528c95b176be6003b1150e8bd957f91d204cae6c130a6d2e6dba3f31",
-    "moodle/fold.xml": "52ad8ec762b384cf0cfd543069813d2d017dee02075d725d1f8b6206169886c8",
-    "moodle/waves.xml": "e3065208a47edcb2c094f5d273ee139bac5789c18a18a776d67162ce793281d8",
-    "waves.xml": "93236a892f512ac7d748fdd363a1a830cca973364951dfc50e5d4958199f8980"
+    "jsxgraph-3d.js": "7d201693eb6fd02c64ae0b47df1e9873673f027718bc3f6ac7b8e815c0527a76",
+    "build.json": "bf6a46347838809759fde03528229a74e0d88b2a651962f7a59f14603d6492f2",
+    "flood.xml": "4486cfa9b98b2301177193ad3413b15360360c5c7c615b327c790f797bca7dc8",
+    "fold.xml": "5c1e77e715b0343d6ca09f2dc1c61f8243f28686526aeb7e5a6d85afff737bfc",
+    "moodle/flood.xml": "e17c02261f0faa54576c64a36f558809f82e95e6829eac5abfa544ba9b12d962",
+    "moodle/fold.xml": "7e353f9d7a305261168d013c4aa4eb9b4cd65d322ad7bf53cceebe01534a9de8",
+    "moodle/waves.xml": "72b779d4a2e6becfa7ac35e298a6399870cdf37e9f36d24c8a6cc83a24a2587c",
+    "waves.xml": "532e2a6c3c634a33eb7ee4a28f0148c3c91706447c7521683869dcaee381151d"
   },
   "labs": {
     "answers.js": "d3ab711a168980e8d8695470b8c1eebcfd0712c7a3d61e088c536a7b959c831c",
@@ -35,7 +35,7 @@
     "scan.js": "fe888e2186ff4987d5c2b48d526671bce809425ad1ae854b46e38bfd95278e86",
     "springs.js": "af6a1498ba6fc1dbe7ccffee58664de600eb798a00e5b4e4fdc29dcb72105fe9",
     "valley.js": "5a3a7621445df0d36061c01047609fe7e062275eb30e21c00440df4c68793011",
-    "view.js": "22d7b306227f542b3474a400ff989c6cd9faeead4efa5ead7c510df91365797a",
+    "view.js": "90410fe512be52769923a715ccfbd1372051e2126a8738eb407e18ba9290eba7",
     "waves.js": "ee9bec23b8954301fe50290a8c8038360ad3bbba1226ce9ab8b54f417f9c0f1b"
   },
   "quarto": "1.8.27"

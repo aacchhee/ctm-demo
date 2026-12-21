@@ -233,8 +233,8 @@ export function createView(root) {
     on('keydown', event => {
         if (event.ctrlKey || event.metaKey || event.altKey || event.target !== root) return;
         switch (event.key) {
-            case 'ArrowLeft': azimuth -= 0.12; break;
-            case 'ArrowRight': azimuth += 0.12; break;
+            case 'ArrowLeft': azimuth += 0.12; break;
+            case 'ArrowRight': azimuth -= 0.12; break;
             case 'ArrowUp': elevation += 0.1; break;
             case 'ArrowDown': elevation -= 0.1; break;
             case '+': case '=': zoom(1.15); break;
@@ -260,7 +260,8 @@ export function createView(root) {
             clearTimeout(depthTimer);
             view.glLayer().setMotion(true);
         }
-        azimuth = drag.azimuth + dx * 0.012;
+        // toViewAngles uses π − azimuth, so dragging right decreases azimuth.
+        azimuth = drag.azimuth - dx * 0.012;
         elevation = drag.elevation + dy * 0.01;
         pending ??= requestAnimationFrame(rotate);
     });
