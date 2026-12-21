@@ -89,7 +89,7 @@ export default {
     lesson: {
         start: {
             purpose: 'How do two separate pools become one lake?',
-            action: 'Drag Water level from 0.25 to 1.25. Watch the water rise in 3D and follow the dry gap between the blue pools on the map.',
+            action: 'Drag Water level from 0.25 to 1.25. Watch the water rise in 3D and the dry gap on the map.',
             preset: { t: 0.25 },
             metric: 'Water level w',
             stops: [

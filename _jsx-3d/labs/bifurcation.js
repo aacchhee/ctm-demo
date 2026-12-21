@@ -84,8 +84,8 @@ export default {
   question: 'When does a resting place disappear, and when does the bead move away?',
   lesson: {
     start: {
-      purpose: 'Where does a bead settle when you let it slide downhill?',
-      action: 'Drag Time slowly from 0 to 1. Match bead B on the slope to the red ring moving down the purple line on the graph.',
+      purpose: 'Where will the bead settle?',
+      action: 'Drag Time from 0 to 1. Follow bead B on the slope and the red ring on the purple line.',
       preset: { mode: 'hold', h: 0, release: 'approaching', t: 0 },
       metric: 'Bead (x, y)',
       stops: [

@@ -321,6 +321,42 @@ def first_experiment(lab, slug):
     root.get_by_role('button', name='Reset experiment').click()
 
 
+def check_single_board(page, origin):
+    """Exercise the standalone renderer in the published directory, without Quarto or the scene bundle."""
+    response = page.goto(origin + '/extensions/surface/gl3d.html')
+    assert response and response.ok
+    assert page.evaluate("() => !!window.JXG?.GL3D"), 'missing standalone WebGL script'
+    page.wait_for_function("view.glLayer().mode === 'webgl2'")
+    assert page.evaluate("""() => {
+        const canvas = view.glLayer().canvas;
+        return Object.keys(JXG.boards).length === 1 && view.board === board &&
+            height.board === board && probe.board === board && probe.slide === surface &&
+            canvas.nextElementSibling === board.renderer.svgRoot &&
+            getComputedStyle(canvas).pointerEvents === 'none';
+    }""")
+    def state():
+        return page.evaluate("""() => {
+            const rect = board.containerObj.getBoundingClientRect();
+            const [,x,y] = probe.element2D.coords.scrCoords;
+            const [,u,v,z] = probe.coords;
+            return [rect.left + x, rect.top + y, view.angles.az, view.angles.el,
+                z - (0.6 * (u*u - v*v) + height.Value())];
+        }""")
+    x, y, az, el, dz = state()
+    assert abs(dz) < 1e-6
+    page.mouse.move(x, y)
+    page.mouse.down()
+    for step in range(1, 7):
+        page.wait_for_timeout(40)
+        page.mouse.move(x + step * 4, y + step * 2)
+    page.mouse.up()
+    px, py, after_az, after_el, dz = state()
+    assert abs(px - x - 24) < 2 and abs(py - y - 12) < 2, (x, y, px, py)
+    assert (az, el) == (after_az, after_el) and abs(dz) < 1e-6
+    page.evaluate("() => { height.setValue(0.2); board.update(); }")
+    assert abs(state()[-1]) < 1e-6
+
+
 def run(site):
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=site))
     thread = Thread(target=server.serve_forever, daemon=True)
@@ -340,6 +376,7 @@ def run(site):
             page.set_default_timeout(5000)
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
+            check_single_board(page, origin)
             lab = Experiment(page)
             for check in CHECKS:
                 slug = check.__name__

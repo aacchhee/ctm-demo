@@ -190,8 +190,8 @@ export default {
     question: 'Does a buoy at zero height always sit on a node?',
     lesson: {
         start: {
-            purpose: 'Can a buoy pass through zero height and still be moving?',
-            action: 'Drag Time to the right. Watch buoy P between the sources as the orange dot on the Sum curve crosses zero.',
+            purpose: 'Can a moving buoy have zero height?',
+            action: 'Drag Time to the right. Watch buoy P as the orange dot on the Sum curve crosses zero.',
             preset: { x: 0, y: 0, t: 0 },
             metric: 'Buoy height',
             stops: [

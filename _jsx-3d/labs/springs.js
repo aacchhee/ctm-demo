@@ -248,8 +248,8 @@ export default {
     question: 'Does driving a spring at its natural frequency give the largest steady displacement amplitude?',
     lesson: {
         start: {
-            purpose: 'How long does a weight on a spring take to move back and forth once?',
-            action: 'Drag Time slowly to the right. Watch the weight as the dot on the Total curve moves between the two diamonds.',
+            purpose: 'How long does one bounce take?',
+            action: 'Drag Time to the right. Watch the weight as the dot on Total moves between the diamonds.',
             preset: { pull: 0.6, force: 0, b: 0, t: 0 },
             metric: 'Position x',
             stops: [

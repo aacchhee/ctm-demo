@@ -221,8 +221,8 @@ export default {
     question: 'Can a 0.1° difference put two pendulum tips more than 10 cm apart at five seconds?',
     lesson: {
         start: {
-            purpose: 'If two pendulum tips start almost together, do they stay close?',
-            action: 'Drag Time to move the two tips along their trails. Follow the dot on the top graph, where a higher dot means a wider gap.',
+            purpose: 'Will two nearby pendulum tips stay close?',
+            action: 'Drag Time to move both tips. On the top graph, a higher dot means a wider gap.',
             preset: { upper: 120, lower: 10.1, t: 0 },
             metric: 'Gap at 120°',
             stops: [

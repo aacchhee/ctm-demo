@@ -259,8 +259,14 @@ def assemble(work, local, require_pins=False, browser=False):
         files = list((site / 'site_libs').rglob(file))
         if len(files) != 1 or digest(files[0]) != value or digest(site / 'distrib' / file) != value:
             raise ValueError(f'Failed runtime identity check: {file}')
+    # The standalone View3D example uses the renderer without the scene
+    # bundle. It has no site_libs copy. stage_stack checks its pinned hash.
+    gl = 'jsxgraph-gl3d.js'
+    shutil.copy2(core / 'distrib' / gl, site / 'distrib' / gl)
     stack = stage_stack(core, site, not local or require_pins, drift)
-    record = dict(revisions, runtime=expected, stack=stack,
+    if digest(site / 'distrib' / gl) != digest(core / 'distrib' / gl):
+        raise ValueError('The standalone WebGL renderer differs from the STACK renderer')
+    record = dict(revisions, runtime=expected, standalone={gl: digest(site / 'distrib' / gl)}, stack=stack,
                   labs={f.name: digest(f) for f in sorted(assets.iterdir())},
                   quarto=subprocess.check_output(['quarto', '--version'], text=True).strip())
     if local:

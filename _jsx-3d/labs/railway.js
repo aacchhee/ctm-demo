@@ -162,8 +162,8 @@ export default {
     question: "Does returning to the same point on a track restore an upright marker?",
     lesson: {
         start: {
-            purpose: "What happens to the cart’s arrow as the track twists?",
-            action: "Drag Distance around track to 0.75 laps. Watch the orange arrow tilt and follow the orange dot on the lower graph.",
+            purpose: "How does a twist turn the cart’s arrow?",
+            action: "Drag Distance around track to 0.75 laps. Match the arrow’s tilt to the dot on the lower graph.",
             preset: {ribbon: "mobius", t: 0},
             metric: "Normal · starting normal",
             stops: [

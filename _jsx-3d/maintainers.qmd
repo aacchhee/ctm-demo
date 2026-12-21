@@ -6,7 +6,9 @@ toc-title: "On this page"
 toc-depth: 2
 ---
 
-The [surface plugin][plugin] works with standard JSXGraph. The [pinned demo build](build.json) includes [14 proposed core fixes][patches]. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.
+The [surface plugin][plugin] works with standard JSXGraph. The [pinned demo build](build.json) includes [16 proposed core changes][patches]. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.
+
+Try the [one-board example](extensions/surface/gl3d.html). Drag the orange point along the saddle, then move the 2D slider to change its height. Drag the background to rotate the view. The [source](https://github.com/aacchhee/jsxgraph/blob/JSXGRAPH_REV/extensions/surface/gl3d.html) calls `initBoard` once. View3D supplies the camera. The SVG point receives the drag and the surface maps the pointer to a visible 3D position. This example loads just JSXGraph core and GL3D.
 
 The integration branch combines the extension with the core fixes. For example, each trackball movement applies once, even if the board updates again while the button is down. A single 3D attribute change can set several styles and the sample count in one redraw. Curves that lose samples no longer keep invisible points in their bounds and hit tests. The [patch index][patches] links each change to its Karma tests and shows which checks failed on the original core.
 
@@ -153,7 +155,7 @@ After publishing a correction, check the live lesson and tell students what chan
 
 | layer | where | covers |
 |:--|:--|:--|
-| Karma and Jasmine | `npm test` in the pinned JSXGraph checkout | standalone GL3D and SurfaceScene, plus regressions for all 14 core changes |
+| Karma and Jasmine | `npm test` in the pinned JSXGraph checkout | standalone GL3D and SurfaceScene, plus regressions for all 16 core changes |
 | Node unit | `extensions/surface/test/*.test.js` | parser, parameters, share encoding and limits, ticks, mesh, contours, depth buffer and runs, projection, scene specs and object types, Frenet frames, plane and line geometry, critical points and Lagrange multipliers, explorer state, scenes.json |
 | Node browser | `extensions/surface/test/browser/*.browser.js` | headless Chromium with SwiftShader: GL modes and fallbacks, picking precision, occlusion, the objects of every scene, Play, sharing round trips, the plain pages |
 | Quarto | `tests/linked.py` in the Quarto checkout | rendered pages: frame modes, the assessment bridge, inline loading, the gallery windows, the share bridge, phone layouts, offline use after load, drag timings |

@@ -105,6 +105,7 @@ jobs:
           assets=site_libs/quarto-contrib/jsxgraph-linked-1
           for attempt in {1..24}; do
             if verify index.html && verify build.json && verify style.css && verify lessons.html &&
+              verify extensions/surface/gl3d.html && verify distrib/jsxgraph-gl3d.js &&
               verify signals.html && verify plot3d.html && verify gallery.html && verify optimize.html &&
               verify maintainers.html && verify authoring.html && verify question.html &&
               verify "$assets/linked-loader.js" && verify "$assets/jsxgraphcore.js" &&

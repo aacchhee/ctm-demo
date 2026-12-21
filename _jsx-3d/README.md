@@ -45,6 +45,10 @@ with a spec has its own fallback text, that no page loads anything from
 another host, the MathML fractions, powers, subscripts and radicals, the local
 checker and the runtime digests.
 
+## Single-board View3D example
+
+[The moving saddle](https://aacchhee.github.io/ctm-demo/jsx-3d/extensions/surface/gl3d.html) loads core and the standalone WebGL renderer. One board contains a 2D slider and a View3D with a draggable point on a surface. The site browser test loads these files from the rendered site, drags the point, checks the camera and changes the slider. The release workflow compares the live HTML and GL3D script with the tested artifact.
+
 ## Physics labs
 
 The [gallery](https://aacchhee.github.io/ctm-demo/jsx-3d/labs.html) links directly to each experiment. The builder runs `scripts/labs/pages.mjs` inside the staging process. It writes the catalogue and nine Quarto sources in the temporary lesson project. Always use the demo builder to render this project. Edit the [modules](labs/) and the [page generator](../scripts/labs/pages.mjs) in the repository. Generated files in `_site/` are disposable.

@@ -51,8 +51,8 @@ export default {
   question: 'When the tilt returns to zero, does the bead return to its starting well?',
   lesson: {
     start: {
-      purpose: 'Can tilting the ground move a bead from one hollow to the other?',
-      action: 'Drag Time from 0 to 16. Follow bead B in 3D and watch the red ring move between hollows on the upper graph.',
+      purpose: 'Can a tilt move the bead to the other hollow?',
+      action: 'Drag Time from 0 to 16. Match bead B in 3D to the red ring on the upper graph.',
       preset: { mode: 'sweep', t: 0 },
       metric: 'Bead (x, y)',
       stops: [

@@ -193,7 +193,7 @@ export default {
     lesson: {
         start: {
             purpose: 'Where is the hidden object widest?',
-            action: 'Drag the Distance from base slider to 3 cm. Watch the orange slice grow or shrink and follow the dot on the Slice area graph.',
+            action: 'Drag Distance from base to 3 cm. Watch the orange slice and the dot on the area graph.',
             preset: { sample: 'A', radius: 2, density: 1, display: 'scan', t: 1 },
             metric: 'Slice area',
             stops: [

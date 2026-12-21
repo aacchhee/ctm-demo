@@ -146,8 +146,8 @@ export default {
     question: "When do two geared rotations make more than one closed thread?",
     lesson: {
         start: {
-            purpose: "How can a thread keep going when its dot reaches the edge of the map?",
-            action: "Drag Trace progress slowly past 50%. Watch the thread wind around the doughnut and follow the dot between the matching arrows on the map.",
+            purpose: "Where does the dot go at the map’s edge?",
+            action: "Drag Trace progress past 50%. Follow the winding thread and the dot between matching arrows.",
             preset: {p: 2, q: 1, t: 0},
             metric: "Longitude advanced",
             stops: [
