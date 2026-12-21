@@ -10,7 +10,7 @@ The [surface plugin][plugin] works with standard JSXGraph. The [pinned demo buil
 
 The integration branch combines the extension with the core fixes. For example, each trackball movement applies once, even if the board updates again while the button is down. A single 3D attribute change can set several styles and the sample count in one redraw. Curves that lose samples no longer keep invisible points in their bounds and hit tests. The [patch index][patches] links each change to its Karma tests and shows which checks failed on the original core.
 
-The Quarto build includes JSXGraph 1.14.4 and three changes to ordinary board frames. Summary callbacks get a separate copy of the answer, each request keeps its original assessment provider, and a block can turn off a document's reload button with `reload=false`.
+The Quarto build includes JSXGraph 1.14.4 and [four changes to ordinary board frames](https://github.com/aacchhee/jsxgraph-quarto/blob/QUARTO_REV/docs/QUARTO-PRS.md). Summary callbacks get a separate copy of the answer, each request keeps its original assessment provider, and a block can turn off a document's reload button with `reload=false`. A board that shrinks immediately after loading keeps the full requested view, including any pan made before the resize.
 
 ::: {.flow}
 1. **Input**
@@ -142,6 +142,12 @@ The [walk explorer](index.qmd) and the [practice question](question.qmd) are eag
 **Assessment bridge.** [`SurfaceExplorer.mount()`][api] returns a handle with `answer()`, `restore()`, `clear()`, `onChange()` and `destroy()`. The practice question registers one answer provider for both views. It returns `{"point":null}` or `{"point":[x,y]}`. Editing either coordinate clears the previous point and invalidates pending checks. The [demo parent][parent] grades locally. The [integration notes][integration] describe the remaining CTM offline limitation.
 
 **Share bridge.** With `share="true"` or `jsxgraph: {scene-share: true}`, the filter gives each block a key: its `#id`, else the scene name with `-2`, `-3` for repeats. The loader passes on only a payload that matches `^[A-Za-z0-9_-]{1,4000}$`. Inline figures write the hash themselves. A sandboxed frame posts `{type: 'jsxgraph-share', key, payload}` to the page. The loader accepts the message only from that frame's window, for that key and with a valid payload. It then writes the hash and returns the page address for the frame's **Copy link** button.
+
+## Updating lessons during a semester
+
+The [build record](build.json) identifies the deployed dependencies and lab files. Publication checks the served files against the build using a revision in the request URL. Student links use ordinary URLs, so a browser may reuse cached files until they expire or are revalidated. The linked loader shares downloads within the current page. An open experiment keeps running its original code.
+
+After publishing a correction, check the live lesson and tell students what changed. Ask them to save any observations outside the page before reloading. The labs keep answers and notes only for the current attempt.
 
 ## Tests
 

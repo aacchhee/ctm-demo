@@ -6,15 +6,19 @@ All nine labs run in the Quarto demo. Each uses one live JSXGraph View3D and a l
 
 This document records the reviewed lesson designs and proposals for deeper CTM integration. The deployed demo uses its own small assessment component. A CTM Assessment course package, saved grades, teacher reporting and optional Python programming activities remain future work. The [build and test guide](../_jsx-3d/README.md) describes the running version.
 
-A student predicts what a physical system will do, tests it in a 3D scene, and uses mathematics to explain the result. A final question changes one condition. Success means the student can use the model on the new case.
+A student changes one quantity in a 3D scene, measures what happens and uses mathematics to explain the result. A final question changes one condition. Success means the student can use the model on the new case.
 
 The first five labs have detailed lesson plans below. The table summarises the remaining four. These are original lesson designs inspired in part by the [CalcPlot3D project’s GeoGebra catalogue](https://sites.monroecc.edu/multivariablecalculus/geogebra-visualizations/) and [differential equations materials](https://sites.monroecc.edu/multivariablecalculus/visualizing-differential-equations/). They use Quarto and JSXGraph without a GeoGebra runtime.
 
 ## Using the published labs
 
-Start with **Given** and **Find**. Make or skip the first prediction. **Read the plots** links a physical feature to its mathematical representation. Work one step at a time. Use **Load step settings** to reproduce a starting state, then use the specified controls to collect evidence. Record an observation before moving on. Open **Compare your prediction and observations** to interpret the result. Notes are optional.
+Start with [Flood the Pass](https://aacchhee.github.io/ctm-demo/jsx-3d/lab-flood.html). Drag **Water level** from 0.25 to 1.25. Look for the strip of dry ground that separates the pools on the map. Use the three marked levels to compare the same moments in 3D. Describe what changes before trying to name the exact level where the pools meet.
 
-The practice questions show which method to use. **Load on plots** brings a question next to its experiment when that helps. A paper calculation can change a quantity that has no corresponding control. The transfer questions use new data. Record a reason before checking, then compare it with the worked argument. The checker grades the answer only. Its counts separate current correct answers from first attempts without help. A correct retry is useful practice and does not establish independent mastery.
+Choose **Start measuring**. The first setup loads automatically. Open **What’s given and how to read the plots** to check the starting conditions and what to find. Each step tells you which control to change and what to record. Use **Restore step settings** to repeat a measurement. Predictions and notes are optional.
+
+Open **Review observations**, then **See a worked example**. Identify the reading the example uses, reproduce the calculation and check what the result means in the picture. Select **Try the questions** when ready.
+
+The practice questions show which method to use. **Load on plots** brings a question next to its experiment when that helps. A paper calculation can change a quantity that has no corresponding control. **Try a new case** opens the transfer questions with new data. Record a reason before checking, then compare it with the worked argument. The checker grades the answer only. Its counts separate current correct answers from first attempts without help. A correct retry is useful practice and does not establish independent mastery.
 
 | Lab | Evidence to collect before calculating |
 |---|---|

@@ -42,7 +42,7 @@ The build then checks every page: the number of scenes, that inline pages
 have no frames, that each gallery and optimisation window has a heading, a
 task paragraph, a shared inline scene and a fallback text, that every block
 with a spec has its own fallback text, that no page loads anything from
-another host, the MathML radicals in the lessons, the local
+another host, the MathML fractions, powers, subscripts and radicals, the local
 checker and the runtime digests.
 
 ## Physics labs
@@ -51,7 +51,9 @@ The [gallery](https://aacchhee.github.io/ctm-demo/jsx-3d/labs.html) links direct
 
 The demo loads the already pinned core, stylesheet and surface bundle from `distrib/`. It makes no changes to the course extensions. The browser creates one board per page and uses the SVG fallback if WebGL is unavailable. The second diagram is a local SVG projection of the same state. The separate lab module and stylesheet hashes are in `build.json` under `labs`.
 
-Each module supplies a fixed investigation, controls, clock and per-attempt model. Its `lesson` describes what is given, what to find, how the diagrams correspond, steps and a mathematical bridge. Students may skip the prediction. Each step names the controls, the observation to record and its units. Changing steps keeps the current settings. **Load step settings** pauses and applies an authored setup. **Load on plots** brings a practice prompt beside the plots and provides a way back to its answer field.
+Each module supplies a fixed investigation, controls, clock and per-attempt model. Its `lesson.start` names the purpose, a first action, a starting setup, three comparison points, a live reading and a worked example. The opening experiment is usable immediately. The prediction is optional and ungraded.
+
+**Start measuring** loads the first setup. **What’s given and how to read the plots** explains the data, the task and the connection between the diagrams. Each step loads its own settings and keeps the notes. **Restore step settings** repeats the setup. **Revisit first experiment** lets students try the opening again and return to their measurements. **See a worked example** connects a reading to a calculation and its interpretation. **Try the questions** opens practice. **Load on plots** places a practice prompt beside the plots and provides a way back to its answer field. **Try a new case** opens the transfer questions.
 
 Observations and transfer explanations are optional and ungraded. The two sets of checks each open one question at a time after a correct answer or an explicit reveal. A format error leaves the next question closed. The current tally includes corrections. A separate count and the original answer record distinguish first attempts from work with hints or solutions. **Reset experiment** restores physical parameters and clears a map selection. **New attempt** clears notes, responses, grades and prediction. Nothing is posted, persisted across reloads or encoded into links.
 
