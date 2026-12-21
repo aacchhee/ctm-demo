@@ -2,9 +2,9 @@ name: JSXGraph 3D demo
 on:
   push:
     branches: [feature/linked-surface]
-    paths: ['_jsx-3d/**', 'scripts/build-jsx-3d.py', 'scripts/test-build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
+    paths: ['_jsx-3d/**', 'scripts/labs/**', 'scripts/build-jsx-3d.py', 'scripts/test-build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
   pull_request:
-    paths: ['_jsx-3d/**', 'scripts/build-jsx-3d.py', 'scripts/test-build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
+    paths: ['_jsx-3d/**', 'scripts/labs/**', 'scripts/build-jsx-3d.py', 'scripts/test-build-jsx-3d.py', '.github/workflows/jsx-3d.yml']
   workflow_dispatch:
 
 permissions:
@@ -92,6 +92,12 @@ jobs:
             curl --max-time 15 -fsSL "$base/$file?revision=$GITHUB_SHA" -o remote &&
               cmp -s "site/$file" remote
           }
+          verify_labs() {
+            for asset in site/labs.html site/lab-*.html site/labs/*.js site/labs/*.css \
+                         site/distrib/jsxgraphcore.js site/distrib/jsxgraph-surface.js site/distrib/jsxgraph.css; do
+              verify "${asset#site/}" || return 1
+            done
+          }
           assets=site_libs/quarto-contrib/jsxgraph-linked-1
           for attempt in {1..24}; do
             if verify index.html && verify build.json && verify style.css && verify lessons.html &&
@@ -99,7 +105,7 @@ jobs:
               verify maintainers.html && verify authoring.html && verify question.html &&
               verify "$assets/linked-loader.js" && verify "$assets/jsxgraphcore.js" &&
               verify "$assets/jsxgraph-surface.js" && verify "$assets/jsxgraph-time.js" &&
-              verify "$assets/explorer.css" && verify "$assets/scenes.json"; then
+              verify "$assets/explorer.css" && verify "$assets/scenes.json" && verify_labs; then
               echo "Verified $base/ and both pinned dependencies" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
