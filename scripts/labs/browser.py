@@ -321,6 +321,47 @@ def first_experiment(lab, slug):
     root.get_by_role('button', name='Reset experiment').click()
 
 
+def check_horizontal_rotation(page, scene):
+    """A fixed point on the near side follows a drag and the horizontal arrows."""
+    scene.scroll_into_view_if_needed()
+    read_x = scene.evaluate_handle("""() => {
+        const board = Object.values(JXG.boards)[0];
+        const view = board.objectsList.find(o => o.elType === 'view3d');
+        // The third rotation row points towards the camera. Keep the
+        // same world point as the camera moves.
+        const [,x,y] = view.matrix3DRot[3];
+        const front = [x, y, 0].map((d, i) => {
+            const [lo, hi] = view.bbox3D[i];
+            return (lo + hi) / 2 + 0.55 * (hi - lo) / 2 * d / Math.hypot(x, y);
+        });
+        return () => board.unitX * view.project3DTo2D(front)[1];
+    }""")
+
+    def position():
+        return read_x.evaluate('read => read()')
+
+    box = scene.bounding_box()
+    x, y = box['x'] + box['width'] * 0.45, box['y'] + box['height'] * 0.35
+    start = position()
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 30, y, steps=3)
+    page.mouse.up()
+    dragged = position()
+    page.mouse.down()
+    page.mouse.move(x, y, steps=3)
+    page.mouse.up()
+    returned = position()
+    scene.press('ArrowRight')
+    right = position()
+    scene.press('ArrowLeft')
+    left = position()
+    read_x.dispose()
+    assert dragged > start + 1 and right > returned + 1, (start, dragged, returned, right, left)
+    near(returned, start, 0.1)
+    near(left, start, 0.1)
+
+
 def check_single_board(page, origin):
     """Exercise the standalone renderer in the published directory, without Quarto or the scene bundle."""
     response = page.goto(origin + '/extensions/surface/gl3d.html')
@@ -329,9 +370,12 @@ def check_single_board(page, origin):
     page.wait_for_function("view.glLayer().mode === 'webgl2'")
     assert page.evaluate("""() => {
         const canvas = view.glLayer().canvas;
+        const host = canvas.parentElement;
         return Object.keys(JXG.boards).length === 1 && view.board === board &&
             height.board === board && probe.board === board && probe.slide === surface &&
-            canvas.nextElementSibling === board.renderer.svgRoot &&
+            host.localName === 'foreignObject' && host.parentElement === board.renderer.layer[1] &&
+            board.renderer.svgRoot.querySelectorAll('foreignObject > canvas').length === 1 &&
+            getComputedStyle(host).pointerEvents === 'none' &&
             getComputedStyle(canvas).pointerEvents === 'none';
     }""")
     def state():
@@ -392,6 +436,7 @@ def run(site):
                         page.set_viewport_size({'width': 1280, 'height': 900})
                     expect(lab.plot).to_be_visible()
                     check(lab)
+                    check_horizontal_rotation(page, lab.board)
                     if check is waves:
                         check_mobile_width(page)
                     assert not errors, '\n'.join(errors)

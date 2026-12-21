@@ -90,7 +90,8 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
         const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
         if (e.pointerType === 'touch' && !drag.active && Math.abs(dy) >= Math.abs(dx)) return;
         drag.active = true;
-        azimuth = drag.a + dx*0.012;
+        // toViewAngles uses π − azimuth, so dragging right decreases azimuth.
+        azimuth = drag.a - dx*0.012;
         elevation = drag.b + dy*0.012;
         rotate();
     });
@@ -99,8 +100,8 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.key === 'ArrowUp') elevation += 0.1;
         else if (e.key === 'ArrowDown') elevation -= 0.1;
-        else if (e.key === 'ArrowLeft') azimuth -= 0.1;
-        else if (e.key === 'ArrowRight') azimuth += 0.1;
+        else if (e.key === 'ArrowLeft') azimuth += 0.1;
+        else if (e.key === 'ArrowRight') azimuth -= 0.1;
         else return;
         e.preventDefault();
         rotate();

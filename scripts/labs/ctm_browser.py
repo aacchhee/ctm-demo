@@ -8,7 +8,7 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 
-from browser import QuietHandler, check_mobile_width
+from browser import QuietHandler, check_horizontal_rotation, check_mobile_width
 
 
 # The expected answers here are independent of the generated XML and its qtests.
@@ -48,13 +48,14 @@ def attempt(page, name, wrong, right, equivalent):
     expect(frame.locator('script[src$="/jsxgraph-3d.js"]')).to_have_attribute(
         'src', page.url.rsplit('/', 1)[0] + '/jsxgraph-3d.js')
     expect(card.locator('.stack-toolbar, .stack-new-variant, .stack-variant-approval')).to_have_count(0)
+    check_horizontal_rotation(page, scene)
     if name == 'waves':
         length = wave_cut(scene)
         for _ in range(9):
-            scene.press('ArrowRight')
+            scene.press('ArrowLeft')
         assert wave_cut(scene) > length + 25
     before = scene.screenshot()
-    scene.press('ArrowLeft')
+    scene.press('ArrowRight')
     assert scene.screenshot() != before, f'{name}: camera did not move'
     expect(answer).to_have_value('')
 
@@ -79,7 +80,7 @@ def attempt(page, name, wrong, right, equivalent):
         for _ in range(7):
             scene.press('ArrowUp')
         for _ in range(4):
-            scene.press('ArrowRight')
+            scene.press('ArrowLeft')
             expect(scene.locator('[fill="#b83918"]').first).to_have_attribute('fill-opacity', '1')
         expect(answer).to_have_value(right)
     submit('valid', 'validate')
