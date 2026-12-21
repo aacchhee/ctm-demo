@@ -165,18 +165,20 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>06 / 09 &nbsp; · &nbsp; Interference</span></div>
   <h1>Wave Detective</h1>
-  <p class="lab-lead">Does a buoy at zero height always sit on a node?</p>
-  <div class="lab-brief">
-    <p class="lab-given"><strong>Given</strong> Sources A at (−2, 0) m and B at (2, 0) m send out matching crests together. Each wave has amplitude 1 cm, speed 2 m/s and wavelength λ = 2 m, with no loss or reflections.</p>
-    <p class="lab-find"><strong>Find</strong> Compare the buoy at (0.5, 0) and (0, 0) m over one cycle to decide where it sits on a node, a point that stays still.</p>
-    <details class="lab-model"><summary>Mathematical model</summary><p>For each path length r in metres, the wave contributes cos(2π(r − 2t)/λ) cm at time t in seconds. Add the two contributions when the sources are in phase, meaning they start each cycle together. Reversing B by π radians changes the sign of its contribution. Changing λ resets Time.</p></details>
-  </div>
-  <aside class="lab-fallback"><p>At 0.25 s both locations read zero. Where will the buoy stay at zero for the entire cycle?</p>
-  <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
-  <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
-  <div class="lab-prediction"></div>
+  <p class="lab-lead">Can a moving buoy have zero height?</p>
+  <aside class="lab-fallback"><p>Drag Time to the right. Watch buoy P as the orange dot on the Sum curve crosses zero.</p><p>For each path length r in metres, the wave contributes cos(2π(r − 2t)/λ) cm at time t in seconds. Add the two contributions when the sources are in phase, meaning they start each cycle together. Reversing B by π radians changes the sign of its contribution. Changing λ resets Time.</p>
+    <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
+    <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
+  <section class="lab-start" hidden="" tabindex="-1">
+    <p><strong>Start here</strong> Drag Time to the right. Watch buoy P as the orange dot on the Sum curve crosses zero.</p>
+  </section>
   <section class="lab-route" hidden="">
-    <p class="lab-read"><strong>Read the plots</strong> The 3D tank exaggerates height. On the map (x right, y up, metres), rings track crests, teal lines show paths to P and dashes mark nodes. Tap to move P or type precise coordinates. At right, blue A and purple B add to orange Sum at P. Read height in cm against time in seconds. The black line follows Time.</p>
+    <div class="lab-subhead"><h2>Does a buoy at zero height always sit on a node?</h2><button type="button" class="lab-btn link lab-replay">Revisit first experiment</button></div>
+    <details class="lab-brief"><summary>What’s given and how to read the plots</summary>
+      <p class="lab-given"><strong>Given</strong> Sources A at (−2, 0) m and B at (2, 0) m send out matching crests together. Each wave has amplitude 1 cm, speed 2 m/s and wavelength λ = 2 m, with no loss or reflections.</p>
+      <p class="lab-find"><strong>Find</strong> Compare the buoy at (0.5, 0) and (0, 0) m over one cycle to decide where it sits on a node, a point that stays still.</p>
+      <p class="lab-read"><strong>Read the plots</strong> The 3D tank exaggerates height. On the map (x right, y up, metres), rings track crests, teal lines show paths to P and dashes mark nodes. Tap to move P or type precise coordinates. At right, blue A and purple B add to orange Sum at P. Read height in cm against time in seconds. The black line follows Time.</p>
+    </details>
     <div class="lab-focus" tabindex="-1"></div>
   </section>
   <div class="lab-work">
@@ -184,7 +186,14 @@ ul.task-list li input[type="checkbox"] {
       <section class="lab-space">
         <div class="lab-subhead"><h2>Ripple tank</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
+        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Zoom with + and −.</p>
+      </section>
+      <section class="lab-comparison">
+        <div class="lab-stop-row">
+          <div class="lab-stops" role="group" aria-label="Jump to a reading"></div>
+          <div class="lab-reading"></div>
+        </div>
+        <p class="lab-notice" role="status"></p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Buoy motion</h2></div>
@@ -192,19 +201,38 @@ ul.task-list li input[type="checkbox"] {
         <p class="lab-caption"></p>
       </section>
     </div>
+    <div class="lab-after-start">
+      <div class="lab-subhead"><h2>Next, take measurements</h2><button type="button" class="lab-btn primary lab-measure">Start measuring →</button></div>
+      <p>Does a buoy at zero height always sit on a node?</p>
+      <details class="lab-guess"><summary>Make a prediction (optional)</summary><div class="lab-prediction"></div></details>
+    </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
       <div class="lab-observation"></div>
-      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+      <details class="lab-reflection"><summary>Review your observations</summary>
         <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
       </details>
-      <p class="lab-bridge"><strong>Connect the mathematics</strong> One cycle takes T = λ / speed. Amplitude is the largest absolute height over T. Divide the path difference |AP − BP| by λ to get the shift in cycles. Equal waves cancel throughout a cycle when the shift is half a cycle plus any whole cycles. Reversing B adds half a cycle.</p>
+      <div class="lab-actions lab-path">
+        <button class="lab-btn minor lab-explain" type="button">See a worked example →</button>
+        <button class="lab-btn link lab-new" type="button">New attempt</button>
+      </div>
     </div>
   </div>
-  <div class="lab-quiz" hidden=""></div>
-  <p><a href="stack/index.html#waves">Try a related STACK question in 3D →</a></p>
+  <section class="lab-maths" tabindex="-1" hidden="">
+    <p class="lab-tag">From a reading to a calculation</p>
+    <h2>Worked example</h2>
+    <ol><li><strong>Read</strong> With the buoy at (0.5, 0) m, the waves travel 2.5 m from A and 1.5 m from B.</li><li><strong>Calculate</strong> The extra distance is 2.5 − 1.5 = 1 m. Dividing by the 2 m wavelength gives 1 ÷ 2 = ½ of a cycle.</li><li><strong>Interpret</strong> A crest from one wave meets a trough from the other. Their heights cancel throughout the cycle, so the Sum curve stays flat.</li></ol>
+    <details class="lab-model"><summary>Mathematical model</summary><p>For each path length r in metres, the wave contributes cos(2π(r − 2t)/λ) cm at time t in seconds. Add the two contributions when the sources are in phase, meaning they start each cycle together. Reversing B by π radians changes the sign of its contribution. Changing λ resets Time.</p></details>
+    <p class="lab-bridge"><strong>Connect the mathematics</strong> One cycle takes T = λ / speed. Amplitude is the largest absolute height over T. Divide the path difference |AP − BP| by λ to get the shift in cycles. Equal waves cancel throughout a cycle when the shift is half a cycle plus any whole cycles. Reversing B adds half a cycle.</p>
+    <div class="lab-actions">
+      <button class="lab-btn primary lab-practise" type="button">Try the questions →</button>
+      <button class="lab-btn link lab-plots" type="button">Back to the plots</button>
+    </div>
+  </section>
+  <div class="lab-quiz" tabindex="-1" hidden=""></div>
+  <p class="lab-stack" hidden=""><a href="stack/index.html#waves">Try a related STACK question in 3D →</a></p>
   <footer class="lab-end"><a href="labs.html">All nine labs</a><a href="lab-scan.html">Next · Mystery Scan →</a></footer>
 </article>
 <link rel="stylesheet" href="distrib/jsxgraph.css">

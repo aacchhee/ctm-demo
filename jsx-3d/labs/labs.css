@@ -37,7 +37,6 @@
 .lab-trail,.lab-end { margin:.2rem 0 .9rem; font-size:.9rem; font-weight:620 }
 .lab-end { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--line) }
 .lab-prediction { background:#e5f3f0; padding:.9rem 1.15rem; margin-bottom:1rem; border-radius:12px }
-.lab-prediction.recorded { padding:.3rem .95rem; font-size:.91rem; display:flex; align-items:center; gap:.3rem; justify-content:space-between; flex-wrap:wrap }
 .lab-predict strong { margin-bottom:.3rem }
 .lab-actions,.lab-entry,.lab-view-buttons,.lab-clock { display:flex; align-items:center; flex-wrap:wrap; gap:.48rem }
 .lab-actions { margin-top:.7rem }
@@ -177,4 +176,56 @@
   #lab .lab-focus { padding:.75rem }
   #lab input[type=text], #lab input[type=number], #lab select { font-size:1rem }
   #lab .lab-entry input[type=text] { flex:1 1 9rem }
+}
+
+/* The first experiment keeps one adjustable quantity next to one live reading. */
+#lab .lab-start, #lab .lab-route, #lab .lab-maths, #lab .lab-quiz, #lab .lab-checks { scroll-margin-top:5rem }
+#lab .lab-start { background:#e5f3f0; border-radius:12px; margin-bottom:.7rem; padding:.65rem 1rem }
+#lab .lab-start strong, #lab .lab-maths strong { color:var(--sea); margin-right:.45em }
+#lab .lab-comparison { grid-area:1 / 1 / 2 / -1; background:#f4f9fa; padding:.55rem 1rem; border-bottom:1px solid var(--line) }
+.lab-stop-row, .lab-stops { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem }
+.lab-stop-row { justify-content:space-between }
+.lab-stops .lab-btn { min-height:38px; padding:.4rem .7rem }
+.lab-stops .lab-btn[aria-pressed=true] { color:white; background:#176661; border-color:#176661 }
+.lab-reading { font-variant-numeric:tabular-nums; color:var(--muted); font-size:.96rem }
+.lab-reading strong { color:var(--ink); margin-left:.45em }
+#lab .lab-notice { margin-top:.36rem; font-size:.94rem; color:#285478 }
+.lab-after-start { padding:1rem; border-top:1px solid var(--line) }
+#lab .lab-after-start h2, #lab .lab-route h2 { font-size:1.12rem }
+#lab .lab-guess { margin-top:.65rem }
+#lab .lab-prediction { margin:.6rem 0 0 }
+#lab .lab-brief { margin:.4rem 0 .8rem; padding-left:.68rem }
+#lab .lab-brief p { font-size:.95rem; margin:.35rem 0 }
+.lab-maths { margin:1rem 0; padding:1rem 1.2rem; background:white; border-radius:14px; border:1px solid var(--line) }
+#lab .lab-maths h2 { margin:.2rem 0 .7rem; font-size:1.35rem }
+.lab-maths ol { padding-left:1.4rem; max-width:78ch }
+.lab-maths li { margin-bottom:.58rem }
+.lab-maths li::marker { color:var(--sea); font-weight:600 }
+#lab .lab-path { border-top:1px solid var(--line); padding-top:.85rem; justify-content:space-between }
+#lab .lab-quiz:focus, #lab .lab-maths:focus, #lab .lab-route:focus { outline-offset:5px }
+#lab-catalog .lab-recommend { margin:-.35rem 0 1.2rem; padding:.75rem 1rem; background:#e5f3f0; border-radius:.7rem }
+#lab-catalog .lab-recommend a { font-weight:650 }
+@media(max-width:760px) {
+  #lab .lab-lead { font-size:1rem; margin-bottom:.55rem }
+  #lab .lab-trail { margin:0 0 .4rem }
+  #lab .lab-start, #lab .lab-comparison { font-size:.94rem; padding:.5rem .7rem }
+  /* Let the learner see the slider and the 3D view together. Place the
+     comparison buttons between the pictures on a narrow screen. */
+  #lab .lab-comparison { grid-area:auto }
+  #lab .lab-space { display:grid; grid-template-columns:minmax(0,1fr); gap:.3rem; padding-top:.55rem }
+  #lab .lab-space .lab-subhead { display:contents }
+  #lab .lab-board { grid-row:2 }
+  #lab .lab-view-buttons { grid-row:3 }
+  #lab .lab-clock { display:grid; grid-template-columns:auto auto 1fr; row-gap:.1rem }
+  #lab .lab-clock button { padding-inline:.45rem }
+  #lab .lab-clock button:first-child { min-width:5rem }
+  #lab .lab-clock span { grid-row:2; grid-column:1 / -1; line-height:1.2 }
+  #lab .lab-clock input[type=range] { grid-column:1 / -1 }
+  #lab .lab-time input { width:4.6em }
+  #lab .lab-stop-row { gap:.28rem .5rem }
+  #lab .lab-stops .lab-btn { font-size:.85rem; padding:.38rem .48rem }
+  #lab .lab-stops { gap:.3rem }
+  #lab .lab-notice { font-size:.88rem; min-height:2.65em }
+  #lab .lab-after-start .lab-subhead { margin-bottom:.47rem }
+  #lab .lab-maths { padding:.8rem }
 }

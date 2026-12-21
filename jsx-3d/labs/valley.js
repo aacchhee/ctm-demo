@@ -50,25 +50,41 @@ export default {
   title: 'Split the Valley',
   question: 'When the tilt returns to zero, does the bead return to its starting well?',
   lesson: {
+    start: {
+      purpose: 'Can a tilt move the bead to the other hollow?',
+      action: 'Drag Time from 0 to 16. Match bead B in 3D to the red ring on the upper graph.',
+      preset: { mode: 'sweep', t: 0 },
+      metric: 'Bead (x, y)',
+      stops: [
+        { t: 0, label: 'Time 0', notice: 'The bead starts on the slope of the left hollow.' },
+        { t: 12, label: 'Time 12', notice: 'The bead lingers on the left after its hollow disappears.' },
+        { t: 16, label: 'Time 16', notice: 'The ring now sits around the filled dot at the bottom of the right hollow.' }
+      ],
+      example: [
+        'At Time 0 the two filled dots on the upper curve mark the bottoms of the wells. Read their horizontal positions, about −1.732 and 1.732.',
+        'Subtract the left position from the right one. The distance is about 1.732 − (−1.732) = 3.464.',
+        'Each well is about 1.732 from the centre, so the full gap is twice that far.'
+      ]
+    },
     given: 'Bead B starts at (−√3, 1) on a surface with shape a = 3 and tilt h = 0. Everything is dimensionless and the velocities are dx/dt = ax − x³ + h and dy/dt = −y.',
     find: 'Track when x changes sign and compare its sign at three times with the same zero tilt.',
     read: 'The dark cut through the 3D surface is the top curve V(x, 0). The ring shows B’s energy at the same x, higher by y²/2. The energy scale adjusts to the surface. Below, red x and dashed purple h share a scale against time t. Move Time to shift the vertical line. Read y in Bead (x, y).',
     steps: [
       {
         title: 'Watch the first descent',
-        action: 'In Sweep and reverse at a = 3, move Time from 0 to 1. Check both numbers in Bead (x, y) as the ring moves relative to the dark curve.',
+        action: 'In Sweep and reverse at a = 3, move Time from 0 to 1. Read Bead (x, y) as the ring drops towards the dark curve.',
         record: 'x and y at t = 1. Which coordinate changed?',
         preset: { mode: 'sweep', t: 0 }
       },
       {
         title: 'Time the crossing',
-        action: 'At Time 10.95 in the sweep, the diamond marks a fold where a minimum meets the barrier. Note h, press Step once, then move Time to 14 and press Step until the red x first turns positive.',
+        action: 'At Time 10.95 the diamond marks where the left well meets the barrier. Read tilt h. Press Step once to see the well vanish. Set Time to 14, then press Step until the first number in Bead (x, y) turns positive.',
         record: 'h at the fold, then t and h at the first positive reading',
         preset: { mode: 'sweep', t: 10.95 }
       },
       {
         title: 'Compare three stops',
-        action: 'In the sweep, move Time between the dotted guides at 1, 19 and 38. Check h each time and match the red trace to a well on the top curve.',
+        action: 'Move Time to the dotted guides at 1, 19 and 38. Check that tilt h is zero each time. Which well holds the ring on the upper curve?',
         record: 'Signs of x at t = 1, 19 and 38 when h = 0',
         preset: { mode: 'sweep', t: 19 }
       }
@@ -157,7 +173,7 @@ export default {
     {
       kind: 'Calculate',
       prompt: 'At a = 4 and h = 0 the bead starts at (−2, 1). How much energy V has it lost at exactly t = ln 2?',
-      method: 'Calculate on paper because Time advances by 0.05 and skips ln 2. Check dx/dt at release. Use y(t) = y(0)e⁻ᵗ, e^(ln 2) = 2 and the energy term y²/2.',
+      method: 'Calculate on paper because Time advances by 0.05 and skips ln 2. Check dx/dt at release. Use y(t) = y(0)e⁻ᵗ. At t = ln 2, the factor e⁻ᵗ is 1/2. Compare the energy term y²/2 at the two times.',
       answer: 0.375, hint: 'Since 4x − x³ vanishes at −2, only the gap above the section changes. Subtract its final value from its initial value.',
       explanation: 'The bead stays at x = −2 and y falls from 1 to 1/2. The loss is 1²/2 − (1/2)²/2 = 3/8. The nearest clock time, 0.70, is slightly later and gives a larger loss of about 0.3767.'
     }

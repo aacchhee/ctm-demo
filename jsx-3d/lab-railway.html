@@ -165,18 +165,20 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>09 / 09 &nbsp; · &nbsp; Topology</span></div>
   <h1>One-Sided Railway</h1>
-  <p class="lab-lead">Does returning to the same point on a track restore an upright marker?</p>
-  <div class="lab-brief">
-    <p class="lab-given"><strong>Given</strong> A cart follows the centre of a ribbon with one half twist (Möbius strip) or none (ring). Its orange arrow starts upright and stays perpendicular to the ribbon.</p>
-    <p class="lab-find"><strong>Find</strong> Use the seam and the graph to find the first lap when the cart returns to its start with the arrow upright on each track.</p>
-    <details class="lab-model"><summary>Mathematical model</summary><p>A normal is an arrow perpendicular to the surface. Use arrows of length 1 so their dot product equals the cosine of the angle between them. At the seam, a point on the centreline has v = 0 whichever way the ends join. Follow a point away from the centre to detect a reversal.</p></details>
-  </div>
-  <aside class="lab-fallback"><p>The marker starts upright on the Möbius track. Which way will it point after exactly one lap?</p>
-  <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
-  <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
-  <div class="lab-prediction"></div>
+  <p class="lab-lead">How does a twist turn the cart’s arrow?</p>
+  <aside class="lab-fallback"><p>Drag Distance around track to 0.75 laps. Match the arrow’s tilt to the dot on the lower graph.</p><p>A normal is an arrow perpendicular to the surface. Use arrows of length 1 so their dot product equals the cosine of the angle between them. At the seam, a point on the centreline has v = 0 whichever way the ends join. Follow a point away from the centre to detect a reversal.</p>
+    <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
+    <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
+  <section class="lab-start" hidden="" tabindex="-1">
+    <p><strong>Start here</strong> Drag Distance around track to 0.75 laps. Match the arrow’s tilt to the dot on the lower graph.</p>
+  </section>
   <section class="lab-route" hidden="">
-    <p class="lab-read"><strong>Read the plots</strong> The gray arrow marks the starting direction in 3D. On the cut ribbon, v is signed distance from the centreline, positive above it. Follow the purple rail dot beside the cart. The graph plots laps horizontally and the arrows’ dot product vertically. Read +1 for aligned, 0 for perpendicular and −1 for opposite.</p>
+    <div class="lab-subhead"><h2>Does returning to the same point on a track restore an upright marker?</h2><button type="button" class="lab-btn link lab-replay">Revisit first experiment</button></div>
+    <details class="lab-brief"><summary>What’s given and how to read the plots</summary>
+      <p class="lab-given"><strong>Given</strong> A cart follows the centre of a ribbon with one half twist (Möbius strip) or none (ring). Its orange arrow starts upright and stays perpendicular to the ribbon.</p>
+      <p class="lab-find"><strong>Find</strong> Use the seam and the graph to find the first lap when the cart returns to its start with the arrow upright on each track.</p>
+      <p class="lab-read"><strong>Read the plots</strong> The gray arrow marks the starting direction in 3D. On the cut ribbon, v is signed distance from the centreline, positive above it. Follow the purple rail dot beside the cart. The graph plots laps horizontally and the arrows’ dot product vertically. Read +1 for aligned, 0 for perpendicular and −1 for opposite.</p>
+    </details>
     <div class="lab-focus" tabindex="-1"></div>
   </section>
   <div class="lab-work">
@@ -184,7 +186,14 @@ ul.task-list li input[type="checkbox"] {
       <section class="lab-space">
         <div class="lab-subhead"><h2>Track and normal</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
+        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Zoom with + and −.</p>
+      </section>
+      <section class="lab-comparison">
+        <div class="lab-stop-row">
+          <div class="lab-stops" role="group" aria-label="Jump to a reading"></div>
+          <div class="lab-reading"></div>
+        </div>
+        <p class="lab-notice" role="status"></p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Orientation</h2></div>
@@ -192,18 +201,37 @@ ul.task-list li input[type="checkbox"] {
         <p class="lab-caption"></p>
       </section>
     </div>
+    <div class="lab-after-start">
+      <div class="lab-subhead"><h2>Next, take measurements</h2><button type="button" class="lab-btn primary lab-measure">Start measuring →</button></div>
+      <p>Does returning to the same point on a track restore an upright marker?</p>
+      <details class="lab-guess"><summary>Make a prediction (optional)</summary><div class="lab-prediction"></div></details>
+    </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
       <div class="lab-observation"></div>
-      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+      <details class="lab-reflection"><summary>Review your observations</summary>
         <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
       </details>
-      <p class="lab-bridge"><strong>Connect the mathematics</strong> For L laps the track angle is u = 2πL radians. With k evenly distributed half twists the arrow turns through ku/2 from upright in the vertical plane across the track. Its dot product with the starting arrow is cos(kπL). Check whole laps for the cart’s return and +1 for the arrow’s return.</p>
+      <div class="lab-actions lab-path">
+        <button class="lab-btn minor lab-explain" type="button">See a worked example →</button>
+        <button class="lab-btn link lab-new" type="button">New attempt</button>
+      </div>
     </div>
   </div>
-  <div class="lab-quiz" hidden=""></div>
+  <section class="lab-maths" tabindex="-1" hidden="">
+    <p class="lab-tag">From a reading to a calculation</p>
+    <h2>Worked example</h2>
+    <ol><li><strong>Read</strong> At a quarter lap on the twisted track the graph reads about +0.707. The graph measures how much the orange arrow points up.</li><li><strong>Calculate</strong> The track twists through 180° in one lap. A quarter of that is 180° ÷ 4 = 45° from upright.</li><li><strong>Interpret</strong> For an arrow of length 1, the upward part is cos(45°) ≈ 0.707. That is the dot product with the upright arrow.</li></ol>
+    <details class="lab-model"><summary>Mathematical model</summary><p>A normal is an arrow perpendicular to the surface. Use arrows of length 1 so their dot product equals the cosine of the angle between them. At the seam, a point on the centreline has v = 0 whichever way the ends join. Follow a point away from the centre to detect a reversal.</p></details>
+    <p class="lab-bridge"><strong>Connect the mathematics</strong> For L laps the track angle is u = 2πL radians. With k evenly distributed half twists the arrow turns through ku/2 from upright in the vertical plane across the track. Its dot product with the starting arrow is cos(kπL). Check whole laps for the cart’s return and +1 for the arrow’s return.</p>
+    <div class="lab-actions">
+      <button class="lab-btn primary lab-practise" type="button">Try the questions →</button>
+      <button class="lab-btn link lab-plots" type="button">Back to the plots</button>
+    </div>
+  </section>
+  <div class="lab-quiz" tabindex="-1" hidden=""></div>
   
   <footer class="lab-end"><a href="labs.html">All nine labs</a></footer>
 </article>

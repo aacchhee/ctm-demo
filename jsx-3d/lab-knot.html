@@ -165,18 +165,20 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>08 / 09 &nbsp; · &nbsp; Winding numbers</span></div>
   <h1>Knot Lab</h1>
-  <p class="lab-lead">When do two geared rotations make more than one closed thread?</p>
-  <div class="lab-brief">
-    <p class="lab-given"><strong>Given</strong> A guide lays thread on a doughnut shape called a torus. The full pattern, or link, has p turns around the hole and q turns around the tube in total, with both rotations geared in the ratio p to q.</p>
-    <p class="lab-find"><strong>Find</strong> Use the first return of both angles to explain how many distinct closed threads make up the (2, 4) link.</p>
-    <details class="lab-model"><summary>Mathematical model</summary><p>The guide starts at (θ, φ) = (0°, 0°). Each angle wraps after every full turn. For example, 450° lands at 90°. At the same pair of angles the guide is back at the same point on the torus. Continuing with the same gears retraces that thread.</p></details>
-  </div>
-  <aside class="lab-fallback"><p>How many closed threads will you need for p = 2 and q = 4?</p>
-  <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
-  <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
-  <div class="lab-prediction"></div>
+  <p class="lab-lead">Where does the dot go at the map’s edge?</p>
+  <aside class="lab-fallback"><p>Drag Trace progress past 50%. Follow the winding thread and the dot between matching arrows.</p><p>The guide starts at (θ, φ) = (0°, 0°). Each angle wraps after every full turn. For example, 450° lands at 90°. At the same pair of angles the guide is back at the same point on the torus. Continuing with the same gears retraces that thread.</p>
+    <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
+    <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
+  <section class="lab-start" hidden="" tabindex="-1">
+    <p><strong>Start here</strong> Drag Trace progress past 50%. Follow the winding thread and the dot between matching arrows.</p>
+  </section>
   <section class="lab-route" hidden="">
-    <p class="lab-read"><strong>Read the plots</strong> The dot marks the same guide in 3D and on the map. Longitude θ runs right and meridian φ runs up. Follow paired arrows from right to left or top to bottom at 360°. The counters keep adding degrees. Trace progress reaches 100% at the first return of one guide.</p>
+    <div class="lab-subhead"><h2>When do two geared rotations make more than one closed thread?</h2><button type="button" class="lab-btn link lab-replay">Revisit first experiment</button></div>
+    <details class="lab-brief"><summary>What’s given and how to read the plots</summary>
+      <p class="lab-given"><strong>Given</strong> A guide lays thread on a doughnut shape called a torus. The full pattern, or link, has p turns around the hole and q turns around the tube in total, with both rotations geared in the ratio p to q.</p>
+      <p class="lab-find"><strong>Find</strong> Use the first return of both angles to explain how many distinct closed threads make up the (2, 4) link.</p>
+      <p class="lab-read"><strong>Read the plots</strong> The dot marks the same guide in 3D and on the map. Longitude θ runs right and meridian φ runs up. Follow paired arrows from right to left or top to bottom at 360°. The counters keep adding degrees. Trace progress reaches 100% at the first return of one guide.</p>
+    </details>
     <div class="lab-focus" tabindex="-1"></div>
   </section>
   <div class="lab-work">
@@ -184,7 +186,14 @@ ul.task-list li input[type="checkbox"] {
       <section class="lab-space">
         <div class="lab-subhead"><h2>Torus winding</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
+        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Zoom with + and −.</p>
+      </section>
+      <section class="lab-comparison">
+        <div class="lab-stop-row">
+          <div class="lab-stops" role="group" aria-label="Jump to a reading"></div>
+          <div class="lab-reading"></div>
+        </div>
+        <p class="lab-notice" role="status"></p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Phase angles</h2></div>
@@ -192,18 +201,37 @@ ul.task-list li input[type="checkbox"] {
         <p class="lab-caption"></p>
       </section>
     </div>
+    <div class="lab-after-start">
+      <div class="lab-subhead"><h2>Next, take measurements</h2><button type="button" class="lab-btn primary lab-measure">Start measuring →</button></div>
+      <p>When do two geared rotations make more than one closed thread?</p>
+      <details class="lab-guess"><summary>Make a prediction (optional)</summary><div class="lab-prediction"></div></details>
+    </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
       <div class="lab-observation"></div>
-      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+      <details class="lab-reflection"><summary>Review your observations</summary>
         <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
       </details>
-      <p class="lab-bridge"><strong>Connect the mathematics</strong> Both angles must complete whole turns together. Reduce the winding ratio by dividing p and q by their greatest common divisor d, the largest whole number that divides both exactly. One thread makes p/d and q/d turns. It takes d such threads with different starts to account for all p and q turns.</p>
+      <div class="lab-actions lab-path">
+        <button class="lab-btn minor lab-explain" type="button">See a worked example →</button>
+        <button class="lab-btn link lab-new" type="button">New attempt</button>
+      </div>
     </div>
   </div>
-  <div class="lab-quiz" hidden=""></div>
+  <section class="lab-maths" tabindex="-1" hidden="">
+    <p class="lab-tag">From a reading to a calculation</p>
+    <h2>Worked example</h2>
+    <ol><li><strong>Read</strong> In the opening run with p = 2 and q = 1, the dot finished at the left edge but Longitude advanced read 720°.</li><li><strong>Calculate</strong> One full trip around the hole takes 360°. The guide made 720° ÷ 360° = 2 trips.</li><li><strong>Interpret</strong> The counter remembers both trips. The map shows only where the guide is now, so the dot sits at 0° again.</li></ol>
+    <details class="lab-model"><summary>Mathematical model</summary><p>The guide starts at (θ, φ) = (0°, 0°). Each angle wraps after every full turn. For example, 450° lands at 90°. At the same pair of angles the guide is back at the same point on the torus. Continuing with the same gears retraces that thread.</p></details>
+    <p class="lab-bridge"><strong>Connect the mathematics</strong> Both angles must complete whole turns together. Reduce the winding ratio by dividing p and q by their greatest common divisor d, the largest whole number that divides both exactly. One thread makes p/d and q/d turns. It takes d such threads with different starts to account for all p and q turns.</p>
+    <div class="lab-actions">
+      <button class="lab-btn primary lab-practise" type="button">Try the questions →</button>
+      <button class="lab-btn link lab-plots" type="button">Back to the plots</button>
+    </div>
+  </section>
+  <div class="lab-quiz" tabindex="-1" hidden=""></div>
   
   <footer class="lab-end"><a href="labs.html">All nine labs</a><a href="lab-railway.html">Next · One-Sided Railway →</a></footer>
 </article>

@@ -87,25 +87,41 @@ export default {
     title: 'Flood the Pass',
     question: 'Two pools rise at the same rate. Where will their shorelines first touch?',
     lesson: {
+        start: {
+            purpose: 'How do two separate pools become one lake?',
+            action: 'Drag Water level from 0.25 to 1.25. Watch the water rise in 3D and the dry gap on the map.',
+            preset: { t: 0.25 },
+            metric: 'Water level w',
+            stops: [
+                { t: 0.25, label: 'Level 0.25', notice: 'A wide strip of dry ground separates the two blue pools.' },
+                { t: 0.75, label: 'Level 0.75', notice: 'The dashed line across the dry strip has grown shorter.' },
+                { t: 1.25, label: 'Level 1.25', notice: 'Water fills the gap and the dashed line now spans the channel from top to bottom.' }
+            ],
+            example: [
+                'At water level 0.25, find the top edge of the right pool on the map. Read x = 1 across and y = 0.5 up.',
+                'Put those coordinates into the ground height rule. H = (1² − 1)² + 0.5² = 0.25.',
+                'The ground here is exactly as high as the water, so the point lies on the shoreline.'
+            ]
+        },
         given: 'The terrain has height H = (x² − 1)² + y² in a dimensionless model. Both pools rise to the same level w and cover every point with H ≤ w, including the shoreline.',
         find: 'Use the changing shoreline to locate first contact, then calculate the exact level and show why no lower level works.',
         read: 'In 3D the water plane cuts the terrain at height H = w. The map looks straight down, with x across and y up in steps of 0.5. Its dark blue lines trace the same cut. Light blue fills H ≤ w. The other bands show fixed ground heights.',
         steps: [
             {
                 title: 'Measure the dry gap',
-                action: 'Set Water level w to 0.90. Follow y = 0 across the map and find the dashed line spanning the dry gap between the blue loops.',
+                action: 'Set Water level w to 0.90. Find the horizontal dashed line through y = 0 on the map. Read its length below the map.',
                 record: 'Gap width along y = 0 at w = 0.90',
                 preset: { t: 0.9 }
             },
             {
                 title: 'Locate the crossing',
-                action: 'Raise Water level w to 1.00 and inspect the ends of that gap. Tap the map to mark P and check where P lies on the 3D terrain.',
+                action: 'Raise Water level w to 1.00. Tap the map where the gap closes. Find the same mark P on the 3D terrain.',
                 record: 'Coordinates of P and what the outlines do there',
                 preset: { t: 1 }
             },
             {
                 title: 'Check the width',
-                action: 'Set Water level w to 1.10. Find the vertical dashed line at x = 0 and compare the flooded width with the previous view.',
+                action: 'Raise Water level w to 1.10. Find the vertical dashed line at x = 0. Read the width of the channel below the map.',
                 record: 'Width along x = 0 at w = 1.10',
                 preset: { t: 1.1 }
             }
@@ -167,7 +183,7 @@ export default {
                     metrics: [['Water level w', w.toFixed(2)], ['Mark P', position]],
                     graphic: map(loops, mark, starts, span),
                     caption: caption + (mark ? ` P is at ${position}.` : ''),
-                    note: 'Tap the map to set P on both plots. Each new mark replaces your answer to the first question.'
+                    note: 'Tap the map to set P on both plots. Once practice is open, a new mark fills the first answer.'
                 };
             }
         };

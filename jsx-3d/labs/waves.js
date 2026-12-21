@@ -189,26 +189,42 @@ export default {
     title: 'Wave Detective',
     question: 'Does a buoy at zero height always sit on a node?',
     lesson: {
+        start: {
+            purpose: 'Can a moving buoy have zero height?',
+            action: 'Drag Time to the right. Watch buoy P as the orange dot on the Sum curve crosses zero.',
+            preset: { x: 0, y: 0, t: 0 },
+            metric: 'Buoy height',
+            stops: [
+                { t: 0, label: '0 s', notice: 'The buoy rides a crest and the dot sits at the top of the curve.' },
+                { t: 0.25, label: '0.25 s', notice: 'The buoy passes through its resting height and the dot is on the zero line.' },
+                { t: 0.5, label: '0.50 s', notice: 'The dot is below zero now, so the buoy kept moving down.' }
+            ],
+            example: [
+                'With the buoy at (0.5, 0) m, the waves travel 2.5 m from A and 1.5 m from B.',
+                'The extra distance is 2.5 − 1.5 = 1 m. Dividing by the 2 m wavelength gives 1 ÷ 2 = ½ of a cycle.',
+                'A crest from one wave meets a trough from the other. Their heights cancel throughout the cycle, so the Sum curve stays flat.'
+            ]
+        },
         given: 'Sources A at (−2, 0) m and B at (2, 0) m send out matching crests together. Each wave has amplitude 1 cm, speed 2 m/s and wavelength λ = 2 m, with no loss or reflections.',
         find: 'Compare the buoy at (0.5, 0) and (0, 0) m over one cycle to decide where it sits on a node, a point that stays still.',
         read: 'The 3D tank exaggerates height. On the map (x right, y up, metres), rings track crests, teal lines show paths to P and dashes mark nodes. Tap to move P or type precise coordinates. At right, blue A and purple B add to orange Sum at P. Read height in cm against time in seconds. The black line follows Time.',
         steps: [
             {
                 title: 'Watch the buoy at (0.5, 0)',
-                action: 'Set Buoy x to 0.5 m, Buoy y to 0 m and Time to 0.25 s. Read the paths and contributions in the caption, then follow Sum across the full second.',
+                action: 'Set Buoy x to 0.5 m, Buoy y to 0 m and Time to 0.25 s. Read both path lengths in the caption. Follow Sum across the full second to see how far it gets from zero.',
                 record: 'Paths A and B (m), height now and largest absolute height (cm)',
                 preset: right
             },
             {
                 title: 'Move to the midpoint',
-                action: 'Set Buoy x and Buoy y to 0 m at the same 0.25 s. Compare the full traces, then move Time to 0.50 s and read Buoy height again.',
+                action: 'Move Buoy x back to 0 m, keeping Buoy y at 0 m. Read Buoy height at 0.25 s and 0.50 s. Compare the shape of Sum with the previous run.',
                 record: 'Paths (m), heights at 0.25 s and 0.50 s, largest absolute height (cm)',
                 preset: middle
             },
             {
                 title: 'Reverse the second wave',
-                action: 'Predict how the two amplitudes will change if B swaps crests and troughs. Set Source B to Reversed by π and compare Sum at Buoy x = 0 and 0.5 m with Buoy y = 0 m.',
-                record: 'Predicted and observed amplitudes at each position (cm)',
+                action: 'Set Source B to Reversed by π to swap its crests and troughs. Keep Buoy y at 0 m. Compare Sum at Buoy x of 0 m and 0.5 m.',
+                record: 'Largest absolute height (cm) at each position before and after reversal',
                 preset: middle
             }
         ],

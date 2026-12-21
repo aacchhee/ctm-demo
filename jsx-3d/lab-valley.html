@@ -165,18 +165,20 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>02 / 09 &nbsp; · &nbsp; Energy</span></div>
   <h1>Split the Valley</h1>
-  <p class="lab-lead">When the tilt returns to zero, does the bead return to its starting well?</p>
-  <div class="lab-brief">
-    <p class="lab-given"><strong>Given</strong> Bead B starts at (−√3, 1) on a surface with shape a = 3 and tilt h = 0. Everything is dimensionless and the velocities are dx/dt = ax − x³ + h and dy/dt = −y.</p>
-    <p class="lab-find"><strong>Find</strong> Track when x changes sign and compare its sign at three times with the same zero tilt.</p>
-    <details class="lab-model"><summary>Mathematical model</summary><p>The height is potential energy V = x⁴/4 − ax²/2 − hx + y²/2. The bead moves downhill without inertia, with dx/dt = ax − x³ + h and dy/dt = −y. During each fixed tilt, dV/dt = −(dx/dt)² − (dy/dt)². Changing the tilt can add energy.</p></details>
-  </div>
-  <aside class="lab-fallback"><p>The sweep starts at (−√3, 1) with a = 3 and h = 0. Which way will the bead move first?</p>
-  <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
-  <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
-  <div class="lab-prediction"></div>
+  <p class="lab-lead">Can a tilt move the bead to the other hollow?</p>
+  <aside class="lab-fallback"><p>Drag Time from 0 to 16. Match bead B in 3D to the red ring on the upper graph.</p><p>The height is potential energy V = x⁴/4 − ax²/2 − hx + y²/2. The bead moves downhill without inertia, with dx/dt = ax − x³ + h and dy/dt = −y. During each fixed tilt, dV/dt = −(dx/dt)² − (dy/dt)². Changing the tilt can add energy.</p>
+    <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
+    <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
+  <section class="lab-start" hidden="" tabindex="-1">
+    <p><strong>Start here</strong> Drag Time from 0 to 16. Match bead B in 3D to the red ring on the upper graph.</p>
+  </section>
   <section class="lab-route" hidden="">
-    <p class="lab-read"><strong>Read the plots</strong> The dark cut through the 3D surface is the top curve V(x, 0). The ring shows B’s energy at the same x, higher by y²/2. The energy scale adjusts to the surface. Below, red x and dashed purple h share a scale against time t. Move Time to shift the vertical line. Read y in Bead (x, y).</p>
+    <div class="lab-subhead"><h2>When the tilt returns to zero, does the bead return to its starting well?</h2><button type="button" class="lab-btn link lab-replay">Revisit first experiment</button></div>
+    <details class="lab-brief"><summary>What’s given and how to read the plots</summary>
+      <p class="lab-given"><strong>Given</strong> Bead B starts at (−√3, 1) on a surface with shape a = 3 and tilt h = 0. Everything is dimensionless and the velocities are dx/dt = ax − x³ + h and dy/dt = −y.</p>
+      <p class="lab-find"><strong>Find</strong> Track when x changes sign and compare its sign at three times with the same zero tilt.</p>
+      <p class="lab-read"><strong>Read the plots</strong> The dark cut through the 3D surface is the top curve V(x, 0). The ring shows B’s energy at the same x, higher by y²/2. The energy scale adjusts to the surface. Below, red x and dashed purple h share a scale against time t. Move Time to shift the vertical line. Read y in Bead (x, y).</p>
+    </details>
     <div class="lab-focus" tabindex="-1"></div>
   </section>
   <div class="lab-work">
@@ -184,7 +186,14 @@ ul.task-list li input[type="checkbox"] {
       <section class="lab-space">
         <div class="lab-subhead"><h2>Potential energy</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
+        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Zoom with + and −.</p>
+      </section>
+      <section class="lab-comparison">
+        <div class="lab-stop-row">
+          <div class="lab-stops" role="group" aria-label="Jump to a reading"></div>
+          <div class="lab-reading"></div>
+        </div>
+        <p class="lab-notice" role="status"></p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Valley profile</h2></div>
@@ -192,18 +201,37 @@ ul.task-list li input[type="checkbox"] {
         <p class="lab-caption"></p>
       </section>
     </div>
+    <div class="lab-after-start">
+      <div class="lab-subhead"><h2>Next, take measurements</h2><button type="button" class="lab-btn primary lab-measure">Start measuring →</button></div>
+      <p>When the tilt returns to zero, does the bead return to its starting well?</p>
+      <details class="lab-guess"><summary>Make a prediction (optional)</summary><div class="lab-prediction"></div></details>
+    </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
       <div class="lab-observation"></div>
-      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+      <details class="lab-reflection"><summary>Review your observations</summary>
         <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
       </details>
-      <p class="lab-bridge"><strong>Connect the mathematics</strong> With h = 0, dx/dt = x(a − x²). Positive velocity increases x and negative velocity decreases it. A root attracts when nearby motion points toward it on both sides. All positions that lead to the same well form its basin. When h changes, use the current x to decide which basin the bead occupies.</p>
+      <div class="lab-actions lab-path">
+        <button class="lab-btn minor lab-explain" type="button">See a worked example →</button>
+        <button class="lab-btn link lab-new" type="button">New attempt</button>
+      </div>
     </div>
   </div>
-  <div class="lab-quiz" hidden=""></div>
+  <section class="lab-maths" tabindex="-1" hidden="">
+    <p class="lab-tag">From a reading to a calculation</p>
+    <h2>Worked example</h2>
+    <ol><li><strong>Read</strong> At Time 0 the two filled dots on the upper curve mark the bottoms of the wells. Read their horizontal positions, about −1.732 and 1.732.</li><li><strong>Calculate</strong> Subtract the left position from the right one. The distance is about 1.732 − (−1.732) = 3.464.</li><li><strong>Interpret</strong> Each well is about 1.732 from the centre, so the full gap is twice that far.</li></ol>
+    <details class="lab-model"><summary>Mathematical model</summary><p>The height is potential energy V = x⁴/4 − ax²/2 − hx + y²/2. The bead moves downhill without inertia, with dx/dt = ax − x³ + h and dy/dt = −y. During each fixed tilt, dV/dt = −(dx/dt)² − (dy/dt)². Changing the tilt can add energy.</p></details>
+    <p class="lab-bridge"><strong>Connect the mathematics</strong> With h = 0, dx/dt = x(a − x²). Positive velocity increases x and negative velocity decreases it. A root attracts when nearby motion points toward it on both sides. All positions that lead to the same well form its basin. When h changes, use the current x to decide which basin the bead occupies.</p>
+    <div class="lab-actions">
+      <button class="lab-btn primary lab-practise" type="button">Try the questions →</button>
+      <button class="lab-btn link lab-plots" type="button">Back to the plots</button>
+    </div>
+  </section>
+  <div class="lab-quiz" tabindex="-1" hidden=""></div>
   
   <footer class="lab-end"><a href="labs.html">All nine labs</a><a href="lab-bifurcation.html">Next · Bifurcation Lab →</a></footer>
 </article>

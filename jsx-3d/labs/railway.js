@@ -161,25 +161,41 @@ export default {
     title: "One-Sided Railway",
     question: "Does returning to the same point on a track restore an upright marker?",
     lesson: {
+        start: {
+            purpose: "How does a twist turn the cart’s arrow?",
+            action: "Drag Distance around track to 0.75 laps. Match the arrow’s tilt to the dot on the lower graph.",
+            preset: {ribbon: "mobius", t: 0},
+            metric: "Normal · starting normal",
+            stops: [
+                {t: 0, label: "0 laps", notice: "The arrow points straight up and the dot starts at the top of the graph."},
+                {t: 0.25, label: "0.25 laps", notice: "The arrow still points partly up, so the dot is above the zero line."},
+                {t: 0.75, label: "0.75 laps", notice: "The arrow now points partly down and the dot has dropped below zero."}
+            ],
+            example: [
+                "At a quarter lap on the twisted track the graph reads about +0.707. The graph measures how much the orange arrow points up.",
+                "The track twists through 180° in one lap. A quarter of that is 180° ÷ 4 = 45° from upright.",
+                "For an arrow of length 1, the upward part is cos(45°) ≈ 0.707. That is the dot product with the upright arrow."
+            ]
+        },
         given: "A cart follows the centre of a ribbon with one half twist (Möbius strip) or none (ring). Its orange arrow starts upright and stays perpendicular to the ribbon.",
         find: "Use the seam and the graph to find the first lap when the cart returns to its start with the arrow upright on each track.",
         read: "The gray arrow marks the starting direction in 3D. On the cut ribbon, v is signed distance from the centreline, positive above it. Follow the purple rail dot beside the cart. The graph plots laps horizontally and the arrows’ dot product vertically. Read +1 for aligned, 0 for perpendicular and −1 for opposite.",
         steps: [
             {
                 title: "Read a half lap",
-                action: "Choose Möbius strip under Track and set Distance around track to 0.50 laps. Compare the orange arrow with the gray arrow and read the orange point on the lower graph.",
+                action: "Choose Möbius strip and move to 0.50 laps. Compare the orange arrow with the fixed gray arrow. Read the orange dot on the lower graph.",
                 record: "Arrow direction and dot product at 0.50 laps",
                 preset: {ribbon: "mobius", t: 0.5}
             },
             {
                 title: "Cross the seam twice",
-                action: "On the Möbius strip set Distance around track to 1 lap, then 2 laps. Match A to A on the cut and compare the purple dot’s side, the cart’s location and the arrows at each stop.",
-                record: "At 1 and 2 laps, rail sign, cart location and dot product",
+                action: "Keep the Möbius strip. Stop at 1 lap, then 2 laps. Match A to A on the flat ribbon and follow the purple dot across the join.",
+                record: "At each stop, which rail (+v or −v) holds the dot? Where is the cart and what does the lower graph read?",
                 preset: {ribbon: "mobius", t: 1}
             },
             {
                 title: "Remove the twist",
-                action: "Change Track to Ring and set Distance around track to 1 lap. Check the purple dot and the arrows, then compare the graph at 0.50, 1 and 2 laps.",
+                action: "Change Track to Ring. At 1 lap check the purple dot and the arrows. Move back to 0.50 laps and forward to 2 laps to compare the graph.",
                 record: "Rail sign at 1 lap and dot products at all three stops",
                 preset: {ribbon: "ring", t: 1}
             }

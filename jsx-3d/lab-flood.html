@@ -165,18 +165,20 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>05 / 09 &nbsp; · &nbsp; Level sets</span></div>
   <h1>Flood the Pass</h1>
-  <p class="lab-lead">Two pools rise at the same rate. Where will their shorelines first touch?</p>
-  <div class="lab-brief">
-    <p class="lab-given"><strong>Given</strong> The terrain has height H = (x² − 1)² + y² in a dimensionless model. Both pools rise to the same level w and cover every point with H ≤ w, including the shoreline.</p>
-    <p class="lab-find"><strong>Find</strong> Use the changing shoreline to locate first contact, then calculate the exact level and show why no lower level works.</p>
-    <details class="lab-model"><summary>Mathematical model</summary><p>H(x, y) = (x² − 1)² + y² on −1.5 ≤ x, y ≤ 1.5. All quantities are dimensionless. Both pools cover H ≤ w at the same imposed water level w. This model ignores flow.</p></details>
-  </div>
-  <aside class="lab-fallback"><p>Where do you expect the pools to meet first as the water rises?</p>
-  <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
-  <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
-  <div class="lab-prediction"></div>
+  <p class="lab-lead">How do two separate pools become one lake?</p>
+  <aside class="lab-fallback"><p>Drag Water level from 0.25 to 1.25. Watch the water rise in 3D and the dry gap on the map.</p><p>H(x, y) = (x² − 1)² + y² on −1.5 ≤ x, y ≤ 1.5. All quantities are dimensionless. Both pools cover H ≤ w at the same imposed water level w. This model ignores flow.</p>
+    <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
+    <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
+  <section class="lab-start" hidden="" tabindex="-1">
+    <p><strong>Start here</strong> Drag Water level from 0.25 to 1.25. Watch the water rise in 3D and the dry gap on the map.</p>
+  </section>
   <section class="lab-route" hidden="">
-    <p class="lab-read"><strong>Read the plots</strong> In 3D the water plane cuts the terrain at height H = w. The map looks straight down, with x across and y up in steps of 0.5. Its dark blue lines trace the same cut. Light blue fills H ≤ w. The other bands show fixed ground heights.</p>
+    <div class="lab-subhead"><h2>Two pools rise at the same rate. Where will their shorelines first touch?</h2><button type="button" class="lab-btn link lab-replay">Revisit first experiment</button></div>
+    <details class="lab-brief"><summary>What’s given and how to read the plots</summary>
+      <p class="lab-given"><strong>Given</strong> The terrain has height H = (x² − 1)² + y² in a dimensionless model. Both pools rise to the same level w and cover every point with H ≤ w, including the shoreline.</p>
+      <p class="lab-find"><strong>Find</strong> Use the changing shoreline to locate first contact, then calculate the exact level and show why no lower level works.</p>
+      <p class="lab-read"><strong>Read the plots</strong> In 3D the water plane cuts the terrain at height H = w. The map looks straight down, with x across and y up in steps of 0.5. Its dark blue lines trace the same cut. Light blue fills H ≤ w. The other bands show fixed ground heights.</p>
+    </details>
     <div class="lab-focus" tabindex="-1"></div>
   </section>
   <div class="lab-work">
@@ -184,7 +186,14 @@ ul.task-list li input[type="checkbox"] {
       <section class="lab-space">
         <div class="lab-subhead"><h2>Flooded terrain</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
+        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Zoom with + and −.</p>
+      </section>
+      <section class="lab-comparison">
+        <div class="lab-stop-row">
+          <div class="lab-stops" role="group" aria-label="Jump to a reading"></div>
+          <div class="lab-reading"></div>
+        </div>
+        <p class="lab-notice" role="status"></p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Contour map</h2></div>
@@ -192,19 +201,38 @@ ul.task-list li input[type="checkbox"] {
         <p class="lab-caption"></p>
       </section>
     </div>
+    <div class="lab-after-start">
+      <div class="lab-subhead"><h2>Next, take measurements</h2><button type="button" class="lab-btn primary lab-measure">Start measuring →</button></div>
+      <p>Two pools rise at the same rate. Where will their shorelines first touch?</p>
+      <details class="lab-guess"><summary>Make a prediction (optional)</summary><div class="lab-prediction"></div></details>
+    </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
       <div class="lab-observation"></div>
-      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+      <details class="lab-reflection"><summary>Review your observations</summary>
         <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
       </details>
-      <p class="lab-bridge"><strong>Connect the mathematics</strong> Any continuous path from the left pool to the right crosses x = 0. Find the smallest H on that line. To show this level works, check that the straight path between the bottoms never climbs higher.</p>
+      <div class="lab-actions lab-path">
+        <button class="lab-btn minor lab-explain" type="button">See a worked example →</button>
+        <button class="lab-btn link lab-new" type="button">New attempt</button>
+      </div>
     </div>
   </div>
-  <div class="lab-quiz" hidden=""></div>
-  <p><a href="stack/index.html#flood">Try a related STACK question in 3D →</a></p>
+  <section class="lab-maths" tabindex="-1" hidden="">
+    <p class="lab-tag">From a reading to a calculation</p>
+    <h2>Worked example</h2>
+    <ol><li><strong>Read</strong> At water level 0.25, find the top edge of the right pool on the map. Read x = 1 across and y = 0.5 up.</li><li><strong>Calculate</strong> Put those coordinates into the ground height rule. H = (1² − 1)² + 0.5² = 0.25.</li><li><strong>Interpret</strong> The ground here is exactly as high as the water, so the point lies on the shoreline.</li></ol>
+    <details class="lab-model"><summary>Mathematical model</summary><p>H(x, y) = (x² − 1)² + y² on −1.5 ≤ x, y ≤ 1.5. All quantities are dimensionless. Both pools cover H ≤ w at the same imposed water level w. This model ignores flow.</p></details>
+    <p class="lab-bridge"><strong>Connect the mathematics</strong> Any continuous path from the left pool to the right crosses x = 0. Find the smallest H on that line. To show this level works, check that the straight path between the bottoms never climbs higher.</p>
+    <div class="lab-actions">
+      <button class="lab-btn primary lab-practise" type="button">Try the questions →</button>
+      <button class="lab-btn link lab-plots" type="button">Back to the plots</button>
+    </div>
+  </section>
+  <div class="lab-quiz" tabindex="-1" hidden=""></div>
+  <p class="lab-stack" hidden=""><a href="stack/index.html#flood">Try a related STACK question in 3D →</a></p>
   <footer class="lab-end"><a href="labs.html">All nine labs</a><a href="lab-waves.html">Next · Wave Detective →</a></footer>
 </article>
 <link rel="stylesheet" href="distrib/jsxgraph.css">

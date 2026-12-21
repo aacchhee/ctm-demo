@@ -1,15 +1,18 @@
 {
-  "jsxgraph": "0039af714ada7b8230220af9f07663631233d450",
-  "jsxgraph-quarto": "69e477535f9b6fd5deb4e7b018802e3e937135c4",
+  "jsxgraph": "a46eba1b641a6943c7b54a1d5f7f077fb658bdf3",
+  "jsxgraph-quarto": "ad9c134cd88706b448b7a7011342dbaf6d7acf9e",
   "runtime": {
-    "jsxgraphcore.js": "182775592194482ed88eeddc230a65d32003cc209970fcf4ae6e977e9a1f402d",
+    "jsxgraphcore.js": "d5e83d4664e9c241747384be8308c687c4c4e25d8e810d76a3d604554fed60c4",
     "jsxgraph.css": "03899cf509a058c131b898f3ffaf01e99f26bd91c681515647c76ded470562ee",
-    "jsxgraph-surface.js": "c02913366cd6a596f65511d5f065d3e6dbfcaeb0cdada5e2a89e4c0b5a66dad2",
-    "jsxgraph-time.js": "e0e6ffae6de19838ba77caa3a8f426ca298f0c5496a257da0f0f961c3d45fbd4"
+    "jsxgraph-surface.js": "27cd2aef514ca1768d3ff8092460794b57b09292a4ac28d8204b58da76ddb624",
+    "jsxgraph-time.js": "d22827a7ccefe86dc4ca26264ad6b8d09ea6d91c8729d86322d1c85f11666edc"
+  },
+  "standalone": {
+    "jsxgraph-gl3d.js": "50cef3e930dd62aa3e918049f8ce458383ed983cdf1953ab7734dfc22a3a0739"
   },
   "stack": {
-    "jsxgraph-3d.js": "dbf7a6bbe703c14c790c5d23c4415447387d67a766cf0f1899643e81b006cfdf",
-    "build.json": "26bd11af3703049e272664310fc6b807492af6f63b379f84c8156a21f3155785",
+    "jsxgraph-3d.js": "3e0307daf9b9e8a29ef549cc159c4b9f0bc2327704a56756aad3cfcfa4f48265",
+    "build.json": "e3387c812128ae5b52ce78c38f96f46f36d7aa463c3239573ccb677ae576123c",
     "flood.xml": "08c307f1bec56b99d3e1ca7a4c235fd2526507647634766914f245d71b87c85f",
     "fold.xml": "0893159ba77da5c9ddbe74926c9c7edd9b50e3f93191f82eca34ace8e4d7a896",
     "moodle/flood.xml": "60c5d054528c95b176be6003b1150e8bd957f91d204cae6c130a6d2e6dba3f31",
@@ -19,21 +22,21 @@
   },
   "labs": {
     "answers.js": "d3ab711a168980e8d8695470b8c1eebcfd0712c7a3d61e088c536a7b959c831c",
-    "app.js": "d0d0c072f68c64abe68d8135baa2ca64ea4f405a595215cc74a4a87aed53197d",
+    "app.js": "17bf8605f81f37c89e3cd5b1564789c1227102cb164e333bcf0c3680b9216a84",
     "bead.js": "84a300e6509137cae7beec838d24de3b16517dd49143ec9cb0733fb3f4e425d3",
-    "bifurcation.js": "98d6c4bd97c26e90f1709e1758415ec5e30cf8f02c16abb74908233b462d4baa",
-    "flood.js": "990abc1d4c39b81a8d0ce0cc894d709a17703e6268549e35b979065ea1bf2c6c",
-    "guide.js": "bc7a9ac7f94209e723c65b5ec2f0ecdb5423b5c71685b4720b5870f17255670d",
-    "knot.js": "64965338db82decc0265e54f4bf6c3a43229bc1ca1e2192d1625edd43a24cc7c",
-    "labs.css": "e90b36655e63bedff82c8a516f82e3620fe206de5c9c2a62da55eafc5c3ee40b",
-    "pendulums.js": "075c921b045e2005756fc0c2a9d503301e153258c2c33333c04f24b85a393010",
-    "questions.js": "e13e7609605337a489e86fd20b30220177123f458c5682c046013875f0a2cd19",
-    "railway.js": "b030cd74bf996d282607507bf3ea0327a14dd7f9fa27d537e1d7ae007e83af3f",
-    "scan.js": "9c9d2849568a014d0d1af8a1afd0302ceceba5d86f007b146462cb2c8ad160a9",
-    "springs.js": "b348de12a69a275d4381283ff4ae71f46e74a44c228643935d4984fb52d2f5d0",
-    "valley.js": "ee02262e6c75ab273a2ef2c02cfb60520ca9686957310e3fbaa26b7d868d482d",
+    "bifurcation.js": "4a22b204df5006c116dc00baf3b395b554a082c5f9fa124ea53ef48e582e5299",
+    "flood.js": "13b57781607ee2f5a5e4ed392fff084c14b2b053a38c412b185831133179cb19",
+    "guide.js": "cd90a3bb83132b816056d93b4d879a95aaefa5fae54187ecd1baf1fbc9c410d1",
+    "knot.js": "1388744331373844aa98151531a7cfe0fd5e250ffae3f07a967c8f3bd0e0980e",
+    "labs.css": "f9a12a1c6ee953f17f199a9ae463eefeacbc6b3a6d092f70b62328bdb7d2745f",
+    "pendulums.js": "35d10c8d108066e1d5a53b3b8f47b9ea1fb468eb353933fd6b8b20c082e2d769",
+    "questions.js": "5d2dbefd27cd032c31b0fe84718a8acba52433e0f9dee6858a4e0644a9cbe2ed",
+    "railway.js": "a433d8c65aad2d63c0f019ccf9cdf6b63f58a56cca52e24dade011716d94dd3c",
+    "scan.js": "fe888e2186ff4987d5c2b48d526671bce809425ad1ae854b46e38bfd95278e86",
+    "springs.js": "af6a1498ba6fc1dbe7ccffee58664de600eb798a00e5b4e4fdc29dcb72105fe9",
+    "valley.js": "5a3a7621445df0d36061c01047609fe7e062275eb30e21c00440df4c68793011",
     "view.js": "22d7b306227f542b3474a400ff989c6cd9faeead4efa5ead7c510df91365797a",
-    "waves.js": "eea7bfa89e228356bb94378ec7bb94c1538a866ce499c0ac6315f43c4c601a51"
+    "waves.js": "ee9bec23b8954301fe50290a8c8038360ad3bbba1226ce9ab8b54f417f9c0f1b"
   },
   "quarto": "1.8.27"
 }

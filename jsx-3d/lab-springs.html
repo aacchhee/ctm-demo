@@ -165,18 +165,20 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>04 / 09 &nbsp; · &nbsp; Resonance</span></div>
   <h1>Spring Lab</h1>
-  <p class="lab-lead">Does driving a spring at its natural frequency give the largest steady displacement amplitude?</p>
-  <div class="lab-brief">
-    <p class="lab-given"><strong>Given</strong> A 1 kg mass on a spring of stiffness 4 N/m starts from rest at x = 0.6 m. For the driven test, damping b = 2 N·s/m and a force of amplitude F₀ = 1 N oscillates at angular frequency ω.</p>
-    <p class="lab-find"><strong>Find</strong> Time the free oscillations, then compare steady amplitudes to locate the strongest response relative to the undamped natural frequency.</p>
-    <details class="lab-model"><summary>Mathematical model</summary><p>The motion obeys m x″ + b x′ + kx = F₀ cos(ωt), with m = 1 kg and k = 4 N/m. Without a drive, the natural angular frequency is √(k/m). Damping changes the free oscillation frequency to √(k/m − (b/2m)²) when the radicand is positive. For b &gt; 0 and F₀ &gt; 0 the steady amplitude in metres is A = F₀/√((k − mω²)² + b²ω²).</p></details>
-  </div>
-  <aside class="lab-fallback"><p>With b = 2 N·s/m and F₀ = 1 N, which drive frequency gives the greatest steady amplitude?</p>
-  <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
-  <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
-  <div class="lab-prediction"></div>
+  <p class="lab-lead">How long does one bounce take?</p>
+  <aside class="lab-fallback"><p>Drag Time to the right. Watch the weight as the dot on Total moves between the diamonds.</p><p>The motion obeys m x″ + b x′ + kx = F₀ cos(ωt), with m = 1 kg and k = 4 N/m. Without a drive, the natural angular frequency is √(k/m). Damping changes the free oscillation frequency to √(k/m − (b/2m)²) when the radicand is positive. For b &gt; 0 and F₀ &gt; 0 the steady amplitude in metres is A = F₀/√((k − mω²)² + b²ω²).</p>
+    <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
+    <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
+  <section class="lab-start" hidden="" tabindex="-1">
+    <p><strong>Start here</strong> Drag Time to the right. Watch the weight as the dot on Total moves between the diamonds.</p>
+  </section>
   <section class="lab-route" hidden="">
-    <p class="lab-read"><strong>Read the plots</strong> Drag the time graph or use Time to match the dot on Total to the moving mass. The graph shows x (m) against time (s). Changing a setting restarts Time and rescales the graph. With drive and damping, the 3D surface shows the amplitude A (m) of the Steady trace across ω (rad/s) and b (N·s/m).</p>
+    <div class="lab-subhead"><h2>Does driving a spring at its natural frequency give the largest steady displacement amplitude?</h2><button type="button" class="lab-btn link lab-replay">Revisit first experiment</button></div>
+    <details class="lab-brief"><summary>What’s given and how to read the plots</summary>
+      <p class="lab-given"><strong>Given</strong> A 1 kg mass on a spring of stiffness 4 N/m starts from rest at x = 0.6 m. For the driven test, damping b = 2 N·s/m and a force of amplitude F₀ = 1 N oscillates at angular frequency ω.</p>
+      <p class="lab-find"><strong>Find</strong> Time the free oscillations, then compare steady amplitudes to locate the strongest response relative to the undamped natural frequency.</p>
+      <p class="lab-read"><strong>Read the plots</strong> Drag the time graph or use Time to match the dot on Total to the moving mass. The graph shows x (m) against time (s). Changing a setting restarts Time and rescales the graph. With drive and damping, the 3D surface shows the amplitude A (m) of the Steady trace across ω (rad/s) and b (N·s/m).</p>
+    </details>
     <div class="lab-focus" tabindex="-1"></div>
   </section>
   <div class="lab-work">
@@ -184,7 +186,14 @@ ul.task-list li input[type="checkbox"] {
       <section class="lab-space">
         <div class="lab-subhead"><h2>Spring response</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
+        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Zoom with + and −.</p>
+      </section>
+      <section class="lab-comparison">
+        <div class="lab-stop-row">
+          <div class="lab-stops" role="group" aria-label="Jump to a reading"></div>
+          <div class="lab-reading"></div>
+        </div>
+        <p class="lab-notice" role="status"></p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Displacement</h2></div>
@@ -192,18 +201,37 @@ ul.task-list li input[type="checkbox"] {
         <p class="lab-caption"></p>
       </section>
     </div>
+    <div class="lab-after-start">
+      <div class="lab-subhead"><h2>Next, take measurements</h2><button type="button" class="lab-btn primary lab-measure">Start measuring →</button></div>
+      <p>Does driving a spring at its natural frequency give the largest steady displacement amplitude?</p>
+      <details class="lab-guess"><summary>Make a prediction (optional)</summary><div class="lab-prediction"></div></details>
+    </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
       <div class="lab-observation"></div>
-      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+      <details class="lab-reflection"><summary>Review your observations</summary>
         <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
       </details>
-      <p class="lab-bridge"><strong>Connect the mathematics</strong> One cycle covers 2π radians. Use 2π/T for each free run. With a drive, Total = Steady + Transient, so the largest early excursion can be misleading. The largest steady amplitude occurs where D = (k − mω²)² + b²ω² is smallest, since A = F₀/√D.</p>
+      <div class="lab-actions lab-path">
+        <button class="lab-btn minor lab-explain" type="button">See a worked example →</button>
+        <button class="lab-btn link lab-new" type="button">New attempt</button>
+      </div>
     </div>
   </div>
-  <div class="lab-quiz" hidden=""></div>
+  <section class="lab-maths" tabindex="-1" hidden="">
+    <p class="lab-tag">From a reading to a calculation</p>
+    <h2>Worked example</h2>
+    <ol><li><strong>Read</strong> With no drive or damping, the two diamonds mark consecutive peaks at 0.00 s and 3.14 s.</li><li><strong>Calculate</strong> The time for one complete cycle is called the period. Subtract the peak times to get T ≈ 3.14 s − 0.00 s = 3.14 s.</li><li><strong>Interpret</strong> One cycle is a full turn of 2π radians. Divide that turn by the period to find how many radians the motion covers per second.</li></ol>
+    <details class="lab-model"><summary>Mathematical model</summary><p>The motion obeys m x″ + b x′ + kx = F₀ cos(ωt), with m = 1 kg and k = 4 N/m. Without a drive, the natural angular frequency is √(k/m). Damping changes the free oscillation frequency to √(k/m − (b/2m)²) when the radicand is positive. For b &gt; 0 and F₀ &gt; 0 the steady amplitude in metres is A = F₀/√((k − mω²)² + b²ω²).</p></details>
+    <p class="lab-bridge"><strong>Connect the mathematics</strong> One cycle covers 2π radians. Use 2π/T for each free run. With a drive, Total = Steady + Transient, so the largest early excursion can be misleading. The largest steady amplitude occurs where D = (k − mω²)² + b²ω² is smallest, since A = F₀/√D.</p>
+    <div class="lab-actions">
+      <button class="lab-btn primary lab-practise" type="button">Try the questions →</button>
+      <button class="lab-btn link lab-plots" type="button">Back to the plots</button>
+    </div>
+  </section>
+  <div class="lab-quiz" tabindex="-1" hidden=""></div>
   
   <footer class="lab-end"><a href="labs.html">All nine labs</a><a href="lab-flood.html">Next · Flood the Pass →</a></footer>
 </article>

@@ -165,18 +165,20 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>01 / 09 &nbsp; · &nbsp; Dynamics</span></div>
   <h1>Twin Pendulums</h1>
-  <p class="lab-lead">Can a 0.1° difference put two pendulum tips more than 10 cm apart at five seconds?</p>
-  <div class="lab-brief">
-    <p class="lab-given"><strong>Given</strong> Each double pendulum has two 1 m rods and starts from rest. From the downward vertical, the lower rods start at 10° for A and 10.1° for B, while both upper rods start at either 5° or 120°.</p>
-    <p class="lab-find"><strong>Find</strong> Use the two tip gaps at exactly 5 s to decide which releases exceed 10 cm.</p>
-    <details class="lab-model"><summary>Mathematical model</summary><p>Two rigid, massless rods carry 1 kg point masses at the hinge and tip. Gravity is 9.81 m/s² and friction is absent. For upper and lower angles a and b measured from downward vertical, the tip is (sin a + sin b, −cos a − cos b) m. Gravity turns the rods about the pivot. Each weight times its horizontal offset gives the magnitude of its torque. The rods share a moving hinge, so their accelerations are linked.</p></details>
-  </div>
-  <aside class="lab-fallback"><p>Release both pendulums from rest with lower rods at 10° and 10.1°. Which common upper angle gives a tip gap above 10 cm at 5 s?</p>
-  <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
-  <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
-  <div class="lab-prediction"></div>
+  <p class="lab-lead">Will two nearby pendulum tips stay close?</p>
+  <aside class="lab-fallback"><p>Drag Time to move both tips. On the top graph, a higher dot means a wider gap.</p><p>Two rigid, massless rods carry 1 kg point masses at the hinge and tip. Gravity is 9.81 m/s² and friction is absent. For upper and lower angles a and b measured from downward vertical, the tip is (sin a + sin b, −cos a − cos b) m. Gravity turns the rods about the pivot. Each weight times its horizontal offset gives the magnitude of its torque. The rods share a moving hinge, so their accelerations are linked.</p>
+    <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
+    <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
+  <section class="lab-start" hidden="" tabindex="-1">
+    <p><strong>Start here</strong> Drag Time to move both tips. On the top graph, a higher dot means a wider gap.</p>
+  </section>
   <section class="lab-route" hidden="">
-    <p class="lab-read"><strong>Read the plots</strong> Time runs up the 3D trails (A solid, B dashed) and right along both gap plots. The plane and both cursors mark the same instant. The front views and tip coordinates (x, y in m) follow the active top row. Check each gap’s units because the vertical scales differ. A dashed horizontal line marks 10 cm where it fits.</p>
+    <div class="lab-subhead"><h2>Can a 0.1° difference put two pendulum tips more than 10 cm apart at five seconds?</h2><button type="button" class="lab-btn link lab-replay">Revisit first experiment</button></div>
+    <details class="lab-brief"><summary>What’s given and how to read the plots</summary>
+      <p class="lab-given"><strong>Given</strong> Each double pendulum has two 1 m rods and starts from rest. From the downward vertical, the lower rods start at 10° for A and 10.1° for B, while both upper rods start at either 5° or 120°.</p>
+      <p class="lab-find"><strong>Find</strong> Use the two tip gaps at exactly 5 s to decide which releases exceed 10 cm.</p>
+      <p class="lab-read"><strong>Read the plots</strong> Time runs up the 3D trails (A solid, B dashed) and right along both gap plots. The plane and both cursors mark the same instant. The front views and tip coordinates (x, y in m) follow the active top row. Check each gap’s units because the vertical scales differ. A dashed horizontal line marks 10 cm where it fits.</p>
+    </details>
     <div class="lab-focus" tabindex="-1"></div>
   </section>
   <div class="lab-work">
@@ -184,7 +186,14 @@ ul.task-list li input[type="checkbox"] {
       <section class="lab-space">
         <div class="lab-subhead"><h2>Time and position</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
+        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Zoom with + and −.</p>
+      </section>
+      <section class="lab-comparison">
+        <div class="lab-stop-row">
+          <div class="lab-stops" role="group" aria-label="Jump to a reading"></div>
+          <div class="lab-reading"></div>
+        </div>
+        <p class="lab-notice" role="status"></p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Tip separation</h2></div>
@@ -192,18 +201,37 @@ ul.task-list li input[type="checkbox"] {
         <p class="lab-caption"></p>
       </section>
     </div>
+    <div class="lab-after-start">
+      <div class="lab-subhead"><h2>Next, take measurements</h2><button type="button" class="lab-btn primary lab-measure">Start measuring →</button></div>
+      <p>Can a 0.1° difference put two pendulum tips more than 10 cm apart at five seconds?</p>
+      <details class="lab-guess"><summary>Make a prediction (optional)</summary><div class="lab-prediction"></div></details>
+    </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
       <div class="lab-observation"></div>
-      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+      <details class="lab-reflection"><summary>Review your observations</summary>
         <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
       </details>
-      <p class="lab-bridge"><strong>Connect the mathematics</strong> At release the lower rods share a hinge. Bisect their angle δ to form two right triangles, each with half the gap opposite δ/2. The gap is 2L sin(δ/2) for length L and positive δ in radians. Once the hinges move apart, subtract the simultaneous tip coordinates and use √(Δx² + Δy²).</p>
+      <div class="lab-actions lab-path">
+        <button class="lab-btn minor lab-explain" type="button">See a worked example →</button>
+        <button class="lab-btn link lab-new" type="button">New attempt</button>
+      </div>
     </div>
   </div>
-  <div class="lab-quiz" hidden=""></div>
+  <section class="lab-maths" tabindex="-1" hidden="">
+    <p class="lab-tag">From a reading to a calculation</p>
+    <h2>Worked example</h2>
+    <ol><li><strong>Read</strong> At release the lower rods share a hinge. The front views show starting angles of 10° and 10.1°.</li><li><strong>Calculate</strong> Their difference is 0.1°. In radians this is 0.1 × π / 180 ≈ 0.001745.</li><li><strong>Interpret</strong> For such a small turn, the tip gap is almost the rod length times that angle. On a 1000 mm rod this gives about 1.745 mm, matching the first reading.</li></ol>
+    <details class="lab-model"><summary>Mathematical model</summary><p>Two rigid, massless rods carry 1 kg point masses at the hinge and tip. Gravity is 9.81 m/s² and friction is absent. For upper and lower angles a and b measured from downward vertical, the tip is (sin a + sin b, −cos a − cos b) m. Gravity turns the rods about the pivot. Each weight times its horizontal offset gives the magnitude of its torque. The rods share a moving hinge, so their accelerations are linked.</p></details>
+    <p class="lab-bridge"><strong>Connect the mathematics</strong> At release the lower rods share a hinge. Bisect their angle δ to form two right triangles, each with half the gap opposite δ/2. The gap is 2L sin(δ/2) for length L and positive δ in radians. Once the hinges move apart, subtract the simultaneous tip coordinates and use √(Δx² + Δy²).</p>
+    <div class="lab-actions">
+      <button class="lab-btn primary lab-practise" type="button">Try the questions →</button>
+      <button class="lab-btn link lab-plots" type="button">Back to the plots</button>
+    </div>
+  </section>
+  <div class="lab-quiz" tabindex="-1" hidden=""></div>
   
   <footer class="lab-end"><a href="labs.html">All nine labs</a><a href="lab-valley.html">Next · Split the Valley →</a></footer>
 </article>
