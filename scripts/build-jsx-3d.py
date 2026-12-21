@@ -40,6 +40,8 @@ pins = json.loads((pages / 'pins.json').read_text())
 # data-linked hosts per page. Inline pages have no iframes; index and question are eager frames.
 COUNTS = {'index': 1, 'lessons': 5, 'question': 1, 'signals': 2, 'plot3d': 2,
           'gallery': 7, 'optimize': 2, 'authoring': 0, 'maintainers': 0}
+LABS = ('pendulums', 'valley', 'bifurcation', 'springs', 'flood', 'waves', 'scan', 'knot', 'railway')
+COUNTS.update({'labs': 0, **{'lab-' + name: 0 for name in LABS}})
 INLINE = {'lessons', 'signals', 'plot3d', 'gallery', 'optimize'}
 # One window per scene, in page order, each shared through the page address.
 WINDOWS = {'gallery': ['mobius', 'intersect', 'vectors', 'wave', 'coordinates', 'planes', 'frenet'],
@@ -191,8 +193,15 @@ def assemble(work, local, require_pins=False, browser=False):
     (lesson / 'examples').mkdir()
     for name in ('parent.lua', 'parent.js'):
         shutil.copy2(ext / 'examples' / name, lesson / 'examples')
+    run(root, 'node', '--test', 'scripts/labs/*.test.mjs')
+    run(root, 'node', 'scripts/labs/pages.mjs', str(lesson))
     run(lesson, 'quarto', 'render')
     site = lesson / '_site'
+    assets = site / 'labs'
+    assets.mkdir(exist_ok=True)
+    for file in (pages / 'labs').iterdir():
+        if file.suffix in {'.js', '.css'}:
+            shutil.copy2(file, assets / file.name)
     licenses = site / 'licenses'
     licenses.mkdir(exist_ok=True)
     for file in ['LICENSE.MIT', 'LICENSE.LGPL', 'COPYRIGHT']:
@@ -211,6 +220,7 @@ def assemble(work, local, require_pins=False, browser=False):
         if len(files) != 1 or digest(files[0]) != value or digest(site / 'distrib' / file) != value:
             raise ValueError(f'Failed runtime identity check: {file}')
     record = dict(revisions, runtime=expected,
+                  labs={f.name: digest(f) for f in sorted(assets.iterdir())},
                   quarto=subprocess.check_output(['quarto', '--version'], text=True).strip())
     if local:
         record['local'] = True
@@ -276,6 +286,12 @@ def check_pages(site, revisions):
         if re.search(GENERIC_FALLBACK, html):
             raise ValueError(f'A scene block with spec on {page} has no fallback="…": its text only lists '
                              'the object types')
+    catalog = (site / 'labs.html').read_text()
+    for lab in LABS:
+        content = (site / f'lab-{lab}.html').read_text()
+        if (f'lab-{lab}.html' not in catalog or f'./labs/{lab}.js' not in content
+                or 'distrib/jsxgraph-surface.js' not in content or '<noscript>' not in content):
+            raise ValueError('Incomplete lab page ' + lab)
     guide_html = (site / 'maintainers.html').read_text()
     if not all(revision in guide_html for revision in revisions.values()):
         raise ValueError('Missing pinned source links in the maintainer guide')

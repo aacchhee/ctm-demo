@@ -7,6 +7,8 @@ Choose a point, then turn on **Directional derivative**. Drag the handle on the 
 ```{.jsxgraph scene="explorer" assessment_id="walk"}
 ```
 
+Try the [nine interactive physics labs](labs.qmd), from double pendulums to a railway that turns upside down.
+
 ## Try the opposite direction
 
 The arrow on the red curve shows the direction of travel. Add 180° to your angle. What happens to the sign of the slope? Turn on **Gradient** and look for the direction where the two arrows align.

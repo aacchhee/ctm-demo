@@ -1,7 +1,7 @@
 project:
   type: website
   render: [index.qmd, lessons.qmd, signals.qmd, question.qmd, plot3d.qmd, gallery.qmd, optimize.qmd,
-           authoring.qmd, maintainers.qmd]
+           authoring.qmd, maintainers.qmd, labs.qmd, 'lab-*.qmd']
 website:
   title: "Surface explorer"
   search: false
@@ -13,6 +13,8 @@ website:
     left:
       - text: Explore
         href: index.qmd
+      - text: Physics labs
+        href: labs.qmd
       - text: Sections
         href: lessons.qmd
       - text: 3D scenes
@@ -27,10 +29,12 @@ website:
         href: signals.qmd
       - text: Try a question
         href: question.qmd
-      - text: For teachers
-        href: authoring.qmd
-      - text: Maintainers
-        href: maintainers.qmd
+      - text: Guides
+        menu:
+          - text: For teachers
+            href: authoring.qmd
+          - text: Maintainers
+            href: maintainers.qmd
 format:
   html:
     theme: default

@@ -1,0 +1,274 @@
+// One View3D per mounted lab. Model coordinates stay in the lab's units.
+// JSXGraph supplies the projection, WebGL surfaces and CPU wireframe fallback.
+const ink = '#153044';
+const outline = 'paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round';
+const tick = value => String(+value.toPrecision(3)).replace('-', '−');
+const defaultAspect = [1, 1, 0.75];
+const defaultCamera = [-0.55, 0.55];
+const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
+let serial = 0;
+
+// createSurfaceView projects half the x extent to one board unit. A fixed scale
+// for all angles keeps the scene from growing and shrinking while orbiting.
+export function viewport(width, height, scene, zoom = 1) {
+    const [x, y, z] = scene.aspect ?? defaultAspect;
+    const axes = scene.axes !== false;
+    // A torus or a ribbon fits inside the cylinder inscribed in its box.
+    const halfWidth = (scene.round ? Math.max(x, y) : Math.hypot(x, y)) / x;
+    const halfHeight = Math.hypot(halfWidth, z / x);
+    const padX = axes ? 40 : 12;
+    const padY = axes ? 26 : 12;
+    const scale = zoom * Math.max(1, Math.min(
+        (width / 2 - padX) / halfWidth,
+        (height / 2 - padY) / halfHeight
+    ));
+    return [-width / 2 / scale, height / 2 / scale, width / 2 / scale, -height / 2 / scale];
+}
+
+export function createView(root) {
+    const { JSXGraph, GL3D } = window.JXG;
+    const host = document.createElement('div');
+    do host.id = 'physics-view-' + ++serial;
+    while (document.getElementById(host.id));
+    host.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+    host.setAttribute('aria-hidden', 'true');
+    root.append(host);
+    root.tabIndex = 0;
+    root.style.touchAction = 'pan-y pinch-zoom';
+    if (!root.hasAttribute('aria-label')) {
+        root.setAttribute('aria-label', '3D scene. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset.');
+    }
+    const events = new AbortController();
+    const on = (name, fn) => root.addEventListener(name, fn, { signal: events.signal });
+    let board, view, axes, scene, drag, pending, disposed = false;
+    let azimuth, elevation, magnification = 1;
+    const surfaces = [], lines = [], arrows = [], points = [];
+
+    const bounds = () => viewport(host.clientWidth, host.clientHeight, scene, magnification);
+    function resize() {
+        if (!board || !host.clientWidth || !host.clientHeight) return;
+        board.resizeContainer(host.clientWidth, host.clientHeight, true, true);
+        board.setBoundingBox(bounds(), false);
+    }
+    const observer = new ResizeObserver(resize);
+    observer.observe(host);
+
+    function start() {
+        board = JSXGraph.initBoard(host, {
+            boundingbox: bounds(), axis: false, showNavigation: false,
+            showCopyright: false, showInfobox: false, registerEvents: false,
+            pan: { enabled: false }, zoom: { enabled: false, wheel: false },
+            resize: { enabled: false }, keyboard: { enabled: false }
+        });
+        view = GL3D.createSurfaceView(board, {
+            box3D: scene.box, boxAspect: scene.aspect ?? defaultAspect, camera: { azimuth, elevation }
+        });
+        // Only the native, invisible axes and planes exist at this point.
+        // Skip this auxiliary geometry on ordinary animation updates.
+        for (const el of board.objectsList) {
+            if (el !== view && !el.visPropCalc.visible && el.elType !== 'view3d_slider') {
+                el.needsRegularUpdate = false;
+            }
+        }
+        view.create('glbox3d', [], {
+            grid: 6, fillColor: '#f7fafb', strokeColor: '#d3e2e5',
+            visible: () => scene.floor !== false
+        });
+    }
+
+    function createAxes() {
+        const labels = GL3D.createBoxAxes(view, {
+            names: scene.axes, ticks: 8, edgeColor: '#93aeb7',
+            fmt: tick,
+            labelStyle: { fontSize: 12, strokeColor: '#486471', cssStyle: outline },
+            nameStyle: { fontSize: 14, strokeColor: ink, cssStyle: 'font:600 14px system-ui;' + outline }
+        });
+        // Looking along an axis collapses its two ends onto each other.
+        // Hide its labels as soon as there's too little room between them.
+        function fits(k) {
+            const aspect = scene.aspect ?? defaultAspect;
+            const eye = labels.state().eye[k];
+            const projected = 2 * board.unitX * aspect[k] / aspect[0] * Math.sqrt(1 - eye * eye);
+            return projected >= (k === 2 ? 30 : 75);
+        }
+        labels.names.forEach((el, k) => el.setAttribute({ visible: () => fits(k) }));
+        labels.labels.z.forEach(el => el.setAttribute({ visible: () => fits(2) }));
+        // The near corner belongs to both horizontal axes. Give both values
+        // there when they differ (e.g. frequency and damping).
+        labels.labels.y.forEach((el, i) => el.setAttribute({
+            visible: () => fits(1) && (i !== labels.state().iy || !fits(0))
+        }));
+        labels.labels.x.forEach((el, i) => {
+            el.setAttribute({ visible: () => fits(0) });
+            el.setText(() => {
+                const { ix, nearX, nearY } = labels.state();
+                return i === ix && fits(1) && nearX !== nearY
+                    ? '(' + tick(nearX) + ', ' + tick(nearY) + ')' : tick(scene.box[0][i]);
+            });
+        });
+        return labels;
+    }
+
+    function syncSurfaces(items = []) {
+        while (surfaces.length > items.length) view.removeObject(surfaces.pop().el);
+        items.forEach(({ key, parents, attrs = {} }, i) => {
+            const old = surfaces[i];
+            if (old && key != null && key === old.key) return;
+            let el = old?.el;
+            if (el && Object.keys(old.attrs).every(k => k in attrs)) {
+                el.setAttribute(attrs);
+                el.setData(parents);
+            } else {
+                if (el) view.removeObject(el);
+                el = view.create('glsurface3d', parents, attrs);
+            }
+            surfaces[i] = { key, attrs, el };
+        });
+    }
+
+    // Coordinates can change on every frame. Keep the existing elements and
+    // their SVG nodes unless a slot disappears or its appearance changes.
+    function sync(pool, items = [], create) {
+        while (pool.length > items.length) view.removeObject(pool.pop().el);
+        items.forEach((item, i) => {
+            const style = [item.color, item.width, item.dash, item.size, item.label, scene.occlusion].join('|');
+            const old = pool[i];
+            if (old?.style === style) return;
+            if (old) view.removeObject(old.el);
+            pool[i] = { style, el: create(item, i) };
+        });
+    }
+
+    function draw(next) {
+        if (disposed) return;
+        const prior = scene;
+        const changeAxes = !prior || String(next.axes) !== String(prior.axes);
+        if (changeAxes) axes?.remove();
+        scene = next;
+        if (!board) {
+            [azimuth, elevation] = scene.camera ?? defaultCamera;
+            start();
+        }
+        board.suspendUpdate();
+        try {
+            view.bbox3D = scene.box;
+            if (prior && (changeAxes || scene.round !== prior.round || String(scene.aspect) !== String(prior.aspect))) {
+                view.setAttribute({ boxAspect: scene.aspect ?? defaultAspect });
+                board.setBoundingBox(bounds(), false);
+            }
+            if (changeAxes) axes = scene.axes === false ? null : createAxes();
+            syncSurfaces(scene.surfaces);
+            const occlusion = scene.occlusion && { bias: 0.001, opacity: 0.36, width: 0.7 };
+            sync(lines, scene.lines, ({ color, width, dash }, i) =>
+                view.create('polyline3d', [() => scene.lines[i].points], {
+                    strokeColor: color ?? ink, strokeWidth: width ?? 3, dash: dash ? [6, 4] : 0, occlusion
+                }));
+            sync(arrows, scene.arrows, ({ color, width }, i) =>
+                view.create('arrow3d', [() => scene.arrows[i].from, () => scene.arrows[i].to], {
+                    strokeColor: color ?? ink, strokeWidth: width ?? 3, occlusion
+                }));
+            // Point3D prepends a homogeneous coordinate to an array returned
+            // by a function. A point may share its coordinates with a path.
+            sync(points, scene.points, ({ color, size, label }, i) =>
+                view.create('point3d', [() => scene.points[i].xyz.slice()], {
+                    name: label ?? '', withLabel: !!label, fixed: true, highlight: false,
+                    occlusion,
+                    label: { display: 'internal', fontSize: 14, strokeColor: ink, offset: [10, 10],
+                        cssStyle: 'font-weight:bold;' + outline },
+                    strokeColor: '#fff', strokeWidth: 2, fillColor: color ?? ink, size: size ?? 5
+                }));
+        } finally {
+            // unsuspendUpdate requests a full layout, including hidden planes.
+            // Only the view and its live children need an ordinary frame.
+            board.isSuspendedUpdate = false;
+        }
+        board.update();
+    }
+
+    function rotate() {
+        pending = null;
+        if (!view) return;
+        elevation = clamp(elevation, -Math.PI / 2, Math.PI / 2);
+        const { az, el } = GL3D.toViewAngles({ azimuth, elevation });
+        view.setView(az, el < 0 ? el + Math.PI * 2 : el);
+    }
+
+    function zoom(factor) {
+        if (!board) return;
+        magnification = clamp(magnification * factor, 0.6, 3);
+        board.setBoundingBox(bounds(), false);
+    }
+
+    function reset() {
+        if (!scene || !board) return;
+        [azimuth, elevation] = scene.camera ?? defaultCamera;
+        magnification = 1;
+        board.setBoundingBox(bounds(), false);
+        rotate();
+    }
+
+    on('keydown', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.target !== root) return;
+        switch (event.key) {
+            case 'ArrowLeft': azimuth -= 0.12; break;
+            case 'ArrowRight': azimuth += 0.12; break;
+            case 'ArrowUp': elevation += 0.1; break;
+            case 'ArrowDown': elevation -= 0.1; break;
+            case '+': case '=': zoom(1.15); break;
+            case '-': zoom(1 / 1.15); break;
+            case 'Home': reset(); break;
+            default: return;
+        }
+        event.preventDefault();
+        if (event.key.startsWith('Arrow')) rotate();
+    });
+
+    on('pointerdown', e => {
+        if (!view || !e.isPrimary || e.button !== 0 || drag) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, azimuth, elevation };
+        root.setPointerCapture(e.pointerId);
+    });
+    on('pointermove', e => {
+        if (drag?.id !== e.pointerId) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.active) {
+            if (Math.hypot(dx, dy) < 5 || (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx))) return;
+            drag.active = true;
+            view.glLayer().setMotion(true);
+        }
+        azimuth = drag.azimuth + dx * 0.012;
+        elevation = drag.elevation + dy * 0.01;
+        pending ??= requestAnimationFrame(rotate);
+    });
+    function end(e) {
+        if (drag?.id !== e.pointerId) return;
+        if (drag.active) {
+            cancelAnimationFrame(pending);
+            view.glLayer().setMotion(false);
+            rotate();
+        }
+        drag = null;
+    }
+    on('pointerup', end);
+    on('pointercancel', end);
+    on('lostpointercapture', end);
+
+    function destroy() {
+        if (disposed) return;
+        disposed = true;
+        observer.disconnect();
+        events.abort();
+        cancelAnimationFrame(pending);
+        if (board) {
+            board.suspendUpdate();
+            // Remove the three view sliders before freeBoard visits their
+            // baselines, which a slider also removes as part of its teardown.
+            for (const slider of [view.az_slide, view.el_slide, view.bank_slide]) board.removeObject(slider);
+            JSXGraph.freeBoard(board);
+            board = view = null;
+        }
+        host.remove();
+    }
+
+    return { draw, zoom, reset, destroy };
+}

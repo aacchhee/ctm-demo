@@ -77,3 +77,8 @@ section.level2 + section.level2 { margin-top: 2.2rem }
 }
 /* Long code names in table cells (the maintainer guide) wrap instead of widening a phone page. */
 main table code { overflow-wrap: anywhere }
+@media(min-width:992px) {
+  .navbar-nav { font-size:.92rem; gap:clamp(0px, calc(5vw - 52px), .6rem) }
+  .navbar-nav .nav-link { white-space:nowrap }
+  .navbar-brand-container { flex-shrink:0 }
+}
