@@ -5,7 +5,7 @@
     const water = paint(view,()=>0,span,across,{
         resolution:2,fillOpacity:0.64,colorMap:'#197bc2',lighting:false,wire:{visible:false}
     });
-    const edge = curve(view,[],'#063b78',3);
+    const edge = curve(view,[],'#063b78');
     function draw() {
         const level = value;
         water.setData([()=>level,span,across]);

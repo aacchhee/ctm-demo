@@ -2,7 +2,7 @@
     const view = space(X,Y,[-11,10],['x','y','V']);
     const potential = h => (x,y) => x**4/4-parameter*x*x/2-h*x+y*y/2;
     const terrain = paint(view,potential(0),X,Y,{resolution:48,wire:{visible:true,lines:14}});
-    const profile = curve(view,[],'#103b59',3);
+    const profile = curve(view,[],'#103b59');
     function draw() {
         const f = potential(value);
         terrain.setData([f,X,Y]);

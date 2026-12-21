@@ -54,9 +54,14 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
         return v;
     };
     const paint = (v,form,x,y,attrs) => v.create('glsurface3d',[form,x,y],attrs);
-    const curve = (v,points,color,width) => v.create('polyline3d',[points],{strokeColor:color,strokeWidth:width});
+    // Resolve each part of the cut against the current depth buffer, including
+    // after a camera turn. Allow for sampling error along the cut itself.
+    const occlusion = {bias:0.001,opacity:0.5,width:0.7,dash:[4,4]};
+    const curve = (v,points,color) => v.create('polyline3d',[points],{
+        strokeColor:color,strokeWidth:2,occlusion
+    });
     const dot = (v,coords) => v.create('point3d',[coords],{
-        fixed:true, name:'', withLabel:false, size:5, strokeWidth:2, strokeColor:'#fff',fillColor:'#b83918'
+        fixed:true, occlusion, name:'', withLabel:false, size:5, strokeWidth:2, strokeColor:'#fff',fillColor:'#b83918'
     });
     // SCENE
     function fit() {

@@ -23,10 +23,10 @@ function board(value, options={}) {
         createElement: () => new Element(),
         hasFocus: () => !!document.activeElement
     };
-    const updates = [];
+    const updates = [], styles = {};
     const api = {
         JSXGraph: {initBoard: () => ({update() {}})},
-        GL3D: {createSurfaceView: () => ({create: () => ({
+        GL3D: {createSurfaceView: () => ({create: (type, parents, attrs) => (styles[type] = attrs, {
             setPath: points => updates.push(points), setData() {}
         })}), createBoxAxes() {}}
     };
@@ -37,7 +37,7 @@ function board(value, options={}) {
     });
     const [plot, controls] = host.children[0].children;
     const [,slider,readout] = controls.children;
-    return {field, document, plot, controls, slider, readout, updates};
+    return {field, document, plot, controls, slider, readout, updates, styles};
 }
 
 test('A late Moodle blur message cannot undo a subsequent slider edit', () => {
@@ -78,4 +78,12 @@ test('Focusing a slider without moving it keeps a typed expression', () => {
     document.activeElement = slider;
     field.dispatchEvent(new Event('change'));
     assert.equal(field.value, '6/3');
+});
+
+test('the cut has a fine continuous foreground and a fainter dashed background', () => {
+    const line = board('1').styles.polyline3d;
+    assert.ok(line.strokeWidth <= 2);
+    assert.ok(!line.dash);
+    assert.deepEqual(Array.from(line.occlusion.dash), [4, 4]);
+    assert.ok(line.occlusion.opacity < 0.7 && line.occlusion.width < 1);
 });

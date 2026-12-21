@@ -19,6 +19,20 @@ CASES = [
 ]
 
 
+def wave_cut(scene):
+    # GL3D cuts actual SVG subpaths at the depth transitions. Count the
+    # rendered dashes, including at the initial phone angle.
+    parts = scene.evaluate("""s => [...s.querySelectorAll('path[stroke="#133956"]')]
+        .filter(p => p.getTotalLength() > 0)
+        .map(p => [Number(p.getAttribute('stroke-opacity')),parseFloat(p.getAttribute('stroke-width')),
+                    p.getTotalLength(),p.getAttribute('d').split('M').length-1]).sort()""")
+    assert len(parts) == 2, parts
+    hidden, visible = parts
+    assert 0 < hidden[0] < visible[0] == 1 and 0 < hidden[1] < visible[1] <= 2, parts
+    assert hidden[3] > 5 and visible[2] > 10, parts
+    return visible[2]
+
+
 def attempt(page, name, wrong, right, equivalent):
     card = page.locator(f'#{name} .ctm-stack[data-backend="maxima"]')
     card.scroll_into_view_if_needed()
@@ -33,6 +47,12 @@ def attempt(page, name, wrong, right, equivalent):
     assert scene.evaluate("() => origin === 'null' && !!JXG.GL3D && !!stack_jxg")
     expect(frame.locator('script[src$="/jsxgraph-3d.js"]')).to_have_attribute(
         'src', page.url.rsplit('/', 1)[0] + '/jsxgraph-3d.js')
+    expect(card.locator('.stack-toolbar, .stack-new-variant, .stack-variant-approval')).to_have_count(0)
+    if name == 'waves':
+        length = wave_cut(scene)
+        for _ in range(9):
+            scene.press('ArrowRight')
+        assert wave_cut(scene) > length + 25
     before = scene.screenshot()
     scene.press('ArrowLeft')
     assert scene.screenshot() != before, f'{name}: camera did not move'

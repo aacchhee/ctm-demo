@@ -97,6 +97,26 @@ def notices(out, extensions, source_offer):
     (out / 'sources.txt').write_text('\n'.join(links))
 
 
+def fixed_questions(page, names):
+    """Accept only single, deterministic Maxima questions on this demo page.
+
+    CTM encodes even a constant exercise in a one-entry list. Keep that
+    grading payload intact and omit the optional version toolbar entirely.
+    """
+    cards = re.findall(r'<script type="application/json" class="ctm-stack-data">(.*?)</script>', page, re.S)
+    payloads = [json.loads(card) for card in cards]
+    if [data['id'] for data in payloads] != list(names):
+        raise ValueError('Unexpected fixed STACK questions')
+    for data in payloads:
+        variables = data['backend']['question']['native']['compiled']['variables']
+        if variables['random'] is not False or len(data['variants']) != 1:
+            raise ValueError('The demo requires one fixed question per card')
+    page, count = re.subn(r'<div class="stack-toolbar"[^>]*>.*?</div>', '', page, flags=re.S)
+    if count != len(names):
+        raise ValueError('Unexpected STACK toolbar markup')
+    return page
+
+
 def build(site, bundle, work):
     out = site / 'stack'
     if bundle != out / 'jsxgraph-3d.js':
@@ -116,7 +136,8 @@ def build(site, bundle, work):
     run(project, 'quarto', 'render', env=env)
     rendered = project / '_site'
     shutil.move(work / 'mathjax', rendered / 'mathjax')
-    page = (rendered / 'index.html').read_text()
+    page = fixed_questions((rendered / 'index.html').read_text(), QUESTIONS)
+    (rendered / 'index.html').write_text(page)
     for name in QUESTIONS:
         if f'data-stack-id="{name}" data-backend="maxima"' not in page:
             raise ValueError(f'Missing Maxima card for {name}')

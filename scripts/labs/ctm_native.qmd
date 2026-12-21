@@ -16,8 +16,7 @@ format:
         main.content { padding-bottom: 2rem }
         .stack-question-group { margin: .8rem 0 }
         .stack-question-group > .ctm-stack { background: #fff; border: 1px solid #d9e2e9; border-radius: 14px }
-        .stack-variant-approval::before { content: 'Practice question · ' }
-        .stack-variant-approval, .downloads { font-size: .9rem; color: #466075 }
+        .downloads { font-size: .9rem; color: #466075 }
         .stack-jsxgraph-frame { margin-inline: auto }
         h2 { scroll-margin-top: .75rem }
         @media(max-width: 560px) { .stack-question-group > .ctm-stack { padding: .6rem } }
@@ -37,6 +36,8 @@ stack:
 
 # Three 3D questions {.title}
 
+Each question has fixed values. A solid blue line is in view. Faint dashes trace the part hidden behind the surface. Drag to rotate and check the view.
+
 Move a slider or type an answer, then press **Check answer** for feedback. Use **Validate answers** to preview an expression before checking it. The first check can take a few seconds while Maxima starts in your browser.
 
 [Water level](#flood) · [Stability](#fold) · [Waves](#waves)
@@ -47,7 +48,6 @@ Move a slider or type an answer, then press **Check answer** for feedback. Use *
 #| label: flood
 #| file: flood.xml
 #| question: Flood the pass
-#| variants: 1
 ```
 
 ::: {.downloads}
@@ -60,7 +60,6 @@ Download [CTM XML](flood.xml){download="flood.xml"} · [Moodle XML](moodle/flood
 #| label: fold
 #| file: fold.xml
 #| question: The last stable tilt
-#| variants: 1
 ```
 
 ::: {.downloads}
@@ -73,7 +72,6 @@ Download [CTM XML](fold.xml){download="fold.xml"} · [Moodle XML](moodle/fold.xm
 #| label: waves
 #| file: waves.xml
 #| question: Find a wave node
-#| variants: 1
 ```
 
 ::: {.downloads}

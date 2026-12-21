@@ -8,7 +8,7 @@
     curve(view,Array.from({length:121},(_,i) => {
         const x = i/40;
         return [x,0,amplitude(x,0)];
-    }),'#133956',3);
+    }),'#133956');
     dot(view,()=>[value,0,amplitude(value,0)]);
     function draw() {}
     function describe(x) {

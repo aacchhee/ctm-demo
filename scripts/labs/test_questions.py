@@ -1,5 +1,7 @@
 """Check both STACK import formats without starting a CAS or browser."""
 import unittest
+from pathlib import Path
+from ctm_native import fixed_questions
 from xml.etree import ElementTree as ET
 
 from questions import ASSET, CASES, OUTPUT, exports
@@ -19,6 +21,22 @@ class Questions(unittest.TestCase):
             self.assertNotIn('overridejs', native)
             self.assertEqual(moodle.count('overridejs'), 1)
             self.assertEqual(moodle.replace(f' overridejs="{ASSET}"', ''), native)
+
+    def test_fixed_questions_only(self):
+        page = Path(__file__).with_name('ctm_native.qmd').read_text()
+        self.assertNotIn('#| variants:', page)
+        for slug in CASES:
+            q = ET.parse(OUTPUT / (slug + '.xml')).find('question')
+            self.assertNotRegex(q.findtext('questionvariables/text'), r'(?i)rand|seed')
+            self.assertFalse(q.findall('deployedseed'))
+        card = ('<div class="stack-toolbar" hidden=""><button>Try another version</button></div>'
+                '<script type="application/json" class="ctm-stack-data">'
+                '{"id":"test","variants":[{}],"backend":{"question":{"native":{"compiled":'
+                '{"variables":{"random":false}}}}}}</script>')
+        self.assertNotIn('stack-toolbar', fixed_questions(card, ['test']))
+        for invalid in [card.replace('false', 'true'), card.replace('[{}]', '[{},{}]'), card + card]:
+            with self.assertRaises(ValueError):
+                fixed_questions(invalid, ['test'])
 
     def test_grading_and_review(self):
         for slug in CASES:
