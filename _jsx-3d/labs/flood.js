@@ -1,4 +1,4 @@
-import { inDisk } from './answers.js';
+import { coordinatePair, inDisk } from './answers.js';
 
 // The experiment and the map response always share this terrain. The changed
 // terrain is a separate, fixed transfer problem.
@@ -23,14 +23,23 @@ export function shoreline(w) {
     return upper.map(arc => arc.concat(arc.slice().reverse().map(([x, y]) => [x, -y, w])));
 }
 
-function parsePoint(raw, keepText = false) {
-    if (typeof raw !== 'string') return null;
-    let text = raw.trim();
-    if (text.startsWith('(') && text.endsWith(')')) text = text.slice(1, -1);
-    const pair = text.split(',').map(n => n.trim().replace('−', '-'));
-    if (pair.length !== 2 || !pair.every(n => /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(n))) return null;
-    const values = pair.map(Number);
-    return values.every(n => Number.isFinite(n) && Math.abs(n) <= 1.5) ? (keepText ? pair : values) : null;
+function mapPoint(raw) {
+    const pair = coordinatePair(raw);
+    return pair?.every(n => Math.abs(Number(n)) <= 1.5) ? pair : null;
+}
+
+function crossing(w) {
+    if (w === 0) return { caption: 'Water starts at the two basin bottoms.' };
+    if (w === 1) return { caption: 'The two shorelines touch at one point. The passage has zero width.' };
+    // Below contact solve H(x, 0) = w for the two inner shores. Above
+    // contact solve H(0, y) = w for the sides of the channel.
+    const x = w < 1 ? Math.sqrt(1 - Math.sqrt(w)) : 0;
+    const y = w > 1 ? Math.sqrt(w - 1) : 0;
+    return {
+        span: `<line x1="${X(-x)}" y1="${Y(-y)}" x2="${X(x)}" y2="${Y(y)}" stroke="#391d67" stroke-width="2" stroke-dasharray="4 2"/>`,
+        caption: w < 1 ? `The dry gap between the pools along y = 0 is ${(2 * x).toFixed(2)} wide.`
+            : `Water covers the path between the basin bottoms. The open channel at x = 0 is ${(2 * y).toFixed(2)} wide along y.`
+    };
 }
 
 const X = x => 150 + 68 * x;
@@ -52,18 +61,23 @@ const grid = [-1.5, -1, -0.5, 0, 0.5, 1, 1.5].map(v => `
     <text x="${X(v)}" y="233" text-anchor="middle">${v}</text>
     <text x="39" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('');
 
-function map(loops, p) {
+function map(loops, p, starts, span = '') {
+    const bottoms = starts.map(({ xyz: [x, y] }) =>
+        `<circle cx="${X(x)}" cy="${Y(y)}" r="3.5" fill="#154e9a"/>`
+    ).join('');
     return `<svg viewBox="0 0 360 246" role="img" aria-label="Contour map with the current shoreline and water level. Select a point on the map or enter coordinates in the pass question." font-family="system-ui,sans-serif" font-size="13" fill="#153044">
       <rect x="48" y="12" width="204" height="204" fill="#faf0da"/>
       <text x="271" y="24" font-weight="600">Height</text>
       ${bands}
       <path d="${path(loops)}" fill="#8acbff" fill-opacity=".87" stroke="#154e9a" stroke-width="2.4"/>
       ${grid}
+      ${bottoms}
+      ${span}
       <text x="12" y="19" font-weight="600">y</text><text x="270" y="233" font-weight="600">x</text>
       <rect x="271" y="173" width="17" height="12" fill="#8acbff" stroke="#154e9a" stroke-width="2"/>
       <text x="296" y="184">Water</text>
-      <circle cx="279" cy="205" r="5" fill="#c64828"/><text x="296" y="210">Mark P</text>
-      ${p ? `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5.5" fill="#c64828" stroke="white" stroke-width="2"/>` : ''}
+      <circle cx="279" cy="205" r="5" fill="none" stroke="#c64828" stroke-width="2.5"/><text x="296" y="210">Mark P</text>
+      ${p ? `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="7" fill="none" stroke="#c64828" stroke-width="2.5"/>` : ''}
       <rect data-map="" x="48" y="12" width="204" height="204" fill="transparent" stroke="#153044" cursor="crosshair"/>
     </svg>`;
 }
@@ -72,7 +86,32 @@ export default {
     id: 'flood',
     title: 'Flood the Pass',
     question: 'Two pools rise at the same rate. Where will their shorelines first touch?',
-    intro: 'Mark your predicted meeting point on the contour map. Raise the water and compare the outlines at 0.9, 1 and 1.1.',
+    lesson: {
+        given: 'The terrain has height H = (x² − 1)² + y² in a dimensionless model. Both pools rise to the same level w and cover every point with H ≤ w, including the shoreline.',
+        find: 'Use the changing shoreline to locate first contact, then calculate the exact level and show why no lower level works.',
+        read: 'In 3D the water plane cuts the terrain at height H = w. The map looks straight down, with x across and y up in steps of 0.5. Its dark blue lines trace the same cut. Light blue fills H ≤ w. The other bands show fixed ground heights.',
+        steps: [
+            {
+                title: 'Measure the dry gap',
+                action: 'Set Water level w to 0.90. Follow y = 0 across the map and find the dashed line spanning the dry gap between the blue loops.',
+                record: 'Gap width along y = 0 at w = 0.90',
+                preset: { t: 0.9 }
+            },
+            {
+                title: 'Locate the crossing',
+                action: 'Raise Water level w to 1.00 and inspect the ends of that gap. Tap the map to mark P and check where P lies on the 3D terrain.',
+                record: 'Coordinates of P and what the outlines do there',
+                preset: { t: 1 }
+            },
+            {
+                title: 'Check the width',
+                action: 'Set Water level w to 1.10. Find the vertical dashed line at x = 0 and compare the flooded width with the previous view.',
+                record: 'Width along x = 0 at w = 1.10',
+                preset: { t: 1.1 }
+            }
+        ],
+        bridge: 'Any continuous path from the left pool to the right crosses x = 0. Find the smallest H on that line. To show this level works, check that the straight path between the bottoms never climbs higher.'
+    },
     model: 'H(x, y) = (x² − 1)² + y² on −1.5 ≤ x, y ≤ 1.5. All quantities are dimensionless. Both pools cover H ≤ w at the same imposed water level w. This model ignores flow.',
     prediction: {
         result: 'The pools first touch on the ridge between the basins. Compare the shoreline just before and just after the two loops meet.',
@@ -91,7 +130,7 @@ export default {
                 return mark ? mark.join(', ') : '';
             },
             setPoint(s, raw) {
-                mark = parsePoint(raw);
+                mark = mapPoint(raw)?.map(Number) ?? null;
             },
             interact(s, x, y) {
                 if (x < 48 || x > 252 || y < 12 || y > 216) return;
@@ -100,12 +139,13 @@ export default {
             frame(s) {
                 const w = s.t;
                 const loops = shoreline(w);
+                const starts = w === 0 ? loops.map(([xyz]) => ({ xyz, color: '#154e9a', size: 3 })) : [];
+                const { caption, span } = crossing(w);
                 const position = mark ? '(' + mark.join(', ') + ')' : 'Unmarked';
-                const gap = 2 * Math.sqrt(Math.max(0, 1 - Math.sqrt(w)));
                 return {
                     scene: {
                         box: [domain, domain, [0, 4]], axes: ['x', 'y', 'H'], aspect: [1, 1, 0.72],
-                        camera: [-0.32, 0.86], occlusion: true,
+                        camera: [-0.32, 0.86],
                         surfaces: [{
                             key: 'terrain',
                             parents: [(x, y) => height(x, y), domain, domain],
@@ -122,71 +162,87 @@ export default {
                             attrs: { resolution: 2, colorMap: '#329beb', fillOpacity: 0.72, lighting: false, wire: { visible: false } }
                         }],
                         lines: loops.map(points => ({ points, color: '#154e9a', width: 3 })),
-                        points: mark ? [{ xyz: [...mark, height(...mark)], color: '#c64828', size: 5, label: 'P' }] : []
+                        points: mark ? [...starts, { xyz: [...mark, height(...mark)], color: '#c64828', size: 5, label: 'P' }] : starts
                     },
                     metrics: [['Water level w', w.toFixed(2)], ['Mark P', position]],
-                    graphic: map(loops, mark),
-                    caption: `P is ${mark ? 'at ' + position : 'unmarked'}. ` +
-                        (w === 0 ? 'Water starts at the two basin bottoms.' :
-                            gap > 0 ? `The gap between the pools along y = 0 is ${gap.toFixed(2)}.` :
-                                'Water covers the path between the basin bottoms along y = 0.'),
-                    note: 'The plane shows the water level. The solid blue outlines trace the shoreline.'
+                    graphic: map(loops, mark, starts, span),
+                    caption: caption + (mark ? ` P is at ${position}.` : ''),
+                    note: 'Tap the map to set P on both plots. Each new mark replaces your answer to the first question.'
                 };
             }
         };
     },
     practice: [
         {
+            kind: 'Measure',
             response: 'point',
-            prompt: 'For H = (x² − 1)² + y², mark the first point of contact on the map or enter x, y. Marks within 0.08 of the pass count.',
+            prompt: 'For H = (x² − 1)² + y², where do the two pools first touch? Mark the map or enter x, y within 0.08 of the pass.',
+            method: 'Move Water level w through 0.90, 1.00 and 1.10. Follow the inner edges of the blue loops. Tapping the map fills this answer and each new tap replaces it.',
+            preset: { t: 0.9 },
             placeholder: 'x, y',
+            exampleAnswer: '0, 0',
+            valid: mapPoint,
             check(raw) {
-                const pair = parsePoint(raw, true);
+                const pair = mapPoint(raw);
                 return pair !== null && inDisk(pair, 0.08);
             },
             hint(raw) {
-                const p = parsePoint(raw);
-                if (!p) return 'Enter two numbers from −1.5 to 1.5 separated by a comma, or click the map.';
+                const p = mapPoint(raw);
+                if (!p) return 'Trace the shrinking gap along y = 0. Tap the map there or enter two numbers from −1.5 to 1.5 separated by a comma.';
                 return Math.hypot(Math.abs(p[0]) - 1, p[1]) <= 0.1
                     ? 'You found the bottom of a lake. What is the lowest point on the ridge between the lakes?'
-                    : 'Look halfway between the two basins and search along that ridge for its lowest point.';
+                    : 'Follow the gap along y = 0 until its ends coincide. Read x across and y up.';
             },
-            explanation: 'The pass is at (0, 0). Moving away from it along y raises the terrain, while small moves along x lead downhill toward the pools.'
+            explanation: 'The inner edges meet at (0, 0). On the line x = 0 the only term that changes is y², so the lowest crossing is at y = 0.'
         },
         {
+            kind: 'Calculate',
             prompt: 'For H = (x² − 1)² + y², what is the exact water level at first contact? Use the true pass even if your mark is slightly off.',
-            answer: 1, tolerance: 0.01,
-            hint: 'Evaluate the terrain at the pass. The height at either basin bottom is the starting level.',
-            explanation: 'At the pass, H(0, 0) = (0² − 1)² + 0² = 1. Since the flooded set includes the shoreline, contact counts at equality.'
+            method: 'Minimize H on x = 0 by setting the squared y term to zero. Substitute those exact coordinates, then compare the map one step below and above that level.',
+            answer: 1,
+            hint: 'A dry gap means the level is too low. A channel of positive width means it is too high. At first contact w equals the pass height.',
+            explanation: 'H(0, y) = 1 + y² is at least 1. Along y = 0 from x = −1 to 1, the height (1 − x²)² never exceeds 1. So w = 1 connects the bottoms at a single point on the ridge.'
         },
         {
-            prompt: 'Why does solving ∇H = 0 alone leave several possible answers?',
-            options: ['Only points along the shoreline have zero gradient.', 'A horizontal tangent makes every direction downhill.', 'The basin bottoms and the pass all have horizontal tangents.'],
+            kind: 'Explain',
+            prompt: 'The basin bottoms and the pass all have zero gradient. For H = (x² − 1)² + y², which changes show that (0, 0) is a pass?',
+            method: 'The gradient ∇H = (4x(x² − 1), 2y) lists the slopes along x and y. Compare H at (0.1, 0) and (0, 0.1) with H at the origin.',
+            options: ['Both steps reach higher ground.', 'Both steps stay level because both slopes vanish at the origin.', 'The x step reaches lower ground and the y step reaches higher ground.'],
             answer: 2,
-            hint: 'Compare a flat spot at a valley bottom with one at a mountain pass.',
-            explanation: 'The gradient (4x(x² − 1), 2y) vanishes at (±1, 0) and (0, 0). Only the saddle is downhill toward both basins.'
+            hint: 'Zero slope describes the tangent at one point. Evaluate the actual heights after taking each step.',
+            explanation: 'H(0.1, 0) = 0.9801 and H(0, 0.1) = 1.01. From height 1 the ground falls toward either basin and rises along the ridge. This is a saddle.'
         }
     ],
     transfer: [
         {
-            prompt: 'Change the terrain to H = (x² − 0.8)² + y² on the same square. At what water level do the pools first meet?',
-            answer: 0.64, tolerance: 0.01,
-            hint: 'The minima move toward each other. Use symmetry to locate the new pass and evaluate the changed expression there.',
-            explanation: 'The pass stays at (0, 0). Its height is (−0.8)² = 0.64. The new minima are at (±√0.8, 0).'
+            kind: 'Predict',
+            prompt: 'A different terrain on the same square has H = (x² − 0.8)² + (y − 0.5)². At what exact level w do its pools first meet?',
+            method: 'Work on paper. The map stays fixed. Find the new bottoms by making both squares zero, then minimize H on the line between the basins where x = 0.',
+            answer: 0.64,
+            hint: 'The pass has moved in the y direction. Which y makes (y − 0.5)² vanish?',
+            explanation: 'The bottoms move to (±√0.8, 0.5). Every crossing of x = 0 has H ≥ 0.8² = 0.64. The segment joining the bottoms reaches that maximum at (0, 0.5), so w = 0.64 works.'
         },
         {
-            prompt: 'For H = (x² − c)² + y² with 0 < c ≤ 1, why must every continuous path between the minima reach at least c²?',
-            options: ['Both endpoints have height c².', 'The path must cross x = 0, where H = c² + y².', 'Every path must touch the boundary of the square.'],
+            kind: 'Explain',
+            prompt: 'For H = (x² − c)² + (y − 0.5)² with 0 < c ≤ 1, why must every continuous path between (−√c, 0.5) and (√c, 0.5) reach at least c²?',
+            method: 'On paper sketch a curved path. The intermediate value theorem says each continuous coordinate takes every value between its endpoints.',
+            options: ['Every path must pass through the midpoint (0, 0.5).', 'Every path crosses x = 0, where H = c² + (y − 0.5)².', 'A path that reaches c² along the straight segment forces every other path to reach the same maximum.'],
             answer: 1,
-            hint: 'The x coordinates of the endpoints have opposite signs. What intermediate value is unavoidable?',
-            explanation: 'A continuous path from x = −√c to x = √c crosses x = 0. At every such crossing the extra y² term is nonnegative.'
+            hint: 'Can a detour avoid the midpoint? Can it avoid the entire vertical line through that point?',
+            explanation: 'The x coordinate changes sign, so it must equal zero somewhere. Whatever y is at that crossing, (y − 0.5)² ≥ 0. Even a detour must climb to at least c².'
         },
         {
-            prompt: 'For the same H = (x² − c)² + y², which path shows that the level c² is sufficient for contact?',
-            options: ['Follow y = 0 from x = −√c to √c.', 'Follow x = 0 from y = −√c to √c.', 'Go from one minimum to the other via (0, 1).'],
+            kind: 'Explain',
+            prompt: 'For H = (x² − c)² + (y − 0.5)² with 0 < c ≤ 1, which argument proves that w = c² connects (−√c, 0.5) and (√c, 0.5)?',
+            method: 'On paper check the height at each crossing of x = 0. Then bound H along the entire route you choose.',
+            options: [
+                'On the segment at y = 0.5, we have 0 ≤ x² ≤ c, so (c − x²)² never exceeds c².',
+                'The segment at y = 0.5 joins points of equal height, so H is constant all the way across.',
+                'Take a detour through (0, 0). The first square there equals c², so water covers the crossing.'
+            ],
             answer: 0,
-            hint: 'Check both endpoints and bound the maximum height along the entire path.',
-            explanation: 'On that horizontal segment 0 ≤ x² ≤ c, so H = (c − x²)² ≤ c² throughout. This path attains the lower bound.'
+            hint: 'Knowing the endpoint heights alone leaves the middle unchecked. At x = 0 remember to include both squares.',
+            explanation: 'At y = 0.5 the second square vanishes. Between the bottoms, 0 ≤ x² ≤ c, so H = (c − x²)² ≤ c² throughout. The detour reaches c² + 0.25. The straight route attains the lowest possible maximum.'
         }
     ]
 };

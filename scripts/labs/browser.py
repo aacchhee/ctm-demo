@@ -154,14 +154,16 @@ def springs(lab):
     lab.enter('b', 2)
     lab.enter('pull', 0.6)
     lab.enter('force', 0)
-    near(lab.number('Free frequency'), sqrt(3), 0.001)
+    assert lab.metric('Positive peaks') == '0.00 s and 3.63 s'
+    lab.click_plot(116, 150)
+    lab.measure_time(3.63)
     lab.scrub(1.81)
     near(lab.number('Position x'), -0.6 * exp(-1.81), 0.001)
     near(lab.plot_value('circle', 'cx'), 43 + 300 * 1.81 / 15, 0.001)
     before = lab.scene()
     lab.enter('force', 1)
     lab.enter('omega', 1.41)
-    near(lab.number('Peak ω'), sqrt(2), 0.001)
+    expect(lab.root.locator('.lab-metrics')).not_to_contain_text('Peak ω')
     peak = lab.number('Steady A')
     near(peak, 1 / sqrt(12), 0.001)
     expect(lab.plot.locator('polyline')).to_have_count(4)
@@ -177,36 +179,44 @@ def knot(lab):
     lab.scrub(25)
     assert lab.metric('Longitude advanced') == '90°'
     assert lab.metric('Meridian advanced') == '180°'
-    assert lab.metric('Closed threads in full link') == '2'
+    expect(lab.root.locator('.lab-metrics')).not_to_contain_text('Closed threads')
     near(lab.plot_value('circle', 'cx'), 128.75, 0.001)
     near(lab.plot_value('circle', 'cy'), 97.5, 0.001)
-    expect(lab.plot.locator('path[stroke-dasharray="6 4"]')).to_have_count(1)
+    expect(lab.plot.locator('path[stroke-dasharray="6 4"]')).to_have_count(0)
     before = lab.scene()
+    lab.scrub(50)
+    assert lab.metric('Guide on map (θ, φ)') == '(180°, 0°)'
     lab.clock.press('End')
+    expect(lab.plot.locator('path[stroke-dasharray="6 4"]')).to_have_count(1)
     assert lab.metric('Longitude advanced') == '360°'
     assert lab.metric('Meridian advanced') == '720°'
     near(lab.plot_value('circle', 'cx'), 63, 0.001)
     assert lab.scene() != before, 'the thread stopped growing before closure'
     lab.enter('q', 3)
+    lab.scrub(50)
+    assert lab.metric('Guide on map (θ, φ)') == '(0°, 180°)'
     lab.clock.press('End')
-    assert lab.metric('Closed threads in full link') == '1'
     expect(lab.plot.locator('path[stroke-dasharray="6 4"]')).to_have_count(0)
 
 
 def railway(lab):
     lab.choose('ribbon', 'mobius')
+    near(lab.plot_value('circle[data-rail]', 'cy'), 33.5, 0.01)
     before = lab.scene()
     lab.click_plot(191.5, 146)
     lab.measure_time(1, 0.01)
+    near(lab.plot_value('circle[data-rail]', 'cy'), 58.5, 0.01)
     near(lab.number('Normal · starting normal'), -1, 0.001)
     near(lab.plot_value('circle[fill="#c64828"]', 'cy'), 182, 0.03)
     assert lab.scene() != before, 'the Möbius cart marker failed to reverse'
     lab.clock.press('End')
     near(lab.number('Normal · starting normal'), 1, 0.001)
+    near(lab.plot_value('circle[data-rail]', 'cy'), 33.5, 0.01)
     near(lab.plot_value('circle[fill="#c64828"]', 'cy'), 110, 0.001)
     lab.choose('ribbon', 'ring')
     lab.scrub(1)
     near(lab.number('Normal · starting normal'), 1, 0.001)
+    near(lab.plot_value('circle[data-rail]', 'cy'), 33.5, 0.01)
     near(lab.plot_value('circle[fill="#c64828"]', 'cy'), 110, 0.001)
 
 
@@ -240,6 +250,10 @@ def waves(lab):
     near(lab.number('Buoy amplitude'), 0, 0.001)
     near(lab.plot_value(cursor, 'cy'), 106, 0.001)
     before = lab.scene()
+    # The immersed portion of the buoy stem must not sit in front of the
+    # waves. Actual run lengths are determined from the board depth buffer.
+    assert lab.board.evaluate('''() => Object.values(JXG.boards)[0].objectsList
+        .some(e => e.elType === "polyline3d" && e.occlusionStats.hidden > 5)''')
     lab.choose('phase', 'reverse')
     near(lab.number('Buoy amplitude'), 2, 0.001)
     near(lab.number('Buoy height'), 2, 0.001)

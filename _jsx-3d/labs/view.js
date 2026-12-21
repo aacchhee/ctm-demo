@@ -128,7 +128,7 @@ export function createView(root) {
         items.forEach(({ key, parents, attrs = {} }, i) => {
             const old = surfaces[i];
             if (old && key != null && key === old.key) return;
-            if (old && scene.occlusion && !drag?.active) previewDepth();
+            if (old && !drag?.active) previewDepth();
             // Keep the SVG fallback sparse enough for fine curves to remain
             // readable. A cutting plane needs only a few grid lines.
             const wireframe = {
@@ -154,7 +154,7 @@ export function createView(root) {
     function sync(pool, items = [], create) {
         while (pool.length > items.length) view.removeObject(pool.pop().el);
         items.forEach((item, i) => {
-            const style = [item.color, item.width, item.dash, item.size, item.label, scene.occlusion].join('|');
+            const style = [item.color, item.width, item.dash, item.size, item.label].join('|');
             const old = pool[i];
             if (old?.style === style) return;
             if (old) view.removeObject(old.el);
@@ -181,7 +181,7 @@ export function createView(root) {
             }
             if (changeAxes) axes = scene.axes === false ? null : createAxes();
             syncSurfaces(scene.surfaces);
-            const occlusion = scene.occlusion && { bias: 0.001, opacity: 0.36, width: 0.7 };
+            const occlusion = { bias: 0.001, opacity: 0.45, width: 0.7, dash: [3, 4] };
             sync(lines, scene.lines, ({ color, width, dash }, i) =>
                 view.create('polyline3d', [() => scene.lines[i].points], {
                     strokeColor: color ?? ink, strokeWidth: width ?? 3, dash: dash ? [6, 4] : 0, occlusion

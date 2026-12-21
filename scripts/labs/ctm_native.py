@@ -13,7 +13,7 @@ import tempfile
 
 
 REVISIONS = {
-    'ctm-stack': 'bbe53e36fae1192d5bdbcfd3812333409016452e',
+    'ctm-stack': 'ae4fc32c600387a18e1ed134d1d8b6cf43632055',
     'ctm-checkers': 'd3a698dc7d0e58922de1f962f9a4a507eefe98de',
     'ctm-libs': '0c21aa4414d0de22706e40969afddf14a134c51f',
 }

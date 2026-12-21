@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import lab, { tank, nodalLines } from '../../_jsx-3d/labs/waves.js';
+import { grade } from '../../_jsx-3d/labs/answers.js';
 
 const defaults = Object.fromEntries(lab.controls.map(({ key, value }) => [key, value]));
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10, `${actual} ≠ ${expected}`);
@@ -15,9 +16,45 @@ test('initial buoy matches the half-wavelength prediction without revealing its 
     assert.deepEqual(preview.scene.lines[0].points, []);
     s.predicted = true;
     const experiment = labModel.frame(s);
-    assert.match(experiment.caption, /stays at zero/);
+    assert.doesNotMatch(experiment.caption + experiment.note, /stays at zero|P is a node/);
     assert.match(experiment.graphic, /Height at P/);
     assert.deepEqual(preview.scene.points, experiment.scene.points);
+});
+
+test('the map labels x and y and the text gives both contributions even when their traces overlap', () => {
+    const s = { ...defaults, x: 0, t: .5, predicted: true };
+    const { graphic, caption } = lab.create().frame(s);
+    assert.match(graphic, />x<\/text>/);
+    assert.match(graphic, />y<\/text>/);
+    assert.match(caption, /A = −1.000 cm.*B = −1.000 cm/);
+    assert.match(lab.lesson.read, /blue.*purple.*orange/);
+    assert.match(lab.lesson.read, /Time/);
+});
+
+test('the guide pairs simultaneous zero readings and checks each over a full cycle before reversal', () => {
+    const ui = lab.create();
+    const [right, middle, reversal] = lab.lesson.steps;
+    for (const [step, x, amplitude, later, pathA, pathB] of [
+        [right, .5, 0, 0, 2.5, 1.5],
+        [middle, 0, 2, -2, 2, 2]
+    ]) {
+        const s = { ...defaults, ...step.preset, predicted: true };
+        ui.change(s, 'preset', { ...s, wavelength: 3, phase: 'reverse' });
+        assert.deepEqual([s.a, s.b, s.wavelength, s.phase, s.x, s.y, s.t], [-2, 2, 2, 'same', x, 0, .25]);
+        const probe = tank(s).probe(x, 0);
+        close(probe.left, pathA);
+        close(probe.right, pathB);
+        const readings = Object.fromEntries(ui.frame(s).metrics);
+        assert.equal(readings['Buoy height'], '0.000 cm');
+        assert.equal(readings['Buoy amplitude'], amplitude.toFixed(3) + ' cm');
+        close(probe.sum(.5), later);
+        assert.match(step.record, /cm/);
+    }
+    assert.match(reversal.action, /Reversed by π/);
+    const reversed = tank({ ...defaults, ...reversal.preset, phase: 'reverse' });
+    close(reversed.probe(.5, 0).amplitude, 2);
+    close(reversed.probe(0, 0).amplitude, 0);
+    assert.match(lab.lesson.bridge, /λ/);
 });
 
 test('permanent nodes cancel across the entire cycle, while a single crossing can have amplitude 2 cm', () => {
@@ -92,7 +129,7 @@ test('map and typed coordinates produce the same buoy, preserve time, and ignore
     labModel.interact(s, 104.2, 106);
     close(s.x, 0.5);
     close(s.y, 0);
-    assert.match(labModel.frame(s).note, /P is a node/);
+    assert.match(labModel.frame(s).caption, /2.500 m.*1.500 m/);
     labModel.interact(s, 25, 34);
     assert.deepEqual([s.x, s.y, s.t], [-5, 5, 0.5]);
     labModel.interact(s, 220, 120);
@@ -101,4 +138,35 @@ test('map and typed coordinates produce the same buoy, preserve time, and ignore
     assert.equal(s.t, 0);
     const preview = labModel.frame({ ...s, predicted: false });
     assert.deepEqual(preview.scene.lines[0].points, []);
+});
+
+test('practice checks the first possible phase lag, feasible paths and full-cycle evidence', () => {
+    const [first, paths, evidence] = lab.practice;
+    assert.match(first.prompt, /3.5 m/);
+    assert.equal(grade(first, '3.5 / 2'), 'correct');
+    assert.equal(grade(first, '1'), 'wrong');
+    assert.match(first.explanation, /smaller/);
+    const trial = tank({ ...defaults, a: -1.5, b: 1.5 }).probe(-4.5, 0);
+    assert.deepEqual([trial.left, trial.right, trial.node], [3, 6, true]);
+    assert.match(paths.options[paths.answer], /3 m and 6 m/);
+    assert.match(paths.method, /subtract/i);
+    assert.match(evidence.prompt, /0.25 s/);
+    assert.match(evidence.options[evidence.answer], /0 cm.*2 cm/);
+});
+
+test('reversal transfer uses an attainable new wavelength and rotates the equal-distance line on paper', () => {
+    const [positive, line] = lab.transfer;
+    assert.match(positive.prompt, /3 m/);
+    assert.match(positive.prompt, /−2.*2/);
+    const waves = tank({ ...defaults, wavelength: 3, phase: 'reverse' });
+    assert.equal(grade(positive, '3/2'), 'correct');
+    assert.equal(grade(positive, '3'), 'wrong');
+    for (let i = 1; i < 300; ++i) assert.equal(waves.probe(i / 200, 0).node, false);
+    assert.equal(waves.probe(positive.answer, 0).node, true);
+    assert.match(line.method, /paper/i);
+    assert.match(line.prompt, /\(0, −1\).*\(0, 3\).*y = 1/);
+    assert.match(line.options[line.answer], /every point/i);
+    // Exchange x and y to verify the rotated tank with the same model.
+    const rotated = tank({ ...defaults, a: -1, b: 3, phase: 'reverse' });
+    for (const x of [-5, -2, 0, 3, 5]) assert.equal(rotated.probe(1, x).node, true);
 });

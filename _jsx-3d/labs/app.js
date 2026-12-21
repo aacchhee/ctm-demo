@@ -1,3 +1,4 @@
+import {guide} from './guide.js';
 import {createView} from './view.js';
 import {button, el, prediction, questions} from './questions.js';
 
@@ -91,15 +92,19 @@ export function mount(lab) {
         s = {...defaults(), t:0, predicted, review:false};
         update('reset', {...s});
     }
+    function load(preset) {
+        pause();
+        const previous = s;
+        s = {...defaults(), t:0, predicted:true, review:false, ...preset};
+        update('preset', previous);
+    }
     function begin(choice) {
         const previous = {...s};
         s.predicted = true;
         const copy = choice ? 'Your prediction · ' + choice : 'Exploring without a prediction';
         predictionBox.replaceChildren(el('span', '', copy), button('New attempt', start, 'link'));
-        const reflection = $('.lab-reflection');
-        reflection.open = false;
-        reflection.querySelector('p').textContent = lab.prediction.prompt + ' ' + copy + '.';
-        reflection.querySelector('p + p').textContent = lab.prediction.result;
+        $('.lab-route').hidden = false;
+        const task = guide(document.getElementById('lab'), lab, copy, load, pause);
         predictionBox.classList.add('recorded');
         controls.disabled = false;
         panel.hidden = false;
@@ -107,23 +112,23 @@ export function mount(lab) {
         quiz.hidden = false;
         graphic.classList.toggle('interactive', !!model.interact);
         answers = questions(quiz, lab, {
+            task,
             mark(raw) {
                 pause();
                 model.setPoint(s, raw);
                 update('point', {...s});
-            },
-            review() {
-                s.review = true;
-                update('review', {...s});
             }
         });
         update('predicted', previous);
-        (play ?? controls.querySelector('input,select,button'))?.focus({preventScroll:true});
+        $('.lab-focus').focus({preventScroll:true});
     }
     function start() {
         const sawPrediction = s?.predicted;
         answers = null;
         quiz.replaceChildren();
+        $('.lab-route').hidden = true;
+        $('.lab-observation').replaceChildren();
+        $('.lab-records').replaceChildren();
         quiz.hidden = panel.hidden = $('.lab-clock').hidden = true;
         controls.disabled = true;
         predictionBox.classList.remove('recorded');

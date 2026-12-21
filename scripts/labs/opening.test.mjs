@@ -17,7 +17,7 @@ test('the bead and winding experiments open with the case in the prediction prom
     assert.equal(s.mode, 'sweep');
     assert.deepEqual(scene.points[0].xyz.slice(0,2), [-Math.sqrt(3), 1]);
     const fold = initial(bifurcation);
-    assert.equal(fold.s.h, 2);
+    assert.equal(fold.s.h, 0);
     assert.equal(fold.scene.points[0].xyz[0], -1.1);
     assert.doesNotMatch(fold.caption, /asymptotically|approaches/);
     assert.equal(initial(knot).s.q, 4);

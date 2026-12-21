@@ -1,8 +1,13 @@
+import { numeric } from './answers.js';
+
 const names = { A: 'Sphere', B: 'Cylinder', C: 'Cone' };
 const layerCount = 12;
+const focusIndex = 3;
+const violet = '#743a99';
 const ink = '#153044';
 const teal = '#00796f';
 const orange = '#c64828';
+const azimuth = -0.97;
 
 export function sliceRadius(sample, r, z) {
     if (z < -r || z > r) return 0;
@@ -25,6 +30,13 @@ export function scanLayers(sample, r, d, density) {
     });
     const mass = density * dz * layers.reduce((sum, layer) => sum + layer.area, 0);
     return { layers, mass, dz };
+}
+
+function layerNote({ layers, dz }) {
+    if (!dz) return 'Move Distance from base to build 12 equal layers. Each ring and bar uses the area halfway through a layer.';
+    const { area, z } = layers[focusIndex];
+    return `The purple ring and outlined bar show layer ${focusIndex + 1}. Its midpoint at z ≈ ${z.toFixed(3)} cm gives ${area.toFixed(2)} cm². ` +
+        `With width d/12 ≈ ${+dz.toFixed(5)} cm, this layer contributes about ${(area * dz).toFixed(3)} cm³. The scanner uses unrounded values.`;
 }
 
 function ring(radius, z) {
@@ -78,22 +90,29 @@ function scene(sample, r, z, radius, layers, reveal) {
     });
     if (radius > 0) surfaces.push(disk(radius, z, 'slice-' + radius + '-' + z, '#ef9c52', 0.88));
     const trace = [];
+    const focus = z > -r ? layers[focusIndex] : null;
     if (z > -r) {
         for (const layer of layers) {
+            if (layer === focus) continue;
             if (trace.length) trace.push(null);
             trace.push(...ring(Math.sqrt(layer.area / Math.PI), layer.z));
         }
     }
+    // Pick a radius parallel to the screen in the initial view. This keeps
+    // the right angle visible and matches the radius drawn in the top view.
+    const section = [[0, 0, z], [radius * Math.cos(azimuth), radius * Math.sin(azimuth), z]];
+    const triangle = reveal && sample === 'A' && z !== 0 && radius > 0;
     return {
         box: [span, span, [-r, r]], axes: ['x', 'y', 'z'], aspect: [1, 1, r / side],
-        camera: [-0.97, 0.48],
+        camera: [azimuth, 0.48],
         surfaces,
         lines: [
             { points: [[0, 0, -r], [0, 0, r]], color: ink, width: 1.5, dash: true },
             { points: frame, color: '#2562b9', width: 1.5 },
             { points: trace, color: teal, width: 1.4 },
+            { points: focus ? ring(Math.sqrt(focus.area / Math.PI), focus.z) : [], color: violet, width: 3 },
             { points: radius ? ring(radius, z) : [], color: orange, width: 3 },
-            { points: [[0, 0, z], [radius, 0, z]], color: ink, width: 2.5 }
+            { points: triangle ? [[0, 0, 0], ...section, [0, 0, 0]] : section, color: ink, width: 2.5 }
         ],
         points: [{ xyz: [0, 0, z], color: ink, size: 3 }]
     };
@@ -129,9 +148,10 @@ function graphic(sample, r, z, radius, scan, reveal) {
     const maxArea = Math.PI * r ** 2;
     const y = a => 162 - 117 * a / maxArea;
     const barWidth = chartWidth * scan.dz / (2 * r);
+    const focus = scan.dz ? scan.layers[focusIndex] : null;
     const bars = scan.layers.map(layer => `
         <rect x="${x(layer.z) - barWidth / 2}" width="${barWidth}" y="${y(layer.area)}" height="${162 - y(layer.area)}"
-              fill="#bce5de" stroke="#fff" stroke-width="1"/>`).join('');
+              fill="#bce5de" stroke="${layer === focus ? violet : '#fff'}" stroke-width="${layer === focus ? 2.5 : 1}"/>`).join('');
     const profile = end => Array.from({ length: 65 }, (_, i) => {
         const h = -r + (end + r) * i / 64;
         return x(h).toFixed(2) + ',' + y(area(sample, r, h)).toFixed(2);
@@ -144,16 +164,18 @@ function graphic(sample, r, z, radius, scan, reveal) {
             <circle cx="65" cy="101" r="${size}" fill="#fbd0a8" stroke="${orange}" stroke-width="2.5"/>
             <path d="M65 101h${size}" stroke="${ink}" stroke-width="2"/>
             <circle cx="65" cy="101" r="2.7" fill="${ink}"/>
-            <text x="65" y="181">r = ${radius.toFixed(2)} cm</text>
+            <text x="65" y="181">r = ${radius.toFixed(3)} cm</text>
         </g>
         <text x="${chartLeft}" y="23" font-weight="600">Slice area (cm²)</text>
+        ${focus ? `<text x="343" y="23" text-anchor="end" fill="${violet}" font-weight="600">Layer ${focusIndex + 1}</text>` : ''}
         <path d="M155 45h188 M155 103.5h188 M249 45v117" stroke="#c2d8db" fill="none"/>
-        <text x="148" y="49" text-anchor="end">${maxArea.toFixed(1)}</text>
+        <text x="148" y="49" text-anchor="end">${maxArea.toFixed(2)}</text>
         <text x="148" y="166" text-anchor="end">0</text>
         ${bars}
         <path d="M155 45v117h188" stroke="${ink}" fill="none"/>
         ${reveal ? `<polyline points="${profile(r)}" stroke="${teal}" stroke-width="2" stroke-dasharray="5 4" fill="none"/>` : ''}
         <polyline points="${profile(z)}" stroke="${teal}" stroke-width="2.5" fill="none"/>
+        ${focus ? `<circle cx="${x(focus.z)}" cy="${y(focus.area)}" r="3.5" fill="${violet}" stroke="#fff" stroke-width="1"/>` : ''}
         <path d="M${x(z)} 45v117" stroke="${orange}" stroke-width="2"/>
         <circle cx="${x(z)}" cy="${y(area(sample, r, z))}" r="4" fill="${orange}" stroke="#fff" stroke-width="1.5"/>
         <g text-anchor="middle">
@@ -168,8 +190,33 @@ export default {
     id: 'scan',
     title: 'Mystery Scan',
     question: 'Can you identify a solid and weigh it using only circular slices?',
-    intro: 'Scan each sample from bottom to top or drag along the area graph. Guess its shape before revealing the solid, then compare the estimated masses.',
-    model: 'Each solid has maximum radius R and spans −R ≤ z ≤ R in cm, with the z-axis through its centre. A slice of radius r has area A = πr². For uniform density ρ, mass is ρ∫A(z) dz in grams.',
+    lesson: {
+        given: 'Each upright solid is a sphere, cylinder or cone with maximum radius R, height 2R and uniform density ρ. Sample A starts with R = 2 cm and ρ = 1 g/cm³.',
+        find: 'Use circular slices to identify the shape, then compare a 12-layer mass estimate with the mass in grams from the area integral.',
+        read: 'Move Distance from base d or drag along the chart. Match the orange disk in 3D to its top view and the orange dot. Read height z = d − R across (cm) and area up (cm²). Each ring and bar uses one layer’s midpoint. Reveal solid adds the dashed curve ahead. Both scales change with R.',
+        steps: [
+            {
+                title: 'Find the centre slice',
+                action: 'Choose Sample A and Slices only, with Maximum radius R = 1.5 cm and Density ρ = 2 g/cm³. Set Distance from base to 1.5 cm and match the disk to the orange dot.',
+                record: 'Height z (cm) and central area (cm²)',
+                preset: { sample: 'A', radius: 1.5, density: 2, display: 'scan', t: 1.5 }
+            },
+            {
+                title: 'Trace a radius',
+                action: 'Keep A, R and ρ fixed, choose Reveal solid and set Distance from base to 2.5 cm. Trace the dark triangle from the sphere centre up to the disk centre, out to the rim and back.',
+                record: 'Height z (cm) and change in area (cm²)',
+                preset: { sample: 'A', radius: 1.5, density: 2, display: 'solid', t: 2.5 }
+            },
+            {
+                title: 'Weigh the full stack',
+                action: 'Keep A, R and ρ fixed, choose Slices only and set Distance from base to 3 cm. Compare the top disk with all 12 bars, then calculate mass from the curve.',
+                record: 'Top area (cm²), mass estimate and integral (g). Which mass is higher?',
+                preset: { sample: 'A', radius: 1.5, density: 2, display: 'scan', t: 3 }
+            }
+        ],
+        bridge: 'The triangle has legs r and |z| and hypotenuse R, so r² = R² − z². Each bar estimates volume as midpoint area πr² times thickness d/12. Integrating the curve gives whole-sphere mass ρπ[R²z − z³/3] from −R to R. For R = 1.5 cm and ρ = 2 g/cm³, subtract the bottom value −2.25 from the top value 2.25, then multiply by 2π.'
+    },
+    model: 'The solid spans −R ≤ z ≤ R in cm, with z = 0 halfway up. Each disk of radius r has area A(z) = πr². The scanner splits the scanned distance into 12 equal layers and multiplies their estimated total volume by density ρ. In the limit of thin layers the exact mass is ρ∫A(z) dz, in grams.',
     prediction: {
         result: 'Sample A is a sphere. Equal slices above and below the centre rule out the cone. The changing area rules out the cylinder.',
         prompt: 'Sample A has equal slice areas 1 cm above and below its middle. Both are smaller than the middle slice. Which upright solid fits?',
@@ -187,7 +234,7 @@ export default {
             options: [{ label: 'Slices only', value: 'scan' }, { label: 'Reveal solid', value: 'solid' }]
         }
     ],
-    clock: { max: s => 2 * s.radius, step: 0.01, speed: 0.5, label: 'Distance from base', unit: 'cm' },
+    clock: { max: s => 2 * s.radius, step: 0.01, speed: 0.5, label: 'Distance from base d = z + R', unit: 'cm' },
     create() {
         return {
             change(s, key, previous) {
@@ -214,51 +261,69 @@ export default {
                     scene: scene(sample, r, z, radius, scan.layers, reveal),
                     metrics: [
                         ['Height z', z.toFixed(2) + ' cm'],
-                        ['Slice radius', radius.toFixed(2) + ' cm'],
+                        ['Slice radius', radius.toFixed(3) + ' cm'],
                         ['Slice area', area(sample, r, z).toFixed(2) + ' cm²'],
                         [last ? 'Estimated total mass' : 'Est. mass scanned', scan.mass.toFixed(2) + ' g']
                     ],
                     graphic: graphic(sample, r, z, radius, scan, reveal),
-                    caption: `${label} spans z = −${r} to ${r} cm. The slice at z = ${z.toFixed(2)} cm has area ${area(sample, r, z).toFixed(2)} cm². ` +
-                        (last ? 'The scan covers the whole solid.' : `${Math.round(50 * t / r)}% of the height has been scanned.`),
-                    note: 'Each ring and bar uses the midpoint area of one of 12 equal layers in the scanned region. Multiply their summed area by layer thickness and density to estimate mass.'
+                    caption: `${label} spans z = −${r} to ${r} cm. At d = ${t.toFixed(2)} cm, z = ${z.toFixed(2)} cm and the slice area is ${area(sample, r, z).toFixed(2)} cm². ` +
+                        (last ? 'The scan covers the whole solid.' : `${+(50 * t / r).toFixed(1)}% of the height has been scanned.`),
+                    note: layerNote(scan)
                 };
             }
         };
     },
     practice: [
         {
-            prompt: 'A sample extends from z = −2 to 2 cm. Its slice radii at z = −2, 0 and 2 are 2, 1 and 0 cm respectively. Which upright solid fits?',
-            options: ['Sphere', 'Right circular cone', 'Right circular cylinder'], answer: 1,
-            hint: 'Compare the two ends. Does the radius stay constant, taper in one direction or shrink toward both ends?',
-            explanation: 'The radius decreases linearly from the circular base to a point at the top, as it does in a cone.'
+            kind: 'Read',
+            prompt: 'Which shape and change in slice size fit Sample C at R = 2 cm?',
+            method: 'Choose Sample C and Slices only. Before revealing the solid, record Slice radius and Slice area at Distance from base 0, 2 and 4 cm. These are the base, middle and top.',
+            preset: { sample: 'C', radius: 2, display: 'scan', t: 0 },
+            options: ['Sphere with equal ends and a wider middle', 'Cone with half the base radius at the middle', 'Cylinder with constant radius', 'Cone with half the base area at the middle'],
+            answer: 1,
+            hint: 'Compare the two ends first. How does the middle radius compare with the base radius?',
+            explanation: 'The three radii are 2, 1 and 0 cm. Only the cone tapers this way. Halfway up, the radius has halved and the area has fallen from 4π to π cm².'
         },
         {
-            prompt: 'A sphere of radius 2 cm is centred at the origin. What is the area of its slice at z = 1 cm?',
-            unit: 'cm²', answer: 3 * Math.PI, tolerance: 0.01,
-            hint: 'In a vertical cross-section, the slice radius r and the height z form the legs of a right triangle with hypotenuse R.',
-            explanation: 'Since r² + z² = R², the slice area is π(R² − z²) within the sphere. At z = 1 cm this gives 3π cm².'
+            kind: 'Calculate',
+            prompt: 'For the sphere in Sample A with R = 2 cm, how much area does the slice lose from z = 0 to z = 1 cm? Enter a positive difference.',
+            method: 'Use π(R² − z²) at both heights and subtract. Check against Slice area at Distance from base d = z + R, first 2 cm then 3 cm.',
+            preset: { sample: 'A', radius: 2, display: 'solid', t: 2 },
+            unit: 'cm²', answer: Math.PI, tolerance: 0.01,
+            hint: 'The smaller disk has r² = 2² − 1². Subtract its area from the centre area and round only at the end.',
+            explanation: 'At the centre the area is 4π cm². One centimetre higher it is 3π cm². The loss is π cm², about 3.14 cm². The rounded readings give 12.57 − 9.42 = 3.15 cm².'
         },
         {
-            prompt: 'A sphere has radius 2 cm and uniform density 1.5 g/cm³. Integrate its slice areas from z = −2 to 2. What is its exact mass to the nearest 0.01 g?',
-            unit: 'g', answer: 16 * Math.PI, tolerance: 0.01,
-            hint: 'Integrate π(4 − z²) across both halves, then multiply the volume by density. The scanner uses approximate layers.',
-            explanation: 'The volume is π[4z − z³/3] from −2 to 2, or 32π/3 cm³. Multiplying by 1.5 g/cm³ gives 16π g, about 50.27 g.'
+            kind: 'Calculate',
+            prompt: 'What mass does the integral give for the sphere in Sample A at R = 2 cm and ρ = 1.5 g/cm³? Enter the exact value or round to the nearest 0.01 g.',
+            method: 'Set Distance from base to 4 cm and record the 12-bar estimate separately. For the curve, evaluate 1.5π[4z − z³/3] from −2 to 2. Decide whether the estimate is high or low.',
+            preset: { sample: 'A', radius: 2, density: 1.5, display: 'scan', t: 4 },
+            unit: 'g', answer: 16 * Math.PI, tolerance: 0.005,
+            hint(raw) {
+                return numeric(raw, 50.44, 0.005)
+                    ? 'That is the estimate from 12 midpoint bars. For the curve, subtract the value of 4z − z³/3 at −2 from its value at 2, then multiply by 1.5π.'
+                    : 'The lower endpoint gives a negative value. Subtract it to include both halves, multiply by 1.5π and round only at the end.';
+            },
+            explanation: 'Volume = π[16/3 − (−16/3)] = 32π/3 cm³. At 1.5 g/cm³ the mass is 16π g ≈ 50.27 g. The 50.44 g estimate is about 0.17 g high. The curve bends down, so the midpoint area exceeds the average area in each layer.'
         }
     ],
     transfer: [
         {
-            prompt: 'A sphere’s radius increases from 2 cm to 3 cm at unchanged uniform density. What is the ratio of new mass to old mass?',
-            answer: 27 / 8, tolerance: 0.001,
-            hint: 'Both the slice areas and the thickness of corresponding layers change. Which factor accounts for the thickness?',
-            explanation: 'Each area scales by (3/2)² and each layer thickness by 3/2. The mass ratio is (3/2)³ = 27/8.'
+            kind: 'Predict',
+            prompt: 'Two spheres of the same uniform density have radii 4 cm and 6 cm. What is the exact ratio of the larger mass to the smaller mass?',
+            method: 'On paper, sketch both spheres with the same number of layers. Write the scale factors for corresponding disk areas and layer thicknesses before combining them.',
+            answer: 27 / 8,
+            hint: 'At the same fraction of the height, each disk radius grows by 6/4. How do its area and the distance between disks change?',
+            explanation: 'Areas scale by (6/4)² and thickness by 6/4. The density cancels, so the mass ratio is (3/2)³ = 27/8. To check the scaling, compare full scans at R = 2 and 3 cm with the same density.'
         },
         {
-            prompt: 'A cylinder and a cone have the same base radius, height and uniform density. Why does the cone have one third of the cylinder’s mass?',
-            options: ['Radius decreases linearly, so the mean area is half the base area.', 'The cone has a smaller density near its tip.', 'At fractional height u the area scales as (1 − u)², whose integral from 0 to 1 is 1/3.'],
+            kind: 'Explain',
+            prompt: 'A cone and cylinder have the same base radius, height and uniform density. What are the cone-to-cylinder ratios of slice area halfway up and total mass?',
+            method: 'On paper, let u run from 0 at the base to 1 at the top. The cone radius is R(1 − u). Divide the disk areas at u = 1/2, then integrate their ratio from 0 to 1.',
+            options: ['Area 1/2 and mass 1/3', 'Area 1/4 and mass 1/2', 'Area 1/4 and mass 1/3', 'Area 1/2 and mass 1/2'],
             answer: 2,
-            hint: 'Area depends on the square of the radius. Average the area over the height.',
-            explanation: 'At height u measured as a fraction of the total height, the cone radius is R(1 − u). Integrating the area ratio (1 − u)² gives 1/3. The density cancels.'
+            hint: 'Square the radius ratio to get the area ratio. To integrate it, expand the square and use the antiderivative u³/3 for u².',
+            explanation: 'At u = 1/2 the cone has half the radius and one quarter of the area. The cylinder area is constant, so the mass ratio is the mean of (1 − u)². Evaluating u − u² + u³/3 from 0 to 1 gives 1/3.'
         }
     ]
 };

@@ -77,6 +77,11 @@ export function controls(mode) {
 
 export function change(s, key, previous) {
   if (key === 't' || key === 'review' || key === 'predicted') return
+  if (key === 'preset') {
+    // Keep the requested time and start this experiment from its named release.
+    s.origin = undefined
+    return
+  }
   // The hand sweep is a sequence of holds. Each has its own rewindable clock.
   if (key === 'h') {
     const { x, y } = experiment(previous)
@@ -168,11 +173,11 @@ export function frame(d, graphic, note) {
 }
 
 export function guide(s, d) {
-  if (s.mode === 'shape') return 'Changing a or the release point restarts the bead. Compare x = 0 with a small nudge either way.'
+  if (s.mode === 'shape') return 'Tilt stays at zero. Changing Shape a, Release x or Release y starts a new run at Time 0.'
   if (s.mode === 'sweep') {
     const next = sweep.find(([time]) => time > s.t)
-    if (!next) return 'Compare x here with x at t = 17. Both holds have zero tilt.'
-    return 'Holding h = ' + fmt(d.h) + ' until t = ' + next[0] + ', then switching to ' + fmt(next[1]) + '. Watch the bead near each fold.'
+    if (!next) return 'Compare x at Time 1, 19 and 38. The tilt is zero at all three times.'
+    return 'Shape stays at 3. The sweep holds h = ' + fmt(d.h) + ' until t = ' + next[0] + ', then changes h to ' + fmt(next[1]) + ' without moving the bead.'
   }
-  return 'Changing h keeps the bead in place and restarts time. Play each hold. Compare 2 with 2.1, then return through 0 to −2.1.'
+  return 'Changing Tilt h keeps the current position and restarts Time at 0. Changing Initial release starts a fresh run at the selected tilt.'
 }

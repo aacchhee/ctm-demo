@@ -84,16 +84,94 @@ test('replay, slice and both plots stay synchronized across angle changes and sc
     assert.deepEqual(instance.frame(s).metrics.slice(2).map(row => row[1]), ['0.000 mm', '0.000 mm']);
 });
 
-test('practice and transfer keys match the chord, trace and supplied tip positions', () => {
-    const [chord, interval] = lab.practice;
-    assert.equal(grade(chord, String(2000 * Math.sin(Math.PI / 3600))), 'correct');
-    assert.equal(grade(chord, String(2000 * Math.sin(0.05))), 'wrong');
+const release = { predicted: true, upper: 5, lower: 10.1, t: 0 };
+const coordinates = text => text.slice(1, text.indexOf(')')).split(', ').map(Number);
+
+test('visible coordinates recover the initial chord and both final gaps at the stated precision', () => {
+    const model = lab.create();
+    for (const upper of [5, 120]) {
+        for (const t of [0, 5]) {
+            const {metrics} = model.frame({ ...release, upper, t });
+            const [a, b] = metrics.slice(0, 2).map(([, value]) => coordinates(value));
+            const mm = 1000 * gap(a, b);
+            if (t === 0) assert.ok(Math.abs(mm - 2000 * Math.sin(Math.PI / 3600)) < 0.005);
+            const [value, unit] = metrics[2][1].split(' ');
+            assert.ok(Math.abs(mm - Number(value) * (unit === 'cm' ? 10 : 1)) < (unit === 'cm' ? 0.05 : 0.002));
+        }
+    }
+});
+
+test('active angle labels follow the 3D trails, views and positions while run colours stay fixed', () => {
+    const model = lab.create();
+    const colors = new Map();
+    for (const upper of [5, 120]) {
+        const {graphic, scene, metrics, caption} = model.frame({ ...release, upper, t: 5 });
+        assert.equal(scene.points[0].label, upper + '° start');
+        assert.match(graphic, new RegExp('Active ' + upper + '°'));
+        assert.match(graphic, new RegExp('Other ' + (upper === 5 ? 120 : 5) + '°'));
+        assert.match(caption, new RegExp('3D.*' + upper + '°'));
+        for (const [name] of metrics.slice(0, 2)) assert.ok(name.includes(upper + '°'));
+        for (const [i, [, color]] of [...graphic.matchAll(/<polyline [^>]*stroke="([^"]+)"/g)].entries()) {
+            const name = metrics[i + 2][0];
+            if (colors.has(name)) assert.equal(color, colors.get(name));
+            colors.set(name, color);
+        }
+    }
+    assert.equal(new Set(colors.values()).size, 2);
+    assert.match(lab.lesson.read, /solid.*dashed/i);
+});
+
+test('guided settings reproduce the synchronized readings and a change of angle restarts the clock', () => {
+    const model = lab.create();
+    const [start, finish, compare] = lab.lesson.steps;
+    for (const [step, t, upper] of [[start, 0, 5], [finish, 5, 5], [compare, 4, 120]]) {
+        const s = { ...release, ...step.preset };
+        model.change(s, 'preset', release);
+        assert.deepEqual(s, { ...release, t, upper });
+        assert.equal(model.frame(s).scene.surfaces[0].parents[0](), t);
+    }
+    const s = { ...release, ...compare.preset };
+    const gaps = () => model.frame(s).metrics.slice(2).map(([,value]) => value);
+    assert.deepEqual(gaps(), ['2.05 cm', '1.583 mm']);
+    s.t = 4.5;
+    assert.deepEqual(gaps(), ['7.89 cm', '0.187 mm']);
+    s.lower = 10;
+    model.change(s, 'lower');
+    assert.equal(s.t, 0);
+    assert.deepEqual(gaps(), ['0.000 mm', '0.000 mm']);
+    assert.doesNotMatch(lab.prediction.result, /crosses/);
+});
+
+test('practice uses a fresh chord, endpoint evidence and the lever arm at release', () => {
+    const [chord, interval, torque] = lab.practice;
+    assert.match(chord.method, /on paper/i);
+    assert.match(chord.prompt, /0\.15°/);
+    assert.equal(grade(chord, String(2000 * Math.sin(Math.PI / 2400))), 'correct');
+    assert.equal(grade(chord, '2000 * sin(0.15 * pi / 360)'), 'correct');
+    for (const other of ['1.745', '0.002618', '149.86']) assert.equal(grade(chord, other), 'wrong');
+    assert.equal(interval.preset.upper, 120);
+    assert.match(interval.method, /cm/);
     const a = trajectory(120, 10), b = trajectory(120, 10.1);
     const d = i => gap(a[i].tip, b[i].tip);
     const declines = [[150, 200], [250, 300], [300, 350]].map(([i, j]) => d(i) > d(j));
     assert.deepEqual(declines, interval.options.map((_, i) => i === interval.answer));
-    const cm = 100 * gap([0.189724, 0.155325], [0.023578, 0.019124]);
-    assert.equal(grade(lab.transfer[0], String(cm)), 'correct');
-    assert.equal(grade(lab.transfer[0], '21.48'), 'correct');
-    assert.equal(grade(lab.transfer[0], String(cm / 100)), 'wrong');
+    assert.match(torque.method, /horizontal/);
+    assert.match(torque.options[torque.answer], /torque/);
+});
+
+test('the paper case supplies both tip positions from an independent half-degree release', () => {
+    const [distance, length] = lab.transfer;
+    for (const item of lab.transfer) assert.match(item.method, /on paper/i);
+    assert.match(distance.prompt, /119\.5°/);
+    const [a,b] = [10,10.1].map(lower => trajectory(119.5, lower, 20).at(-1).tip);
+    for (const p of [a, b]) for (const v of p.slice(0, 2)) {
+        assert.ok(distance.prompt.replaceAll('−','-').includes(v.toFixed(6)));
+    }
+    const cm = 100 * gap(a, b);
+    assert.equal(grade(distance, String(cm)), 'correct');
+    assert.equal(grade(distance, '13.35'), 'correct');
+    assert.equal(grade(distance, '100 * sqrt((0.027649 - (-0.082921))^2 + (0.021783 - (-0.052989))^2)'), 'correct');
+    for (const other of ['21.48', String(cm / 100), '11.06']) assert.equal(grade(distance, other), 'wrong');
+    assert.match(length.method, /sin/);
+    assert.match(length.options[length.answer], /starting gap doubles/i);
 });

@@ -48,7 +48,7 @@ test("the cart's marker, plot, seam and readout agree with the selected ribbon",
     assert.equal(s.t, 1);
     const firstLap = model.frame(s);
     assert.equal(firstLap.metrics[1][1], "-1.000");
-    assert.equal(firstLap.metrics[2][1], "Opposite to start");
+    assert.equal(firstLap.metrics[2][1], "2π rad");
     const marker = firstLap.scene.arrows.at(-1);
     assert.ok(marker.to[2] < marker.from[2]);
 
@@ -62,5 +62,55 @@ test("the cart's marker, plot, seam and readout agree with the selected ribbon",
     const ring = model.frame(s);
     assert.equal(ring.scene.surfaces[0].attrs.seam.u, "periodic");
     assert.equal(ring.metrics[1][1], "1.000");
-    assert.equal(ring.metrics[2][1], "Aligned with start");
+    assert.equal(ring.metrics[2][1], "2π rad");
+});
+
+test("the same off-centre rail point follows the signed cut and the ribbon through both seams", () => {
+    const model = railway.create();
+    for (const ribbon of ["mobius", "ring"]) {
+        const twists = ribbon === "mobius" ? 1 : 0;
+        for (const t of [0, 0.5, 0.99, 1, 1.01, 1.5, 1.99, 2]) {
+            const frame = model.frame({ribbon, t});
+            const marker = frame.scene.points.at(-1);
+            same(marker.xyz, ribbonPoint(TURN * t, 0.25, twists));
+            const sign = twists && Math.floor(t) === 1 ? -1 : 1;
+            same(marker.xyz, ribbonPoint(TURN * (t % 1), sign * 0.25, twists));
+            const svg = frame.graphic;
+            const rail = svg.match(/<circle data-rail[^>]+>/)?.[0];
+            assert.ok(rail?.includes(`fill="${marker.color}"`));
+            close(Number(rail.match(/cx="([^"]+)"/)[1]), 64 + 252 * (t % 1));
+            close(Number(rail.match(/cy="([^"]+)"/)[1]), 46 - sign * 12.5);
+            for (const label of ["+v", "−v"]) assert.equal(svg.split(`>${label}</text>`).length - 1, 2);
+            assert.match(frame.caption, sign === 1 ? /\+v/ : /−v/);
+        }
+    }
+});
+
+test("the lesson stops at a half lap, distinguishes the two whole laps and compares the ring", () => {
+    const model = railway.create();
+    const {steps, read, bridge} = railway.lesson;
+    assert.match(read, /\+1.*0.*−1/);
+    assert.match(bridge, /cos\(kπL\)/);
+    assert.deepEqual(steps.map(step => step.preset), [
+        {ribbon: "mobius", t: 0.5}, {ribbon: "mobius", t: 1}, {ribbon: "ring", t: 1}
+    ]);
+    assert.match(steps[1].action, /2 laps/);
+    const [first, angle] = railway.practice;
+    assert.match(first.options[first.answer], /1 lap.*2 laps/);
+    const s = {...angle.preset};
+    model.change(s, "preset");
+    const half = model.frame(s);
+    assert.equal(half.metrics[1][1], "0.000");
+    assert.equal(half.metrics[2][1], "π rad");
+    assert.doesNotMatch(JSON.stringify(half.metrics) + half.caption, /perpendicular|horizontal/i);
+    assert.equal(angle.answer, 90);
+});
+
+test("paper problems extend the seam and normal rules to two and three half twists", () => {
+    const [seam, direction] = railway.transfer;
+    for (const question of railway.transfer) assert.match(question.method, /on paper/i);
+    assert.match(seam.options[seam.answer], /\+v.*up.*−v.*down/i);
+    assert.match(direction.prompt, /2\/9/);
+    close(direction.answer, transportedNormal(TURN * 2 / 9, 3)[2]);
+    assert.ok(direction.tolerance <= 0.001);
 });

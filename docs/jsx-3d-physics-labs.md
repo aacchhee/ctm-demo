@@ -10,7 +10,29 @@ A student predicts what a physical system will do, tests it in a 3D scene, and u
 
 The first five labs have detailed lesson plans below. The table summarises the remaining four. These are original lesson designs inspired in part by the [CalcPlot3D project’s GeoGebra catalogue](https://sites.monroecc.edu/multivariablecalculus/geogebra-visualizations/) and [differential equations materials](https://sites.monroecc.edu/multivariablecalculus/visualizing-differential-equations/). They use Quarto and JSXGraph without a GeoGebra runtime.
 
-## How a lesson works
+## Using the published labs
+
+Start with **Given** and **Find**. Make or skip the first prediction. **Read the plots** links a physical feature to its mathematical representation. Work one step at a time. Use **Load step settings** to reproduce a starting state, then use the specified controls to collect evidence. Record an observation before moving on. Open **Compare your prediction and observations** to interpret the result. Notes are optional.
+
+The practice questions show which method to use. **Load on plots** brings a question next to its experiment when that helps. A paper calculation can change a quantity that has no corresponding control. The transfer questions use new data. Record a reason before checking, then compare it with the worked argument. The checker grades the answer only. Its counts separate current correct answers from first attempts without help. A correct retry is useful practice and does not establish independent mastery.
+
+| Lab | Evidence to collect before calculating |
+|---|---|
+| Twin Pendulums | Record the tip gaps at the same instant and put them in the same units. The two scales differ. |
+| Split the Valley | Compare the sign of the bead position at three marked times with zero tilt. |
+| Bifurcation Lab | Follow the lower stable branch in the tilt–position diagram. Compare its end with the delayed motion of the bead. |
+| Spring Lab | Time two same-sign peaks, then compare the steady response under three drive frequencies. |
+| Flood the Pass | Compare the dry gap, contact point and open channel. Mark the pass before calculating the exact level. |
+| Wave Detective | Compare a momentary zero and a permanent zero over a whole cycle. Relate the two paths to the phase difference. |
+| Mystery Scan | Match a slice to its area and compare the midpoint bars with the integral. |
+| Knot Lab | Check both angles at half and full progress. Distinguish accumulated turns from the wrapped position. |
+| One-Sided Railway | Track the signed edge position and normal separately when the cart returns to the seam. |
+
+## Original design notes
+
+The examples and suggested assessments below record the design process. The published questions use updated values and tasks, including separate paper problems.
+
+### How a lesson works
 
 1. **Predict.** Show a still scene, units and assumptions. Ask for a number, expression or marked point before revealing the answer overlay. Keep a copy of the ungraded prediction for reflection during this attempt. Start a fresh attempt explicitly.
 2. **Experiment.** Let the student change one variable at a time. Link the physical scene and a mathematical view through one model. Offer play, pause, step, reset, keyboard controls and a readable table of values.

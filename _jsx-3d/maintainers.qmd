@@ -176,7 +176,7 @@ The browser tests cover Chromium on Linux with SwiftShader, including narrow lay
 
 ## STACK questions
 
-The [three practice questions](stack.qmd) run on a separate Quarto page with CTM Stack and native Maxima. Each board runs in its own sandbox and exchanges just the answer with STACK. The question variables and the potential response tree determine the score. The local CTM page uses the same JSXGraph and GL3D bytes that the Moodle exports load through `overridejs`.
+The [three practice questions](stack.qmd) run on a separate Quarto page with CTM Stack and native Maxima. The demo accepts a single fixed instance of each question and omits the version toolbar. Each board runs in its own sandbox and exchanges just the answer with STACK. The question variables and the potential response tree determine the score. The local CTM page uses the same JSXGraph and GL3D bytes that the Moodle exports load through `overridejs`.
 
 The [STACK manifest](stack/build.json) lists the CTM revisions and runtime. The [sources and licences](stack/sources.txt) include the Maxima build recipe. The demo builder fetches these dependencies even in local mode. It replaces the script reference inside the staged CTM board and leaves the host, sandbox and input bindings intact. To edit the questions, change `scripts/labs/questions.py` or its JavaScript templates in `scripts/labs/stack/` and run `python3 scripts/labs/questions.py`. Commit both sets of XML. When updating JSXGraph, also review the GL3D and combined script hashes in `pins.json`.
 

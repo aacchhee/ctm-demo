@@ -51,7 +51,9 @@ The [gallery](https://aacchhee.github.io/ctm-demo/jsx-3d/labs.html) links direct
 
 The demo loads the already pinned core, stylesheet and surface bundle from `distrib/`. It makes no changes to the course extensions. The browser creates one board per page and uses the SVG fallback if WebGL is unavailable. The second diagram is a local SVG projection of the same state. The separate lab module and stylesheet hashes are in `build.json` under `labs`.
 
-Each module exports the initial controls, a simulation clock, a per-attempt model and fixed questions. A frame contains 3D geometry, SVG, current values and a text description. The prediction is ungraded. Students can skip it, scrub without playback and enter numerical answers by keyboard. Check, Hint and Show solution operate locally. Transfer questions open in sequence. The first transfer response stays visible when an answer is edited. Reset experiment restores physical parameters and clears a map selection. New attempt clears responses, grades and the prediction. No results are posted, saved across reloads or encoded into links.
+Each module supplies a fixed investigation, controls, clock and per-attempt model. Its `lesson` describes what is given, what to find, how the diagrams correspond, steps and a mathematical bridge. Students may skip the prediction. Each step names the controls, the observation to record and its units. Changing steps keeps the current settings. **Load step settings** pauses and applies an authored setup. **Load on plots** brings a practice prompt beside the plots and provides a way back to its answer field.
+
+Observations and transfer explanations are optional and ungraded. The two sets of checks each open one question at a time after a valid attempt or an explicit reveal. A format error leaves the next question closed. The current tally includes corrections. A separate count and the original answer record distinguish first attempts from work with hints or solutions. **Reset experiment** restores physical parameters and clears a map selection. **New attempt** clears notes, responses, grades and prediction. Nothing is posted, persisted across reloads or encoded into links.
 
 From the repository root, after a build, run the following checks. The browser scripts accept the path to a staged site. They use Python Playwright and the Chromium executable selected by `CHROMIUM`, or Playwright's bundled Chromium when it is unset.
 
@@ -66,6 +68,8 @@ The strict build runs the model tests every time. With `--browser` it also runs 
 ## STACK in 3D
 
 [Try the three questions](https://aacchhee.github.io/ctm-demo/jsx-3d/stack/index.html) or [download the XML for a course](https://aacchhee.github.io/ctm-demo/jsx-3d/stack.html). Each answer is one algebraic STACK input, scored with `AlgEquiv`. All three share a keyboard-accessible camera and slider. Each has a worked solution, a hint, a review explanation and four question tests. The site saves no attempts.
+
+The examples use fixed constants. The renderer checks that each native payload has one deterministic instance and removes the unused version toolbar. It leaves CTM’s grading data unchanged. Rotate the view to see the solid part of the profile change to faint dashes wherever the surface hides it.
 
 The [question generator](../scripts/labs/questions.py) uses [board templates](../scripts/labs/stack/) to produce the two XML exports per question. Run the following from the repository root after editing.
 

@@ -1,5 +1,6 @@
 import { controls, clock, change, experiment, guide, frame, equilibria, force,
   ink, teal, violet, fmt, line, label, symbol, curve, samples } from './bead.js'
+import { coordinatePair, numeric } from './answers.js'
 
 // Use the same vertical x scale for the equilibrium diagram and phase line.
 const Y = x => 121 - 38 * x
@@ -24,14 +25,17 @@ function arrows({ roots, a, h }) {
 function branches(s, d) {
   const shape = s.mode === 'shape'
   const horizontal = shape ? a => 28 + 48 * (a + 1) : h => 148 + 50 * h
-  const at = horizontal(shape ? d.a : d.h)
+  const selected = shape ? d.a : d.h
+  const at = horizontal(selected)
   const parameter = shape ? 'a' : 'h'
   const ticks = shape ? [-1, 0, 1, 2, 3, 4] : [-2, -1, 0, 1, 2]
-  let html = `<svg viewBox="0 0 360 263" role="img" aria-label="Equilibrium x versus ${parameter} and phase line at the selected value" font-family="system-ui, sans-serif" font-size="12">
-    ${label(12, 16, 'Equilibrium x', 'start')}${label(phase, 16, 'Flow')}`
+  const slice = parameter + ' = ' + fmt(selected)
+  let html = `<svg viewBox="0 0 360 263" role="img" aria-label="Equilibrium position x vertically against ${parameter} horizontally. Flow at ${slice}. Up means increasing x." font-family="system-ui, sans-serif" font-size="12">
+    ${label(12, 16, 'Equilibrium x', 'start')}${label(phase, 16, 'Flow')}
+    ${line(135, 4, 135, 18, violet)}${label(144, 16, 'Slice at ' + slice, 'start', violet)}`
   for (const k of [-2, -1, 0, 1, 2]) html += line(28, Y(k), 268, Y(k)) + label(20, Y(k) + 4, fmt(k), 'end')
   for (const k of ticks) html += line(horizontal(k), 30, horizontal(k), 212) + label(horizontal(k), 227, fmt(k))
-  html += label(283, 227, parameter)
+  html += label(279, 227, parameter) + label(324, 227, '↑ larger x')
   html += line(at, 30, at, 212, violet) + line(phase, 30, phase, 212, ink)
   if (shape) {
     html += curve([[horizontal(-1), Y(0)], [horizontal(0), Y(0)]], teal)
@@ -46,6 +50,8 @@ function branches(s, d) {
     html += curve(samples(-1, 1, point), ink, true)
     html += curve(samples(1, edge, point), teal)
     for (const x of [-1, 1]) html += symbol(...point(x), 'fold')
+    html += '<g stroke="white" stroke-width="3" paint-order="stroke">' +
+      label(148, 36, 'Right well', 'middle', teal) + label(148, 213, 'Left well', 'middle', teal) + '</g>'
   }
   if (s.predicted !== false) html += arrows(d)
   for (const { x, kind } of d.roots) {
@@ -63,39 +69,59 @@ function branches(s, d) {
 
 function flow(d) {
   const velocity = force(d.x, d.a, d.h)
-  if (d.a === 0 && d.h === 0) return ' At the triple root the slope vanishes. Flow points toward 0 from both sides.'
+  if (d.a === 0 && d.h === 0) return ' At the triple root the slope vanishes. Compare the arrows above and below zero.'
   if (d.roots.some(root => root.kind === 'fold')) {
-    const direction = d.h > 0 ? 'right' : 'left'
-    const approach = d.h > 0 ? 'left' : 'right'
-    return ' Flow points ' + direction + ' on both sides of the fold. From the ' + approach +
-      ' the bead approaches it asymptotically. At the fold it stays put.'
+    return ' Just above and below the diamond the arrows point ' +
+      (d.h > 0 ? 'up, toward increasing x.' : 'down, toward decreasing x.')
   }
   if (Math.abs(velocity) < 1e-8) return ' Horizontal motion is negligible at this position.'
-  return ' The bead is moving ' + (velocity > 0 ? 'right' : 'left') + ' along x.'
+  return ' The bead’s x is ' + (velocity > 0 ? 'increasing, so the ring moves up.' : 'decreasing, so the ring moves down.')
 }
 
 export default {
   id: 'bifurcation',
   title: 'Bifurcation Lab',
-  question: 'What happened to the resting place when the bead jumped?',
-  intro: 'Play the release from (−1.1, 0) at h = 2. Compare the arrows at 2 and 2.1, then try Sweep and reverse or vary a at zero tilt.',
-  model: 'In dimensionless units the bead B follows dx/dt = f(x) = ax − x³ + h and dy/dt = −y. Its energy is V = x⁴/4 − ax²/2 − hx + y²/2. At f = 0 a negative slope a − 3x² attracts and a positive slope repels. If the slope vanishes, inspect the arrows.',
-  prediction: {
-        result: 'At h = 2 the force is (2 − x)(x + 1)². The bead approaches −1 from the left and takes infinitely long to reach it. Change h to 2.1 to see it escape.',
-    prompt: 'With a = 3, release the bead just left of x = −1 at h = 2. What happens as you hold the tilt fixed?',
-    options: ['It crosses −1 in finite time', 'It approaches −1 from the left', 'It travels farther left']
+  question: 'When does a resting place disappear, and when does the bead move away?',
+  lesson: {
+    given: 'At shape a = 3 and tilt h = 0, bead B starts at (−1.1, 0). All quantities are dimensionless and its velocity is dx/dt = f(x) = ax − x³ + h, with y fixed at zero for this release.',
+    find: 'As h rises, locate the fold where the negative-x well meets the barrier, then compare motion at and just beyond that tilt.',
+    read: 'In Tilt by hand, read h horizontally and x vertically. The left well on the 3D surface has negative x, below zero on the graph. Solid stable branches attract, the dashed unstable branch repels and diamonds mark folds. The red ring tracks B. Tilt h moves the purple line. In Flow, up means increasing x.',
+    steps: [
+      {
+        title: 'Follow the lower branch',
+        action: 'In Tilt by hand at a = 3, keep Time at 0 and Initial release at (−1.1, 0). Move Tilt h from 0 to 1.9 and follow the two lower intersections of the purple line as the left well gets shallower.',
+        record: 'Number of distinct resting positions at h = 1.9',
+        preset: { mode: 'hold', h: 0, release: 'approaching', t: 0 }
+      },
+      {
+        title: 'Hold at the diamond',
+        action: 'From Tilt h = 1.9 at Time 0, raise h by 0.1 and read the diamond as (h, x). For Initial release (−1.1, 0), compare x in Bead (x, y) and Velocity dx/dt at Time 0 and 10.',
+        record: 'Diamond (h, x), then x and dx/dt at t = 0 and 10',
+        preset: { mode: 'hold', h: 1.9, release: 'approaching', t: 0 }
+      },
+      {
+        title: 'Go past the fold',
+        action: 'Set Time to 0 before increasing Tilt h to 2.1 so B starts again at (−1.1, 0). Count intersections and compare the ring at Time 1 and 10.',
+        record: 'Number of resting positions and signs of x at t = 1 and 10',
+        preset: { mode: 'hold', h: 2.1, release: 'approaching', t: 0 }
+      }
+    ],
+    bridge: 'At a fold the velocity has a repeated zero. Solve f(x) = 0 and f′(x) = a − 3x² = 0 together. Check the signs of f on each side. Slowing in a short run is only evidence. Under this smooth law, a moving solution cannot reach a resting one in finite time because only one trajectory passes through each point at a given time.'
   },
-  controls: controls('hold').map(c => {
-    if (c.key === 'h') return {...c, value: 2}
-    if (c.key === 'release') return {...c, value: 'approaching'}
-    return c
-  }), clock,
+  model: 'Bead B moves downhill on the energy surface V = x⁴/4 − ax²/2 − hx + y²/2. Its velocities are dx/dt = f(x) = ax − x³ + h and dy/dt = −y. Rest requires y = 0 and f(x) = 0. At a root, negative slope attracts and positive slope repels. For zero slope, inspect the signs of f on both sides.',
+  prediction: {
+    result: 'At the merger, a bead just to the left approaches the meeting point. Its velocity is positive but tends to zero. Check the change in speed during the hold, then raise the tilt slightly and compare.',
+    prompt: 'Imagine holding h exactly where the left well and barrier meet. What happens to a bead released just left of that meeting point?',
+    options: ['It crosses in finite time', 'It approaches without crossing', 'It travels farther left']
+  },
+  controls: controls('hold').map(c => c.key === 'release' ? { ...c, value: 'approaching' } : c), clock,
   create() {
     return {
       change,
       frame(s) {
         const d = experiment(s)
         const result = frame(d, branches(s, d), guide(s, d))
+        if (s.mode === 'shape') result.note = 'The horizontal axis now shows Shape a. ' + result.note
         if (s.predicted !== false) result.caption += flow(d)
         return result
       }
@@ -103,45 +129,82 @@ export default {
   },
   practice: [
     {
-      prompt: 'With a = 3, increase h from zero. At which x do the left stable branch and the unstable branch meet?',
-      answer: -1,
-      hint: 'A repeated root has f′ = 3 − 3x² = 0. Which solution lies on the left?',
-      explanation: 'The zero slopes occur at x = ±1. The left minimum meets the barrier at x = −1.'
+      kind: 'Read',
+      prompt: 'At a = 3, increase h from zero. Where does the negative-x well meet the barrier? Enter the fold as (h, x), tilt first.',
+      method: 'Choose Tilt by hand at a = 3. Follow the lower solid branch to the dashed one. Align Tilt h with their diamond and read x vertically. Check that 3x − x³ + h and 3 − 3x² both vanish.',
+      preset: { mode: 'hold', h: 0, release: 'approaching', t: 0 },
+      placeholder: '(h, x)', valid: coordinatePair, exampleAnswer: '(2, −1)',
+      check(raw) {
+        const pair = coordinatePair(raw)
+        return !!pair && numeric(pair[0], 2) && numeric(pair[1], -1)
+      },
+      hint: 'Use the diamond below x = 0. In the slope equation 3 − 3x² = 0, take the negative solution.',
+      explanation: 'The slope vanishes at x = ±1. For the negative root, f(−1) = −3 + 1 + h = 0 gives h = 2. The lower diamond is (2, −1). Reversing both signs gives the other fold at (−2, 1).'
     },
     {
-      prompt: 'For a = 3, find the tilt h where x = −1 is an equilibrium.',
+      kind: 'Explain',
+      prompt: 'At a = h = 0, the velocity has zero slope at x = 0. How does attraction there compare with the fold at a = 3, h = 2, x = −1?',
+      method: 'In Change a at h = 0, set Shape a to 0. Check the Flow arrows around zero by testing x = ±0.1 in f(x) = −x³. At the fold, test −1.1 and −0.9 in f(x) = (2 − x)(x + 1)².',
+      preset: { mode: 'shape', a: 0, start: -0.1, height: 0, t: 0 },
+      options: [
+        'Both roots attract only from smaller x because both have zero slope.',
+        'Zero attracts from both sides. The fold attracts only from smaller x.',
+        'At zero, neither side attracts. At the fold, both sides attract.'
+      ],
+      answer: 1,
+      hint: 'At a root that attracts from both sides, f is positive just below the root and negative just above it.',
+      explanation: 'At x = −0.1 and 0.1, −x³ gives 0.001 and −0.001, both pointing inward. Near −1 the squared factor makes f positive on each side. A bead below −1 approaches it while a bead above −1 moves away.'
+    },
+    {
+      kind: 'Explain',
+      prompt: 'At a = 3 and h = 2, which other equilibrium remains besides x = −1, and how does its velocity change sign as x increases?',
+      method: 'Choose Tilt by hand at a = 3 and set Tilt h to 2. Match the upper intersection to the Flow arrows. In f(x) = (2 − x)(x + 1)², test each side of the other zero.',
+      preset: { mode: 'hold', h: 2, release: 'approaching', t: 0 },
+      options: [
+        'At x = −2, f goes from positive to negative.',
+        'At x = 2, f goes from negative to positive.',
+        'At x = 2, f goes from positive to negative.'
+      ],
       answer: 2,
-      hint: 'Set f(−1) to zero and keep the sign of the cubic term.',
-      explanation: 'At x = −1 the force is −3 + 1 + h, so the left fold occurs at h = 2.'
+      hint: 'The squared factor stays positive near the other root. Which sign does 2 − x have below and above that root?',
+      explanation: 'The linear factor vanishes at 2. Below 2 the nearby arrows point up, and above 2 they point down. Both directions lead to x = 2, so this equilibrium attracts.'
     },
     {
-      prompt: 'At a = 3 and h = 2, f(x) = (2 − x)(x + 1)². What is the other equilibrium x besides −1?',
-      answer: 2, hint: 'Set the remaining linear factor to zero.',
-      explanation: 'At x = 2 the force changes from positive to negative as x increases, so this resting place attracts from both sides.'
-    },
-    {
-      prompt: 'For a = 3, why can a bead released at x = −1 stay there at h = 2 but eventually escape at h = 2.1?',
-      options: ['The force at −1 is zero at 2 and positive at 2.1.', 'The force at −1 changes from negative to zero.', 'At 2.1 the energy is independent of position.'],
-      answer: 0, hint: 'Substitute x = −1 into 3x − x³ + h for each tilt.',
-      explanation: 'At 2 the flow points right on both sides of −1 but vanishes at −1. At 2.1 the fold is gone. Slow passage through this region can delay the observed jump.'
+      kind: 'Explain',
+      prompt: 'Release exactly at (−1, 0) with a = 3. How do the initial velocities at h = 2 and 2.1 explain the delay before a jump?',
+      method: 'In Tilt by hand at a = 3, select Initial release (−1, 0). Read Velocity dx/dt at Time 0 for Tilt h = 2, then 2.1. At 2.1 compare the ring at Time 1 and 10.',
+      preset: { mode: 'hold', h: 2, release: 'exact', t: 0 },
+      options: [
+        'Zero then slightly positive. The bead starts slowly after the well disappears.',
+        'Positive at both tilts. The bead must cross the fold even at the first tilt.',
+        'Zero at both tilts. The bead waits for a push before moving.'
+      ],
+      answer: 0, hint: 'At x = −1, f(−1) = −3 + 1 + h. Compare the velocity with the later position.',
+      explanation: 'The velocities are 0 and 0.1. At h = 2 the exact release stays put. At h = 2.1 the well is gone immediately, yet x is still negative after one time unit and about 2.011 after ten.'
     }
   ],
   transfer: [
     {
-      prompt: 'Start on the right branch with a = 3. As h decreases, at which x does that branch meet the unstable one?',
-      answer: 1, hint: 'Use the positive solution of 3 − 3x² = 0.',
-      explanation: 'Reflection of x and h together exchanges the two folds, placing the right fold at x = 1.'
+      kind: 'Calculate',
+      prompt: 'Suppose a = 27. Start in the positive-x well and decrease h from zero. At which x does this well meet the barrier?',
+      method: 'Work on paper because Tilt by hand fixes a at 3. Use f′(x) = a − 3x² = 0 and choose the root on the branch you are following.',
+      answer: 3, hint: 'Divide a by 3 to get x² before taking a square root.',
+      explanation: 'The condition 27 − 3x² = 0 gives x² = 9. The positive-x well meets the barrier at x = 3.'
     },
     {
-      prompt: 'Find the signed tilt h at that right fold for a = 3.',
-      answer: -2, hint: 'Solve 3x − x³ + h = 0 at the positive turning point.',
-      explanation: 'The equilibrium condition gives h = 1³ − 3 = −2.'
+      kind: 'Calculate',
+      prompt: 'At a = 27, what signed tilt h removes the positive-x well as h decreases from zero?',
+      method: 'On paper, take the positive root of 27 − 3x² = 0 and substitute it into the equilibrium equation 27x − x³ + h = 0.',
+      answer: -54, hint: 'Rearrange to h = x³ − 27x. The sign tells you the direction of tilt.',
+      explanation: 'At x = 3 the equilibrium equation gives h = 3³ − 27 × 3 = −54. Just below this tilt the velocity at x = 3 is negative, pushing the bead toward smaller x.'
     },
     {
-      prompt: 'A different system has dy/dt = y² + 2y + q. With q = 1, how does it compare with the bead at a = 3, h = 2?',
+      kind: 'Explain',
+      prompt: 'A different system has state z and velocity dz/dt = z² + 2z + q. At q = 1, how does it compare with the bead’s x motion at a = 3, h = 2?',
+      method: 'On paper, factor the quadratic. Compare all its zeros and the signs on each side with those of the bead velocity (2 − x)(x + 1)².',
       options: ['Both have a second attracting equilibrium to the right.', 'Both attract from the left at −1, but only the bead has another equilibrium.', 'The new system attracts from both sides at −1.'],
-      answer: 1, hint: 'Write y² + 2y + 1 as a square and look for all its zeros.',
-      explanation: 'The square (y + 1)² is positive on both sides of −1. The bead also has a factor 2 − x, giving another rest position at 2.'
+      answer: 1, hint: 'Write z² + 2z + 1 as a square. What changes when you multiply by a linear factor?',
+      explanation: 'The square (z + 1)² is positive on both sides of −1. Both systems approach −1 from smaller values and move away on the other side. Only the bead has the extra zero at 2.'
     }
   ]
 }

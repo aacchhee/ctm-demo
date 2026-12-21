@@ -1,4 +1,6 @@
-// All cases use a 1 kg mass and a 4 N/m spring. The mass starts at rest.
+import { numeric } from './answers.js';
+
+// The simulation uses a 1 kg mass and a 4 N/m spring. The mass starts at rest.
 const natural = 2;
 const stiffness = natural ** 2;
 const duration = 15;
@@ -52,7 +54,8 @@ export function motion({ pull, force, omega, b }) {
 }
 
 const samples = (n, fn) => Array.from({ length: n + 1 }, (_, i) => fn(i / n));
-const fixed = n => (Math.abs(n) < 0.0005 ? 0 : n).toFixed(3);
+const fixed = n => Math.abs(n) < 1e-12 ? '0.000' : Math.abs(n) < 0.001 ? n.toPrecision(3) : n.toFixed(3);
+const millimetres = x => Number((1000 * x).toPrecision(4)) + ' mm';
 
 function responseSurface({ force, omega, b }) {
     const height = (w, damping) => amplitude(force, w, damping);
@@ -62,7 +65,7 @@ function responseSurface({ force, omega, b }) {
     const damping = [0.5, 6];
     return {
         box: [frequencies, damping, [0, 1.05 * force]],
-        axes: ['ω', 'b', 'A'],
+        axes: ['ω (rad/s)', 'b (N·s/m)', 'A (m)'],
         aspect: [1, 1, 0.72],
         surfaces: [{
             key: 'response-' + force,
@@ -116,7 +119,49 @@ function mechanism(x, appliedForce) {
     };
 }
 
-function chart(solution) {
+const left = 43, width = 300;
+const timeX = t => left + t * width / duration;
+const detailLeft = 114, detailWidth = 229, halfWindow = 0.45;
+
+// For a release from rest, x′ is proportional to exp(−bt/2) sin(dt).
+// Keep the exact extremum for drawing and round only the selectable time.
+function likePeaks({ force, pull, b }) {
+    if (force || !pull || b >= 4) return null;
+    const second = 2 * Math.PI / Math.sqrt(stiffness - b ** 2 / 4);
+    return {
+        second,
+        label: pull > 0 ? 'Positive peaks' : 'Negative troughs',
+        times: '0.00 s and ' + second.toFixed(2) + ' s',
+        detail: b > 0
+    };
+}
+
+// Plot a separate linear scale around the second extremum. The main graph
+// retains the full excursion, even when the next peak nearly vanishes.
+function detailTrace(x, second) {
+    const peak = x(second);
+    const zero = peak > 0 ? 282 : 244;
+    const px = u => detailLeft + u * detailWidth;
+    const py = v => zero - 35 * v / Math.abs(peak);
+    const at = u => second + (2 * u - 1) * halfWindow;
+    const points = samples(60, u => px(u).toFixed(1) + ',' + py(x(at(u))).toFixed(2));
+    const labels = ['start', 'middle', 'end'].map((anchor, i) =>
+        `<text x="${px(i/2)}" y="300" text-anchor="${anchor}">${at(i/2).toFixed(2)} s</text>`).join('');
+    const plot = `<path d="M10 232H350" stroke="${grid}"/>
+        <text x="10" y="253" font-weight="700">${peak > 0 ? 'Peak' : 'Trough'} detail</text>
+        <text x="10" y="273">${millimetres(peak)}</text>
+        <text x="${detailLeft - 6}" y="${zero + 4}" text-anchor="end">0</text>
+        <path d="M${detailLeft} ${zero}h${detailWidth}" stroke="#8dabb6"/>
+        <polyline points="${points.join(' ')}" fill="none" stroke="${blue}" stroke-width="2.5"/>
+        <path d="M${px(0.5)} 240v46" stroke="${teal}" stroke-dasharray="4 3" stroke-width="2"/>
+        ${labels}`;
+    return t => {
+        const u = (t - second + halfWindow) / (2 * halfWindow);
+        return plot + (u >= 0 && u <= 1 ? `<path d="M${px(u)} 240v46" stroke="${ink}" stroke-width="1.5"/>` : '');
+    };
+}
+
+function chart(solution, peaks) {
     const traces = [
         [solution.x, blue, '', 'Total', 12],
         [solution.steady, orange, '6 4', 'Steady', 116],
@@ -125,9 +170,14 @@ function chart(solution) {
     const data = traces.map(([fn]) => samples(360, u => fn(u * duration)));
     const maximum = Math.max(...data.flat().map(Math.abs));
     const limit = Math.max(0.1, Math.ceil(maximum * 10) / 10);
-    const left = 43;
-    const width = 300;
     const y = x => 151 - 55 * x / limit;
+    const marks = peaks ? [0, peaks.second].map(t =>
+        `<g transform="translate(${timeX(t)} 0)">
+            <path d="M0 92V209" stroke="${teal}" stroke-dasharray="4 3" stroke-width="2"/>
+            <path d="M0 -8L8 0L0 8L-8 0Z" transform="translate(0 ${y(solution.x(t))})" fill="${teal}" stroke="white"/>
+            <text y="86" fill="${teal}" font-weight="700" text-anchor="${t ? 'middle' : 'start'}">${t.toFixed(2)} s</text>
+        </g>`).join('') : '';
+    const detail = peaks?.detail ? detailTrace(solution.x, peaks.second) : null;
     const key = traces.map(([, color, dash, label, start]) =>
         `<path d="M${start} 65h27" stroke="${color}" stroke-width="3" stroke-dasharray="${dash || 'none'}"/>
         <text x="${start + 32}" y="69">${label}</text>`).join('');
@@ -136,17 +186,18 @@ function chart(solution) {
         return `<polyline points="${d}" fill="none" stroke="${color}" stroke-width="${dash ? 2 : 2.6}" stroke-dasharray="${dash || 'none'}"/>`;
     }).join('');
     const ticks = [0, 3, 6, 9, 12, 15].map(t => {
-        const x = left + t * width / duration;
+        const x = timeX(t);
         return `<path d="M${x} 96v110" stroke="${grid}"/><text x="${x}" y="222" text-anchor="middle">${t}</text>`;
     }).join('');
     const levels = [-limit, 0, limit].map(v =>
         `<path d="M${left} ${y(v)}h${width}" stroke="${v ? grid : '#8dabb6'}"/>
-        <text x="37" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+        <text x="32" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
     return { limit, draw(t, x) {
         const mass = 186 + 118 * x / limit;
-        const cursor = left + t * width / duration;
+        const cursor = timeX(t);
         const coils = samples(26, u => `${(26 + (mass - 56) * u).toFixed(1)},${u === 0 || u === 1 ? 27 : Math.round(26 * u) % 2 ? 17 : 37}`);
-        return `<svg role="img" aria-label="Moving spring and displacement against time" viewBox="0 0 360 232" font-family="system-ui, sans-serif" font-size="12" fill="${ink}">
+        const label = peaks ? `. ${peaks.label} at ${peaks.times}.` : '';
+        return `<svg role="img" aria-label="Moving spring and displacement against time${label}" viewBox="0 0 360 ${detail ? 310 : 232}" font-family="system-ui, sans-serif" font-size="12" fill="${ink}">
             <path d="M15 7v40" stroke="${ink}" stroke-width="5"/>
             <path d="M16 44H344" stroke="${grid}" stroke-width="3"/>
             <path d="M186 4V50" stroke="${ink}" stroke-dasharray="3 3"/>
@@ -154,10 +205,12 @@ function chart(solution) {
             <rect x="${mass - 19}" y="12" width="38" height="30" rx="5" fill="${blue}"/>
             <text x="${mass}" y="31" text-anchor="middle" fill="white">1 kg</text>
             ${key}
-            <text x="10" y="86">x (m)</text><text x="345" y="86" text-anchor="end">Time (s)</text>
+            <text x="4" y="86">x (m)</text><text x="345" y="86" text-anchor="end">Time (s)</text>
             ${ticks}${levels}${curves}
             <path d="M${cursor} 93v116" stroke="${ink}" stroke-width="1.5"/>
-            <circle cx="${cursor}" cy="${y(x)}" r="4.5" stroke="white" stroke-width="1.5" fill="${blue}"/>
+            ${marks}
+            <circle cx="${cursor}" cy="${y(x)}" r="${peaks ? 3.5 : 4.5}" stroke="white" stroke-width="1.5" fill="${blue}"/>
+            ${detail ? detail(t) : ''}
         </svg>`;
     } };
 }
@@ -168,12 +221,23 @@ function freeType(b) {
     return b < 4 ? 'Underdamped' : 'Overdamped';
 }
 
-function observation({ b, force, omega }) {
-    if (!force) return 'Free release. The dashed line marks equilibrium. Increase F₀ to apply a drive.';
+function frequencyHint(raw, period, fallback) {
+    if (numeric(raw, period, 0.005)) return 'That is the correct period in seconds. Divide 2π by that time to get radians per second.';
+    if (numeric(raw, 1 / period, 0.005)) return 'That is the rate in cycles per second. How many radians make one full cycle?';
+    return fallback;
+}
+
+function observation({ b, force, omega, pull }, peaks) {
+    if (!force) {
+        if (!pull) return 'At equilibrium the mass stays still. Set Initial pull to 0.6 m for a free release.';
+        if (!peaks) return 'The mass returns toward equilibrium without oscillating. There is no second peak to time.';
+        return 'Select either diamond to set Time to the nearest 0.01 s. Use the time marks even when several positions round to the same value.' +
+            (peaks.detail ? ' The detail plot enlarges the second turning point of the same sign.' : '');
+    }
     if (!b) return omega === natural
         ? 'Undamped resonance. The oscillation envelope grows with time. There is no finite steady amplitude.'
         : 'Without damping the free component can persist indefinitely. The arrow shows the applied force.';
-    return 'The surface spans b = 0.5 to 6 N·s/m. The solid curve holds b fixed and the dashed ridge tracks maximum A. ' +
+    return 'The 3D dot marks Steady A. The solid curve holds b fixed. The dashed ridge follows the maximum for each b. ' +
         (omega === 0 ? 'Here the drive is constant and A is the static displacement.' :
             'The steady trace remains after the transient decays.');
 }
@@ -181,13 +245,38 @@ function observation({ b, force, omega }) {
 export default {
     id: 'springs',
     title: 'Spring Lab',
-    question: 'Does the largest displacement occur at the natural frequency?',
-    intro: 'Set F₀ and b to zero and release the mass from rest. Add damping, turn on the drive, then sweep ω to find the largest steady amplitude.',
-    model: 'm x″ + b x′ + kx = F₀ cos(ωt), with m = 1 kg and k = 4 N/m. For b > 0 and F₀ > 0 the response surface shows A = F₀ / √((k − mω²)² + b²ω²) in metres. With either zero, the 3D view shows the mass instead. The trace rescales to fit each run.',
+    question: 'Does driving a spring at its natural frequency give the largest steady displacement amplitude?',
+    lesson: {
+        given: 'A 1 kg mass on a spring of stiffness 4 N/m starts from rest at x = 0.6 m. For the driven test, damping b = 2 N·s/m and a force of amplitude F₀ = 1 N oscillates at angular frequency ω.',
+        find: 'Time the free oscillations, then compare steady amplitudes to locate the strongest response relative to the undamped natural frequency.',
+        read: 'Drag the time graph or use Time to match the dot on Total to the moving mass. The graph shows x (m) against time (s). Changing a setting restarts Time and rescales the graph. With drive and damping, the 3D surface shows the amplitude A (m) of the Steady trace across ω (rad/s) and b (N·s/m).',
+        steps: [
+            {
+                title: 'Time a free cycle',
+                action: 'Set Initial pull to 0.6 m, Drive force F₀ to 0 N and Damping b to 0 N·s/m. Find the release diamond and the next positive peak on Total, then subtract their times.',
+                record: 'Peak times and undamped period T (s)',
+                preset: { pull: 0.6, force: 0, b: 0, t: 0 }
+            },
+            {
+                title: 'Add damping',
+                action: 'Keep Initial pull at 0.6 m and Drive force F₀ at 0 N. Set Damping b to 2 N·s/m, select the second diamond or use its labelled Time, then check the enlarged peak.',
+                record: 'Damped period (s) and second peak height (mm)',
+                preset: { pull: 0.6, force: 0, b: 2, t: 0 }
+            },
+            {
+                title: 'Compare steady amplitudes',
+                action: 'Keep Damping b at 2 N·s/m and set Drive force F₀ to 1 N. Set Drive frequency ω to 1, 1.5 and 2 rad/s in turn, following the dot along the solid curve and reading Steady A each time.',
+                record: 'Steady A (m) at 1, 1.5 and 2 rad/s',
+                preset: { pull: 0.6, force: 1, b: 2, omega: 1, t: 0 }
+            }
+        ],
+        bridge: 'One cycle covers 2π radians. Use 2π/T for each free run. With a drive, Total = Steady + Transient, so the largest early excursion can be misleading. The largest steady amplitude occurs where D = (k − mω²)² + b²ω² is smallest, since A = F₀/√D.'
+    },
+    model: 'The motion obeys m x″ + b x′ + kx = F₀ cos(ωt), with m = 1 kg and k = 4 N/m. Without a drive, the natural angular frequency is √(k/m). Damping changes the free oscillation frequency to √(k/m − (b/2m)²) when the radicand is positive. For b > 0 and F₀ > 0 the steady amplitude in metres is A = F₀/√((k − mω²)² + b²ω²).',
     prediction: {
-        result: 'The displacement peaks below 2 rad/s. Compare the steady response at √2 and 2 rad/s with damping fixed at 2 N·s/m.',
-        prompt: 'A 1 kg mass has k = 4 N/m and b = 2 N·s/m. Where will its steady displacement peak under a sinusoidal drive?',
-        options: ['Below 2 rad/s', 'At 2 rad/s', 'Above 2 rad/s']
+        result: 'At 1.5 rad/s the steady amplitude is about 0.288 m. At 2 rad/s it is 0.250 m. The 3D ridge meets the fixed-damping curve below 2 rad/s.',
+        prompt: 'With b = 2 N·s/m and F₀ = 1 N, which drive frequency gives the greatest steady amplitude?',
+        options: ['Below the natural frequency', 'At the natural frequency', 'Above the natural frequency']
     },
     controls: [
         { key: 'pull', label: 'Initial pull', min: -1, max: 1, step: 0.05, value: 0.6, unit: 'm' },
@@ -197,78 +286,121 @@ export default {
     ],
     clock: { max: duration, step: 0.01, speed: 1, unit: 's', label: 'Time' },
     create() {
-        let last, solution, trace;
+        let last, solution, trace, peaks;
         return {
             change(s, key) {
                 if (['pull', 'b', 'force', 'omega'].includes(key)) s.t = 0;
+            },
+            interact(s, x, y) {
+                const marks = likePeaks(s);
+                let time;
+                if (y >= 75 && y < 232) {
+                    time = (x - left) * duration / width;
+                    // Include the time labels and diamonds, leaving the axis ticks free.
+                    if (marks && y < 210) {
+                        if (x <= left + (y < 90 ? 38 : 8)) time = 0;
+                        if (Math.abs(x - timeX(marks.second)) <= (y < 90 ? 22 : 8)) time = marks.second;
+                    }
+                } else if (marks?.detail && y >= 232 && x >= detailLeft) {
+                    const u = Math.min(1, (x - detailLeft) / detailWidth);
+                    time = marks.second + (2 * u - 1) * halfWindow;
+                } else return;
+                s.t = Number(Math.max(0, Math.min(duration, time)).toFixed(2));
             },
             frame(s) {
                 const key = [s.pull, s.force, s.omega, s.b].join('/');
                 if (last !== key) {
                     solution = motion(s);
-                    trace = chart(solution);
+                    peaks = likePeaks(s);
+                    trace = chart(solution, peaks);
                     last = key;
                 }
                 const x = solution.x(s.t);
                 const driven = Boolean(solution.steady);
-                const metrics = [['Position x', fixed(x) + ' m'], ['Free motion', freeType(s.b)]];
+                const metrics = [['Position x', fixed(x) + ' m'], ['Damping regime', freeType(s.b)]];
                 let caption = `At ${s.t.toFixed(2)} s the mass is at ${fixed(x)} m.`;
                 if (!s.predicted) {
                     caption += ' The drive starts at maximum force.';
                 } else if (driven) {
-                    metrics.push(['Steady A', fixed(amplitude(s.force, s.omega, s.b)) + ' m'],
-                        ['Peak ω', fixed(peakFrequency(s.b)) + ' rad/s']);
+                    metrics.push(['Drive ω', s.omega + ' rad/s'], ['Steady A', amplitude(s.force, s.omega, s.b).toFixed(6) + ' m']);
                     caption += ` Steady displacement is ${fixed(solution.steady(s.t))} m and the transient contributes ${fixed(solution.transient(s.t))} m.`;
-                } else if (s.b < 4) {
-                    metrics.push(['Free frequency', fixed(Math.sqrt(stiffness - s.b ** 2 / 4)) + ' rad/s']);
+                } else if (peaks) {
+                    metrics.push([peaks.label, peaks.times]);
+                    if (peaks.detail) {
+                        metrics.push([s.pull > 0 ? 'Second peak' : 'Second trough', millimetres(solution.x(peaks.second))]);
+                    }
                 }
                 return {
                     scene: driven && s.predicted ? responseSurface(s) : mechanism(x / trace.limit, s.force * Math.cos(s.omega * s.t)),
                     metrics, graphic: trace.draw(s.t, x), caption,
-                    note: s.predicted ? observation(s) : 'The arrow shows the applied force. The response surface appears after your prediction.'
+                    note: s.predicted ? observation(s, peaks) : 'The arrow shows the applied force. The response surface appears after your prediction.'
                 };
             }
         };
     },
     practice: [
         {
-            prompt: 'For m = 1 kg and k = 4 N/m, find the undamped natural angular frequency.',
-            unit: 'rad/s', answer: 2,
-            hint: 'The ratio k/m is the square of the natural angular frequency.',
-            explanation: 'ω₀ = √(k/m) = √4 = 2 rad/s.'
+            kind: 'Measure',
+            prompt: 'A 1 kg mass on a 4 N/m spring starts at rest at 0.6 m. With F₀ = 0 N and b = 0 N·s/m, what is its natural angular frequency in rad/s?',
+            method: 'Read the two positive peak times at the diamonds on Total. Record the period T = t₂ − t₁ in seconds, then enter 2π/T.',
+            preset: { pull: 0.6, force: 0, b: 0, t: 0 },
+            unit: 'rad/s', answer: 2, tolerance: 0.01,
+            hint: raw => frequencyHint(raw, Math.PI, 'From a peak to a trough is half a cycle. For a full cycle, find when the mass returns to its starting position.'),
+            explanation: 'The peaks at 0.00 and 3.14 s give T ≈ 3.14 s and 2π/T ≈ 2.00 rad/s. The model gives ω₀ = √(k/m) = √4 = 2 rad/s.'
         },
         {
-            prompt: 'A free release has m = 1 kg, k = 4 N/m and b = 2 N·s/m. What angular frequency can you measure from successive peaks of the displacement trace?',
+            kind: 'Measure',
+            prompt: 'For m = 1 kg, k = 4 N/m and a 0.6 m release from rest, keep F₀ = 0 N and set b = 2 N·s/m. What is the damped free angular frequency in rad/s?',
+            method: 'Read both positive peak times from the diamonds on Total. Use the time marks to 0.01 s because rounded heights repeat. Subtract to get T in seconds, then enter 2π/T.',
+            preset: { pull: 0.6, force: 0, b: 2, t: 0 },
             unit: 'rad/s', answer: Math.sqrt(3), tolerance: 0.01,
-            hint: 'Which term dissipates energy? For a free oscillation subtract (b/2m)² from k/m before taking the square root.',
-            explanation: 'The free oscillation frequency is √(4 − 1) = √3 rad/s. The envelope decays as exp(−t).'
+            hint: raw => frequencyHint(raw, 2 * Math.PI / Math.sqrt(3), 'The next positive peak is tiny. Select its diamond and check the detail plot. One cycle takes longer than in the undamped run.'),
+            explanation: 'T ≈ 3.63 − 0.00 = 3.63 s, so 2π/T ≈ 1.73 rad/s. This agrees with √(k/m − (b/2m)²) = √3 rad/s. Damping also reduces the height to about 16 mm.'
         },
         {
-            prompt: 'For m = 1 kg, k = 4 N/m, b = 2 N·s/m and F₀ = 1 N, at what angular frequency does the response surface reach its maximum along this fixed-b section?',
-            unit: 'rad/s', answer: Math.sqrt(2), tolerance: 0.01,
-            hint: 'Minimize the squared denominator of A. With u = ω² it becomes (4 − u)² + 4u.',
-            explanation: 'The denominator squared is (u − 2)² + 12. Its minimum at u = 2 gives the driven peak √2 rad/s.'
+            kind: 'Calculate',
+            prompt: 'For m = 1 kg, k = 4 N/m, b = 2 N·s/m and F₀ = 1 N, which drive frequency ω maximizes steady amplitude A? Give rad/s to two decimal places.',
+            method: 'Use the solid curve at b = 2 to estimate the peak. For precision, set u = ω² and minimize D = (4 − u)² + 4u for u ≥ 0 by completing the square. Convert u back to ω.',
+            preset: { pull: 0.6, force: 1, b: 2, omega: 1.5, t: 0 },
+            unit: 'rad/s', answer: Math.sqrt(2), tolerance: 0.005,
+            hint: 'Expand to u² − 4u + 16. Which square starts with u² − 4u? A is largest when that square vanishes.',
+            explanation: 'D = (u − 2)² + 12 is smallest at u = 2. The drive frequency is √2 ≈ 1.41 rad/s. The steady amplitude there is about 0.289 m.'
         },
         {
-            prompt: 'Why does damping move the displacement peak below the natural frequency in this driven case?',
-            options: ['Damping increases the mass.', 'The damping term in the squared denominator grows with ω².', 'Damping reduces the stiffness to zero.'],
-            answer: 1, hint: 'At ω₀ the stiffness and inertia cancel. What part of the denominator remains?',
-            explanation: 'The b²ω² term penalizes higher frequencies. Reducing ω slightly below ω₀ lowers the denominator and increases A.'
+            kind: 'Explain',
+            prompt: 'With m = 1 kg, k = 4 N/m, b = 2 N·s/m and F₀ = 1 N, why is Steady A larger at √2 rad/s than at the natural frequency 2 rad/s?',
+            method: 'On paper, compare the two terms of D = (4 − ω²)² + 4ω² at each frequency. A = 1/√D. The slider can approximate √2 with 1.41 rad/s.',
+            preset: { pull: 0.6, force: 1, b: 2, omega: 1.41, t: 0 },
+            options: [
+                'The stiffness and inertia cancel at √2, making the first term zero.',
+                'The damping term falls by more than the first term rises.',
+                'A larger initial transient at √2 increases the steady amplitude.'
+            ],
+            answer: 1, hint: 'Substitute ω² = 4 and then ω² = 2. Which change has the larger magnitude?',
+            explanation: 'At 2 rad/s the terms are 0 + 16. At √2 rad/s they are 4 + 8. The drop of 8 in the damping term outweighs the rise of 4 in the first term. A smaller denominator gives a larger amplitude.'
         }
     ],
     transfer: [
         {
-            prompt: 'Let b rise to 3 N·s/m for m = 1 kg, k = 4 N/m and F₀ = 1 N. What nonnegative ω maximizes A, including a constant force at ω = 0?',
-            unit: 'rad/s', answer: 0,
-            hint: 'Write (4 − ω²)² + 9ω² as a polynomial in ω² and inspect its minimum on ω² ≥ 0.',
-            explanation: 'The denominator squared is 16 + ω² + ω⁴. It increases for ω > 0, so the largest displacement is static.'
+            kind: 'Calculate',
+            prompt: 'A stiffer spring has k = 6 N/m, m = 1 kg, b = 3 N·s/m and F₀ = 1 N. Which nonnegative drive frequency maximizes steady amplitude, in rad/s?',
+            method: 'Work on paper because the lab fixes k at 4 N/m. Set u = ω² and minimize (k − mu)² + b²u for u ≥ 0, including the constant force at u = 0.',
+            unit: 'rad/s', answer: Math.sqrt(1.5), tolerance: 0.01,
+            hint: 'Expand (6 − u)² + 9u. Complete the square, check that the minimizing u is allowed, then take its square root.',
+            explanation: 'D = u² − 3u + 36 = (u − 1.5)² + 33.75. Its minimum occurs at u = 1.5, so ω = √1.5 ≈ 1.22 rad/s.'
         },
         {
-            prompt: 'With m = 1 kg, k = 4 N/m and b = 3 N·s/m, why can a free release oscillate even without a positive-frequency displacement peak?',
-            options: ['The mass has reached critical damping.', 'The natural frequency is now zero.', 'b² exceeds 2mk but remains below 4mk.'],
+            kind: 'Predict',
+            prompt: 'For k = 6 N/m, m = 1 kg and b = 4 N·s/m, compare a free release from 0.6 m with a drive of amplitude 1 N. Does the free mass oscillate, and where is the driven maximum?',
+            method: 'Reason on paper. For u = ω², the linear term of D is (b² − 2mk)u, so a positive peak frequency requires b² < 2mk. Free oscillation requires k/m − (b/2m)² > 0, or b² < 4mk.',
+            options: [
+                'Free motion decays without oscillation and the maximum is at zero frequency.',
+                'Free motion oscillates and the maximum is at a positive frequency.',
+                'Free motion oscillates and the maximum is at zero frequency.'
+            ],
             answer: 2,
-            hint: 'Compare the condition for a positive driven peak with the condition for complex roots of the free equation.',
-            explanation: 'Here 8 < 9 < 16. The driven peak reaches zero frequency at b² = 2mk. Free oscillations survive until b² = 4mk.'
+            hint: 'Compare b² with both thresholds. A zero-frequency drive applies a constant force.',
+            explanation: 'Here 2mk = 12, b² = 16 and 4mk = 24. D increases for u ≥ 0, so the largest steady displacement occurs at zero frequency. The free oscillation frequency is still √(6 − 4) = √2 rad/s.'
         }
     ]
 };
