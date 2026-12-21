@@ -83,8 +83,9 @@
 #lab input[type=range] { min-width:0; min-height:32px; cursor:pointer; width:100%; margin:0 }
 .lab-clock { gap:.65rem; padding:.5rem 0; font-size:.93rem }
 .lab-clock button:first-child { min-width:6rem }
-#lab .lab-clock input { flex:1 1 100px }
-.lab-time { font-variant-numeric:tabular-nums; min-width:5.6em; font-weight:650 }
+#lab .lab-clock input[type=range] { flex:1 1 100px }
+.lab-time { font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:650 }
+#lab .lab-time input { width:5.5em; padding-inline:.45rem }
 .lab-settings { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:.6rem 1rem; margin:.4rem 0 }
 .lab-setting { display:grid; grid-template-columns:1fr 5.3rem; gap:.3rem .55rem; align-items:center }
 .lab-setting label,.lab-setting select { grid-column:1/-1 }
@@ -115,9 +116,9 @@
   .lab-board { height:clamp(265px,82vw,355px) }
   .lab-space,.lab-plot,.lab-panel,.lab-item,.lab-prediction { padding:.8rem }
   .lab-graphic { max-width:495px; width:100%; margin:0 auto .5rem }
-  .lab-time { min-width:3em }
+  .lab-time { margin-left:auto }
   .lab-clock { gap:.55rem }
-  #lab .lab-clock input { flex-basis:100%; order:3 }
+  #lab .lab-clock input[type=range] { flex-basis:100%; order:3 }
   .lab-metrics div { flex-basis:42% }
   .lab-subhead,.lab-view-buttons { min-height:36px }
 }

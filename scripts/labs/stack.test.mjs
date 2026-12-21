@@ -4,10 +4,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
-const source = readFileSync(new URL('../../_jsx-3d/stack/fold.xml', import.meta.url),'utf8')
-    .split('input-ref-ans1="ans1Ref"]]')[1].split('[[/jsxgraph]]')[0].replace('{#parval#}','3');
-
 function board(value, options={}) {
+    const name = options.question || 'fold';
+    const source = readFileSync(new URL('../../_jsx-3d/stack/' + name + '.xml', import.meta.url),'utf8')
+        .split('input-ref-ans1="ans1Ref"]]')[1].split('[[/jsxgraph]]')[0]
+        .replace('{#parval#}', name === 'waves' ? '4' : '3');
     class Element extends EventTarget {
         style = {};
         children = [];
@@ -23,12 +24,16 @@ function board(value, options={}) {
         createElement: () => new Element(),
         hasFocus: () => !!document.activeElement
     };
-    const updates = [], styles = {};
+    const updates = [], styles = {}, elements = {};
     const api = {
         JSXGraph: {initBoard: () => ({update() {}})},
-        GL3D: {createSurfaceView: () => ({create: (type, parents, attrs) => (styles[type] = attrs, {
-            setPath: points => updates.push(points), setData() {}
-        })}), createBoxAxes() {}}
+        GL3D: {createSurfaceView: () => ({
+            create(type, parents, attrs) {
+                styles[type] = attrs;
+                elements[type] = {setPath: points => updates.push(points), setData() {}};
+                return elements[type];
+            }
+        }), createBoxAxes() {}}
     };
     runInNewContext(source, {
         BOARDID:'board', ans1Ref:'ans1', document, Event,
@@ -37,7 +42,7 @@ function board(value, options={}) {
     });
     const [plot, controls] = host.children[0].children;
     const [,slider,readout] = controls.children;
-    return {field, document, plot, controls, slider, readout, updates, styles};
+    return {field, document, plot, controls, slider, readout, updates, styles, elements};
 }
 
 test('A late Moodle blur message cannot undo a subsequent slider edit', () => {
@@ -86,4 +91,10 @@ test('the cut has a fine continuous foreground and a fainter dashed background',
     assert.ok(!line.dash);
     assert.deepEqual(Array.from(line.occlusion.dash), [4, 4]);
     assert.ok(line.occlusion.opacity < 0.7 && line.occlusion.width < 1);
+});
+
+test('the wave buoy uses its own sheet for visibility at the sharp node', () => {
+    const {styles, elements} = board('1', {question:'waves'});
+    assert.ok(elements.glsurface3d);
+    assert.equal(styles.point3d.occlusion.on, elements.glsurface3d);
 });

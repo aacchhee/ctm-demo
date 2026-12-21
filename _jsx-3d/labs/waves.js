@@ -216,7 +216,7 @@ export default {
     },
     model: 'For each path length r in metres, the wave contributes cos(2π(r − 2t)/λ) cm at time t in seconds. Add the two contributions when the sources are in phase, meaning they start each cycle together. Reversing B by π radians changes the sign of its contribution. Changing λ resets Time.',
     prediction: {
-        result: 'At (0.5, 0) m the paths differ by half a wavelength, so every crest meets a trough. At (0, 0) m the paths match and both waves cross zero together. At 0.50 s they add to −2 cm.',
+        result: 'With the sources in phase, at (0.5, 0) m the paths differ by half a wavelength, so every crest meets a trough. At (0, 0) m the paths match and both waves cross zero together. At 0.50 s they add to −2 cm. Reversing B swaps the amplitudes at the two positions.',
         prompt: 'At 0.25 s both locations read zero. Where will the buoy stay at zero for the entire cycle?',
         options: ['Both locations', 'Only (0.5, 0) m', 'Only (0, 0) m', 'Neither location']
     },
@@ -284,13 +284,13 @@ export default {
         },
         {
             kind: 'Explain',
-            prompt: 'With in-phase sources at (±2, 0) m and λ = 2 m, P reads zero at (0.5, 0) and (0, 0) m at 0.25 s. Which amplitudes, in that order, explain the two readings?',
-            method: 'Use Buoy y = 0 m. Change Buoy x from 0.5 to 0 m and compare the largest distance of Sum from zero over 1 s.',
-            preset: right,
-            options: ['0 cm and 0 cm. Both positions stay still.', '0 cm and 2 cm. Only the midpoint crosses zero.', '2 cm and 0 cm. Only the midpoint stays still.'],
-            answer: 1,
-            hint: 'Move Time to 0.50 s. Which position now has a trough?',
-            explanation: 'At (0.5, 0) m, Sum stays at 0 cm. At the midpoint both waves pass through zero together and reach −1 cm each at 0.50 s. The sum reaches −2 cm, so the amplitude is 2 cm.'
+            prompt: 'With in-phase sources at (±2, 0) m and λ = 2 m, P reads zero at (1, 0) and (−1.5, 0) m at 0.25 s. Which amplitudes, in that order, explain the two readings?',
+            method: 'Use Buoy y = 0 m. Change Buoy x from 1 to −1.5 m and compare the largest distance of Sum from zero over 1 s.',
+            preset: { x: 1, y: 0, t: 0.25 },
+            options: ['0 cm and 0 cm. Both positions stay still.', '0 cm and 2 cm. Only the first position stays still.', '2 cm and 0 cm. Only the second position stays still.'],
+            answer: 2,
+            hint: 'Move Time to 0.50 s. Which position now has a crest?',
+            explanation: 'At (1, 0) m the paths differ by one wavelength. The waves cross zero together and add to 2 cm at 0.50 s. At (−1.5, 0) m they differ by 1.5 wavelengths and cancel throughout the cycle.'
         }
     ],
     transfer: [

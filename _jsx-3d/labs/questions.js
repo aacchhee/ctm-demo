@@ -31,7 +31,7 @@ export function questions(container, lab, {mark, task}) {
     let point;
     const sections = [];
     for (const [id, title, lead] of [
-        ['practice', 'Check your reasoning', 'Try each question or open its solution to see the next one. The score counts your current correct answers, including retries.'],
+        ['practice', 'Check your reasoning', 'Solve each question or open its solution to see the next one. The score counts your current correct answers, including retries.'],
         ['transfer', 'Try a new case', 'Use the new givens in each question. Try to justify your prediction before checking. You can revise it afterwards.']
     ]) {
         const section = el('section', 'lab-checks');
@@ -58,7 +58,7 @@ export function questions(container, lab, {mark, task}) {
             const form = el('form', 'lab-item');
             form.autocomplete = 'off';
             // Later prompts can contain an earlier problem's key.
-            // Show the next only after a first attempt or explicit reveal.
+            // Show the next only after success or explicit reveal.
             form.hidden = i > 0;
             const advance = () => {
                 if (form.nextElementSibling) form.nextElementSibling.hidden = false;
@@ -171,7 +171,7 @@ export function questions(container, lab, {mark, task}) {
                     if (reason) first.textContent += ' · ' + reason;
                 }
                 attempted = true;
-                advance();
+                if (result.correct) advance();
                 feedback.textContent = result.correct ? 'Correct. ' + q.explanation : 'Try again. ' + hint();
                 reveal.textContent = '';
                 update();

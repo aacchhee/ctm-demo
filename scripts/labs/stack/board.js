@@ -60,8 +60,8 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
     const curve = (v,points,color) => v.create('polyline3d',[points],{
         strokeColor:color,strokeWidth:2,occlusion
     });
-    const dot = (v,coords) => v.create('point3d',[coords],{
-        fixed:true, occlusion, name:'', withLabel:false, size:5, strokeWidth:2, strokeColor:'#fff',fillColor:'#b83918'
+    const dot = (v,coords,on) => v.create('point3d',[coords],{
+        fixed:true, occlusion:{...occlusion,on}, name:'', withLabel:false, size:5, strokeWidth:2, strokeColor:'#fff',fillColor:'#b83918'
     });
     // SCENE
     function fit() {

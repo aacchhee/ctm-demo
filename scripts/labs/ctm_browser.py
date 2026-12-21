@@ -73,6 +73,15 @@ def attempt(page, name, wrong, right, equivalent):
     submit('invalid')
     answer.fill(right)
     expect(slider).to_have_value(right)
+    if name == 'waves':
+        # The buoy at the sharp zero-amplitude minimum is visible from
+        # above. The surrounding mesh alone can wrongly hide it here.
+        for _ in range(7):
+            scene.press('ArrowUp')
+        for _ in range(4):
+            scene.press('ArrowRight')
+            expect(scene.locator('[fill="#b83918"]').first).to_have_attribute('fill-opacity', '1')
+        expect(answer).to_have_value(right)
     submit('valid', 'validate')
     submit('correct')
     expect(result.locator('.stack-prt-feedback')).to_be_visible()

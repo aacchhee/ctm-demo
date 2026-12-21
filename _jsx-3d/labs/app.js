@@ -32,7 +32,8 @@ export function mount(lab) {
             s.t = Math.max(0, Math.min(maxTime(), s.t));
             slider.max = maxTime();
             slider.value = s.t;
-            timeValue.textContent = number(Math.round(s.t * 1000) / 1000) + ' ' + (clock.unit || '');
+            timeValue.max = slider.max;
+            if (active !== timeValue) timeValue.value = number(s.t);
         }
         for (const {label, c, inputs} of settings) {
             label.hidden = Boolean(c.when && !c.when(s));
@@ -143,6 +144,17 @@ export function mount(lab) {
     for (const [i, label] of ['Zoom out', 'Zoom in'].entries()) {
         $('.lab-view-buttons').children[i].setAttribute('aria-label', label);
     }
+    function bindNumber(input, key) {
+        input.inputMode = 'decimal';
+        input.onfocus = pause;
+        input.oninput = () => {
+            if (!input.validity.valid || !Number.isFinite(input.valueAsNumber)) return;
+            active = input;
+            set(key, input.valueAsNumber);
+            active = undefined;
+        };
+        input.onblur = () => {input.value = number(s[key]);};
+    }
     if (clock) {
         const bar = el('div', 'lab-clock');
         play = button('Play', () => {
@@ -158,9 +170,14 @@ export function mount(lab) {
         Object.assign(slider, {type:'range', min:0, step:clock.step});
         slider.setAttribute('aria-label',clock.label || 'Time');
         slider.addEventListener('input', () => set('t', slider.valueAsNumber));
-        timeValue = el('span','lab-time');
+        const reading = el('label','lab-time');
+        timeValue = el('input');
+        Object.assign(timeValue, {type:'number', min:0, step:clock.step});
+        timeValue.setAttribute('aria-label', (clock.label || 'Time') + ' value' + (clock.unit ? ' in ' + clock.unit : ''));
+        bindNumber(timeValue, 't');
+        reading.append(timeValue, ' ' + (clock.unit || ''));
         bar.append(play, button('Step', () => set('t', Math.min(maxTime(), +(s.t + clock.step).toFixed(8)))),
-            el('span','',clock.label || 'Time'), slider, timeValue);
+            el('span','',clock.label || 'Time'), slider, reading);
         $('.lab-work').prepend(bar);
     }
     const rows = el('div', 'lab-settings');
@@ -181,13 +198,8 @@ export function mount(lab) {
                 const input = el('input');
                 Object.assign(input, {type, min:c.min, max:c.max, step:c.step});
                 input.setAttribute('aria-label',name + (type === 'number' ? ' value' : ''));
-                input.oninput = () => {
-                    if (!input.validity.valid || !Number.isFinite(input.valueAsNumber)) return;
-                    active = input;
-                    set(c.key, input.valueAsNumber);
-                    active = undefined;
-                };
-                input.onblur = () => {input.value = s[c.key];};
+                if (type === 'number') bindNumber(input, c.key);
+                else input.oninput = () => set(c.key, input.valueAsNumber);
                 inputs.push(input);
             }
         }

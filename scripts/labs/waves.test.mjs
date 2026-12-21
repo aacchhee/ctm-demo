@@ -151,7 +151,14 @@ test('practice checks the first possible phase lag, feasible paths and full-cycl
     assert.match(paths.options[paths.answer], /3 m and 6 m/);
     assert.match(paths.method, /subtract/i);
     assert.match(evidence.prompt, /0.25 s/);
-    assert.match(evidence.options[evidence.answer], /0 cm.*2 cm/);
+    assert.match(lab.prediction.result, /in phase.*[Rr]evers/);
+    assert.notEqual(evidence.preset.x, defaults.x);
+    assert.match(evidence.options[evidence.answer], /2 cm.*0 cm/);
+    const experiment = tank(defaults);
+    for (const [x, amplitude] of [[1, 2],[-1.5, 0]]) {
+        close(experiment.probe(x, 0).sum(.25), 0);
+        close(experiment.probe(x, 0).amplitude, amplitude);
+    }
 });
 
 test('reversal transfer uses an attainable new wavelength and rotates the equal-distance line on paper', () => {
