@@ -86,6 +86,9 @@ answers before approving the review. Approval applies to the whole proposal.
 Wait for the history files to appear in the review, then merge it. Use the
 individual review pages for a partial decision or rejection.
 
+If GitHub refuses to open the pull request, read the proposals in the
+**Publish the course** run summary. [How to retry](docs/variants-approval.md#retry-a-review).
+
 To inspect the proposed questions locally after setup, run
 `python .github/ctm/course_review.py scan review-output` with an empty
 output folder. This does not record any decisions. The GitHub workflow needs
