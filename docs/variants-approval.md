@@ -15,6 +15,19 @@ If a question changes, close the old proposal and review the new one.
 For a partial decision use the individual question tools in the
 [authoring guide](../_includes/stack/README.md).
 
+## Retry a review
+
+If GitHub returns HTTP 403 when opening the pull request, the run summary
+links to a read-only copy of the questions and answers. The previous site
+stays online. Reading the page does not approve anything.
+
+A maintainer can check **Settings → Actions → General → Workflow permissions**
+for **Allow GitHub Actions to create and approve pull requests**. Once the
+workflow can open pull requests, choose **Re-run all jobs** on the latest
+push to main. The workflow reuses a saved page only if it matches the new
+build and is the only change from that course commit. Let the workflow open
+the pull request. The approval step checks that the bot opened it.
+
 ## Older manual checklists
 
 A maintainer can still start

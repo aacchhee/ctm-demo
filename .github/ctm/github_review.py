@@ -25,6 +25,10 @@ def require(ok, message):
         raise ValueError(message)
 
 
+class ReviewUnavailable(ValueError):
+    """GitHub refused to open a pull request for the saved preview."""
+
+
 def rest(method, path, data=None):
     connection = http.client.HTTPSConnection('api.github.com', timeout=60)
     try:
@@ -36,8 +40,13 @@ def rest(method, path, data=None):
                                'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'],
                                'X-GitHub-Api-Version': '2022-11-28'})
         response = connection.getresponse()
-        if response.status == 404 and method == 'GET' and path.startswith('/contents/_variants/'):
+        if response.status == 404 and method == 'GET' and path.startswith(
+                ('/contents/_variants/', '/git/ref/heads/ctm-variants/')):
             return None
+        if (response.status == 403 and method == 'POST' and path == '/pulls'
+                and response.getheader('X-RateLimit-Remaining') != '0'
+                and not response.getheader('Retry-After')):
+            raise ReviewUnavailable('GitHub refused to open a pull request.')
         if not 200 <= response.status < 300:
             raise ValueError(f'GitHub returned {response.status} for {method} {path}')
         return json.load(response)
@@ -87,17 +96,34 @@ def propose(api, event, directory):
         require(len(existing) == 1 and existing[0]['user']['login'] == BOT,
                 'A pull request already uses this review branch.')
         return existing[0]['html_url']
-    head = make_commit(api, base, [file_change(PREVIEW, text)], 'Show the proposed questions')
+    ref = api('GET', '/git/ref/heads/' + name)
+    if ref is None:
+        head = make_commit(api, base, [file_change(PREVIEW, text)], 'Show the proposed questions')
+        main_commit(api, base)
+        api('POST', '/git/refs', {'ref': 'refs/heads/' + name, 'sha': head})
+    else:
+        head = ref['object']['sha']
+        require(SHA.fullmatch(head) and approved_page(api, base, head) == text.encode(),
+                'The saved review differs from this build.')
     main_commit(api, base)
-    api('POST', '/git/refs', {'ref': 'refs/heads/' + name, 'sha': head})
     body = (f'[Read the proposed questions and answers](https://github.com/{repo}/blob/{head}/{PREVIEW}).\n\n'
             'If every proposal is suitable, open **Files changed**, choose **Review changes**, '
             'select **Approve** and submit the review. This approves all listed proposals. '
             'If one needs a correction, change the lesson on main and review the new proposals.\n\n'
             'Wait for the saved approvals to replace the preview here. Then merge this pull request '
             'to publish the course. The current site stays online until then.')
-    pull = api('POST', '/pulls', {'head': name, 'base': 'main', 'body': body,
-                                  'title': 'Check the proposed question variants'})
+    try:
+        pull = api('POST', '/pulls', {'head': name, 'base': 'main', 'body': body,
+                                       'title': 'Check the proposed question variants'})
+    except ReviewUnavailable:
+        url = f'https://github.com/{repo}/blob/{head}/{PREVIEW}'
+        print('::warning::GitHub refused to open the review (HTTP 403). Publication is on hold.')
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+            summary.write(f'## Publication is on hold\\n\\n[Read the proposed questions and answers]({url})'
+                          '\\n\\nGitHub refused to open a pull request (HTTP 403). The previous site stays '
+                          'online. No decisions were made. A maintainer can check the workflow '
+                          'permissions and re-run all jobs on the latest push to main.\\n')
+        return url
     return pull['html_url']
 
 
