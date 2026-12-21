@@ -220,25 +220,41 @@ export default {
     title: 'Twin Pendulums',
     question: 'Can a 0.1° difference put two pendulum tips more than 10 cm apart at five seconds?',
     lesson: {
+        start: {
+            purpose: 'If two pendulum tips start almost together, do they stay close?',
+            action: 'Drag Time to move the two tips along their trails. Follow the dot on the top graph, where a higher dot means a wider gap.',
+            preset: { upper: 120, lower: 10.1, t: 0 },
+            metric: 'Gap at 120°',
+            stops: [
+                { t: 0, label: '0 s', notice: 'The tips look like one point, but the gap is already almost two millimetres.' },
+                { t: 0.71, label: '0.71 s', notice: 'The tips are even closer now, so the dot nearly touches the bottom line.' },
+                { t: 4.5, label: '4.5 s', notice: 'The dot has climbed and the gap is now measured in centimetres.' }
+            ],
+            example: [
+                'At release the lower rods share a hinge. The front views show starting angles of 10° and 10.1°.',
+                'Their difference is 0.1°. In radians this is 0.1 × π / 180 ≈ 0.001745.',
+                'For such a small turn, the tip gap is almost the rod length times that angle. On a 1000 mm rod this gives about 1.745 mm, matching the first reading.'
+            ]
+        },
         given: 'Each double pendulum has two 1 m rods and starts from rest. From the downward vertical, the lower rods start at 10° for A and 10.1° for B, while both upper rods start at either 5° or 120°.',
         find: 'Use the two tip gaps at exactly 5 s to decide which releases exceed 10 cm.',
         read: 'Time runs up the 3D trails (A solid, B dashed) and right along both gap plots. The plane and both cursors mark the same instant. The front views and tip coordinates (x, y in m) follow the active top row. Check each gap’s units because the vertical scales differ. A dashed horizontal line marks 10 cm where it fits.',
         steps: [
             {
                 title: 'Find the common start',
-                action: 'Keep Both upper rods at 5° and Lower rod B at 10.1°. At Time 0 s, find the tips on the bottom plane and compare the gap values at the left ends of both rows.',
+                action: 'Set Both upper rods to 5° and Lower rod B to 10.1°. At Time 0 s, compare the gap readings beside the two graphs.',
                 record: 'Initial gaps for 5° and 120° (mm)',
                 preset: { upper: 5, lower: 10.1, t: 0 }
             },
             {
                 title: 'Test the threshold',
-                action: 'Both runs are already plotted. Drag either trace to its right end or set Time to 5 s, then read both gaps and convert mm to cm by dividing by 10.',
+                action: 'Set Time to 5 s. Read both gaps, checking the units beside each number. Divide any reading in mm by 10 to get cm.',
                 record: 'Both gaps at 5 s (cm) and which exceed 10 cm',
                 preset: { upper: 5, lower: 10.1, t: 5 }
             },
             {
                 title: 'Look for a shrinking gap',
-                action: 'Set Both upper rods to 120° to bring that run to the top and into 3D. Keep Lower rod B at 10.1° and compare each row at Time 4 s and 4.5 s.',
+                action: 'Set Both upper rods to 120° to move that run to the top. Keep Lower rod B at 10.1°. Read both gaps at 4 s and again at 4.5 s.',
                 record: 'Change in each gap (cm), final minus initial',
                 preset: { upper: 120, lower: 10.1, t: 4 }
             }

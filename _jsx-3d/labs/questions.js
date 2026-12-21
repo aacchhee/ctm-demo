@@ -15,12 +15,12 @@ export function button(text, action, style = 'minor') {
 
 export function prediction(question, begin) {
     const box = el('div', 'lab-predict');
-    box.append(el('strong', 'lab-tag', 'First prediction'), el('p', '', question.prompt));
+    box.append(el('strong', 'lab-tag', 'After the first experiment'), el('p', '', question.prompt));
     const choices = el('div', 'lab-actions');
     for (const option of question.options) {
         choices.append(button(option, () => begin(option), 'choice'));
     }
-    choices.append(button('Skip prediction', () => begin(''), 'link'));
+    box.append(el('p', '', 'Choose an idea to test or go straight to measuring. Your choice is ungraded.'));
     box.append(choices);
     return box;
 }
@@ -184,6 +184,16 @@ export function questions(container, lab, {mark, task}) {
         update();
         sections.push(section);
     }
+    const [practice, transfer] = sections;
+    transfer.hidden = true;
+    transfer.tabIndex = -1;
+    const more = button('Try a new case →', () => {
+        transfer.hidden = false;
+        more.hidden = true;
+        transfer.focus({preventScroll:true});
+        transfer.scrollIntoView({block:'start'});
+    }, 'primary lab-transfer');
+    practice.append(more);
     container.replaceChildren(...sections);
     return {syncPoint(value) {point?.(value);}};
 }

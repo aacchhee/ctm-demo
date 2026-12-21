@@ -1,7 +1,6 @@
 import {button, el} from './questions.js';
 
-// Navigation preserves the experiment. Loading a named setup is a separate
-// action so it never overwrites a measurement while the learner is writing.
+// Move between reproducible setups without changing the learner’s notes.
 export function guide(root, lab, prediction, load, pause) {
     const {steps} = lab.lesson;
     const focus = root.querySelector('.lab-focus');
@@ -36,11 +35,12 @@ export function guide(root, lab, prediction, load, pause) {
     function show(i, move = true) {
         index = i;
         const step = steps[i];
+        if (move && step.preset) load(step.preset);
         const title = el('div','lab-subhead');
         const heading = el('h2','',step.title);
         title.append(el('span','lab-tag','Step ' + (i+1) + ' of ' + steps.length));
         if (step.preset) {
-            const setup = button('Load step settings', () => {
+            const setup = button('Restore step settings', () => {
                 load(step.preset);
                 status.textContent = 'Settings loaded. ' + step.record;
             }, 'minor lab-setup');
@@ -53,9 +53,9 @@ export function guide(root, lab, prediction, load, pause) {
         actions.replaceChildren();
         if (i) actions.append(button('Previous step', () => show(i-1), 'minor lab-back'));
         if (i+1 < steps.length) {
-            actions.append(button('Next step', () => show(i+1), 'primary lab-next'));
+            actions.append(button('Next step →', () => show(i+1), 'primary lab-next'));
         } else {
-            actions.append(button('Compare observations', () => {
+            actions.append(button('Review observations', () => {
                 pause();
                 reflection.open = true;
                 reflection.querySelector('summary').focus();

@@ -17,6 +17,24 @@ export function mount(lab) {
     const quiz = $('.lab-quiz');
     const predictionBox = $('.lab-prediction');
     const clock = lab.clock;
+    const intro = lab.lesson.start;
+    const stops = intro.stops.map(({t, label}) => {
+        const stop = button(label, () => set('t',t));
+        $('.lab-stops').append(stop);
+        return stop;
+    });
+    const measured = el('strong');
+    const meter = {
+        railway: 'Upward component', knot: 'Turn around the hole',
+        valley: 'Bead position (x, y)', bifurcation: 'Bead position (x, y)'
+    };
+    $('.lab-reading').append(meter[lab.id] || intro.metric, ' ', measured);
+    let exploring, task, investigation;
+    const maths = $('.lab-maths');
+    const focus = node => {
+        node.focus({preventScroll:true});
+        node.scrollIntoView({block:'start', behavior:'instant'});
+    };
     const view = createView(board);
     const settings = [];
     const maxTime = () => typeof clock.max === 'function' ? clock.max(s) : clock.max;
@@ -48,16 +66,21 @@ export function mount(lab) {
             lastGraphic = frame.graphic;
         }
         $('.lab-caption').textContent = frame.caption || '';
-        $('.lab-note').textContent = s.predicted ? frame.note || '' : '';
-        metrics.hidden = !s.predicted;
-        if (s.predicted) {
+        if (exploring) {
+            measured.textContent = frame.metrics.find(([key]) => key === intro.metric)[1];
+            const i = intro.stops.findIndex(stop => Math.abs(stop.t - s.t) < 1e-7);
+            stops.forEach((stop,j) => stop.setAttribute('aria-pressed',String(i === j)));
+            const notice = intro.stops[i]?.notice || 'Use the marked values to compare two moments in the experiment.';
+            if ($('.lab-notice').textContent !== notice) $('.lab-notice').textContent = notice;
+        } else {
+            $('.lab-note').textContent = frame.note || '';
             metrics.replaceChildren(...frame.metrics.map(([key,value]) => {
                 const cell = el('div');
                 cell.append(el('dt','',key),el('dd','',value));
                 return cell;
             }));
         }
-        if ((key === 'graphic' || key === 'reset') && model.point) answers?.syncPoint(model.point(s));
+        if (!exploring && (key === 'graphic' || key === 'reset') && model.point) answers?.syncPoint(model.point(s));
     };
     function pause() {
         if (animation) cancelAnimationFrame(animation);
@@ -81,63 +104,104 @@ export function mount(lab) {
         else animation = requestAnimationFrame(tick);
     }
     function set(key, value) {
-        if (!s.predicted) return;
+
         pause();
         const previous = {...s};
         s[key] = value;
         update(key, previous);
     }
-    function reset(predicted) {
-        pause();
-        model = lab.create();
-        s = {...defaults(), t:0, predicted, review:false};
-        update('reset', {...s});
-    }
-    function load(preset) {
+    function load(preset, key = 'preset') {
         pause();
         const previous = s;
         s = {...defaults(), t:0, predicted:true, review:false, ...preset};
-        update('preset', previous);
+        update(key, previous ?? {...s});
+    }
+    function reset() {
+        model = lab.create();
+        load({}, 'reset');
+    }
+    function showTrial(trial) {
+        exploring = trial;
+        for (const name of ['.lab-start','.lab-comparison','.lab-after-start']) $(name).hidden = !trial;
+        for (const node of [$('.lab-route'),$('.lab-caption'),metrics,panel]) node.hidden = trial;
+        controls.disabled = trial;
+        graphic.classList.toggle('interactive', !trial && !!model.interact);
+    }
+    function workedExample() {
+        pause();
+        maths.hidden = false;
+        focus(maths);
+    }
+    function practice() {
+        pause();
+        if (!answers) {
+            answers = questions(quiz, lab, {
+                task,
+                mark(raw) {
+                    pause();
+                    model.setPoint(s, raw);
+                    update('point', {...s});
+                }
+            });
+        }
+        quiz.hidden = false;
+        if ($('.lab-stack')) $('.lab-stack').hidden = false;
+        focus(quiz);
     }
     function begin(choice) {
-        const previous = {...s};
-        s.predicted = true;
-        const copy = choice ? 'Your prediction · ' + choice : 'Exploring without a prediction';
-        predictionBox.replaceChildren(el('span', '', copy), button('New attempt', start, 'link'));
-        $('.lab-route').hidden = false;
-        const task = guide(document.getElementById('lab'), lab, copy, load, pause);
-        predictionBox.classList.add('recorded');
-        controls.disabled = false;
-        panel.hidden = false;
-        $('.lab-clock').hidden = false;
-        quiz.hidden = false;
-        graphic.classList.toggle('interactive', !!model.interact);
-        answers = questions(quiz, lab, {
-            task,
-            mark(raw) {
-                pause();
-                model.setPoint(s, raw);
-                update('point', {...s});
-            }
-        });
-        update('predicted', previous);
-        $('.lab-focus').focus({preventScroll:true});
+        pause();
+        showTrial(false);
+        if (investigation) {
+            // Keep the learner's settings, marks, notes and checked answers intact.
+            ({s, model} = investigation);
+            maths.hidden = investigation.hideMaths;
+            quiz.hidden = investigation.hideQuiz;
+            if ($('.lab-stack')) $('.lab-stack').hidden = quiz.hidden;
+            investigation = null;
+            update('predicted', {...s});
+        } else {
+            const copy = choice ? 'Your prediction · ' + choice : 'No prediction recorded.';
+            model = lab.create();
+            task = guide(document.getElementById('lab'), lab, copy, load, pause);
+            load(lab.lesson.steps[0].preset);
+        }
+        focus($('.lab-route'));
+    }
+    function trial() {
+        pause();
+        showTrial(true);
+        maths.hidden = quiz.hidden = true;
+        if ($('.lab-stack')) $('.lab-stack').hidden = true;
+        $('.lab-guess').hidden = !!investigation;
+        $('.lab-measure').textContent = investigation ? 'Resume measurements' : 'Start measuring →';
+        $('.lab-after-start h2').textContent = investigation ? 'Your work is saved on this page' : 'Next, take measurements';
+        model = lab.create();
+        load(intro.preset);
     }
     function start() {
-        const sawPrediction = s?.predicted;
-        answers = null;
+        answers = task = investigation = null;
         quiz.replaceChildren();
-        $('.lab-route').hidden = true;
         $('.lab-observation').replaceChildren();
         $('.lab-records').replaceChildren();
-        quiz.hidden = panel.hidden = $('.lab-clock').hidden = true;
-        controls.disabled = true;
-        predictionBox.classList.remove('recorded');
+        $('.lab-guess').open = $('.lab-model').open = $('.lab-brief').open = false;
         predictionBox.replaceChildren(prediction(lab.prediction, begin));
-        graphic.classList.remove('interactive');
-        reset(false);
-        if (sawPrediction) predictionBox.querySelector('button').focus({preventScroll:true});
+        trial();
     }
+    $('.lab-route').tabIndex = -1;
+    $('.lab-measure').onclick = () => begin('');
+    $('.lab-replay').onclick = () => {
+        investigation = {s,model,hideMaths:maths.hidden,hideQuiz:quiz.hidden};
+        trial();
+        focus($('.lab-start'));
+    };
+    $('.lab-explain').onclick = workedExample;
+    $('.lab-practise').onclick = practice;
+    $('.lab-plots').onclick = () => focus($('.lab-focus'));
+    $('.lab-new').onclick = () => {
+        start();
+        view.reset();
+        focus($('.lab-start'));
+    };
     $('.lab-view-buttons').append(
         button('−', () => view.zoom(.84)), button('+', () => view.zoom(1/.84)),
         button('Reset view', () => view.reset()));
@@ -208,7 +272,7 @@ export function mount(lab) {
         rows.append(label);
         settings.push({c, inputs, label});
     }
-    controls.append(rows, button('Reset experiment', () => reset(true), 'link'));
+    controls.append(rows, button('Reset experiment', reset, 'link'));
     const drag = event => {
         const svg = graphic.querySelector('svg');
         const transform = svg?.getScreenCTM();
@@ -219,7 +283,7 @@ export function mount(lab) {
         update('graphic', previous);
     };
     graphic.addEventListener('pointerdown', event => {
-        if (!s.predicted || !model.interact || !event.isPrimary || event.button !== 0) return;
+        if (exploring || !model.interact || !event.isPrimary || event.button !== 0) return;
         const touch = event.pointerType === 'touch';
         contact = {id:event.pointerId, target:event.target, x:event.clientX, y:event.clientY, pending:touch};
         graphic.setPointerCapture(event.pointerId);

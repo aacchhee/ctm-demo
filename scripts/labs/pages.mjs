@@ -37,23 +37,25 @@ for (const [i, [id,tag,view,chart]] of courses.entries()) {
         <div class="lab-art">${illustration(id)}</div>
         <div class="lab-summary"><span class="lab-tag">${n} &nbsp; / &nbsp; ${tag}</span>
         <h2>${esc(lab.title)} <span aria-hidden="true">→</span></h2>
-        <p>${esc(lab.question)}</p></div></a>`);
+        <p>${esc(lab.lesson.start.purpose)}</p></div></a>`);
     write(file, lab.title, `
 <article id="lab">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>${n} / 09 &nbsp; · &nbsp; ${tag}</span></div>
   <h1>${esc(lab.title)}</h1>
-  <p class="lab-lead">${esc(lab.question)}</p>
-  <div class="lab-brief">
-    <p class="lab-given"><strong>Given</strong> ${esc(lab.lesson.given)}</p>
-    <p class="lab-find"><strong>Find</strong> ${esc(lab.lesson.find)}</p>
-    <details class="lab-model"><summary>Mathematical model</summary><p>${esc(lab.model)}</p></details>
-  </div>
-  <aside class="lab-fallback"><p>${esc(lab.prediction.prompt)}</p>
-  <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
-  <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
-  <div class="lab-prediction"></div>
+  <p class="lab-lead">${esc(lab.lesson.start.purpose)}</p>
+  <aside class="lab-fallback"><p>${esc(lab.lesson.start.action)}</p><p>${esc(lab.model)}</p>
+    <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
+    <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
+  <section class="lab-start" hidden tabindex="-1">
+    <p><strong>Start here</strong> ${esc(lab.lesson.start.action)}</p>
+  </section>
   <section class="lab-route" hidden>
-    <p class="lab-read"><strong>Read the plots</strong> ${esc(lab.lesson.read)}</p>
+    <div class="lab-subhead"><h2>${esc(lab.question)}</h2><button type="button" class="lab-btn link lab-replay">Revisit first experiment</button></div>
+    <details class="lab-brief"><summary>What’s given and how to read the plots</summary>
+      <p class="lab-given"><strong>Given</strong> ${esc(lab.lesson.given)}</p>
+      <p class="lab-find"><strong>Find</strong> ${esc(lab.lesson.find)}</p>
+      <p class="lab-read"><strong>Read the plots</strong> ${esc(lab.lesson.read)}</p>
+    </details>
     <div class="lab-focus" tabindex="-1"></div>
   </section>
   <div class="lab-work">
@@ -61,7 +63,14 @@ for (const [i, [id,tag,view,chart]] of courses.entries()) {
       <section class="lab-space">
         <div class="lab-subhead"><h2>${view}</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
+        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Zoom with + and −.</p>
+      </section>
+      <section class="lab-comparison">
+        <div class="lab-stop-row">
+          <div class="lab-stops" role="group" aria-label="Jump to a reading"></div>
+          <div class="lab-reading"></div>
+        </div>
+        <p class="lab-notice" role="status"></p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>${chart}</h2></div>
@@ -69,19 +78,38 @@ for (const [i, [id,tag,view,chart]] of courses.entries()) {
         <p class="lab-caption"></p>
       </section>
     </div>
+    <div class="lab-after-start">
+      <div class="lab-subhead"><h2>Next, take measurements</h2><button type="button" class="lab-btn primary lab-measure">Start measuring →</button></div>
+      <p>${esc(lab.question)}</p>
+      <details class="lab-guess"><summary>Make a prediction (optional)</summary><div class="lab-prediction"></div></details>
+    </div>
     <dl class="lab-metrics" hidden></dl>
     <div class="lab-panel" hidden>
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
       <div class="lab-observation"></div>
-      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+      <details class="lab-reflection"><summary>Review your observations</summary>
         <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
       </details>
-      <p class="lab-bridge"><strong>Connect the mathematics</strong> ${esc(lab.lesson.bridge)}</p>
+      <div class="lab-actions lab-path">
+        <button class="lab-btn minor lab-explain" type="button">See a worked example →</button>
+        <button class="lab-btn link lab-new" type="button">New attempt</button>
+      </div>
     </div>
   </div>
-  <div class="lab-quiz" hidden></div>
-  ${exercise ? '<p><a href="stack/index.html#'+exercise+'">Try a related STACK question in 3D →</a></p>' : ''}
+  <section class="lab-maths" tabindex="-1" hidden>
+    <p class="lab-tag">From a reading to a calculation</p>
+    <h2>Worked example</h2>
+    <ol>${lab.lesson.start.example.map((line,j) => '<li><strong>'+['Read','Calculate','Interpret'][j]+'</strong> '+esc(line)+'</li>').join('')}</ol>
+    <details class="lab-model"><summary>Mathematical model</summary><p>${esc(lab.model)}</p></details>
+    <p class="lab-bridge"><strong>Connect the mathematics</strong> ${esc(lab.lesson.bridge)}</p>
+    <div class="lab-actions">
+      <button class="lab-btn primary lab-practise" type="button">Try the questions →</button>
+      <button class="lab-btn link lab-plots" type="button">Back to the plots</button>
+    </div>
+  </section>
+  <div class="lab-quiz" tabindex="-1" hidden></div>
+  ${exercise ? '<p class="lab-stack" hidden><a href="stack/index.html#'+exercise+'">Try a related STACK question in 3D →</a></p>' : ''}
   <footer class="lab-end"><a href="labs.html">All nine labs</a>${next ? '<a href="lab-'+next.id+'.html">Next · '+esc(next.title)+' →</a>' : ''}</footer>
 </article>
 <link rel="stylesheet" href="distrib/jsxgraph.css">
@@ -97,7 +125,8 @@ write('labs','Physics labs',`
 <div id="lab-catalog">
   <p class="lab-tag">Nine interactive experiments</p>
   <h1>Physics labs</h1>
-  <p class="lab-lead">Choose a question and make a prediction. Follow the steps to compare two views of the same experiment. Record what you see, then use the model to explain it and solve a new problem.</p>
+  <p class="lab-lead">Move one slider and watch what changes in both pictures. Then take measurements and work through an example before trying the questions.</p>
+  <p class="lab-recommend">New to 3D plots? <a href="lab-flood.html">Start with Flood the Pass</a> and watch two pools join as you raise the water.</p>
   <div class="lab-cards">${cards.join('\n')}</div>
   <p>Ready to try the mathematics? <a href="stack.html">Solve three STACK questions in 3D →</a></p>
   <p class="lab-privacy">Your notes and answers stay on this page. Reloading clears them.</p>

@@ -42,6 +42,7 @@ website:
 format:
   html:
     theme: default
+    html-math-method: mathml
     css: style.css
     toc: false
     anchor-sections: false

@@ -4,7 +4,6 @@ subtitle: "A guide for JSXGraph maintainers"
 toc: true
 toc-title: "On this page"
 toc-depth: 2
-html-math-method: mathml
 ---
 
 The [surface plugin][plugin] works with standard JSXGraph. The [pinned demo build](build.json) includes [14 proposed core fixes][patches]. A WebGL layer draws the surfaces with View3D's own camera. Points, curves, vectors, labels and axes stay ordinary SVG elements of the same view. JSXGraph also draws the contour maps, height profiles and time plots. The [plain pages](extensions/surface/scene.html), the [Quarto lessons](lessons.qmd) and the [3D gallery](gallery.qmd) all run the same bundles.

@@ -8,18 +8,18 @@ jsxgraph:
 
 ## Clock
 
-The signals are t and t − a for a ≤ t < 4. Both vanish outside the interval. Compare the open and filled endpoints at t = 4.
+The signals are $t$ and $t-a$ for $a\leq t<4$. Both vanish outside that interval. Compare the open and filled endpoints at $t=4$.
 
 ```{.jsxgraph scene="clock" a="1" t="2"}
 ```
 
 ## Circuit
 
-Follow the voltage V and current I. When the voltage reaches a peak, where is the point on the phase curve?
+Follow the voltage $V$ and current $I$. When the voltage reaches a peak, where is the point on the phase curve?
 
 ```{.jsxgraph scene="circuit" t="0"}
 ```
 
-V = 5 − 5e^−t^(sin t + cos t) and I = 10e^−t^sin t for 0 ≤ t ≤ 2π.
+For $0\leq t\leq 2\pi$, the voltage is $V=5-5e^{-t}(\sin t+\cos t)$ and the current is $I=10e^{-t}\sin t$.
 
 :::

@@ -191,26 +191,42 @@ export default {
     title: 'Mystery Scan',
     question: 'Can you identify a solid and weigh it using only circular slices?',
     lesson: {
+        start: {
+            purpose: 'Where is the hidden object widest?',
+            action: 'Drag the Distance from base slider to 3 cm. Watch the orange slice grow or shrink and follow the dot on the Slice area graph.',
+            preset: { sample: 'A', radius: 2, density: 1, display: 'scan', t: 1 },
+            metric: 'Slice area',
+            stops: [
+                { t: 1, label: '1 cm', notice: 'Below the middle, the orange circle fits inside the dashed rim in Top view.' },
+                { t: 2, label: '2 cm', notice: 'At the middle the circle fills the rim and the dot reaches its highest point.' },
+                { t: 3, label: '3 cm', notice: 'Above the middle, the slice has the same area as at 1 cm.' }
+            ],
+            example: [
+                'In the 3 cm scan from the last step, the purple bar shows an area of 5.84 cm² halfway through layer 4.',
+                'The 12 layers are each 3 ÷ 12 = 0.25 cm thick. Multiply area by thickness to estimate the volume of layer 4 as 5.84 × 0.25 = 1.46 cm³.',
+                'At 2 grams per cubic centimetre, this layer weighs about 2.92 g. The scanner adds estimates like this for all 12 layers.'
+            ]
+        },
         given: 'Each upright solid is a sphere, cylinder or cone with maximum radius R, height 2R and uniform density ρ. Sample A starts with R = 2 cm and ρ = 1 g/cm³.',
         find: 'Use circular slices to identify the shape, then compare a 12-layer mass estimate with the mass in grams from the area integral.',
         read: 'Move Distance from base d or drag along the chart. Match the orange disk in 3D to its top view and the orange dot. Read height z = d − R across (cm) and area up (cm²). Each ring and bar uses one layer’s midpoint. Reveal solid adds the dashed curve ahead. Both scales change with R.',
         steps: [
             {
                 title: 'Find the centre slice',
-                action: 'Choose Sample A and Slices only, with Maximum radius R = 1.5 cm and Density ρ = 2 g/cm³. Set Distance from base to 1.5 cm and match the disk to the orange dot.',
+                action: 'Use a smaller Sample A with radius 1.5 cm and density 2 g/cm³. In Slices only, move Distance from base to 1.5 cm. Read the height and area at the orange dot.',
                 record: 'Height z (cm) and central area (cm²)',
                 preset: { sample: 'A', radius: 1.5, density: 2, display: 'scan', t: 1.5 }
             },
             {
                 title: 'Trace a radius',
-                action: 'Keep A, R and ρ fixed, choose Reveal solid and set Distance from base to 2.5 cm. Trace the dark triangle from the sphere centre up to the disk centre, out to the rim and back.',
-                record: 'Height z (cm) and change in area (cm²)',
+                action: 'Choose Reveal solid and move to 2.5 cm. Follow the dark triangle from the sphere centre up to the slice, out to its rim and back.',
+                record: 'Height z (cm) and how much area the slice lost since the centre (cm²)',
                 preset: { sample: 'A', radius: 1.5, density: 2, display: 'solid', t: 2.5 }
             },
             {
                 title: 'Weigh the full stack',
-                action: 'Keep A, R and ρ fixed, choose Slices only and set Distance from base to 3 cm. Compare the top disk with all 12 bars, then calculate mass from the curve.',
-                record: 'Top area (cm²), mass estimate and integral (g). Which mass is higher?',
+                action: 'Return to Slices only and move to 3 cm. Read Estimated total mass. Match the purple ring to the outlined bar to see one layer of that total.',
+                record: 'Top area (cm²) and mass estimate (g). After the worked example, compare the estimate with the integral.',
                 preset: { sample: 'A', radius: 1.5, density: 2, display: 'scan', t: 3 }
             }
         ],

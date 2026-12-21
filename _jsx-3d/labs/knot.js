@@ -145,25 +145,41 @@ export default {
     title: "Knot Lab",
     question: "When do two geared rotations make more than one closed thread?",
     lesson: {
+        start: {
+            purpose: "How can a thread keep going when its dot reaches the edge of the map?",
+            action: "Drag Trace progress slowly past 50%. Watch the thread wind around the doughnut and follow the dot between the matching arrows on the map.",
+            preset: {p: 2, q: 1, t: 0},
+            metric: "Longitude advanced",
+            stops: [
+                {t: 0, label: "0%", notice: "The dot starts in the lower left corner, on the outside of the doughnut."},
+                {t: 50, label: "50%", notice: "The dot leaves the right edge and reappears on the left at the same height."},
+                {t: 100, label: "100%", notice: "The dot is back in its starting corner and the thread forms a closed loop."}
+            ],
+            example: [
+                "In the opening run with p = 2 and q = 1, the dot finished at the left edge but Longitude advanced read 720°.",
+                "One full trip around the hole takes 360°. The guide made 720° ÷ 360° = 2 trips.",
+                "The counter remembers both trips. The map shows only where the guide is now, so the dot sits at 0° again."
+            ]
+        },
         given: "A guide lays thread on a doughnut shape called a torus. The full pattern, or link, has p turns around the hole and q turns around the tube in total, with both rotations geared in the ratio p to q.",
         find: "Use the first return of both angles to explain how many distinct closed threads make up the (2, 4) link.",
         read: "The dot marks the same guide in 3D and on the map. Longitude θ runs right and meridian φ runs up. Follow paired arrows from right to left or top to bottom at 360°. The counters keep adding degrees. Trace progress reaches 100% at the first return of one guide.",
         steps: [
             {
                 title: "Follow a wrap",
-                action: "Set p = 2, q = 3 and Trace progress to 50%. Compare the dot with the two angle totals, then move to 100% and divide each total by 360°.",
+                action: "Set p = 2 and q = 3. At 50%, read the dot across and up the map. At 100%, divide each angle counter by 360° to count turns.",
                 record: "Map angles at 50% (°) and turns at 100% for (2, 3)",
                 preset: {p: 2, q: 3, t: 50}
             },
             {
                 title: "Change the gearing",
-                action: "Keep p = 2 and change q to 4. Changing a winding resets the trace, so set Trace progress to 50% and check which edge the guide crossed.",
+                action: "Keep p = 2 and change q to 4. The trace resets. Move to 50% and use the paired arrows to find the edge the dot just crossed.",
                 record: "Map angles (°) and edge crossed at 50% for (2, 4)",
                 preset: {p: 2, q: 4, t: 50}
             },
             {
                 title: "Account for every turn",
-                action: "Keep (2, 4) and set Trace progress to 100%. Read the solid thread’s totals, follow the dashes through matching arrows and check the pattern in 3D.",
+                action: "Keep (2, 4) and move to 100%. Count the solid thread’s turns. Follow each dashed path across matching arrows and check the pattern in 3D.",
                 record: "Turns per thread and how they add up to (2, 4)",
                 preset: {p: 2, q: 4, t: 100}
             }

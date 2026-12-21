@@ -5,18 +5,24 @@ jsxgraph:
   scene-share: true
 ---
 
-Both figures link a surface to its contour map, like the [explorer](index.qmd). The points are found numerically from the formula, so you can type your own function. **Copy link** saves the formula, the point and the camera in the page address.
+As in the [explorer](index.qmd), you can edit the formula. **Copy link** saves it along with the point and camera angle.
 
 ## Critical points
 
-At a critical point ∇f = 0. The figure finds these points numerically and classifies them with D = f_xx f_yy − f_xy². Check the classification at (1, 1) by hand. Then choose **Monkey saddle** or **Flat bowl** in the menu: the test is inconclusive there. With **Fold family**, move a through 0 and watch two critical points merge and disappear.
+Set P to $(1,1)$ below the plots and turn on **Tangent plane**. Rotate the surface. Can you see it rising above the plane in one direction and dipping below it in another?
 
 ```{.jsxgraph scene="critical"}
 ```
 
+Check the point's label below the plots. At a critical point $\nabla f=0$. Compute the second derivatives there and form $D=f_{xx}f_{yy}-(f_{xy})^2$. A negative value means a saddle. For $D>0$, the sign of $f_{xx}$ distinguishes a minimum (positive) from a maximum (negative).
+
+Choose **Monkey saddle** or **Flat bowl**. Why does $D=0$ leave the test inconclusive? With **Fold family**, lower $a$ through zero and watch two critical points merge and disappear.
+
 ## Lagrange multipliers
 
-Find the largest and smallest values of f(x, y) = xy on the circle x² + y² = 1. Drag P along the circle until the level curve of f through P touches the circle. There ∇f and ∇g are parallel and the readout gives λ in ∇f = λ∇g. Turn on **Extrema** to check your four points, then change c. How does λ depend on c?
+Drag P around the circle $g(x,y)=x^2+y^2=1$. Look for places where the level curve of $f(x,y)=xy$ just touches the circle. Which give the largest and smallest values of $f$?
 
 ```{.jsxgraph scene="lagrange"}
 ```
+
+At each contact the two gradients lie on the same line. Read the multiplier $\lambda$ in $\nabla f=\lambda\nabla g$. Turn on **Extrema** to check your four points, then change the constraint to $g(x,y)=c$. How does $\lambda$ depend on $c$?

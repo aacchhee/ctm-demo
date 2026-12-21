@@ -4,9 +4,9 @@ lang: nb
 filters: [examples/parent.lua]
 ---
 
-Velg et punkt på flaten der tangentplanet er vannrett. Du kan velge punktet på flaten eller i nivåkurvekartet.
+Finn et punkt på flaten $z=(x^2-1)^2+y^2$ der tangentplanet er vannrett. Du kan velge punktet på flaten eller i nivåkurvekartet.
 
-Avstanden fra svaret til et riktig punkt kan være høyst 0,08 i xy-planet.
+Avstanden fra svaret til et riktig punkt kan være høyst 0,08 i $xy$-planet.
 
 ```{.jsxgraph scene="horizontal" assessment_id="horizontal"}
 ```

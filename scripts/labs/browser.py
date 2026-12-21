@@ -276,6 +276,51 @@ def check_mobile_width(page):
     assert width == 360 and total == width, f'mobile viewport {width}px, document {total}px'
 
 
+def first_experiment(lab, slug):
+    """A learner can use the main control before being asked for a prediction."""
+    root, page = lab.root, lab.page
+    expect(lab.clock).to_be_visible(timeout=2000)
+    expect(root.locator('.lab-start')).to_be_visible()
+    expect(root.locator('.lab-predict')).to_be_hidden()
+    expect(root.locator('.lab-quiz')).to_be_hidden()
+    expect(root.locator('.lab-model')).to_be_hidden()
+    expect(root.locator('.lab-controls')).to_be_hidden()
+    assert lab.clock.bounding_box()['y'] < page.viewport_size['height']
+    # Show enough of the first plot to see what the slider changes, even
+    # before the learner scrolls past the instructions on a narrow screen.
+    y = lab.board.bounding_box()['y']
+    assert y + 220 <= page.viewport_size['height'], f'plot starts at {y}px on {slug}'
+    stops = root.locator('.lab-stops button')
+    reading = root.locator('.lab-reading')
+    expect(stops.first).to_have_attribute('aria-pressed', 'true')
+    first = reading.inner_text()
+    first_plot = lab.plot.evaluate('svg => svg.outerHTML')
+    lab.clock.press('ArrowRight')
+    expect(stops.first).to_have_attribute('aria-pressed', 'false')
+    stops.nth(1).click()
+    assert reading.inner_text() != first
+    assert first_plot != lab.plot.evaluate('svg => svg.outerHTML')
+    expect(stops.nth(1)).to_have_attribute('aria-pressed', 'true')
+    expect(root.locator('.lab-notice')).not_to_be_empty()
+    stops.first.press('Enter')
+    expect(reading).to_have_text(first)
+    root.locator('.lab-measure').click()
+    expect(root.locator('.lab-focus')).to_be_visible()
+    expect(root.locator('.lab-controls')).to_be_visible()
+    expect(root.locator('.lab-quiz')).to_be_hidden()
+    # Each guided measurement loads its own reproducible setup. Test the
+    # original experiment defaults separately below.
+    assert page.evaluate("""async slug => {
+        const lab = (await import('./labs/' + slug + '.js')).default;
+        const preset = lab.lesson.steps[0].preset;
+        return Object.entries(preset).every(([name, value]) => {
+            const el = document.querySelector(name === 't' ? '.lab-clock input' : '#lab-' + name);
+            return String(value) === el.value;
+        });
+    }""", slug)
+    root.get_by_role('button', name='Reset experiment').click()
+
+
 def run(site):
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=site))
     thread = Thread(target=server.serve_forever, daemon=True)
@@ -299,15 +344,15 @@ def run(site):
             for check in CHECKS:
                 slug = check.__name__
                 try:
-                    if check is waves:
-                        page.set_viewport_size({'width': 360, 'height': 800})
+                    page.set_viewport_size({'width': 360, 'height': 800})
                     response = page.goto(f'{origin}/lab-{slug}.html')
                     assert response and response.ok, f'failed to load lab-{slug}.html'
                     expect(lab.root).to_have_attribute('data-ready', 'true')
                     expect(lab.board.locator('canvas').first).to_be_visible()
-                    if check is waves:
-                        check_mobile_width(page)
-                    lab.root.get_by_role('button', name='Skip prediction', exact=True).click()
+                    check_mobile_width(page)
+                    first_experiment(lab, slug)
+                    if check is not waves:
+                        page.set_viewport_size({'width': 1280, 'height': 900})
                     expect(lab.plot).to_be_visible()
                     check(lab)
                     if check is waves:

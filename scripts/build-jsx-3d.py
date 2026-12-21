@@ -312,6 +312,26 @@ def check_windows(page, html, names):
             raise ValueError(f'Missing fallback text for {name} on {page}')
 
 
+def check_math(page, html):
+    """Check rendered lesson equations without mistaking examples or TeX metadata for prose."""
+    prose = re.sub(r'<(math|code|pre|script|noscript|style)\b[^>]*>.*?</\1>', '', html, flags=re.S)
+    for paragraph in re.findall(r'<p\b[^>]*>(.*?)</p>', prose, re.S):
+        if re.search(r'\\(?:\(|\[|frac\b|sqrt\b)|\$[^\s$][^$]*\$|\bf_[xy]{1,2}\b|\w\^[({\d]', text(paragraph)):
+            raise ValueError(f'Unrendered mathematics in {page}')
+    # Search inside MathML, since a TeX annotation or a plain underscore is
+    # not sufficient evidence that a subscript or root was typeset.
+    required = {
+        'index': ('msub', 1), 'optimize': ('msub', 1), 'lessons': ('msqrt', 2),
+        'gallery': ('mfrac', 1), 'plot3d': ('mfrac', 1), 'signals': ('msup', 1),
+        'authoring': ('msup', 1), 'question': ('msup', 1),
+    }
+    if page in required:
+        tag, minimum = required[page]
+        equations = re.findall(r'<math\b.*?</math>', html, re.S)
+        if sum(eq.count(f'<{tag}>') for eq in equations) < minimum:
+            raise ValueError(f'Missing MathML {tag} in {page}')
+
+
 def check_pages(site, revisions):
     for page, count in COUNTS.items():
         html = (site / (page + '.html')).read_text()
@@ -321,6 +341,7 @@ def check_pages(site, revisions):
             raise ValueError('Unexpected scene count on ' + page)
         if re.search(r'<(?:script|link)\b[^>]*(?:href|src)="(?:https?:)?//', html):
             raise ValueError('External page dependency on ' + page)
+        check_math(page, html)
         if page in INLINE and ('<iframe' in html or any(tag != 'div' for tag, _ in found)):
             raise ValueError('Expected inline scenes without frames on ' + page)
         if page not in INLINE and any(tag != 'iframe' or cfg.get('mode') != 'eager' for tag, cfg in found):
@@ -340,8 +361,6 @@ def check_pages(site, revisions):
     guide_html = (site / 'maintainers.html').read_text()
     if not all(revision in guide_html for revision in revisions.values()):
         raise ValueError('Missing pinned source links in the maintainer guide')
-    if (site / 'lessons.html').read_text().count('<msqrt>') < 2:
-        raise ValueError('Missing MathML radicals in the lessons')
     if not list((site / 'site_libs').rglob('parent.js')):
         raise ValueError('Missing local checker')
     scenes = json.loads(next((site / 'site_libs').rglob('scenes.json')).read_text())['scenes']

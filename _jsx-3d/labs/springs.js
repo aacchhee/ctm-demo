@@ -247,25 +247,41 @@ export default {
     title: 'Spring Lab',
     question: 'Does driving a spring at its natural frequency give the largest steady displacement amplitude?',
     lesson: {
+        start: {
+            purpose: 'How long does a weight on a spring take to move back and forth once?',
+            action: 'Drag Time slowly to the right. Watch the weight as the dot on the Total curve moves between the two diamonds.',
+            preset: { pull: 0.6, force: 0, b: 0, t: 0 },
+            metric: 'Position x',
+            stops: [
+                { t: 0, label: '0 s', notice: 'The spring starts stretched, with the dot at the first diamond.' },
+                { t: 1.57, label: '1.57 s', notice: 'The spring is squeezed and the dot has reached the bottom of the curve.' },
+                { t: 3.14, label: '3.14 s', notice: 'The weight is back where it started and the dot is at the second diamond.' }
+            ],
+            example: [
+                'With no drive or damping, the two diamonds mark consecutive peaks at 0.00 s and 3.14 s.',
+                'The time for one complete cycle is called the period. Subtract the peak times to get T ≈ 3.14 s − 0.00 s = 3.14 s.',
+                'One cycle is a full turn of 2π radians. Divide that turn by the period to find how many radians the motion covers per second.'
+            ]
+        },
         given: 'A 1 kg mass on a spring of stiffness 4 N/m starts from rest at x = 0.6 m. For the driven test, damping b = 2 N·s/m and a force of amplitude F₀ = 1 N oscillates at angular frequency ω.',
         find: 'Time the free oscillations, then compare steady amplitudes to locate the strongest response relative to the undamped natural frequency.',
         read: 'Drag the time graph or use Time to match the dot on Total to the moving mass. The graph shows x (m) against time (s). Changing a setting restarts Time and rescales the graph. With drive and damping, the 3D surface shows the amplitude A (m) of the Steady trace across ω (rad/s) and b (N·s/m).',
         steps: [
             {
                 title: 'Time a free cycle',
-                action: 'Set Initial pull to 0.6 m, Drive force F₀ to 0 N and Damping b to 0 N·s/m. Find the release diamond and the next positive peak on Total, then subtract their times.',
+                action: 'Set Initial pull to 0.6 m and both Drive force and Damping to zero. Read the times above the two diamonds on Total and subtract the earlier time from the later one.',
                 record: 'Peak times and undamped period T (s)',
                 preset: { pull: 0.6, force: 0, b: 0, t: 0 }
             },
             {
                 title: 'Add damping',
-                action: 'Keep Initial pull at 0.6 m and Drive force F₀ at 0 N. Set Damping b to 2 N·s/m, select the second diamond or use its labelled Time, then check the enlarged peak.',
+                action: 'Keep the same pull and no drive. Raise Damping to 2 N·s/m. Select the second diamond or enter its time to see the small peak in detail.',
                 record: 'Damped period (s) and second peak height (mm)',
                 preset: { pull: 0.6, force: 0, b: 2, t: 0 }
             },
             {
                 title: 'Compare steady amplitudes',
-                action: 'Keep Damping b at 2 N·s/m and set Drive force F₀ to 1 N. Set Drive frequency ω to 1, 1.5 and 2 rad/s in turn, following the dot along the solid curve and reading Steady A each time.',
+                action: 'Keep Damping at 2 N·s/m and set Drive force to 1 N. Try Drive frequency at 1, 1.5 and 2 rad/s. Follow the dot along the solid curve in 3D and read Steady A at each stop.',
                 record: 'Steady A (m) at 1, 1.5 and 2 rad/s',
                 preset: { pull: 0.6, force: 1, b: 2, omega: 1, t: 0 }
             }

@@ -8,7 +8,7 @@ A 3D plot is a list of objects in one View3D scene. The surface is drawn by the 
 
 ## A plot from a spec
 
-The block below lists a saddle, its level curves on the surface and on the floor, and a helix that winds around it. Lower **Clip above z** to 0 to cut the saddle off at that height. Which part of the helix lies above the cut? Which level curves on the floor belong to negative heights?
+The saddle $z=\frac{x^2-y^2}{2}$ has level curves on the surface and on the floor. A helix winds around it. Lower **Clip above z** to 0 to cut the saddle off at that height. Which part of the helix lies above the cut? Which level curves on the floor belong to negative heights?
 
 ```{.jsxgraph scene="plot3d" spec='{"objects":[{"id":"saddle","type":"graph","z":"(x^2-y^2)/2","x":[-1.5,1.5],"y":[-1.5,1.5]},{"id":"rings","type":"levels","of":"saddle","levels":7,"on":"both"},{"id":"helix","type":"curve","x":"1.2cos(t)","y":"1.2sin(t)","z":"t/5-0.6","t":[0,"2pi"]}],"controls":["resolution","zclip","opacity"]}' fallback="The saddle z = (x² − y²)/2 with seven level curves on the surface and on the floor, and a helix of radius 1.2 that rises from z = −0.6 through the saddle."}
 ```
@@ -17,7 +17,7 @@ The `spec` attribute is plain JSON with formulas as strings. They go through the
 
 ## A parametric surface
 
-A torus is a parametric surface x(u, v), y(u, v), z(u, v). A helix winds around it, and three vectors start on it. The torus is translucent, so it hides nothing. Raise **Opacity** to 1. Which parts of the helix fade now?
+Two angles $u$ and $v$ locate a point $(x(u,v),y(u,v),z(u,v))$ on the torus. A helix winds around it, and three vectors start on it. The torus is translucent, so it hides nothing. Raise **Opacity** to 1. Which parts of the helix fade now?
 
 ```{.jsxgraph scene="parametric"}
 ```

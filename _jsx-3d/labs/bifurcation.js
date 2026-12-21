@@ -83,25 +83,41 @@ export default {
   title: 'Bifurcation Lab',
   question: 'When does a resting place disappear, and when does the bead move away?',
   lesson: {
+    start: {
+      purpose: 'Where does a bead settle when you let it slide downhill?',
+      action: 'Drag Time slowly from 0 to 1. Match bead B on the slope to the red ring moving down the purple line on the graph.',
+      preset: { mode: 'hold', h: 0, release: 'approaching', t: 0 },
+      metric: 'Bead (x, y)',
+      stops: [
+        { t: 0, label: 'Time 0', notice: 'The ring starts above the lowest filled dot on the purple line.' },
+        { t: 0.2, label: 'Time 0.2', notice: 'As B slides left, the ring moves down towards that dot.' },
+        { t: 1, label: 'Time 1', notice: 'The ring surrounds the dot as B slows near the bottom of the hollow.' }
+      ],
+      example: [
+        'At zero tilt, read the first number in Bead (x, y) at Time 0. The starting position is x = −1.1.',
+        'Use the velocity rule with a = 3 and h = 0. The starting velocity is 3 × (−1.1) − (−1.1)³ = −1.969.',
+        'The minus sign means x decreases. That explains why the ring moves down on a graph where larger x is higher.'
+      ]
+    },
     given: 'At shape a = 3 and tilt h = 0, bead B starts at (−1.1, 0). All quantities are dimensionless and its velocity is dx/dt = f(x) = ax − x³ + h, with y fixed at zero for this release.',
     find: 'As h rises, locate the fold where the negative-x well meets the barrier, then compare motion at and just beyond that tilt.',
     read: 'In Tilt by hand, read h horizontally and x vertically. The left well on the 3D surface has negative x, below zero on the graph. Solid stable branches attract, the dashed unstable branch repels and diamonds mark folds. The red ring tracks B. Tilt h moves the purple line. In Flow, up means increasing x.',
     steps: [
       {
         title: 'Follow the lower branch',
-        action: 'In Tilt by hand at a = 3, keep Time at 0 and Initial release at (−1.1, 0). Move Tilt h from 0 to 1.9 and follow the two lower intersections of the purple line as the left well gets shallower.',
+        action: 'In Tilt by hand, keep Time at 0 and Initial release at (−1.1, 0). Move Tilt h from 0 to 1.9. Count where the purple line crosses the curves. Watch the two lower crossings draw closer.',
         record: 'Number of distinct resting positions at h = 1.9',
         preset: { mode: 'hold', h: 0, release: 'approaching', t: 0 }
       },
       {
         title: 'Hold at the diamond',
-        action: 'From Tilt h = 1.9 at Time 0, raise h by 0.1 and read the diamond as (h, x). For Initial release (−1.1, 0), compare x in Bead (x, y) and Velocity dx/dt at Time 0 and 10.',
+        action: 'At Time 0, raise Tilt h from 1.9 by 0.1. Read the diamond across for h and up for x. Compare Bead (x, y) and Velocity dx/dt now and at Time 10.',
         record: 'Diamond (h, x), then x and dx/dt at t = 0 and 10',
         preset: { mode: 'hold', h: 1.9, release: 'approaching', t: 0 }
       },
       {
         title: 'Go past the fold',
-        action: 'Set Time to 0 before increasing Tilt h to 2.1 so B starts again at (−1.1, 0). Count intersections and compare the ring at Time 1 and 10.',
+        action: 'Set Time back to 0 before raising Tilt h to 2.1 so B starts again at (−1.1, 0). Count the crossings. Compare the ring at Time 1 and 10.',
         record: 'Number of resting positions and signs of x at t = 1 and 10',
         preset: { mode: 'hold', h: 2.1, release: 'approaching', t: 0 }
       }

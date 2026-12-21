@@ -31,3 +31,33 @@ test('the Flood catalogue diagram uses closed level sets', () => {
         assert.equal(vertices.at(-1), vertices[0]);
     }
 });
+
+for (const id of 'pendulums valley bifurcation springs flood waves scan knot railway'.split(' ')) {
+    test(id + ' starts with a reproducible comparison and works through a numerical example', async () => {
+        const lab = (await import('../../_jsx-3d/labs/' + id + '.js')).default;
+        const intro = lab.lesson.start;
+        assert.ok(intro?.purpose && intro.action, 'first observation needs a purpose and a control');
+        assert.ok(intro.action.includes(lab.clock.label.split(' ')[0]));
+        assert.equal(intro.example.length, 3);
+        assert.ok(intro.example.every(line => line.trim()));
+        assert.match(intro.example[1], /[0-9]/);
+        const model = lab.create();
+        const initial = {...Object.fromEntries(lab.controls.map(c => [c.key, c.value])),
+            predicted:true, t:0, ...intro.preset};
+        model.change?.(initial, 'preset', {...initial});
+        assert.equal(initial.t, intro.stops[0].t);
+        const max = typeof lab.clock.max === 'function' ? lab.clock.max(initial) : lab.clock.max;
+        const readings = new Set();
+        let last = -1;
+        for (const stop of intro.stops) {
+            assert.ok(stop.label && stop.notice && stop.t > last && stop.t <= max);
+            assert.ok(Math.abs(Math.round(stop.t / lab.clock.step) * lab.clock.step - stop.t) < 1e-8);
+            const frame = model.frame({...initial,t:stop.t});
+            const reading = new Map(frame.metrics).get(intro.metric);
+            assert.ok(reading, intro.metric);
+            readings.add(reading);
+            last = stop.t;
+        }
+        assert.ok(readings.size > 1, 'two stops must show different readings');
+    });
+}

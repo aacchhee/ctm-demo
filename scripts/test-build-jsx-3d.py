@@ -285,6 +285,36 @@ class BrowserGate(unittest.TestCase):
 
 
 
+class LessonMath(unittest.TestCase):
+    def test_mathml_source_is_hidden_even_without_native_semantics(self):
+        # Older webviews can display both branches of a MathML <semantics>.
+        css = (C / '_jsx-3d/style.css').read_text()
+        self.assertRegex(css, r'math\s+annotation\s*\{\s*display:\s*none\b')
+
+    def test_optimization_requires_typeset_subscripts(self):
+        build = load()
+        # These used to be literal underscores in the lesson paragraph.
+        with self.assertRaisesRegex(ValueError, 'optimize'):
+            build.check_math('optimize', '<p>D = f_xx f_yy − f_xy²</p>')
+        build.check_math('optimize', '<math><msub><mi>f</mi><mi>xy</mi></msub></math>')
+
+    def test_typeset_equations_work_with_no_external_renderer(self):
+        build = load()
+        with self.assertRaisesRegex(ValueError, 'signals'):
+            build.check_math('signals', r'<p>\(I=10e^{-t}\sin t\)</p>')
+        # The annotation may still include the original TeX for copying.
+        build.check_math('signals', '<math><semantics><msup><mi>e</mi><mi>t</mi></msup>'
+                         '<annotation encoding="application/x-tex">e^{t}</annotation></semantics></math>')
+
+    def test_one_rendered_formula_does_not_mask_other_unrendered_formulas(self):
+        build = load()
+        equation = '<math><msub><mi>f</mi><mi>x</mi></msub></math>'
+        for raw in ('f_xx', 'e^(-x²)', '$D_u f$', r'\(x^2\)', r'\frac{1}{2}'):
+            with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, 'optimize'):
+                build.check_math('optimize', f'<p>{equation} and {raw}</p>')
+        build.check_math('optimize', f'<p>{equation} or <code>$f_x$</code></p>')
+
+
 class SpecFallback(unittest.TestCase):
     def test_generic_spec_text_is_rejected_and_authored_text_is_not(self):
         build = load()

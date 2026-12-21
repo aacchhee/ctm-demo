@@ -57,7 +57,7 @@ With `share="true"` on a block, or `jsxgraph: {scene-share: true}` in the front 
 
 The surface uses a sampled mesh with depth testing. When the surface blocks your view, curves, vectors and tangents turn thin and pale, and P becomes a hollow circle. Rotate the surface to reveal them. The tangent plane stays translucent. Derivatives, critical points and constrained extrema are numerical estimates. The gradient arrow shows direction, with components in the readout. Small features and discontinuities can fall between samples.
 
-At a horizontal tangent plane both partial derivatives vanish. For the [practice question](question.qmd) they are 4x(x² − 1) and 2y. The three solutions are (−1, 0), (0, 0) and (1, 0). The middle point is a saddle. The browser checks distance in the domain, with a tolerance of 0.08 for pointing.
+At a horizontal tangent plane both partial derivatives vanish. For the [practice question](question.qmd) they are $f_x=4x(x^2-1)$ and $f_y=2y$. The three solutions are $(-1,0)$, $(0,0)$ and $(1,0)$. The middle point is a saddle. The browser checks distance in the domain, with a tolerance of 0.08 for pointing.
 
 The local parent page requests only the selected coordinates through the JSXGraph assessment bridge. This demonstration does not submit grades to CTM Assessment.
 
