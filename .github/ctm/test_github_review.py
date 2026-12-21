@@ -15,7 +15,6 @@ class ProposalTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.directory = Path(temp.name) / 'build'
         self.directory.mkdir()
-        self.summary = Path(temp.name) / 'summary'
         self.page = review.TITLE.encode()
         (self.directory / 'review.md').write_bytes(self.page)
         self.base, self.head = 'a' * 40, 'b' * 40
@@ -68,13 +67,22 @@ class ProposalTest(unittest.TestCase):
                 return review.rest(method, path, data)
             return self.api(method, path, data)
 
-        with patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(self.summary),
-                        GITHUB_REPOSITORY='owner/course', GITHUB_TOKEN='test'):
+        with patch.dict(os.environ, GITHUB_REPOSITORY='owner/course', GITHUB_TOKEN='test'):
             link = review.propose(api, self.event, self.directory)
             self.assertEqual(link, f'https://github.com/owner/course/blob/{self.head}/{review.PREVIEW}')
-            self.assertIn(link, self.summary.read_text())
+            heading, page, warning, site = review.review_summary(link).split('\n\n')
+            self.assertEqual(heading, '## Publication is on hold')
+            self.assertIn(link, page)
+            self.assertIn('403', warning)
+            self.assertIn('stays online', site)
             with self.assertRaisesRegex(ValueError, '403'):
                 review.rest('POST', '/git/refs')
             response.getheader.return_value = '0'
             with self.assertRaisesRegex(ValueError, '403'):
                 review.rest('POST', '/pulls')
+
+    def test_pull_request_summary(self):
+        link = 'https://github.com/owner/course/pull/42'
+        summary = review.review_summary(link)
+        self.assertIn(f'[Open the pull request]({link})', summary)
+        self.assertNotIn('403', summary)

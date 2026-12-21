@@ -118,13 +118,19 @@ def propose(api, event, directory):
     except ReviewUnavailable:
         url = f'https://github.com/{repo}/blob/{head}/{PREVIEW}'
         print('::warning::GitHub refused to open the review (HTTP 403). Publication is on hold.')
-        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
-            summary.write(f'## Publication is on hold\\n\\n[Read the proposed questions and answers]({url})'
-                          '\\n\\nGitHub refused to open a pull request (HTTP 403). The previous site stays '
-                          'online. No decisions were made. A maintainer can check the workflow '
-                          'permissions and re-run all jobs on the latest push to main.\\n')
         return url
     return pull['html_url']
+
+
+def review_summary(url):
+    if '/pull/' in url:
+        message = f'[Open the pull request]({url}) to review the questions and answers.'
+    else:
+        message = (f'[Read the proposed questions and answers]({url})\n\n'
+                   'GitHub refused to open a pull request (HTTP 403). No decisions were made. '
+                   'A maintainer can check the workflow permissions and re-run all jobs '
+                   'on the latest push to main.')
+    return f'## Publication is on hold\n\n{message}\n\nThe previous site stays online.\n'
 
 
 def verify(api, event):
@@ -316,7 +322,11 @@ def main():
         return
     require(command == 'write', 'Expected a write operation.')
     operation = {'push': propose, 'pull_request_review': record}[os.environ['GITHUB_EVENT_NAME']]
-    print(operation(rest, event, target))
+    url = operation(rest, event, target)
+    print(url)
+    if operation is propose:
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+            summary.write(review_summary(url))
 
 
 if __name__ == '__main__':
