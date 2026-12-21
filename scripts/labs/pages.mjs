@@ -32,6 +32,7 @@ for (const [i, [id,tag,view,chart]] of courses.entries()) {
     const file = 'lab-'+id;
     const n = String(i+1).padStart(2,'0');
     const next = modules[i+1];
+    const exercise = {flood:'flood',bifurcation:'fold',waves:'waves'}[id];
     cards.push(`<a class="lab-tile" href="${file}.html">
         <div class="lab-art">${illustration(id)}</div>
         <div class="lab-summary"><span class="lab-tag">${n} &nbsp; / &nbsp; ${tag}</span>
@@ -69,6 +70,7 @@ for (const [i, [id,tag,view,chart]] of courses.entries()) {
     </div>
   </div>
   <div class="lab-quiz" hidden></div>
+  ${exercise ? '<p><a href="stack/index.html#'+exercise+'">Try a related STACK question in 3D →</a></p>' : ''}
   <footer class="lab-end"><a href="labs.html">All nine labs</a>${next ? '<a href="lab-'+next.id+'.html">Next · '+esc(next.title)+' →</a>' : ''}</footer>
 </article>
 <link rel="stylesheet" href="distrib/jsxgraph.css">
@@ -86,5 +88,6 @@ write('labs','Physics labs',`
   <h1>Physics labs</h1>
   <p class="lab-lead">Predict what will happen, run the experiment in 3D, then use the mathematics to explain what you see.</p>
   <div class="lab-cards">${cards.join('\n')}</div>
+  <p>Ready to try the mathematics? <a href="stack.html">Solve three STACK questions in 3D →</a></p>
   <p class="lab-privacy">Practice answers stay in this tab. Reloading starts a fresh attempt.</p>
 </div>`);

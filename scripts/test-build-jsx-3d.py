@@ -186,6 +186,25 @@ class ReplaceSite(unittest.TestCase):
         self.assertEqual(list(self.build.pages.iterdir()), [self.dest])
 
 
+class StackRuntime(unittest.TestCase):
+    def test_override_is_one_pinned_core_followed_by_gl3d(self):
+        build = load()
+        with tempfile.TemporaryDirectory() as tmp:
+            distrib = Path(tmp)
+            (distrib / 'jsxgraphcore.js').write_bytes(b'core')
+            gl = distrib / 'jsxgraph-gl3d.js'
+            gl.write_bytes(b'gl')
+            data = b'core\n;\ngl'
+            pins = {'jsxgraph-gl3d.js': sha256(b'gl').hexdigest(),
+                    'jsxgraph-3d.js': sha256(data).hexdigest()}
+            self.assertEqual(build.stack_bundle(distrib, pins), (data, []))
+            gl.write_bytes(b'changed')
+            _, drift = build.stack_bundle(distrib, pins)
+            self.assertEqual(len(drift), 2)
+            self.assertIn('jsxgraph-gl3d.js', drift[0])
+            self.assertIn('jsxgraph-3d.js', drift[1])
+
+
 class Cli(unittest.TestCase):
     def cli(self, *args):
         return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True)

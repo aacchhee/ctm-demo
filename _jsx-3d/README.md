@@ -10,6 +10,7 @@ CTM pins and course materials are independent.
 | lessons.qmd | `road`, `slope`, `saddle`, `plane`, `level` | inline |
 | signals.qmd | `clock`, `circuit` | inline |
 | question.qmd | `horizontal` (assessed, Norwegian) | eager frame |
+| stack.qmd and stack/index.html | three STACK practice questions with paired XML downloads | native Maxima and one sandbox per plot |
 | plot3d.qmd | `plot3d` with a spec, `parametric` | inline |
 | gallery.qmd | `mobius`, `intersect`, `vectors`, `wave`, `coordinates`, `planes`, `frenet` | inline, shared links |
 | optimize.qmd | `critical`, `lagrange` | inline, shared links |
@@ -19,6 +20,9 @@ CTM pins and course materials are independent.
 Use Python 3.12, GNU Make, Node 24.19.0 and Quarto 1.8.27. From ctm-demo:
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install sympy==1.13.3 PyYAML==6.0.3
 python3 scripts/build-jsx-3d.py
 python3 -m http.server 4321 --directory _jsx-3d/_site --bind 127.0.0.1
 ```
@@ -58,6 +62,24 @@ python3 scripts/labs/assessment.py _jsx-3d/_site
 ```
 
 The strict build runs the model tests every time. With `--browser` it also runs the two scripts against the actual output before installation. The [lesson design notes](../docs/jsx-3d-physics-labs.md) include assumptions and remaining CTM integration work.
+
+## STACK in 3D
+
+[Try the three questions](https://aacchhee.github.io/ctm-demo/jsx-3d/stack/index.html) or [download the XML for a course](https://aacchhee.github.io/ctm-demo/jsx-3d/stack.html). Each answer is one algebraic STACK input, scored with `AlgEquiv`. All three share a keyboard-accessible camera and slider. Each has a worked solution, a hint, a review explanation and four question tests. The site saves no attempts.
+
+The [question generator](../scripts/labs/questions.py) uses [board templates](../scripts/labs/stack/) to produce the two XML exports per question. Run the following from the repository root after editing.
+
+```sh
+python3 scripts/labs/questions.py
+python3 scripts/labs/test_questions.py
+node --test --test-isolation=none 'scripts/labs/*.test.mjs'
+python3 scripts/build-jsx-3d.py
+python3 scripts/labs/ctm_browser.py _jsx-3d/_site
+```
+
+Commit the XML alongside its sources. CI runs the native browser test with `--browser`. The CTM page has its own Quarto project. [ctm_native.py](../scripts/labs/ctm_native.py) fetches three exact CTM commits, the verified Maxima runtime-v4 release and local MathJax assets. This step needs network access even with `--local`. Only the staged CTM board switches from its stock core to the combined script. Its sandbox, input bridge and policy stay in place. The runtime includes its licence and source notices. See `stack/build.json` and `stack/sources.txt` in the output.
+
+The Moodle exports use STACK's `overridejs` to load that same combined file at the demo URL. For a course, host a trusted copy and change the URL before import. Preview it with the site's actual script policy. The builder verifies both new hashes in `pins.json`. The combined bytes are `jsxgraphcore.js`, a newline, a semicolon, a newline and `jsxgraph-gl3d.js`, in that order. Review both hashes when changing the JSXGraph pin.
 
 ## Local build
 

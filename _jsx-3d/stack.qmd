@@ -1,0 +1,29 @@
+---
+title: "STACK in 3D"
+---
+
+Find a mountain pass, tip a bead out of a well or locate a buoy that never moves. Rotate each plot, try a value with the slider, then use algebra to check your prediction.
+
+[Open all three questions →](stack/index.html){.btn .btn-primary}
+
+::: {.flow}
+1. **Flood the pass** How high must two lakes rise before they meet? [Try the question](stack/index.html#flood) or explore the [flood lab](lab-flood.qmd).
+2. **The last stable tilt** When does a potential well disappear? [Try the question](stack/index.html#fold) or explore the [bifurcation lab](lab-bifurcation.qmd).
+3. **Find a wave node** Where do two waves cancel at every instant? [Try the question](stack/index.html#waves) or explore the [interference lab](lab-waves.qmd).
+:::
+
+The practice page runs STACK with Maxima in your browser. The Maxima runtime is about 47 MB before compression. You can type an exact expression even if you skip the graph. Reloading starts a fresh attempt. The site sends no grades to Moodle.
+
+## Use the questions in a course
+
+| Question | Moodle XML | CTM XML |
+|:---|:---|:---|
+| Flood the pass | [Download](stack/moodle/flood.xml){download="flood-moodle.xml" aria-label="Flood the pass for Moodle"} | [Download](stack/flood.xml){download="flood.xml" aria-label="Flood the pass for CTM"} |
+| The last stable tilt | [Download](stack/moodle/fold.xml){download="fold-moodle.xml" aria-label="The last stable tilt for Moodle"} | [Download](stack/fold.xml){download="fold.xml" aria-label="The last stable tilt for CTM"} |
+| Find a wave node | [Download](stack/moodle/waves.xml){download="waves-moodle.xml" aria-label="Find a wave node for Moodle"} | [Download](stack/waves.xml){download="waves.xml" aria-label="Find a wave node for CTM"} |
+
+**Moodle with STACK 4.15.** Import the Moodle XML into your question bank using the Moodle XML format. These examples load a [combined JSXGraph and GL3D script](stack/jsxgraph-3d.js){download="jsxgraph-3d.js"} from this demo with `overridejs`. For a course, review and host the file on a trusted HTTPS server, update the URL in the XML before importing and check the question in Preview. Your site must allow the script to load.
+
+**CTM with native Maxima.** Use the CTM XML with the [demo build](maintainers.qmd#stack-questions). The standard CTM board needs the GL3D extension installed in its own frame to display these surfaces. These questions require the Maxima backend.
+
+[Build details](stack/build.json) · [Sources and licences](stack/sources.txt) · [All nine physics labs](labs.qmd)

@@ -1,0 +1,124 @@
+"""Exercise the native CTM cards and their sandboxed graphs on a static HTTP server."""
+import argparse
+from functools import partial
+from http.server import ThreadingHTTPServer
+import os
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+from browser import QuietHandler, check_mobile_width
+
+
+# The expected answers here are independent of the generated XML and its qtests.
+CASES = [
+    ('flood', '2', '4', '2^2'),
+    ('fold', '1', '2', '6/3'),
+    ('waves', '2', '1', '3-2'),
+]
+
+
+def attempt(page, name, wrong, right, equivalent):
+    card = page.locator(f'#{name} .ctm-stack[data-backend="maxima"]')
+    card.scroll_into_view_if_needed()
+    answer = card.locator('input.stack-answer[data-name="ans1"]')
+    result = card.locator('.stack-result')
+    iframe = card.locator('iframe.stack-jsxgraph-frame')
+    expect(iframe).to_have_attribute('sandbox', 'allow-scripts')
+    frame = iframe.content_frame
+    scene = frame.locator('#scene3d')
+    slider = frame.locator('#setting3d')
+    expect(scene.locator('canvas').first).to_be_visible(timeout=30000)
+    assert scene.evaluate("() => origin === 'null' && !!JXG.GL3D && !!stack_jxg")
+    expect(frame.locator('script[src$="/jsxgraph-3d.js"]')).to_have_attribute(
+        'src', page.url.rsplit('/', 1)[0] + '/jsxgraph-3d.js')
+    before = scene.screenshot()
+    scene.press('ArrowLeft')
+    assert scene.screenshot() != before, f'{name}: camera did not move'
+    expect(answer).to_have_value('')
+
+    def submit(expected, button='check'):
+        card.locator('.stack-' + button).click()
+        expect(result).to_have_attribute('data-state', expected, timeout=180000)
+
+    # Real board -> CTM input -> Maxima -> the XML's incorrect feedback.
+    slider.fill(wrong)
+    expect(answer).to_have_value(wrong)
+    submit('retry')
+    expect(result.locator('.stack-prt-feedback')).to_be_visible()
+
+    # The other direction must also work. An invalid expression cannot grade.
+    answer.fill('1+')
+    submit('invalid')
+    answer.fill(right)
+    expect(slider).to_have_value(right)
+    submit('valid', 'validate')
+    submit('correct')
+    expect(result.locator('.stack-prt-feedback')).to_be_visible()
+
+    # The slider cannot represent an expression. A board flush on Check must
+    # preserve the written expression, which STACK grades by equivalence.
+    answer.fill(equivalent)
+    submit('correct')
+    expect(answer).to_have_value(equivalent)
+    card.locator('.stack-reset').click()
+    expect(answer).to_have_value('')
+    expect(slider).to_have_value('0')
+    expect(result).to_be_empty()
+    expect(card.locator('.stack-jsxgraph-error')).to_have_count(0)
+    print(f'Passed STACK {name}', flush=True)
+
+
+def run(site):
+    errors, loaded = [], set()
+
+    class Assets(QuietHandler):
+        # Chromium can start an opaque frame before Playwright sees its
+        # subrequests. Record what the HTTP server actually delivered.
+        def log_request(self, code, size=None):
+            if code == 200:
+                loaded.add(self.path.split('/')[-1])
+            elif code >= 400 and self.path != '/favicon.ico':
+                errors.append(f'HTTP {code} {self.path}')
+
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Assets, directory=site)) as server:
+        origin = f'http://127.0.0.1:{server.server_port}'
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+
+        def local_only(route):
+            if route.request.url.startswith(origin + '/'):
+                route.continue_()
+            else:
+                errors.append('External request ' + route.request.url)
+                route.abort()
+
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(
+                    executable_path=os.environ.get('CHROMIUM'),
+                    args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
+                context = browser.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+                context.route('**/*', local_only)
+                page = context.new_page()
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                page.goto(origin + '/stack/index.html')
+                for case in CASES:
+                    if case[0] == 'waves':
+                        page.set_viewport_size({'width': 360, 'height': 800})
+                    attempt(page, *case)
+                check_mobile_width(page)
+                assert not errors, '\n'.join(errors)
+                required = {'maxima.wasm', 'board.html', 'jsxgraph-3d.js', 'tex-chtml.js'}
+                assert required <= loaded, f'Missing local assets: {required - loaded}'
+                browser.close()
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('site', type=Path)
+    run(parser.parse_args().site.resolve())

@@ -7,7 +7,7 @@ Choose a point, then turn on **Directional derivative**. Drag the handle on the 
 ```{.jsxgraph scene="explorer" assessment_id="walk"}
 ```
 
-Try the [nine interactive physics labs](labs.qmd), from double pendulums to a railway that turns upside down.
+Try the [nine interactive physics labs](labs.qmd), from double pendulums to a railway that turns upside down. Then solve [three STACK questions in 3D](stack.qmd).
 
 ## Try the opposite direction
 

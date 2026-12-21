@@ -38,7 +38,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/playwright" --no-audit --no-fund playwright@1.63.0
           "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps chromium
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet playwright==1.66.1
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet playwright==1.66.1 sympy==1.13.3 PyYAML==6.0.3
           echo "NODE_PATH=$RUNNER_TEMP/playwright/node_modules" >> "$GITHUB_ENV"
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       # --browser: the JSXGraph browser suite (JXG_REQUIRE_BROWSER=1, so it cannot pass by
@@ -94,6 +94,10 @@ jobs:
           }
           verify_labs() {
             for asset in site/labs.html site/lab-*.html site/labs/*.js site/labs/*.css \
+                         site/stack.html site/stack/index.html site/stack/build.json site/stack/sources.txt \
+                         site/stack/*.xml site/stack/moodle/*.xml site/stack/jsxgraph-3d.js \
+                         site/stack/site_libs/quarto-contrib/ctm-stack-jsxgraph-*/board.html \
+                         site/stack/site_libs/quarto-contrib/ctm-stack-runtime-*/runtime-*/runtime/maxima.wasm \
                          site/distrib/jsxgraphcore.js site/distrib/jsxgraph-surface.js site/distrib/jsxgraph.css; do
               verify "${asset#site/}" || return 1
             done
@@ -106,7 +110,7 @@ jobs:
               verify "$assets/linked-loader.js" && verify "$assets/jsxgraphcore.js" &&
               verify "$assets/jsxgraph-surface.js" && verify "$assets/jsxgraph-time.js" &&
               verify "$assets/explorer.css" && verify "$assets/scenes.json" && verify_labs; then
-              echo "Verified $base/ and both pinned dependencies" >> "$GITHUB_STEP_SUMMARY"
+              echo "Verified $base/ including the physics labs, STACK questions and pinned runtimes" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             sleep 8

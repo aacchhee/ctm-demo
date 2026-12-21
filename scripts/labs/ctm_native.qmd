@@ -1,0 +1,85 @@
+---
+pagetitle: Three 3D questions
+format:
+  html:
+    theme: default
+    html-math-method: mathml
+    toc: false
+    anchor-sections: false
+    grid:
+      body-width: 880px
+    include-in-header:
+      text: |
+        <link rel="icon" href="../mesh.svg">
+        <link href="../style.css" rel="stylesheet">
+        <style>
+        main.content { padding-bottom: 2rem }
+        .stack-question-group { margin: .8rem 0 }
+        .stack-question-group > .ctm-stack { background: #fff; border: 1px solid #d9e2e9; border-radius: 14px }
+        .stack-variant-approval::before { content: 'Practice question · ' }
+        .stack-variant-approval, .downloads { font-size: .9rem; color: #466075 }
+        .stack-jsxgraph-frame { margin-inline: auto }
+        h2 { scroll-margin-top: .75rem }
+        @media(max-width: 560px) { .stack-question-group > .ctm-stack { padding: .6rem } }
+        </style>
+filters: [ctm-stack]
+ctm-assessment:
+  export: false
+  variants:
+    approval: optional
+stack:
+  cas: maxima
+  save: none
+  feedback: false
+---
+
+[← STACK overview](../stack.html) · [Physics labs](../labs.html)
+
+# Three 3D questions {.title}
+
+Move a slider or type an answer, then press **Check answer** for feedback. Use **Validate answers** to preview an expression before checking it. The first check can take a few seconds while Maxima starts in your browser.
+
+[Water level](#flood) · [Stability](#fold) · [Waves](#waves)
+
+## Flood the pass {#flood}
+
+```{.stack-question}
+#| label: flood
+#| file: flood.xml
+#| question: Flood the pass
+#| variants: 1
+```
+
+::: {.downloads}
+Download [CTM XML](flood.xml){download="flood.xml"} · [Moodle XML](moodle/flood.xml){download="flood-moodle.xml"}
+:::
+
+## The last stable tilt {#fold}
+
+```{.stack-question}
+#| label: fold
+#| file: fold.xml
+#| question: The last stable tilt
+#| variants: 1
+```
+
+::: {.downloads}
+Download [CTM XML](fold.xml){download="fold.xml"} · [Moodle XML](moodle/fold.xml){download="fold-moodle.xml"}
+:::
+
+## Find a wave node {#waves}
+
+```{.stack-question}
+#| label: waves
+#| file: waves.xml
+#| question: Find a wave node
+#| variants: 1
+```
+
+::: {.downloads}
+Download [CTM XML](waves.xml){download="waves.xml"} · [Moodle XML](moodle/waves.xml){download="waves-moodle.xml"}
+:::
+
+---
+
+[Back to the overview](../stack.html) · [Sources and licences](sources.txt)

@@ -41,7 +41,7 @@ pins = json.loads((pages / 'pins.json').read_text())
 COUNTS = {'index': 1, 'lessons': 5, 'question': 1, 'signals': 2, 'plot3d': 2,
           'gallery': 7, 'optimize': 2, 'authoring': 0, 'maintainers': 0}
 LABS = ('pendulums', 'valley', 'bifurcation', 'springs', 'flood', 'waves', 'scan', 'knot', 'railway')
-COUNTS.update({'labs': 0, **{'lab-' + name: 0 for name in LABS}})
+COUNTS.update({'stack': 0, 'labs': 0, **{'lab-' + name: 0 for name in LABS}})
 INLINE = {'lessons', 'signals', 'plot3d', 'gallery', 'optimize'}
 # One window per scene, in page order, each shared through the page address.
 WINDOWS = {'gallery': ['mobius', 'intersect', 'vectors', 'wave', 'coordinates', 'planes', 'frenet'],
@@ -146,6 +146,46 @@ def browser_tests(core, ext):
     run(ext, sys.executable, 'tests/linked.py', env=dict(os.environ, CHROMIUM=chromium))
 
 
+def stack_bundle(distrib, expected):
+    # Moodle replaces its core with overridejs, so it needs both scripts in order.
+    gl = (distrib / 'jsxgraph-gl3d.js').read_bytes()
+    combined = (distrib / 'jsxgraphcore.js').read_bytes() + b'\n;\n' + gl
+    drift = []
+    for filename, content in [('jsxgraph-gl3d.js', gl), ('jsxgraph-3d.js', combined)]:
+        actual = sha256(content).hexdigest()
+        if actual != expected[filename]:
+            drift.append(f'pins.json records {filename} as {expected[filename]}, but this build made {actual}')
+    return combined, drift
+
+
+def stage_stack(core, site, strict, drift):
+    run(root, sys.executable, '-B', 'scripts/labs/test_questions.py')
+    combined, mismatch = stack_bundle(core / 'distrib', pins['stack'])
+    if strict and mismatch:
+        raise ValueError('\n'.join(mismatch))
+    drift.extend(mismatch)
+    out = site / 'stack'
+    for src in sorted((pages / 'stack').rglob('*.xml')):
+        dest = out / src.relative_to(pages / 'stack')
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+    bundle = out / 'jsxgraph-3d.js'
+    bundle.write_bytes(combined)
+    run(root, sys.executable, 'scripts/labs/ctm_native.py', str(site), str(bundle))
+    landing = (site / 'stack.html').read_text()
+    practice = (out / 'index.html').read_text()
+    for slug in ('flood', 'fold', 'waves'):
+        if f'stack/index.html#{slug}' not in landing or f'id="{slug}"' not in practice:
+            raise ValueError('Missing STACK practice link for ' + slug)
+        for prefix in ('', 'moodle/'):
+            filename = prefix + slug + '.xml'
+            if ('stack/' + filename not in landing or filename not in practice
+                    or digest(out / filename) != digest(pages / 'stack' / filename)):
+                raise ValueError('Missing or changed STACK export ' + filename)
+    return {f.relative_to(out).as_posix(): digest(f) for f in
+            [bundle, out / 'build.json', *sorted(out.rglob('*.xml'))]}
+
+
 def assemble(work, local, require_pins=False, browser=False):
     drift = []
     if local:
@@ -219,7 +259,8 @@ def assemble(work, local, require_pins=False, browser=False):
         files = list((site / 'site_libs').rglob(file))
         if len(files) != 1 or digest(files[0]) != value or digest(site / 'distrib' / file) != value:
             raise ValueError(f'Failed runtime identity check: {file}')
-    record = dict(revisions, runtime=expected,
+    stack = stage_stack(core, site, not local or require_pins, drift)
+    record = dict(revisions, runtime=expected, stack=stack,
                   labs={f.name: digest(f) for f in sorted(assets.iterdir())},
                   quarto=subprocess.check_output(['quarto', '--version'], text=True).strip())
     if local:
@@ -230,7 +271,7 @@ def assemble(work, local, require_pins=False, browser=False):
     check_pages(site, revisions)
     if browser:
         browser_tests(core, ext)
-        for suite in ('browser.py', 'assessment.py'):
+        for suite in ('browser.py', 'assessment.py', 'ctm_browser.py'):
             run(root, sys.executable, 'scripts/labs/' + suite, str(site),
                 env=dict(os.environ, CHROMIUM=os.environ.get('CHROMIUM') or headless_chromium(core)))
     return site, drift

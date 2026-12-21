@@ -174,6 +174,12 @@ The pieces below ship from the plugin today. Each could move into JSXGraph. The 
 
 The browser tests cover Chromium on Linux with SwiftShader, including narrow layouts and interactions after the page loads offline. Phone GPUs, other browser engines and full CTM offline integration still need testing.
 
+## STACK questions
+
+The [three practice questions](stack.qmd) run on a separate Quarto page with CTM Stack and native Maxima. Each board runs in its own sandbox and exchanges just the answer with STACK. The question variables and the potential response tree determine the score. The local CTM page uses the same JSXGraph and GL3D bytes that the Moodle exports load through `overridejs`.
+
+The [STACK manifest](stack/build.json) lists the CTM revisions and runtime. The [sources and licences](stack/sources.txt) include the Maxima build recipe. The demo builder fetches these dependencies even in local mode. It replaces the script reference inside the staged CTM board and leaves the host, sandbox and input bindings intact. To edit the questions, change `scripts/labs/questions.py` or its JavaScript templates in `scripts/labs/stack/` and run `python3 scripts/labs/questions.py`. Commit both sets of XML. When updating JSXGraph, also review the GL3D and combined script hashes in `pins.json`.
+
 ## Reproduce this build
 
 The [build manifest](build.json) records the two source commits and the runtime file hashes. With Git, Node 24.19.0, GNU Make, Python 3.12 and Quarto 1.8.27 installed, run these commands in a fresh directory.
@@ -181,6 +187,9 @@ The [build manifest](build.json) records the two source commits and the runtime 
 ```sh
 git clone --branch feature/linked-surface https://github.com/aacchhee/ctm-demo.git
 cd ctm-demo
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install sympy==1.13.3 PyYAML==6.0.3
 python3 scripts/build-jsx-3d.py
 python3 -m http.server 4321 --bind 127.0.0.1 --directory _jsx-3d/_site
 ```
