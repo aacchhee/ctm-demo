@@ -1,4 +1,4 @@
-https://github.com/aacchhee/ctm-demo/tree/099879c97565648d69d858a434fb64fa1acb89d7
+https://github.com/aacchhee/ctm-demo/tree/fe8a24b293fa9130859d093059e80fbe2a801670
 CTM demo licensing
 
 The following terms apply to material whose rights the course author owns.
@@ -33,7 +33,7 @@ terms or ask the rights holder before reusing such material.
 
 Third-party sources and licences
 
-https://github.com/Erasmus-CTM/ctm-stack/tree/bbe53e36fae1192d5bdbcfd3812333409016452e
+https://github.com/Erasmus-CTM/ctm-stack/tree/ae4fc32c600387a18e1ed134d1d8b6cf43632055
 licenses/ctm-stack/LICENSE
 licenses/ctm-stack/native/COPYING-STACK.txt
 licenses/ctm-stack/native/NOTICE

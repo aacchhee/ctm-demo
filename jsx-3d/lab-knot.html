@@ -166,16 +166,25 @@ ul.task-list li input[type="checkbox"] {
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>08 / 09 &nbsp; · &nbsp; Winding numbers</span></div>
   <h1>Knot Lab</h1>
   <p class="lab-lead">When do two geared rotations make more than one closed thread?</p>
-  <aside class="lab-fallback"><p>What will a complete torus link with windings (2, 4) look like?</p><p>The longitude θ circles the hole and the meridian φ circles the tube. For windings p and q with d = gcd(p, q), each closed thread makes p/d longitude turns and q/d meridian turns. The d components start at the same longitude and at meridian angles spaced by 360°/p.</p>
+  <div class="lab-brief">
+    <p class="lab-given"><strong>Given</strong> A guide lays thread on a doughnut shape called a torus. The full pattern, or link, has p turns around the hole and q turns around the tube in total, with both rotations geared in the ratio p to q.</p>
+    <p class="lab-find"><strong>Find</strong> Use the first return of both angles to explain how many distinct closed threads make up the (2, 4) link.</p>
+    <details class="lab-model"><summary>Mathematical model</summary><p>The guide starts at (θ, φ) = (0°, 0°). Each angle wraps after every full turn. For example, 450° lands at 90°. At the same pair of angles the guide is back at the same point on the torus. Continuing with the same gears retraces that thread.</p></details>
+  </div>
+  <aside class="lab-fallback"><p>How many closed threads will you need for p = 2 and q = 4?</p>
   <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
   <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
   <div class="lab-prediction"></div>
+  <section class="lab-route" hidden="">
+    <p class="lab-read"><strong>Read the plots</strong> The dot marks the same guide in 3D and on the map. Longitude θ runs right and meridian φ runs up. Follow paired arrows from right to left or top to bottom at 360°. The counters keep adding degrees. Trace progress reaches 100% at the first return of one guide.</p>
+    <div class="lab-focus" tabindex="-1"></div>
+  </section>
   <div class="lab-work">
     <div class="lab-visuals">
       <section class="lab-space">
         <div class="lab-subhead"><h2>Torus winding</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrow keys to rotate. Use + and − to zoom.</p>
+        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Phase angles</h2></div>
@@ -185,11 +194,13 @@ ul.task-list li input[type="checkbox"] {
     </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
-      <p class="lab-intro">Follow a guide as it lays thread around a torus. Compare windings (2, 3) and (2, 4), and trace the phase map across its paired edges.</p>
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
-      <details class="lab-reflection"><summary>Compare with your prediction</summary><p></p><p></p></details>
-      <details><summary>Mathematical model</summary><p>The longitude θ circles the hole and the meridian φ circles the tube. For windings p and q with d = gcd(p, q), each closed thread makes p/d longitude turns and q/d meridian turns. The d components start at the same longitude and at meridian angles spaced by 360°/p.</p></details>
+      <div class="lab-observation"></div>
+      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+        <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
+      </details>
+      <p class="lab-bridge"><strong>Connect the mathematics</strong> Both angles must complete whole turns together. Reduce the winding ratio by dividing p and q by their greatest common divisor d, the largest whole number that divides both exactly. One thread makes p/d and q/d turns. It takes d such threads with different starts to account for all p and q turns.</p>
     </div>
   </div>
   <div class="lab-quiz" hidden=""></div>

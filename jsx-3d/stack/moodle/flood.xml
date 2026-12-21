@@ -60,9 +60,14 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
         return v;
     };
     const paint = (v,form,x,y,attrs) => v.create('glsurface3d',[form,x,y],attrs);
-    const curve = (v,points,color,width) => v.create('polyline3d',[points],{strokeColor:color,strokeWidth:width});
-    const dot = (v,coords) => v.create('point3d',[coords],{
-        fixed:true, name:'', withLabel:false, size:5, strokeWidth:2, strokeColor:'#fff',fillColor:'#b83918'
+    // Resolve each part of the cut against the current depth buffer, including
+    // after a camera turn. Allow for sampling error along the cut itself.
+    const occlusion = {bias:0.001,opacity:0.5,width:0.7,dash:[4,4]};
+    const curve = (v,points,color) => v.create('polyline3d',[points],{
+        strokeColor:color,strokeWidth:2,occlusion
+    });
+    const dot = (v,coords,on) => v.create('point3d',[coords],{
+        fixed:true, occlusion:{...occlusion,on}, name:'', withLabel:false, size:5, strokeWidth:2, strokeColor:'#fff',fillColor:'#b83918'
     });
     const span = [-2.2,2.2], across = [-2.6,2.6];
     const surface = (x,y) => (x*x-parameter)**2 + y*y;
@@ -71,7 +76,7 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
     const water = paint(view,()=>0,span,across,{
         resolution:2,fillOpacity:0.64,colorMap:'#197bc2',lighting:false,wire:{visible:false}
     });
-    const edge = curve(view,[],'#063b78',3);
+    const edge = curve(view,[],'#063b78');
     function draw() {
         const level = value;
         water.setData([()=>level,span,across]);

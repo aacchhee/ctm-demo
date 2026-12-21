@@ -91,7 +91,7 @@ function scene(run, t, revealed) {
             { points: [pivot, bNow.joint, bNow.tip], color: orange, width: 3, dash: true }
         ],
         points: [
-            { xyz: pivot, color: ink, size: 4 },
+            { xyz: pivot, color: ink, size: 4, label: run.upper + '° start' },
             { xyz: aNow.joint, color: teal, size: 5 },
             { xyz: bNow.joint, color: orange, size: 3 },
             { xyz: aNow.tip, color: teal, size: 7 },
@@ -105,7 +105,8 @@ function mechanism(p, label, lower, color, x) {
     const [u, v] = xy(p.joint), [w, z] = xy(p.tip);
     return `<g transform="translate(${x} 55)">
         <circle r="49" fill="#f0f6f6" stroke="#d3e2e5"/>
-        <path d="M0 0V49" stroke="#76909a" stroke-dasharray="3 3"/>
+        <path d="M0 -49V49" stroke="#76909a" stroke-dasharray="3 3"/>
+        ${p.tip[2] === 0 ? `<path d="M0 ${v}H${u}M0 ${z}H${w}" stroke="${ink}" stroke-width="1.5"/>` : ''}
         <path d="M0 0L${u} ${v}L${w} ${z}" stroke="${color}" fill="none" stroke-width="3"/>
         <circle r="3" fill="${ink}"/>
         <g fill="${color}" stroke="white" stroke-width="1.2">
@@ -138,11 +139,12 @@ function plotData(distances) {
     return { points, yGap, label: top + ' ' + unit };
 }
 
-function graph(run, t, base, color) {
+function graph(run, t, base, name) {
     const { points, yGap, label } = run.plot;
+    const color = run.upper === 120 ? violet : blue;
     return `<g transform="translate(0 ${base})">
-        <text x="5" y="-29" font-weight="700" font-size="15" fill="${color}">${run.upper}°</text>
-        <text x="5" y="-11">${formatGap(run.gap)}</text>
+        <text x="5" y="-30" font-weight="700" fill="${color}">${name} ${run.upper}°</text>
+        <text x="5" y="-14">${formatGap(run.gap)}</text>
         <path d="M${left} ${-height}H${right}M${left} 0H${right}" stroke="#cadce1"/>
         <text x="${left - 5}" y="3" text-anchor="end">0</text>
         <text x="${left - 5}" y="${3 - height}" text-anchor="end">${label}</text>
@@ -153,7 +155,8 @@ function graph(run, t, base, color) {
     </g>`;
 }
 
-const coordinates = p => '(' + p.tip.slice(0, 2).map(x => x.toFixed(4)).join(', ') + ') m';
+// Millimetre-scale chords need the extra digits when students subtract in metres.
+const coordinates = p => '(' + p.tip.slice(0, 2).map(x => x.toFixed(6)).join(', ') + ') m';
 
 function frontViews(run) {
     return mechanism(run.aNow, 'A', 10, teal, 56) + mechanism(run.bNow, 'B', run.lower, orange, 236);
@@ -167,12 +170,12 @@ function graphic(caption, content) {
 
 function preview({ upper, lower }) {
     const release = angle => ({
-        lower,
+        upper: angle, lower,
         aNow: pose([angle * rad, 10 * rad, 0, 0], 0),
         bNow: pose([angle * rad, lower * rad, 0, 0], 0)
     });
     const first = release(upper);
-    const caption = 'Both pairs start from rest. The lower rods differ by just 0.1° in each pair.';
+    const caption = `The 3D view shows the ${upper}° release. Compare the upper rods in the two rows of front views.`;
     return {
         scene: scene(first, 0, false),
         caption, metrics: [['Lower rod A', '10°'], ['Lower rod B', lower + '°']],
@@ -188,38 +191,63 @@ function preview({ upper, lower }) {
 function frame(s, active, comparison) {
     const { t } = s;
     const { aNow, bNow } = active;
-    const caption = `At ${t.toFixed(2)} s with upper rods released at ${s.upper}°, the tip gap is ${formatGap(active.gap)}. With ${comparison.upper}° it is ${formatGap(comparison.gap)}.`;
+    const caption = `At ${t.toFixed(2)} s the 3D view and both front views show the ${s.upper}° release. Its tip gap is ${formatGap(active.gap)}. The ${comparison.upper}° gap is ${formatGap(comparison.gap)}.`;
     const ticks = Array.from({ length: duration + 1 }, (_, i) =>
         `<path d="M${xTime(i)} 137V253" stroke="#e1e9ec"/>
          <text x="${xTime(i)}" y="270" text-anchor="middle">${i} s</text>`).join('');
     return {
         scene: scene(active, t, true),
         metrics: [
-            ['Tip A (x, y)', coordinates(aNow)],
-            ['Tip B (x, y)', coordinates(bNow)],
+            [`Tip A (x, y) · ${s.upper}°`, coordinates(aNow)],
+            [`Tip B (x, y) · ${s.upper}°`, coordinates(bNow)],
             ['Gap at ' + s.upper + '°', formatGap(active.gap)],
             ['Gap at ' + comparison.upper + '°', formatGap(comparison.gap)]
         ],
         graphic: graphic(caption, `
             ${frontViews(active)}
-            <text x="5" y="123" font-weight="700">Tip separation</text>
-            <text x="346" y="123" text-anchor="end">Separate vertical scales</text>
+            <text x="5" y="121" font-weight="700">3D and front views · ${s.upper}°</text>
+            <text x="346" y="121" text-anchor="end">Gap · separate scales</text>
             ${ticks}
-            ${graph(active, t, 186, blue)}
-            ${graph(comparison, t, 253, violet)}`),
+            ${graph(active, t, 186, 'Active')}
+            ${graph(comparison, t, 253, 'Other')}`),
         caption,
-        note: 'Time runs upward along both tip trails. Drag either plot to move the slice. The lower plot changes only the upper release angle. A dashed line marks 10 cm where in range.'
+        note: 'Changing either angle resets Time to 0 s. Use Both upper rods to choose the active run. The other row uses 120°, switching to 5° when 120° is active. Lower rod B changes both runs.'
     };
 }
 
 export default {
     id: 'pendulums',
     title: 'Twin Pendulums',
-    question: 'Can a 0.1° difference put two pendulum tips more than 10 cm apart after five seconds?',
-    intro: 'Release both pendulums from rest with the upper rods at 5°, then repeat at 120°. Scrub the plots to find a stretch when the tips draw closer again.',
-    model: 'Each pendulum has two rigid, massless 1 m rods and two 1 kg point masses. Gravity is 9.81 m/s² with no friction. Measure the upper angle a and lower angle b from downward vertical. The tip is (sin a + sin b, −cos a − cos b) m. The gap is the straight-line distance between tips. One large gap alone cannot establish chaos.',
+    question: 'Can a 0.1° difference put two pendulum tips more than 10 cm apart at five seconds?',
+    lesson: {
+        given: 'Each double pendulum has two 1 m rods and starts from rest. From the downward vertical, the lower rods start at 10° for A and 10.1° for B, while both upper rods start at either 5° or 120°.',
+        find: 'Use the two tip gaps at exactly 5 s to decide which releases exceed 10 cm.',
+        read: 'Time runs up the 3D trails (A solid, B dashed) and right along both gap plots. The plane and both cursors mark the same instant. The front views and tip coordinates (x, y in m) follow the active top row. Check each gap’s units because the vertical scales differ. A dashed horizontal line marks 10 cm where it fits.',
+        steps: [
+            {
+                title: 'Find the common start',
+                action: 'Keep Both upper rods at 5° and Lower rod B at 10.1°. At Time 0 s, find the tips on the bottom plane and compare the gap values at the left ends of both rows.',
+                record: 'Initial gaps for 5° and 120° (mm)',
+                preset: { upper: 5, lower: 10.1, t: 0 }
+            },
+            {
+                title: 'Test the threshold',
+                action: 'Both runs are already plotted. Drag either trace to its right end or set Time to 5 s, then read both gaps and convert mm to cm by dividing by 10.',
+                record: 'Both gaps at 5 s (cm) and which exceed 10 cm',
+                preset: { upper: 5, lower: 10.1, t: 5 }
+            },
+            {
+                title: 'Look for a shrinking gap',
+                action: 'Set Both upper rods to 120° to bring that run to the top and into 3D. Keep Lower rod B at 10.1° and compare each row at Time 4 s and 4.5 s.',
+                record: 'Change in each gap (cm), final minus initial',
+                preset: { upper: 120, lower: 10.1, t: 4 }
+            }
+        ],
+        bridge: 'At release the lower rods share a hinge. Bisect their angle δ to form two right triangles, each with half the gap opposite δ/2. The gap is 2L sin(δ/2) for length L and positive δ in radians. Once the hinges move apart, subtract the simultaneous tip coordinates and use √(Δx² + Δy²).'
+    },
+    model: 'Two rigid, massless rods carry 1 kg point masses at the hinge and tip. Gravity is 9.81 m/s² and friction is absent. For upper and lower angles a and b measured from downward vertical, the tip is (sin a + sin b, −cos a − cos b) m. Gravity turns the rods about the pivot. Each weight times its horizontal offset gives the magnitude of its torque. The rods share a moving hinge, so their accelerations are linked.',
     prediction: {
-        result: 'Only the 120° release crosses the 10 cm threshold at five seconds. The 5° pair is still about a millimetre apart. The large gap in the second trial alone cannot establish chaos.',
+        result: 'At 5 s the 5° gap is 1.015 mm, or 0.1015 cm. The 120° gap is 21.48 cm, so only this release is above 10 cm at that instant. One large gap alone cannot establish chaos.',
         prompt: 'Release both pendulums from rest with lower rods at 10° and 10.1°. Which common upper angle gives a tip gap above 10 cm at 5 s?',
         options: ['Only 5°', 'Only 120°', 'Both angles', 'Neither angle']
     },
@@ -256,42 +284,55 @@ export default {
     },
     practice: [
         {
-            prompt: 'The two upper rods coincide. The 1 m lower rods differ by 0.1°. What is the initial tip gap in millimetres?',
-            unit: 'mm', answer: 1.745329, tolerance: 0.005,
+            kind: 'Calculate',
+            prompt: 'Both upper rods start at 5°. Two 1 m lower rods now start at 10° and 10.15°, a difference of 0.15°. What is the initial tip gap in millimetres?',
+            method: 'Work on paper because the slider skips 10.15°. Convert δ to radians by multiplying by π/180, then use the chord 2L sin(δ/2) with L = 1000 mm.',
+            unit: 'mm', answer: 2000 * Math.sin(0.075 * rad), tolerance: 0.005,
             hint(raw) {
                 const value = Number(raw);
-                if (Math.abs(value - 100) < 1) return 'What angle unit does sine expect? Convert 0.1° to radians before bisecting it.';
-                if (value > 0 && value < 0.002) return 'Your distance may be in metres. How many millimetres make one metre?';
-                return 'The tips form a chord of a 1 m circle. Bisect the angle and convert degrees to radians before using sine.';
+                if (Math.abs(value - 150) < 1) return 'What unit does sine expect? Convert 0.15° to radians before halving it.';
+                if (Math.abs(value - 1.745) < 0.01) return 'That matches the original 0.1° run. How much larger is this angle?';
+                if (value > 0 && value < 0.003) return 'Your distance may be in metres. How many millimetres make one metre?';
+                return 'Sketch the two lower rods as radii. Each half of the chord is opposite an angle of 0.075°.';
             },
-            explanation: 'The gap is 2|sin(δ/2)| metres with δ = π/1800 radians. Multiplying by 1000 gives about 1.745 mm.'
+            explanation: 'The angle difference is 0.15π/180 = π/1200 radians. Twice the half-chord gives 2000 sin(π/2400) ≈ 2.618 mm.'
         },
         {
+            kind: 'Measure',
             prompt: 'With upper rods at 120° and lower rods at 10° and 10.1°, which interval ends with a smaller tip gap than it starts with?',
+            method: 'Set Both upper rods to 120° and Lower rod B to 10.1°. Use Time to read the active gap at each endpoint. Record each pair in cm, dividing mm by 10 when needed.',
+            preset: { upper: 120, lower: 10.1, t: 1.5 },
             options: ['1.5 to 2 s', '2.5 to 3 s', '3 to 3.5 s'], answer: 1,
-            hint: 'Compare the heights at the two endpoints of each interval on the 120° trace.',
-            explanation: 'The gap drops from about 3.11 cm at 2.5 s to 1.12 cm at 3 s. A growing gap can shrink again.'
+            hint: 'Subtract the starting gap from the ending gap. Which difference is negative even if the trace turns in between?',
+            explanation: 'The three pairs in cm are about 0.31 → 1.86, 3.11 → 1.12 and 1.12 → 6.61. Only the gap from 2.5 to 3 s ends smaller.'
         },
         {
-            prompt: 'The 5° and 120° runs have the same initial tip gap. Why do their traces differ?',
+            kind: 'Explain',
+            prompt: 'The 5° and 120° releases have the same initial tip gap with lower rods at 10° and 10.1°. Why can the gaps evolve differently?',
+            method: 'Keep Lower rod B at 10.1°. At Time 0 s switch Both upper rods from 5° to 120°. Compare tip A’s horizontal offset x from the dashed vertical in the front views. Gravity pulls straight down.',
+            preset: { upper: 5, lower: 10.1, t: 0 },
             options: [
-                'The change in height changes the masses.',
-                'The initial gap determines all future gaps, so the traces should match.',
-                'The angles change gravitational torques and hence the coupled angular accelerations.'
+                'Gravity acts more strongly on A than B because their tips differ in height.',
+                'The two runs differ only in vertical scale because the initial gaps match.',
+                'Changing the horizontal offsets changes gravitational torques and hence the linked accelerations.'
             ], answer: 2,
-            hint: 'Think about the horizontal lever arm of each mass when gravity acts vertically.',
-            explanation: 'Rotating the upper rods moves the masses relative to the pivot. The change in torque changes the acceleration, even though the lower rods still span the same initial chord.'
+            hint: 'A force turns a lever more easily when applied farther from the pivot. Which distance is perpendicular to the weight?',
+            explanation: 'Tip A starts about 0.261 m from the vertical at 5° and 1.040 m away at 120°. Weight times horizontal offset gives torque magnitude. The rods share a moving hinge, so changing the torque affects both rods even when the initial chord is unchanged.'
         }
     ],
     transfer: [
         {
-            prompt: 'At 5 s in the 120° run, tip A is at (0.189724, 0.155325) m and B at (0.023578, 0.019124) m. What is the gap in centimetres?',
-            unit: 'cm', answer: 21.48375, tolerance: 0.01,
-            hint: 'Use both coordinate differences under the square root. Convert metres to centimetres once.',
-            explanation: '100√(0.166146² + 0.136201²) ≈ 21.48 cm. The gap exceeds 10 cm for this release.'
+            kind: 'Calculate',
+            prompt: 'An extra run starts at 119.5° with lower rods at 10° and 10.1°. At 5 s, A is at (0.027649, 0.021783) m and B is at (−0.082921, −0.052989) m. What is the tip gap in centimetres?',
+            method: 'Work on paper using the supplied positions. The slider skips 119.5°. Write Δx and Δy in metres, then use 100√(Δx² + Δy²) to get cm.',
+            unit: 'cm', answer: 100 * Math.hypot(0.110570, 0.074772), tolerance: 0.01,
+            hint: 'Both coordinates of B are negative. For the horizontal difference subtract the signed x coordinate of B from that of A.',
+            explanation: 'Subtracting B from A gives Δx = 0.110570 m and Δy = 0.074772 m. The gap is 100√(0.110570² + 0.074772²) ≈ 13.35 cm, above 10 cm.'
         },
         {
-            prompt: 'Double both lower rod lengths to 2 m, keeping the same release angles. What can you conclude from the chord formula alone?',
+            kind: 'Predict',
+            prompt: 'At a 120° upper release with lower rods at 10° and 10.1°, double both lower lengths from 1 m to 2 m. What follows from geometry alone?',
+            method: 'Reason on paper because the lab fixes rod length. In the chord 2L sin(δ/2), ask which factors are fixed at release and whether the hinges will still coincide later.',
             options: ['The gap doubles at every instant.', 'The starting gap doubles.', 'The starting gap stays the same.'],
             answer: 1,
             hint: 'Which angle difference is known before solving for the motion?',

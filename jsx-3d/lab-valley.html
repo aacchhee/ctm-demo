@@ -165,17 +165,26 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>02 / 09 &nbsp; · &nbsp; Energy</span></div>
   <h1>Split the Valley</h1>
-  <p class="lab-lead">Can a tilt make a bead jump to the other valley? Will it jump back at the same tilt?</p>
-  <aside class="lab-fallback"><p>The sweep starts at (−√3, 1) with a = 3 and h = 0. Which way will the bead move first?</p><p>An overdamped bead B moves on V = x⁴/4 − ax²/2 − hx + y²/2. All quantities are dimensionless. During each hold, dx/dt = ax − x³ + h, dy/dt = −y and dV/dt = −|∇V|². Changing the tilt can add energy.</p>
+  <p class="lab-lead">When the tilt returns to zero, does the bead return to its starting well?</p>
+  <div class="lab-brief">
+    <p class="lab-given"><strong>Given</strong> Bead B starts at (−√3, 1) on a surface with shape a = 3 and tilt h = 0. Everything is dimensionless and the velocities are dx/dt = ax − x³ + h and dy/dt = −y.</p>
+    <p class="lab-find"><strong>Find</strong> Track when x changes sign and compare its sign at three times with the same zero tilt.</p>
+    <details class="lab-model"><summary>Mathematical model</summary><p>The height is potential energy V = x⁴/4 − ax²/2 − hx + y²/2. The bead moves downhill without inertia, with dx/dt = ax − x³ + h and dy/dt = −y. During each fixed tilt, dV/dt = −(dx/dt)² − (dy/dt)². Changing the tilt can add energy.</p></details>
+  </div>
+  <aside class="lab-fallback"><p>The sweep starts at (−√3, 1) with a = 3 and h = 0. Which way will the bead move first?</p>
   <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
   <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
   <div class="lab-prediction"></div>
+  <section class="lab-route" hidden="">
+    <p class="lab-read"><strong>Read the plots</strong> The dark cut through the 3D surface is the top curve V(x, 0). The ring shows B’s energy at the same x, higher by y²/2. The energy scale adjusts to the surface. Below, red x and dashed purple h share a scale against time t. Move Time to shift the vertical line. Read y in Bead (x, y).</p>
+    <div class="lab-focus" tabindex="-1"></div>
+  </section>
   <div class="lab-work">
     <div class="lab-visuals">
       <section class="lab-space">
         <div class="lab-subhead"><h2>Potential energy</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrow keys to rotate. Use + and − to zoom.</p>
+        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Valley profile</h2></div>
@@ -185,11 +194,13 @@ ul.task-list li input[type="checkbox"] {
     </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
-      <p class="lab-intro">Play the sweep. Watch y until t = 2, then watch x as the tilt changes. Compare where the bead settles at zero tilt before and after each jump.</p>
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
-      <details class="lab-reflection"><summary>Compare with your prediction</summary><p></p><p></p></details>
-      <details><summary>Mathematical model</summary><p>An overdamped bead B moves on V = x⁴/4 − ax²/2 − hx + y²/2. All quantities are dimensionless. During each hold, dx/dt = ax − x³ + h, dy/dt = −y and dV/dt = −|∇V|². Changing the tilt can add energy.</p></details>
+      <div class="lab-observation"></div>
+      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+        <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
+      </details>
+      <p class="lab-bridge"><strong>Connect the mathematics</strong> With h = 0, dx/dt = x(a − x²). Positive velocity increases x and negative velocity decreases it. A root attracts when nearby motion points toward it on both sides. All positions that lead to the same well form its basin. When h changes, use the current x to decide which basin the bead occupies.</p>
     </div>
   </div>
   <div class="lab-quiz" hidden=""></div>

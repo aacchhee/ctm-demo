@@ -165,17 +165,26 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>04 / 09 &nbsp; · &nbsp; Resonance</span></div>
   <h1>Spring Lab</h1>
-  <p class="lab-lead">Does the largest displacement occur at the natural frequency?</p>
-  <aside class="lab-fallback"><p>A 1 kg mass has k = 4 N/m and b = 2 N·s/m. Where will its steady displacement peak under a sinusoidal drive?</p><p>m x″ + b x′ + kx = F₀ cos(ωt), with m = 1 kg and k = 4 N/m. For b &gt; 0 and F₀ &gt; 0 the response surface shows A = F₀ / √((k − mω²)² + b²ω²) in metres. With either zero, the 3D view shows the mass instead. The trace rescales to fit each run.</p>
+  <p class="lab-lead">Does driving a spring at its natural frequency give the largest steady displacement amplitude?</p>
+  <div class="lab-brief">
+    <p class="lab-given"><strong>Given</strong> A 1 kg mass on a spring of stiffness 4 N/m starts from rest at x = 0.6 m. For the driven test, damping b = 2 N·s/m and a force of amplitude F₀ = 1 N oscillates at angular frequency ω.</p>
+    <p class="lab-find"><strong>Find</strong> Time the free oscillations, then compare steady amplitudes to locate the strongest response relative to the undamped natural frequency.</p>
+    <details class="lab-model"><summary>Mathematical model</summary><p>The motion obeys m x″ + b x′ + kx = F₀ cos(ωt), with m = 1 kg and k = 4 N/m. Without a drive, the natural angular frequency is √(k/m). Damping changes the free oscillation frequency to √(k/m − (b/2m)²) when the radicand is positive. For b &gt; 0 and F₀ &gt; 0 the steady amplitude in metres is A = F₀/√((k − mω²)² + b²ω²).</p></details>
+  </div>
+  <aside class="lab-fallback"><p>With b = 2 N·s/m and F₀ = 1 N, which drive frequency gives the greatest steady amplitude?</p>
   <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
   <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
   <div class="lab-prediction"></div>
+  <section class="lab-route" hidden="">
+    <p class="lab-read"><strong>Read the plots</strong> Drag the time graph or use Time to match the dot on Total to the moving mass. The graph shows x (m) against time (s). Changing a setting restarts Time and rescales the graph. With drive and damping, the 3D surface shows the amplitude A (m) of the Steady trace across ω (rad/s) and b (N·s/m).</p>
+    <div class="lab-focus" tabindex="-1"></div>
+  </section>
   <div class="lab-work">
     <div class="lab-visuals">
       <section class="lab-space">
         <div class="lab-subhead"><h2>Spring response</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrow keys to rotate. Use + and − to zoom.</p>
+        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Displacement</h2></div>
@@ -185,11 +194,13 @@ ul.task-list li input[type="checkbox"] {
     </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
-      <p class="lab-intro">Set F₀ and b to zero and release the mass from rest. Add damping, turn on the drive, then sweep ω to find the largest steady amplitude.</p>
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
-      <details class="lab-reflection"><summary>Compare with your prediction</summary><p></p><p></p></details>
-      <details><summary>Mathematical model</summary><p>m x″ + b x′ + kx = F₀ cos(ωt), with m = 1 kg and k = 4 N/m. For b &gt; 0 and F₀ &gt; 0 the response surface shows A = F₀ / √((k − mω²)² + b²ω²) in metres. With either zero, the 3D view shows the mass instead. The trace rescales to fit each run.</p></details>
+      <div class="lab-observation"></div>
+      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+        <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
+      </details>
+      <p class="lab-bridge"><strong>Connect the mathematics</strong> One cycle covers 2π radians. Use 2π/T for each free run. With a drive, Total = Steady + Transient, so the largest early excursion can be misleading. The largest steady amplitude occurs where D = (k − mω²)² + b²ω² is smallest, since A = F₀/√D.</p>
     </div>
   </div>
   <div class="lab-quiz" hidden=""></div>

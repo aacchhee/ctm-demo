@@ -165,17 +165,26 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>03 / 09 &nbsp; · &nbsp; Stability</span></div>
   <h1>Bifurcation Lab</h1>
-  <p class="lab-lead">What happened to the resting place when the bead jumped?</p>
-  <aside class="lab-fallback"><p>With a = 3, release the bead just left of x = −1 at h = 2. What happens as you hold the tilt fixed?</p><p>In dimensionless units the bead B follows dx/dt = f(x) = ax − x³ + h and dy/dt = −y. Its energy is V = x⁴/4 − ax²/2 − hx + y²/2. At f = 0 a negative slope a − 3x² attracts and a positive slope repels. If the slope vanishes, inspect the arrows.</p>
+  <p class="lab-lead">When does a resting place disappear, and when does the bead move away?</p>
+  <div class="lab-brief">
+    <p class="lab-given"><strong>Given</strong> At shape a = 3 and tilt h = 0, bead B starts at (−1.1, 0). All quantities are dimensionless and its velocity is dx/dt = f(x) = ax − x³ + h, with y fixed at zero for this release.</p>
+    <p class="lab-find"><strong>Find</strong> As h rises, locate the fold where the negative-x well meets the barrier, then compare motion at and just beyond that tilt.</p>
+    <details class="lab-model"><summary>Mathematical model</summary><p>Bead B moves downhill on the energy surface V = x⁴/4 − ax²/2 − hx + y²/2. Its velocities are dx/dt = f(x) = ax − x³ + h and dy/dt = −y. Rest requires y = 0 and f(x) = 0. At a root, negative slope attracts and positive slope repels. For zero slope, inspect the signs of f on both sides.</p></details>
+  </div>
+  <aside class="lab-fallback"><p>Imagine holding h exactly where the left well and barrier meet. What happens to a bead released just left of that meeting point?</p>
   <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
   <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
   <div class="lab-prediction"></div>
+  <section class="lab-route" hidden="">
+    <p class="lab-read"><strong>Read the plots</strong> In Tilt by hand, read h horizontally and x vertically. The left well on the 3D surface has negative x, below zero on the graph. Solid stable branches attract, the dashed unstable branch repels and diamonds mark folds. The red ring tracks B. Tilt h moves the purple line. In Flow, up means increasing x.</p>
+    <div class="lab-focus" tabindex="-1"></div>
+  </section>
   <div class="lab-work">
     <div class="lab-visuals">
       <section class="lab-space">
         <div class="lab-subhead"><h2>Energy landscape</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrow keys to rotate. Use + and − to zoom.</p>
+        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Equilibria</h2></div>
@@ -185,11 +194,13 @@ ul.task-list li input[type="checkbox"] {
     </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
-      <p class="lab-intro">Play the release from (−1.1, 0) at h = 2. Compare the arrows at 2 and 2.1, then try Sweep and reverse or vary a at zero tilt.</p>
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
-      <details class="lab-reflection"><summary>Compare with your prediction</summary><p></p><p></p></details>
-      <details><summary>Mathematical model</summary><p>In dimensionless units the bead B follows dx/dt = f(x) = ax − x³ + h and dy/dt = −y. Its energy is V = x⁴/4 − ax²/2 − hx + y²/2. At f = 0 a negative slope a − 3x² attracts and a positive slope repels. If the slope vanishes, inspect the arrows.</p></details>
+      <div class="lab-observation"></div>
+      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+        <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
+      </details>
+      <p class="lab-bridge"><strong>Connect the mathematics</strong> At a fold the velocity has a repeated zero. Solve f(x) = 0 and f′(x) = a − 3x² = 0 together. Check the signs of f on each side. Slowing in a short run is only evidence. Under this smooth law, a moving solution cannot reach a resting one in finite time because only one trajectory passes through each point at a given time.</p>
     </div>
   </div>
   <div class="lab-quiz" hidden=""></div>

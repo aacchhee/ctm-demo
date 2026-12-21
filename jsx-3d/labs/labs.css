@@ -83,8 +83,9 @@
 #lab input[type=range] { min-width:0; min-height:32px; cursor:pointer; width:100%; margin:0 }
 .lab-clock { gap:.65rem; padding:.5rem 0; font-size:.93rem }
 .lab-clock button:first-child { min-width:6rem }
-#lab .lab-clock input { flex:1 1 100px }
-.lab-time { font-variant-numeric:tabular-nums; min-width:5.6em; font-weight:650 }
+#lab .lab-clock input[type=range] { flex:1 1 100px }
+.lab-time { font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:650 }
+#lab .lab-time input { width:5.5em; padding-inline:.45rem }
 .lab-settings { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:.6rem 1rem; margin:.4rem 0 }
 .lab-setting { display:grid; grid-template-columns:1fr 5.3rem; gap:.3rem .55rem; align-items:center }
 .lab-setting label,.lab-setting select { grid-column:1/-1 }
@@ -115,9 +116,9 @@
   .lab-board { height:clamp(265px,82vw,355px) }
   .lab-space,.lab-plot,.lab-panel,.lab-item,.lab-prediction { padding:.8rem }
   .lab-graphic { max-width:495px; width:100%; margin:0 auto .5rem }
-  .lab-time { min-width:3em }
+  .lab-time { margin-left:auto }
   .lab-clock { gap:.55rem }
-  #lab .lab-clock input { flex-basis:100%; order:3 }
+  #lab .lab-clock input[type=range] { flex-basis:100%; order:3 }
   .lab-metrics div { flex-basis:42% }
   .lab-subhead,.lab-view-buttons { min-height:36px }
 }
@@ -145,3 +146,35 @@
 #lab:not([data-ready]) .lab-work { visibility:hidden; height:0; overflow:hidden }
 #lab[data-ready] .lab-fallback { display:none }
 #lab .lab-fallback p { max-width:72ch; margin-bottom:.75rem }
+
+/* The initial question, observation and subsequent mathematical argument. */
+.lab-brief { margin-bottom:1rem; padding-left:1rem; border-left:3px solid var(--sea) }
+#lab .lab-brief p + p, #lab .lab-brief details { margin-top:.4rem }
+#lab :is(.lab-brief,.lab-bridge,.lab-read) strong { color:var(--sea); margin-right:.45em }
+#lab summary { color:var(--sea); font-weight:620; cursor:pointer }
+#lab .lab-model, #lab .lab-formats { font-size:.91rem }
+#lab .lab-model p, #lab .lab-formats p { max-width:85ch; margin-top:.35rem }
+.lab-route { margin:0 0 .8rem }
+#lab .lab-read { font-size:.95rem; margin:.8rem .25rem }
+.lab-focus { background:#edf4fa; border-radius:12px; padding:.75rem 1.1rem; scroll-margin-top:5rem }
+#lab .lab-focus h2 { margin:.25rem 0 }
+#lab .lab-record-prompt { margin-top:.3rem; font-weight:580; font-size:.93rem; color:#285478 }
+.lab-observation { padding:.85rem 0 0; border-top:1px solid var(--line); margin-top:.55rem }
+#lab :is(.lab-observation label,.lab-reason) { display:grid; gap:.3rem; font-weight:570 }
+#lab .lab-reason { margin-top:.7rem; color:var(--muted); font-size:.9rem }
+#lab textarea { resize:vertical; border-radius:.5rem; background:white; font-size:1rem; color:var(--ink);
+  font-weight:400; padding:.48rem .65rem; width:100%; min-width:0; border:1px solid #9eb5be }
+#lab .lab-records { margin:.6rem 0; overflow-wrap:anywhere }
+#lab .lab-bridge { margin-top:1rem; padding:.8rem; background:#edf6f5; border-radius:.6rem }
+#lab .lab-item .lab-method { margin:.15rem 0 0; font-size:.94rem }
+#lab .lab-instruction { border-left:3px solid var(--line); padding-left:.8rem; margin-bottom:.8rem }
+#lab .lab-instruction button { margin-top:.6rem }
+#lab .lab-progress { margin:.5rem 0; color:var(--muted); font-size:.87rem }
+#lab .lab-pair { display:block; margin-bottom:.35rem }
+#lab :is(.lab-focus,.lab-brief,.lab-read,.lab-item,.lab-note,.lab-panel,.lab-lead,.lab-metrics,.lab-clock,.lab-caption,.lab-summary) { overflow-wrap:anywhere }
+#lab :is(fieldset, .lab-setting, .lab-item) { min-width:0 }
+@media(max-width:760px) {
+  #lab .lab-focus { padding:.75rem }
+  #lab input[type=text], #lab input[type=number], #lab select { font-size:1rem }
+  #lab .lab-entry input[type=text] { flex:1 1 9rem }
+}

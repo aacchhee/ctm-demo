@@ -165,17 +165,26 @@ ul.task-list li input[type="checkbox"] {
 <article id="lab" class="page-columns page-full">
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>09 / 09 &nbsp; · &nbsp; Topology</span></div>
   <h1>One-Sided Railway</h1>
-  <p class="lab-lead">What happens to an upright marker after one lap around a twisted track?</p>
-  <aside class="lab-fallback"><p>The marker starts upright on the Möbius track. Which way will it point after exactly one lap?</p><p>The cart travels along the centreline. At angle u in radians, the across-ribbon direction turns by ku/2 in the radial plane, where k counts half twists. The marker follows the local unit normal, whose dot product with its starting direction is cos(ku/2).</p>
+  <p class="lab-lead">Does returning to the same point on a track restore an upright marker?</p>
+  <div class="lab-brief">
+    <p class="lab-given"><strong>Given</strong> A cart follows the centre of a ribbon with one half twist (Möbius strip) or none (ring). Its orange arrow starts upright and stays perpendicular to the ribbon.</p>
+    <p class="lab-find"><strong>Find</strong> Use the seam and the graph to find the first lap when the cart returns to its start with the arrow upright on each track.</p>
+    <details class="lab-model"><summary>Mathematical model</summary><p>A normal is an arrow perpendicular to the surface. Use arrows of length 1 so their dot product equals the cosine of the angle between them. At the seam, a point on the centreline has v = 0 whichever way the ends join. Follow a point away from the centre to detect a reversal.</p></details>
+  </div>
+  <aside class="lab-fallback"><p>The marker starts upright on the Möbius track. Which way will it point after exactly one lap?</p>
   <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
   <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
   <div class="lab-prediction"></div>
+  <section class="lab-route" hidden="">
+    <p class="lab-read"><strong>Read the plots</strong> The gray arrow marks the starting direction in 3D. On the cut ribbon, v is signed distance from the centreline, positive above it. Follow the purple rail dot beside the cart. The graph plots laps horizontally and the arrows’ dot product vertically. Read +1 for aligned, 0 for perpendicular and −1 for opposite.</p>
+    <div class="lab-focus" tabindex="-1"></div>
+  </section>
   <div class="lab-work">
     <div class="lab-visuals">
       <section class="lab-space">
         <div class="lab-subhead"><h2>Track and normal</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrow keys to rotate. Use + and − to zoom.</p>
+        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Orientation</h2></div>
@@ -185,11 +194,13 @@ ul.task-list li input[type="checkbox"] {
     </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
-      <p class="lab-intro">Watch the cart carry a marker that stays perpendicular to the local ribbon. Stop at each whole lap and compare the Möbius track with the untwisted ring.</p>
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
-      <details class="lab-reflection"><summary>Compare with your prediction</summary><p></p><p></p></details>
-      <details><summary>Mathematical model</summary><p>The cart travels along the centreline. At angle u in radians, the across-ribbon direction turns by ku/2 in the radial plane, where k counts half twists. The marker follows the local unit normal, whose dot product with its starting direction is cos(ku/2).</p></details>
+      <div class="lab-observation"></div>
+      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+        <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
+      </details>
+      <p class="lab-bridge"><strong>Connect the mathematics</strong> For L laps the track angle is u = 2πL radians. With k evenly distributed half twists the arrow turns through ku/2 from upright in the vertical plane across the track. Its dot product with the starting arrow is cos(kπL). Check whole laps for the cart’s return and +1 for the arrow’s return.</p>
     </div>
   </div>
   <div class="lab-quiz" hidden=""></div>

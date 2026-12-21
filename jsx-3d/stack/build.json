@@ -1,5 +1,5 @@
 {
-  "ctm-stack": "bbe53e36fae1192d5bdbcfd3812333409016452e",
+  "ctm-stack": "ae4fc32c600387a18e1ed134d1d8b6cf43632055",
   "ctm-checkers": "d3a698dc7d0e58922de1f962f9a4a507eefe98de",
   "ctm-libs": "0c21aa4414d0de22706e40969afddf14a134c51f",
   "cas": "maxima",
@@ -13,8 +13,8 @@
   "bundleSHA256": "3d10cb39b4ee629b0ed6fed08dc99c2f405a9e71fa8fbe8f4e2c5c2f9e22fff0",
   "sourceOffer": "site_libs/quarto-contrib/ctm-stack-runtime-0.4.0/runtime-v4/SOURCE-OFFER.txt",
   "questions": {
-    "flood": "8810d2adf5af8069d3691cb14eaa76f8e9c04f30f1cb044847308d304bde8125",
-    "fold": "83c551e0b6c12a8971c00200d20bffc07597ae06dfeafe32d5565d332d94bff6",
-    "waves": "77699f30daaa1948e84585da74720fec199c477fc6fb2d1bb06c9ed266fff6e1"
+    "flood": "08c307f1bec56b99d3e1ca7a4c235fd2526507647634766914f245d71b87c85f",
+    "fold": "0893159ba77da5c9ddbe74926c9c7edd9b50e3f93191f82eca34ace8e4d7a896",
+    "waves": "93236a892f512ac7d748fdd363a1a830cca973364951dfc50e5d4958199f8980"
   }
 }

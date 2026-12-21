@@ -97,7 +97,7 @@ function scene({ a, b, phase, wavelength, t, x, y }, model, nodes) {
 const map = { cx: 97, cy: 106, scale: 14.4 };
 const mapX = x => map.cx + x * map.scale;
 const mapY = y => map.cy - y * map.scale;
-const fmt = n => Math.abs(n) < 0.0005 ? '0.000' : n.toFixed(3);
+const fmt = n => Math.abs(n) < 0.0005 ? '0.000' : n.toFixed(3).replace('-', '−');
 
 function plan({ x, y, a, b, t, phase, wavelength }, nodes) {
     const paths = nodes.map(line => {
@@ -118,6 +118,8 @@ function plan({ x, y, a, b, t, phase, wavelength }, nodes) {
         `<circle cx="${mapX(u)}" cy="${map.cy}" r="4.5" stroke="white" fill="${color}"/>
         <text x="${mapX(u)}" y="${map.cy - 9}" text-anchor="middle" fill="${color}" font-weight="bold">${label}</text>`).join('');
     return `<text x="97" y="18" text-anchor="middle" font-weight="600">Tank (m)</text>
+        <text x="177" y="195" font-weight="bold">x</text>
+        <text x="11" y="20" font-weight="bold">y</text>
         <rect x="25" y="34" width="144" height="144" fill="#edf8fa" stroke="${grid}"/>
         <path d="M25 106H169M97 34V178" stroke="${grid}"/>
         <clipPath id="wave-tank"><rect x="25" y="34" width="144" height="144"/></clipPath>
@@ -151,7 +153,7 @@ function graphic(s, probe, nodes) {
             <polyline points="${points}" fill="none"/><path d="M${start} 215h22"/>
         </g><text x="${start + 26}" y="219">${label}</text>`;
     }).join('');
-    return `<svg role="img" aria-label="Tank map and buoy height over one cycle" viewBox="0 0 360 232" font-family="system-ui, sans-serif" font-size="12" fill="${ink}">
+    return `<svg role="img" aria-label="Tank map with x right and y up in metres. Heights from A and B and their sum at P in centimetres over one cycle in seconds." viewBox="0 0 360 232" font-family="system-ui, sans-serif" font-size="12" fill="${ink}">
         ${plan(s, nodes)}
         <text x="279" y="18" text-anchor="middle" font-weight="600">Height at P (cm)</text>
         <rect x="207" y="34" width="144" height="144" fill="#f7fafb" stroke="${grid}"/>
@@ -171,22 +173,52 @@ function graphic(s, probe, nodes) {
 
 function observation(s, probe, nodes) {
     if (!nodes.length) return 'The sources are less than half a wavelength apart. The paths cannot differ enough for cancellation.';
-    if (probe.node) return 'P is a node. The two waves cancel throughout the cycle. Move P off the dashed line to see how its amplitude changes.';
-    if (s.phase === 'reverse') return 'P moves over a cycle. Try the midpoint of the two sources, where the two paths are equal.';
+    if (!probe.node && probe.amplitude < 0.05) return 'A tap near a dashed line can leave a small amplitude. Check the readout and type precise Buoy x and Buoy y values.';
+    if (probe.node) return 'Move Time to a crest of A. Where is B at the same instant? Compare their contributions again half a period later.';
+    if (Math.abs(probe.amplitude - 2) < 1e-12) return 'Where A and B overlap, compare their values in the caption. Follow Sum through a zero crossing and on to a peak.';
+    if (s.phase === 'reverse') return 'Try the midpoint between the sources. How does the shape of Sum change?';
     const firstNode = (s.a + s.b) / 2 + s.wavelength / 4;
-    return `P moves over a cycle. Try x = ${+firstNode.toFixed(3)} m, y = 0 on the first dashed line to the right of the midpoint.`;
+    return `Try Buoy x = ${+firstNode.toFixed(3)} m and Buoy y = 0 m on the first dashed line to the right of the midpoint. Compare amplitudes.`;
 }
+
+const right = { x: 0.5, y: 0, t: 0.25 };
+const middle = { x: 0, y: 0, t: 0.25 };
 
 export default {
     id: 'waves',
     title: 'Wave Detective',
     question: 'Does a buoy at zero height always sit on a node?',
-    intro: 'Move the buoy P on the tank map or enter its coordinates. Follow it for one cycle, then move a source or reverse B and see where the water stays still.',
-    model: 'The sources lie on y = 0. Each sends out a 1 cm wave at 2 m/s. Add cos(2π(r − 2t)/λ) for the two path lengths r in metres, subtracting B when reversed. The ideal waves have no spreading loss or reflections. Heights are exaggerated.',
+    lesson: {
+        given: 'Sources A at (−2, 0) m and B at (2, 0) m send out matching crests together. Each wave has amplitude 1 cm, speed 2 m/s and wavelength λ = 2 m, with no loss or reflections.',
+        find: 'Compare the buoy at (0.5, 0) and (0, 0) m over one cycle to decide where it sits on a node, a point that stays still.',
+        read: 'The 3D tank exaggerates height. On the map (x right, y up, metres), rings track crests, teal lines show paths to P and dashes mark nodes. Tap to move P or type precise coordinates. At right, blue A and purple B add to orange Sum at P. Read height in cm against time in seconds. The black line follows Time.',
+        steps: [
+            {
+                title: 'Watch the buoy at (0.5, 0)',
+                action: 'Set Buoy x to 0.5 m, Buoy y to 0 m and Time to 0.25 s. Read the paths and contributions in the caption, then follow Sum across the full second.',
+                record: 'Paths A and B (m), height now and largest absolute height (cm)',
+                preset: right
+            },
+            {
+                title: 'Move to the midpoint',
+                action: 'Set Buoy x and Buoy y to 0 m at the same 0.25 s. Compare the full traces, then move Time to 0.50 s and read Buoy height again.',
+                record: 'Paths (m), heights at 0.25 s and 0.50 s, largest absolute height (cm)',
+                preset: middle
+            },
+            {
+                title: 'Reverse the second wave',
+                action: 'Predict how the two amplitudes will change if B swaps crests and troughs. Set Source B to Reversed by π and compare Sum at Buoy x = 0 and 0.5 m with Buoy y = 0 m.',
+                record: 'Predicted and observed amplitudes at each position (cm)',
+                preset: middle
+            }
+        ],
+        bridge: 'One cycle takes T = λ / speed. Amplitude is the largest absolute height over T. Divide the path difference |AP − BP| by λ to get the shift in cycles. Equal waves cancel throughout a cycle when the shift is half a cycle plus any whole cycles. Reversing B adds half a cycle.'
+    },
+    model: 'For each path length r in metres, the wave contributes cos(2π(r − 2t)/λ) cm at time t in seconds. Add the two contributions when the sources are in phase, meaning they start each cycle together. Reversing B by π radians changes the sign of its contribution. Changing λ resets Time.',
     prediction: {
-        result: 'At half a wavelength of path difference every crest meets a trough. The buoy remains still even as the two component waves change.',
-        prompt: 'With equal in-phase waves, the buoy is exactly half a wavelength farther from A than from B. What will it do over one cycle?',
-        options: ['Stay at zero height', 'Cross zero twice', 'Cross zero four times']
+        result: 'With the sources in phase, at (0.5, 0) m the paths differ by half a wavelength, so every crest meets a trough. At (0, 0) m the paths match and both waves cross zero together. At 0.50 s they add to −2 cm. Reversing B swaps the amplitudes at the two positions.',
+        prompt: 'At 0.25 s both locations read zero. Where will the buoy stay at zero for the entire cycle?',
+        options: ['Both locations', 'Only (0.5, 0) m', 'Only (0, 0) m', 'Neither location']
     },
     controls: [
         { key: 'phase', label: 'Source B', value: 'same',
@@ -214,8 +246,8 @@ export default {
                 const nodes = s.predicted ? nodalLines(s) : [];
                 const amplitude = !probe.node && probe.amplitude < 0.0005
                     ? probe.amplitude.toPrecision(2) : fmt(probe.amplitude);
-                const range = probe.node ? 'The sum stays at zero.' : `The sum ranges from −${amplitude} to ${amplitude} cm.`;
-                const paths = `At P the paths are ${fmt(probe.left)} m from A and ${fmt(probe.right)} m from B.`;
+                const paths = `Paths to P are ${fmt(probe.left)} m from A and ${fmt(probe.right)} m from B.`;
+                const contributions = `At ${s.t.toFixed(2)} s, A = ${fmt(probe.first(s.t))} cm and B = ${fmt(probe.second(s.t))} cm.`;
                 return {
                     scene: scene(s, model, nodes),
                     metrics: s.predicted ? [
@@ -225,7 +257,7 @@ export default {
                         ['Period', period(s) + ' s']
                     ] : [['Path difference', fmt(probe.delta) + ' m'], ['Wavelength', s.wavelength + ' m']],
                     graphic: graphic(s, probe, nodes),
-                    caption: paths + ' ' + (s.predicted ? range : `Each wave has wavelength ${s.wavelength} m.`),
+                    caption: s.predicted ? paths + ' ' + contributions : `P starts at (${s.x}, ${s.y}) m at time zero. ${paths}`,
                     note: s.predicted ? observation(s, probe, nodes) : ''
                 };
             }
@@ -233,38 +265,51 @@ export default {
     },
     practice: [
         {
-            prompt: 'Two equal waves are in phase and λ = 2 m. What is the smallest absolute path difference that keeps a buoy still?',
-            unit: 'm', answer: 1,
-            hint: 'At equal distances the crests arrive together. How far apart are a crest and the next trough?',
-            explanation: 'A half-cycle shift aligns every crest with a trough. The first node is at λ/2 = 1 m.'
+            kind: 'Calculate',
+            prompt: 'Equal in-phase sources 4 m apart now have λ = 3.5 m. What is the smallest absolute path difference that gives a node?',
+            method: 'Find the first trough after a crest. Convert that fraction of a cycle to metres by multiplying by λ.',
+            unit: 'm', answer: 1.75,
+            preset: { wavelength: 3.5, x: 0, y: 0, t: 0 },
+            hint: 'At equal distances the crests arrive together. How far through a cycle is the first trough?',
+            explanation: 'The first trough follows a crest by half a cycle. That gives 3.5/2 = 1.75 m. Any smaller difference gives a shift below π radians, so the waves cannot cancel throughout the cycle. Check at (0.875, 0) m with sources at (±2, 0) m.'
         },
         {
+            kind: 'Calculate',
             prompt: 'With equal in-phase sources and λ = 2 m, which pair of paths gives a permanent node?',
+            method: 'Subtract the shorter length from the longer in each pair and divide by λ. Use the supplied paths on paper. You need no map measurements.',
             options: ['3 m and 3 m', '3 m and 5 m', '3 m and 6 m'],
             answer: 2,
-            hint: 'Subtract the path lengths. Cancellation requires a half-integer number of wavelengths.',
-            explanation: 'The difference is 3 m = 1.5λ. All nodal differences are (n + ½)λ for nonnegative integers n.'
+            hint: 'A whole cycle brings another crest. Look for a shift that puts a trough there instead.',
+            explanation: 'The shifts are 0, 1 and 1.5 cycles. Only 1.5 puts crests opposite troughs. Check the last pair with A at −1.5 m, B at 1.5 m and P at −4.5 m, all on y = 0.'
         },
         {
-            prompt: 'A buoy is at zero height at one instant. Which further observation establishes that it lies on a node?',
-            options: ['Both waves have the same speed.', 'Its height remains zero throughout a whole cycle.', 'It reaches zero again half a cycle later.'],
-            answer: 1,
-            hint: 'An ordinary moving buoy crosses zero twice in every cycle.',
-            explanation: 'A node has zero oscillation amplitude. A single crossing, or even two crossings, also occurs away from the nodes.'
+            kind: 'Explain',
+            prompt: 'With in-phase sources at (±2, 0) m and λ = 2 m, P reads zero at (1, 0) and (−1.5, 0) m at 0.25 s. Which amplitudes, in that order, explain the two readings?',
+            method: 'Use Buoy y = 0 m. Change Buoy x from 1 to −1.5 m and compare the largest distance of Sum from zero over 1 s.',
+            preset: { x: 1, y: 0, t: 0.25 },
+            options: ['0 cm and 0 cm. Both positions stay still.', '0 cm and 2 cm. Only the first position stays still.', '2 cm and 0 cm. Only the second position stays still.'],
+            answer: 2,
+            hint: 'Move Time to 0.50 s. Which position now has a crest?',
+            explanation: 'At (1, 0) m the paths differ by one wavelength. The waves cross zero together and add to 2 cm at 0.50 s. At (−1.5, 0) m they differ by 1.5 wavelengths and cancel throughout the cycle.'
         }
     ],
     transfer: [
         {
-            prompt: 'Reverse B by π with equal amplitudes and λ = 2 m. What is the smallest strictly positive absolute path difference that gives a node?',
-            unit: 'm', answer: 2,
-            hint: 'The reversal supplies the half-cycle offset. Which path difference preserves that offset?',
-            explanation: 'The new nodes satisfy |rA − rB| = nλ. The first positive difference is 2 m.'
+            kind: 'Predict',
+            prompt: 'A at (−2, 0) m and B at (2, 0) m emit equal waves with λ = 3 m. Reverse B by π. Between the sources on y = 0, what is the smallest positive x that gives a node?',
+            method: 'Predict on paper before testing. For 0 < x < 2, compare the paths 2 + x and 2 − x in metres. Include the half-cycle reversal.',
+            unit: 'm', answer: 1.5,
+            hint: 'Equal paths now cancel. How much extra distance restores the same phase after one full cycle?',
+            explanation: 'Reversal supplies half a cycle, so the path difference must be a whole number of wavelengths. The difference is 2x. Its first positive value is 3 m, giving x = 1.5 m. The paths there are 3.5 m and 0.5 m.'
         },
         {
-            prompt: 'Two equal in-phase sources are 4 m apart with λ = 2 m. What happens on the perpendicular bisector when B is reversed by π?',
-            options: ['Every point on the bisector becomes a node.', 'Every point doubles its amplitude.', 'Only the midpoint becomes a node.'],
-            answer: 0, hint: 'Compare the two distances at any point on the perpendicular bisector.',
-            explanation: 'The paths are equal everywhere on the bisector. The phase reversal makes the two contributions opposite at every instant.'
+            kind: 'Explain',
+            prompt: 'Move A to (0, −1) m and B to (0, 3) m. Both have amplitude 1 cm and λ = 2 m, with B reversed by π. What happens along y = 1 m?',
+            method: 'Work on paper since the controls keep both sources on y = 0. Compare distances from (3, 1) m to A and B, then replace 3 with any x.',
+            options: ['Every point is a node.', 'Every point has amplitude 2 cm.', 'Only the midpoint is a node.'],
+            answer: 0,
+            hint: 'Each vertical distance is 2 m. What happens to the two horizontal distances as you move along the line?',
+            explanation: 'At (3, 1) m both paths are √13 m. At any (x, 1) they are both √(x² + 4) m. This equal-distance line is the perpendicular bisector of AB. Reversing B makes the two heights opposite everywhere on it, at all times.'
         }
     ]
 };

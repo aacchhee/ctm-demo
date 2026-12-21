@@ -166,16 +166,25 @@ ul.task-list li input[type="checkbox"] {
   <div class="lab-trail"><a href="labs.html">← All labs</a><span>06 / 09 &nbsp; · &nbsp; Interference</span></div>
   <h1>Wave Detective</h1>
   <p class="lab-lead">Does a buoy at zero height always sit on a node?</p>
-  <aside class="lab-fallback"><p>With equal in-phase waves, the buoy is exactly half a wavelength farther from A than from B. What will it do over one cycle?</p><p>The sources lie on y = 0. Each sends out a 1 cm wave at 2 m/s. Add cos(2π(r − 2t)/λ) for the two path lengths r in metres, subtracting B when reversed. The ideal waves have no spreading loss or reflections. Heights are exaggerated.</p>
+  <div class="lab-brief">
+    <p class="lab-given"><strong>Given</strong> Sources A at (−2, 0) m and B at (2, 0) m send out matching crests together. Each wave has amplitude 1 cm, speed 2 m/s and wavelength λ = 2 m, with no loss or reflections.</p>
+    <p class="lab-find"><strong>Find</strong> Compare the buoy at (0.5, 0) and (0, 0) m over one cycle to decide where it sits on a node, a point that stays still.</p>
+    <details class="lab-model"><summary>Mathematical model</summary><p>For each path length r in metres, the wave contributes cos(2π(r − 2t)/λ) cm at time t in seconds. Add the two contributions when the sources are in phase, meaning they start each cycle together. Reversing B by π radians changes the sign of its contribution. Changing λ resets Time.</p></details>
+  </div>
+  <aside class="lab-fallback"><p>At 0.25 s both locations read zero. Where will the buoy stay at zero for the entire cycle?</p>
   <p>Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.</p>
   <noscript>Enable JavaScript to run the experiment and check answers.</noscript></aside>
   <div class="lab-prediction"></div>
+  <section class="lab-route" hidden="">
+    <p class="lab-read"><strong>Read the plots</strong> The 3D tank exaggerates height. On the map (x right, y up, metres), rings track crests, teal lines show paths to P and dashes mark nodes. Tap to move P or type precise coordinates. At right, blue A and purple B add to orange Sum at P. Read height in cm against time in seconds. The black line follows Time.</p>
+    <div class="lab-focus" tabindex="-1"></div>
+  </section>
   <div class="lab-work">
     <div class="lab-visuals">
       <section class="lab-space">
         <div class="lab-subhead"><h2>Ripple tank</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag or use arrow keys to rotate. Use + and − to zoom.</p>
+        <p class="lab-guide">Drag or use arrows to rotate. Zoom with + and −. Faint short dashes mark hidden segments.</p>
       </section>
       <section class="lab-plot">
         <div class="lab-subhead"><h2>Buoy motion</h2></div>
@@ -185,11 +194,13 @@ ul.task-list li input[type="checkbox"] {
     </div>
     <dl class="lab-metrics" hidden=""></dl>
     <div class="lab-panel" hidden="">
-      <p class="lab-intro">Move the buoy P on the tank map or enter its coordinates. Follow it for one cycle, then move a source or reverse B and see where the water stays still.</p>
       <fieldset class="lab-controls" aria-label="Experiment controls"></fieldset>
       <p class="lab-note"></p>
-      <details class="lab-reflection"><summary>Compare with your prediction</summary><p></p><p></p></details>
-      <details><summary>Mathematical model</summary><p>The sources lie on y = 0. Each sends out a 1 cm wave at 2 m/s. Add cos(2π(r − 2t)/λ) for the two path lengths r in metres, subtracting B when reversed. The ideal waves have no spreading loss or reflections. Heights are exaggerated.</p></details>
+      <div class="lab-observation"></div>
+      <details class="lab-reflection"><summary>Compare your prediction and observations</summary>
+        <p class="lab-choice"></p><ol class="lab-records"></ol><p class="lab-result"></p>
+      </details>
+      <p class="lab-bridge"><strong>Connect the mathematics</strong> One cycle takes T = λ / speed. Amplitude is the largest absolute height over T. Divide the path difference |AP − BP| by λ to get the shift in cycles. Equal waves cancel throughout a cycle when the shift is half a cycle plus any whole cycles. Reversing B adds half a cycle.</p>
     </div>
   </div>
   <div class="lab-quiz" hidden=""></div>
