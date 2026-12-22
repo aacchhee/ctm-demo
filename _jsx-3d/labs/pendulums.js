@@ -53,11 +53,13 @@ function gap(a, b) {
     return Math.hypot(a.tip[0] - b.tip[0], a.tip[1] - b.tip[1]);
 }
 
-function pair(upper, lower) {
-    const a = trajectory(upper, 10), b = trajectory(upper, lower);
+function pair(upper, lower, reference) {
+    // Only B changes when the lower-angle slider moves.
+    const a = reference?.a ?? trajectory(upper, 10);
+    const b = lower === 10 ? a : trajectory(upper, lower);
     return {
         upper, lower, a, b,
-        trails: [a, b].map(track => track.map(p => p.tip)),
+        trails: [reference?.trails[0] ?? a.map(p => p.tip), b.map(p => p.tip)],
         plot: plotData(a.map((p, i) => gap(p, b[i])))
     };
 }
@@ -85,8 +87,8 @@ function scene(run, t, revealed) {
         lines: [
             { points: [[0, 0, 0], [0, 0, duration]], color: '#7d919b', dash: true, width: 1.5 },
             { points: [[-2, -2, t], [2, -2, t], [2, 2, t], [-2, 2, t], [-2, -2, t]], color: '#508ba5', width: 1.5 },
-            { points: revealed ? run.trails[0] : [], color: teal, width: 3 },
-            { points: revealed ? run.trails[1] : [], color: orange, width: 2, dash: true },
+            { points: revealed ? run.trails[0] : [], trail: true, color: teal, width: 3 },
+            { points: revealed ? run.trails[1] : [], trail: true, color: orange, width: 2, dash: true },
             { points: [pivot, aNow.joint, aNow.tip], color: teal, width: 6 },
             { points: [pivot, bNow.joint, bNow.tip], color: orange, width: 3, dash: true }
         ],
@@ -149,7 +151,7 @@ function graph(run, t, base, name) {
         <text x="${left - 5}" y="3" text-anchor="end">0</text>
         <text x="${left - 5}" y="${3 - height}" text-anchor="end">${label}</text>
         ${yGap(0.1) >= -height ? `<path d="M${left} ${yGap(0.1)}H${right}" stroke="${orange}" stroke-dasharray="5 3"/>` : ''}
-        <polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.2"/>
+        <polyline data-trace points="${points}" fill="none" stroke="${color}" stroke-width="2.2"/>
         <path d="M${xTime(t)} ${-height}V0" stroke="${ink}" stroke-width="1.5"/>
         <circle cx="${xTime(t)}" cy="${yGap(run.gap)}" r="4" fill="${color}" stroke="white"/>
     </g>`;
@@ -273,12 +275,14 @@ export default {
     ],
     clock: { max: duration, step: 0.01, speed: 1, unit: 's', label: 'Time' },
     create() {
-        let runs = [];
+        const runs = [];
         function get(upper, lower) {
-            const found = runs.find(run => run.upper === upper && run.lower === lower);
-            if (found) return found;
-            const run = pair(upper, lower);
-            runs = [run, ...runs.slice(0, 2)];
+            // Refresh hits too. Every frame uses both the active and comparison runs.
+            const i = runs.findIndex(run => run.upper === upper && run.lower === lower);
+            const run = i >= 0 ? runs.splice(i, 1)[0]
+                : pair(upper, lower, runs.find(r => r.upper === upper));
+            runs.unshift(run);
+            if (runs.length > 3) runs.pop();
             return run;
         }
         return {

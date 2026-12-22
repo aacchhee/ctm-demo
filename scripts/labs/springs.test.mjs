@@ -56,6 +56,34 @@ test('long-time amplitude and response surface agree for all damping regimes wit
     }
 });
 
+test('time and initial pull leave the response scene fixed while the mass and plot move', () => {
+    const model = lab.create();
+    const s = { ...defaults, predicted: true, t: 0 };
+    const initial = model.frame(s);
+    s.t = 1;
+    const later = model.frame(s);
+    assert.ok(later.scene === initial.scene, 'playback should reuse the response scene');
+    assert.notEqual(later.graphic, initial.graphic);
+    assert.notEqual(later.metrics[0][1], initial.metrics[0][1]);
+    s.pull = -0.5;
+    model.change(s, 'pull');
+    const pulled = model.frame(s);
+    assert.ok(pulled.scene === initial.scene);
+    assert.equal(pulled.metrics[0][1], '-0.500 m');
+
+    for (const [key, value] of [['omega', 1.4], ['b', 1], ['force', 2]]) {
+        s[key] = value;
+        const { scene } = model.frame(s);
+        assert.deepEqual(scene.points[0].xyz, [s.omega, s.b, amplitude(s.force, s.omega, s.b)]);
+        close(scene.surfaces[0].parents[0](1, 2), amplitude(s.force, 1, 2));
+    }
+    close(initial.scene.surfaces[0].parents[0](1, 2), amplitude(defaults.force, 1, 2));
+    for (const mode of [{ predicted: false }, { b: 0 }, { force: 0 }]) {
+        const at = t => model.frame({ ...s, ...mode, t }).scene.surfaces[0].key;
+        assert.notEqual(at(0), at(1), 'the 3D spring mechanism must keep moving');
+    }
+});
+
 test('displacement peak vanishes at the correct threshold before critical damping', () => {
     close(peakFrequency(2), Math.SQRT2);
     close(peakFrequency(Math.sqrt(8)), 0);

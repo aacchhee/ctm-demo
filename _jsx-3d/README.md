@@ -120,6 +120,15 @@ which fails on any mismatch.
 
 ## Browser tests
 
+To compare playback, save a copy of the rendered site before rebuilding.
+Run `python3 scripts/labs/profile.py /path/to/before _jsx-3d/_site` on an
+otherwise idle machine. The script alternates builds in Chromium with
+SwiftShader, starts the real Play control and reports frame intervals and
+slider changes for the twin pendulums, driven spring and waves. Each sample
+uses a fresh browser context. The 95th percentile highlights pauses that a
+median can miss. Software rendering times depend on the machine and load.
+The existing drag and animation tests still enforce their original limits.
+
 CI runs `python3 scripts/build-jsx-3d.py --browser`. After the page checks it
 runs the plugin's browser suite with `JXG_REQUIRE_BROWSER=1`, so a missing
 Playwright fails instead of skipping, then renders the Quarto extension's

@@ -53,6 +53,20 @@ for (const [upper, referenceA, referenceB, distance] of [
     });
 }
 
+test('changing only rod B reuses the reference trajectory and keeps the comparison run warm', () => {
+    const model = lab.create();
+    const paths = (upper, lower) => model.frame({ upper, lower, t: 1, predicted: true })
+        .scene.lines.slice(2, 4).map(line => line.points);
+    const [a, b] = paths(5, 10.1);
+    const [sameA, nextB] = paths(5, 10.2);
+    assert.ok(a === sameA, 'the fixed 10° trajectory should survive a change in B');
+    assert.notDeepEqual(b[0], nextB[0]);
+    const [other] = paths(120, 10.2);
+    assert.notDeepEqual(a[0], other[0]);
+    for (const upper of [6, 7, 8, 9]) paths(upper, 10.2);
+    assert.ok(paths(120, 10.2)[0] === other, 'each upper-angle frame also displays the 120° comparison');
+});
+
 test('replay, slice and both plots stay synchronized across angle changes and scrubs', () => {
     const instance = lab.create();
     const s = { t: 0, upper: 5, lower: 10.1, predicted: false };

@@ -124,7 +124,7 @@ function plan({ x, y, a, b, t, phase, wavelength }, nodes) {
         <path d="M25 106H169M97 34V178" stroke="${grid}"/>
         <clipPath id="wave-tank"><rect x="25" y="34" width="144" height="144"/></clipPath>
         <g clip-path="url(#wave-tank)">${rings}</g>
-        ${paths}
+        <g data-trace>${paths}</g>
         <path d="M${mapX(a)} 106L${mapX(x)} ${mapY(y)}L${mapX(b)} 106" fill="none" stroke="${teal}" stroke-width="2"/>
         ${markers}
         <circle cx="${mapX(x)}" cy="${mapY(y)}" r="5" fill="${orange}" stroke="white" stroke-width="1.5"/>
@@ -150,7 +150,7 @@ function graphic(s, probe, nodes) {
     const curves = traces.map(([fn, color, dash, label, start]) => {
         const points = sample(120, u => `${(207 + 144 * u).toFixed(1)},${(106 - 36 * fn(u * time)).toFixed(2)}`).join(' ');
         return `<g stroke="${color}" stroke-width="${label === 'Sum' ? 2.8 : 2}" stroke-linecap="round" stroke-dasharray="${dash}">
-            <polyline points="${points}" fill="none"/><path d="M${start} 215h22"/>
+            <polyline data-trace points="${points}" fill="none"/><path d="M${start} 215h22"/>
         </g><text x="${start + 26}" y="219">${label}</text>`;
     }).join('');
     return `<svg role="img" aria-label="Tank map with x right and y up in metres. Heights from A and B and their sum at P in centimetres over one cycle in seconds." viewBox="0 0 360 232" font-family="system-ui, sans-serif" font-size="12" fill="${ink}">

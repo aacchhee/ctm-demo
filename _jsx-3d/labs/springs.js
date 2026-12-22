@@ -183,7 +183,7 @@ function chart(solution, peaks) {
         <text x="${start + 32}" y="69">${label}</text>`).join('');
     const curves = traces.map(([, color, dash], index) => {
         const d = data[index].map((v, i) => `${(left + i * width / 360).toFixed(1)},${y(v).toFixed(2)}`).join(' ');
-        return `<polyline points="${d}" fill="none" stroke="${color}" stroke-width="${dash ? 2 : 2.6}" stroke-dasharray="${dash || 'none'}"/>`;
+        return `<polyline data-trace points="${d}" fill="none" stroke="${color}" stroke-width="${dash ? 2 : 2.6}" stroke-dasharray="${dash || 'none'}"/>`;
     }).join('');
     const ticks = [0, 3, 6, 9, 12, 15].map(t => {
         const x = timeX(t);
@@ -210,7 +210,7 @@ function chart(solution, peaks) {
             <path d="M${cursor} 93v116" stroke="${ink}" stroke-width="1.5"/>
             ${marks}
             <circle cx="${cursor}" cy="${y(x)}" r="${peaks ? 3.5 : 4.5}" stroke="white" stroke-width="1.5" fill="${blue}"/>
-            ${detail ? detail(t) : ''}
+            ${detail ? `<g>${detail(t)}</g>` : ''}
         </svg>`;
     } };
 }
@@ -303,6 +303,7 @@ export default {
     clock: { max: duration, step: 0.01, speed: 1, unit: 's', label: 'Time' },
     create() {
         let last, solution, trace, peaks;
+        let responseKey, response;
         return {
             change(s, key) {
                 if (['pull', 'b', 'force', 'omega'].includes(key)) s.t = 0;
@@ -324,7 +325,8 @@ export default {
                 s.t = Number(Math.max(0, Math.min(duration, time)).toFixed(2));
             },
             frame(s) {
-                const key = [s.pull, s.force, s.omega, s.b].join('/');
+                const drive = [s.force, s.omega, s.b].join('/');
+                const key = s.pull + '/' + drive;
                 if (last !== key) {
                     solution = motion(s);
                     peaks = likePeaks(s);
@@ -333,6 +335,12 @@ export default {
                 }
                 const x = solution.x(s.t);
                 const driven = Boolean(solution.steady);
+                // The response surface and its marked point depend on the
+                // drive and damping alone. Time and initial pull move the chart.
+                if (driven && s.predicted && drive !== responseKey) {
+                    response = responseSurface(s);
+                    responseKey = drive;
+                }
                 const metrics = [['Position x', fixed(x) + ' m'], ['Damping regime', freeType(s.b)]];
                 let caption = `At ${s.t.toFixed(2)} s the mass is at ${fixed(x)} m.`;
                 if (!s.predicted) {
@@ -347,7 +355,7 @@ export default {
                     }
                 }
                 return {
-                    scene: driven && s.predicted ? responseSurface(s) : mechanism(x / trace.limit, s.force * Math.cos(s.omega * s.t)),
+                    scene: driven && s.predicted ? response : mechanism(x / trace.limit, s.force * Math.cos(s.omega * s.t)),
                     metrics, graphic: trace.draw(s.t, x), caption,
                     note: s.predicted ? observation(s, peaks) : 'The arrow shows the applied force. The response surface appears after your prediction.'
                 };

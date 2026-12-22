@@ -71,6 +71,8 @@
 .lab-graphic { flex:1; display:flex; flex-direction:column; justify-content:center; user-select:none }
 .lab-graphic.interactive { cursor:crosshair; touch-action:pan-y pinch-zoom }
 .lab-graphic svg { display:block; width:100%; height:auto; max-height:405px; overflow:visible }
+/* Let the browser composite a fixed time trace independently of its cursor. */
+.lab-graphic [data-trace] { will-change:transform }
 #lab .lab-caption,#lab .lab-guide,.lab-first { font-size:.84rem; color:var(--muted); line-height:1.38 }
 .lab-metrics { display:flex; flex-wrap:wrap; gap:.5rem; background:#f1f7f7; border-block:1px solid var(--line); margin:0; padding:.72rem 1.1rem }
 .lab-metrics div { flex:1 1 130px }

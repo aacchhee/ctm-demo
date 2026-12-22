@@ -32,11 +32,22 @@ class Experiment:
         self.root.locator(f'#lab-{key} + input[type=number]').fill(str(value))
 
     def scrub(self, value):
-        self.clock.evaluate('''(slider, value) => {
+        # Count only the synchronous updates caused by the input event.
+        updates = self.clock.evaluate('''(slider, value) => {
+            const board = Object.values(JXG.boards)[0];
+            let count = 0;
+            const record = () => count++;
             slider.valueAsNumber = value;
-            slider.dispatchEvent(new Event('input', { bubbles: true }));
+            board.on('update', record);
+            try {
+                slider.dispatchEvent(new Event('input', { bubbles: true }));
+            } finally {
+                board.off('update', record);
+            }
+            return count;
         }''', value)
         self.measure_time(value)
+        return updates
 
     def measure_time(self, value, tolerance=0.001):
         near(float(self.clock.input_value()), value, tolerance)
@@ -70,12 +81,49 @@ def near(actual, expected, tolerance):
     assert isclose(actual, expected, rel_tol=0, abs_tol=tolerance), (actual, expected, tolerance)
 
 
+def scrub_with_fixed_traces(lab, value, count):
+    # The long curves should stay painted as the time marker moves. A node
+    # replaced by an identical copy would still have to be rasterized again.
+    traces = lab.plot.evaluate_handle('''svg => [...svg.querySelectorAll('polyline')]
+        .filter(p => p.points.length > 100).map(p => [p, p.getAttribute('points')])''')
+    try:
+        updates = lab.scrub(value)
+        assert traces.evaluate('''(lines, count) => lines.length === count && lines.every(([p, points]) =>
+            p.isConnected && p.getAttribute('points') === points && getComputedStyle(p).willChange === 'transform'
+        )''', count), 'time scrub replaced a fixed plot trace or lost the CSS compositing hint'
+        return updates
+    finally:
+        traces.dispose()
+
+
 def pendulums(lab):
     lab.enter('upper', 120)
     lab.enter('lower', 10.1)
+    # Updating the time slice leaves the full trails in place. Camera and
+    # angle changes must still project fresh curves, including the dashed one.
+    trails = lab.board.evaluate_handle('''() => {
+        const board = Object.values(JXG.boards)[0];
+        const curves = board.objectsList.filter(e => e.elType === 'polyline3d' && e.points3D().length === 501);
+        const paths = curves.map(e => e.element2D.rendNode);
+        const observer = new MutationObserver(() => {});
+        for (const path of paths) observer.observe(path, {attributes:true, attributeFilter:['d']});
+        const read = () => paths.map(p => p.getAttribute('d'));
+        return {observer, read, curves, start:read()};
+    }''')
+    assert trails.evaluate('o => o.start.length === 2 && o.start.every(Boolean)')
+    assert lab.clock.evaluate('''(input, o) => {
+        o.observer.takeRecords();
+        const versions = o.curves.map(e => e.pathVersion);
+        input.value = 0.55;
+        input.dispatchEvent(new Event('input', {bubbles:true}));
+        const writes = o.observer.takeRecords().length;
+        o.observer.disconnect();
+        return writes === 0 && o.curves.every((e, i) => e.pathVersion === versions[i]);
+    }''', trails), 'the time control recomputed an unchanged 3D trail'
     lab.scrub(0.61)
     before = lab.number('Gap at 120°')
-    lab.scrub(0.71)
+    scrub_with_fixed_traces(lab, 0.71, 2)
+    assert '0.71 s' in lab.plot.get_attribute('aria-label')
     minimum = lab.number('Gap at 120°')
     near(minimum, 0.247, 0.001)
     scene = lab.scene()
@@ -89,6 +137,13 @@ def pendulums(lab):
     assert lab.metric('Gap at 5°') == '1.015 mm'
     near(lab.plot_value(marker + ' >> nth=0', 'cx'), 346, 0.001)
     assert lab.scene() != scene, 'the time slice and pendulum tips stayed still'
+    lab.board.press('ArrowRight')
+    rotated = trails.evaluate('o => o.read()')
+    assert trails.evaluate('o => o.read().every((p, i) => p !== o.start[i])')
+    lab.enter('lower', 10.3)
+    changed = trails.evaluate('o => o.read()')
+    assert changed[0] == rotated[0] and changed[1] != rotated[1]
+    trails.dispose()
 
 
 def valley(lab):
@@ -155,9 +210,12 @@ def springs(lab):
     lab.enter('pull', 0.6)
     lab.enter('force', 0)
     assert lab.metric('Positive peaks') == '0.00 s and 3.63 s'
+    trace = lab.plot.locator('polyline[data-trace]').element_handle()
     lab.click_plot(116, 150)
     lab.measure_time(3.63)
-    lab.scrub(1.81)
+    assert trace.evaluate('p => p.isConnected'), 'plot click replaced the time trace'
+    updates = scrub_with_fixed_traces(lab, 1.81, 1)
+    assert updates > 0, 'the free spring must move in 3D'
     near(lab.number('Position x'), -0.6 * exp(-1.81), 0.001)
     near(lab.plot_value('circle', 'cx'), 43 + 300 * 1.81 / 15, 0.001)
     before = lab.scene()
@@ -171,6 +229,10 @@ def springs(lab):
     near(lab.number('Steady A'), 0.25, 0.001)
     assert peak > lab.number('Steady A')
     assert lab.scene() != before, 'the response surface did not replace the free spring'
+    updates = scrub_with_fixed_traces(lab, 1.81, 3)
+    assert updates == 0, 'time alone should not redraw the response surface'
+    near(lab.plot_value('circle', 'cx'), 43 + 300 * 1.81 / 15, 0.001)
+    assert lab.number('Position x') != 0.6
 
 
 def knot(lab):
@@ -245,7 +307,9 @@ def waves(lab):
     lab.enter('wavelength', 2)
     lab.enter('x', 0.5)
     lab.enter('y', 0)
-    lab.scrub(0.25)
+    nodes = lab.plot.locator('g[data-trace] polyline').first.element_handle()
+    scrub_with_fixed_traces(lab, 0.25, 3)
+    assert nodes.evaluate('p => p.isConnected && getComputedStyle(p.parentNode).willChange === "transform"')
     near(lab.number('Path difference'), 1, 0.001)
     near(lab.number('Buoy amplitude'), 0, 0.001)
     near(lab.plot_value(cursor, 'cy'), 106, 0.001)

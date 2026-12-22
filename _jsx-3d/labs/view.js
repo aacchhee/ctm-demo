@@ -162,8 +162,9 @@ export function createView(root) {
         });
     }
 
-    function draw(next) {
-        if (disposed) return;
+    function draw(next, timeOnly = false) {
+        // Models may reuse the same scene object while only their chart changes.
+        if (disposed || next === scene) return;
         const prior = scene;
         const changeAxes = !prior || String(next.axes) !== String(prior.axes);
         if (changeAxes) axes?.remove();
@@ -205,7 +206,26 @@ export function createView(root) {
             // Only the view and its live children need an ordinary frame.
             board.isSuspendedUpdate = false;
         }
-        board.update();
+        // During a time step the pendulum trails have the same projection
+        // and the translucent plane cannot hide them. Restore the ordinary
+        // update flags before any orbit, zoom, resize or depth refresh.
+        const held = [];
+        if (timeOnly && prior && scene.lines?.some(line => line.trail) &&
+            !view.glLayer().motion && !view.glLayer().occluders().length) {
+            scene.lines.forEach(({ points, trail }, i) => {
+                if (!trail || prior.lines?.[i]?.points !== points) return;
+                const { el } = lines[i];
+                for (const part of [el, el.element2D, el.hiddenCurve]) {
+                    if (part?.needsRegularUpdate) held.push(part);
+                }
+            });
+        }
+        try {
+            for (const part of held) part.needsRegularUpdate = false;
+            board.update();
+        } finally {
+            for (const part of held) part.needsRegularUpdate = true;
+        }
     }
 
     function rotate() {

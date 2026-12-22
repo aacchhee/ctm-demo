@@ -6,6 +6,27 @@ const $ = selector => document.querySelector('#lab ' + selector);
 const number = x => String(+x.toFixed(6));
 const seconds = ms => ms / 1000;
 
+// During playback retain the painted traces underneath moving markers. Compare
+// with the complete authored SVG so a changed curve, label or group also updates.
+function updatePlot(node, next) {
+    if (node.isEqualNode(next)) return;
+    if (node.nodeName !== next.nodeName || !node.childNodes.length ||
+        node.childNodes.length !== next.childNodes.length) {
+        node.replaceWith(next);
+        return;
+    }
+    for (const name of node.getAttributeNames()) {
+        if (!next.hasAttribute(name)) node.removeAttribute(name);
+    }
+    for (const {name, value} of next.attributes) {
+        if (node.getAttribute(name) !== value) node.setAttribute(name, value);
+    }
+    // Replacing a child detaches it from next, so traverse from the end.
+    for (let i = node.childNodes.length - 1; i >= 0; i--) {
+        updatePlot(node.childNodes[i], next.childNodes[i]);
+    }
+}
+
 // Only the lesson module supplies SVG markup. Values in model state originate
 // from bounded numeric controls or authored options, never URL parameters.
 export function mount(lab) {
@@ -60,9 +81,15 @@ export function mount(lab) {
             }
         }
         const frame = model.frame(s);
-        view.draw(frame.scene);
+        view.draw(frame.scene, key === 't');
         if (frame.graphic !== lastGraphic) {
-            graphic.innerHTML = frame.graphic;
+            if ((key === 't' || key === 'graphic') && graphic.querySelector('[data-trace]')) {
+                const template = document.createElement('template');
+                template.innerHTML = frame.graphic;
+                updatePlot(graphic.firstElementChild, template.content.firstElementChild);
+            } else {
+                graphic.innerHTML = frame.graphic;
+            }
             lastGraphic = frame.graphic;
         }
         $('.lab-caption').textContent = frame.caption || '';
