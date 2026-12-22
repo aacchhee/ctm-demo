@@ -26,8 +26,11 @@
 #pair-summary { scroll-margin-top:5.2rem; padding:.85rem; margin:.75rem 0; border:var(--line); border-radius:15px; background:white }
 .pair-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem }
 #compare #pair-summary-title { margin:0; font-size:1.25rem }
-#pair-csv { display:inline-flex; align-items:center; min-height:44px; padding:.4rem .85rem; border-radius:.5rem; color:white; background:#076d68; text-decoration:none; font-weight:600 }
-#pair-csv:hover { background:#064e4b }
+.pair-actions { display:flex; gap:.5rem; flex-wrap:wrap }
+#compare .pair-actions :is(a,button) { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.4rem .75rem; border-radius:.5rem; color:#076d68; border:1px solid #076d68; text-decoration:none; font-weight:600 }
+#compare #pair-copy { background:#076d68; color:white }
+#compare #pair-copy:hover { background:#064e4b }
+#pair-csv:hover { background:#e4f4f1 }
 #pair-status { margin:.25rem 0; font-size:.95rem }
 #compare #pair-results { margin-top:.35rem }
 #compare table { margin:1rem 0; width:100%; font-variant-numeric:tabular-nums }
@@ -47,7 +50,8 @@
 
 #pair-export { margin:.5rem 0 }
 #pair-export details { margin:.7rem 0 }
-#pair-text { display:block; margin:.5rem 0; width:100%; font: .84rem/1.5 monospace; border:var(--line); padding:.5rem }
+#pair-text, #pair-plain { display:block; margin:.5rem 0; width:100%; font: .84rem/1.5 monospace; border:var(--line); padding:.5rem }
+#copy-status { color:#076d68; font-size:.92rem }
 #compare .pair-timing select, #compare .pair-timing button { margin:.22rem 0 }
 #compare [hidden] { display:none!important }
 
@@ -61,6 +65,8 @@
 #pair-results td { white-space:nowrap }
 #pair-results td:nth-child(2),#pair-results td:nth-child(4) { border-left:var(--line) }
 @media(max-width:520px) {
+  .pair-actions { width:100%; gap:.35rem }
+  #compare .pair-actions :is(a,button) { font-size:.89rem; flex:auto; padding:.4rem .25rem }
   #compare #pair-all { margin-left:0 }
   #compare .pair-timing, #pair-summary { padding:.55rem }
   #pair-results caption { font-size:.82rem; padding:.2rem 0 }
@@ -70,6 +76,6 @@
 }
 #pair-progress { scroll-margin-top:5.2rem }
 @media print {
-  #pair-csv { display:none }
+  .pair-actions, #pair-plain, #copy-status { display:none }
   #pair-summary { break-inside:avoid }
 }

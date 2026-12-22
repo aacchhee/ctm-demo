@@ -244,13 +244,35 @@ function displayResults(results, count, message) {
     summary.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
+function plainSummary(first, lines) {
+    const ua = navigator.userAgent;
+    // Android WebView includes Version/4.0 and Safari tokens around its Chrome version.
+    const platform = ua.match(/Android|iPhone|iPad|Windows|Macintosh/) || ua.match(/Linux/);
+    const browser = ua.match(/(?:EdgA?|EdgiOS|Firefox|FxiOS|SamsungBrowser)\/\d+/) ||
+        ua.match(/(?:Chrome|CriOS)\/\d+/) ||
+        (/(?:Macintosh|iPhone|iPad)/.test(ua) && ua.match(/Version\/\d+(?=.*Safari\/)/)) ||
+        ua.match(/AppleWebKit\/\d+/);
+    let label = browser?.[0].replace('Version/', 'Safari/').replace('/', ' ');
+    if (ua.includes('; wv)')) label = label?.replace('Chrome ', 'WebView ');
+    const device = [label, platform?.[0]].filter(Boolean).join(' on ');
+    return [
+        'JSXGraph 3D — SVG vs GL3D',
+        [device, first.size + ' px', 'DPR ' + first.dpr, first.mode, compare.dataset.revision.slice(0, 9)]
+            .filter(Boolean).join(' · '),
+        $('pair-status').textContent,
+        'Mean ms per step over 3 runs. Each pair is SVG/GL3D.',
+        'Board update first, then time to next frame.',
+        ...lines
+    ].join('\n');
+}
+
 function fillTable(results) {
     const body = $('pair-results').querySelector('tbody');
     body.replaceChildren();
     const revision = 'JSXGraph ' + (window.JXG.version || '') + ' · ' + compare.dataset.revision;
     const headers = ['Scene', 'Task', 'Plot CSS px', 'DPR', 'GL mode', 'Buffer px', 'Initial camera and parameter',
         'Renderer', 'Run', 'Board update ms', 'Next frame ms'];
-    const rows = [];
+    const rows = [], summary = new Map();
     for (const { name, task, size, dpr, mode, buffer, start, runs } of results) {
         const row = body.insertRow(), label = document.createElement('th'), activity = document.createElement('span');
         label.scope = 'row';
@@ -260,9 +282,10 @@ function fillTable(results) {
         const averages = runs.map(series => ({
             sync: mean(series.map(r => r.sync)), frame: mean(series.map(r => r.frame))
         }));
-        for (const key of ['sync', 'frame']) {
-            for (const result of averages) row.insertCell().textContent = result[key].toFixed(2);
-        }
+        const values = ['sync', 'frame'].map(key => averages.map(r => r[key].toFixed(2)));
+        for (const value of values.flat()) row.insertCell().textContent = value;
+        if (!summary.has(task)) summary.set(task, ['', task]);
+        summary.get(task).push(name + '  ' + values.map(pair => pair.join('/')).join('  '));
         runs.forEach((series, i) => {
             [...series, averages[i]].forEach(({ sync, frame }, j) => {
                 rows.push([name, task, size, dpr, mode, buffer, start, i ? 'GL3D' : 'SVG',
@@ -278,7 +301,8 @@ function fillTable(results) {
         .map(row => row.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\r\n');
     const file = new Blob(['\uFEFF', csv, '\r\n'], { type: 'text/csv;charset=utf-8' });
     $('pair-csv').href = URL.createObjectURL(file);
-    $('pair-csv').hidden = false;
+    $('pair-plain').value = plainSummary(results[0], [...summary.values()].flat());
+    document.querySelector('.pair-actions').hidden = false;
     $('pair-export').hidden = false;
     $('pair-results').hidden = false;
 }
@@ -420,12 +444,12 @@ async function measure(all) {
 }
 
 $('pair-copy').onclick = async () => {
-    const text = $('pair-text');
+    const text = $('pair-plain');
     try {
         await navigator.clipboard.writeText(text.value);
-        $('copy-status').textContent = 'Results copied.';
+        $('copy-status').textContent = 'Summary copied.';
     } catch {
-        text.parentElement.open = true;
+        text.hidden = false;
         text.focus();
         text.select();
         $('copy-status').textContent = 'Use the copy command on the selected text.';
@@ -436,7 +460,8 @@ function clearResults() {
     const link = $('pair-csv');
     if (link.href) URL.revokeObjectURL(link.href);
     link.removeAttribute('href');
-    link.hidden = true;
+    $('pair-plain').hidden = true;
+    document.querySelector('.pair-actions').hidden = true;
     $('pair-export').querySelector('details').open = false;
     $('pair-export').hidden = true;
     $('copy-status').textContent = '';
