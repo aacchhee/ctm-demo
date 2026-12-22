@@ -165,14 +165,37 @@ def cube(page, origin, fallback):
 
 def check_summary(page):
     assert page.locator('#pair-results').is_visible(), page.locator('#pair-status').inner_text()
+    copy = page.get_by_role('button', name='Copy summary', exact=True)
+    assert copy.is_visible()
+    assert page.locator('#pair-summary a[href^="mailto:"]').count() == 0
+    page.evaluate("""() => {
+        window.copied = null;
+        Object.defineProperty(navigator, 'clipboard', {
+            configurable: true, value: { async writeText(text) { window.copied = text; } }
+        });
+    }""")
+    copy.click()
+    body = page.evaluate('window.copied')
+    assert body.startswith('JSXGraph 3D') and len(body) < 950
+    assert page.locator('#copy-status').inner_text() == 'Summary copied.'
+    assert 'CSV' not in body and '\t' not in body and 'SVG/GL3D' in body
+    assert page.locator('#pair-status').inner_text() in body
+    for row in page.locator('#pair-results tbody tr').all():
+        name = row.locator('th').evaluate('th => th.firstChild.textContent')
+        task = row.locator('th span').text_content()
+        a, b, c, d = row.locator('td').all_text_contents()
+        assert task in body and f'{name}  {a}/{b}  {c}/{d}' in body
     assert page.evaluate("""() => {
         const visible = s => {
             const r = document.querySelector(s).getBoundingClientRect();
             return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
         };
-        const csv = document.querySelector('#pair-csv'), rect = csv.getBoundingClientRect();
-        return ['#pair-summary h2', '#pair-csv', '#pair-results tbody tr'].every(visible) &&
-            document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === csv;
+        const tappable = s => {
+            const link = document.querySelector(s), r = link.getBoundingClientRect();
+            return visible(s) && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === link;
+        };
+        return visible('#pair-summary h2') && visible('#pair-results tbody tr') &&
+            tappable('#pair-csv') && tappable('#pair-copy');
     }""")
     report = page.locator('#pair-text').input_value().splitlines()
     with page.expect_download() as saved:
@@ -202,12 +225,17 @@ def phone(page, origin):
     page.wait_for_function("!document.querySelector('#pair-run').disabled", timeout=60000)
     wait_frames(page)
     check_summary(page)
+    assert 'WebView 154 on Android' in page.evaluate('window.copied')
     report = page.locator('#pair-text').input_value()
     page.set_viewport_size({'width': 740, 'height': 360})
     wait_frames(page)
     assert page.locator('#pair-results').is_visible()
     assert page.locator('#pair-text').input_value() == report
     page.set_viewport_size({'width': 360, 'height': 680})
+    # WebKitGTK also advertises Safari, with an unrelated version number.
+    page.evaluate("""Object.defineProperty(navigator, 'userAgent', {
+        value: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 Version/60.5 Safari/605.1.15'
+    })""")
     page.locator('#pair-all').tap()
     assert page.evaluate('screenRequests') == ['screen']
     page.wait_for_function("document.getElementById('pair-meter').value > 12", timeout=120000)
@@ -219,6 +247,7 @@ def phone(page, origin):
     assert page.locator('#pair-results tbody tr').count() >= 1
     assert 'Radial waves' in page.locator('#pair-results tbody').inner_text()
     check_summary(page)
+    assert 'AppleWebKit 605 on Linux' in page.evaluate('window.copied')
     print('Phone toolbar, rotation, completed comparisons and CSV passed')
 
 
@@ -287,6 +316,7 @@ def compare(page, origin):
     page.locator('#pair-stop').click()
     page.wait_for_function("!document.querySelector('#pair-all').disabled")
     assert page.locator('#pair-results').is_hidden()
+    assert page.locator('#pair-copy').is_hidden()
     assert 'Stopped' in page.locator('#pair-status').inner_text()
     assert angles(page) == before
     page.locator('#pair-run').click()
@@ -316,8 +346,9 @@ def compare(page, origin):
             assert abs(float(group[-1][column]) - average) < 0.0011
     page.evaluate("Object.defineProperty(navigator, 'clipboard', { value: null })")
     page.locator('#pair-copy').click()
-    assert page.locator('#pair-text').is_visible()
-    assert page.locator('#pair-text').evaluate("t => t.selectionEnd - t.selectionStart === t.value.length")
+    plain = page.locator('#pair-plain')
+    assert plain.is_visible() and plain.input_value() == page.evaluate('window.copied')
+    assert plain.evaluate("t => t.selectionEnd - t.selectionStart === t.value.length")
     assert page.locator('#shape').input_value() == 'saddle'
     print(report, flush=True)
     check_print(page)
@@ -345,7 +376,9 @@ def run(site):
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
             args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
         for test, cpu in [(phone, False), (compare, False), (cube, False), (cube, True)]:
-            device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625)
+            device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625,
+                           user_agent='Mozilla/5.0 (Linux; Android 16; wv) AppleWebKit/537.36 '
+                                      'Version/4.0 Chrome/154.0.0.0 Mobile Safari/537.36')
                       if test == phone else dict(viewport={'width': 1200, 'height': 960}))
             with browser.new_context(**device, has_touch=True,
                                      reduced_motion='reduce' if cpu else 'no-preference', service_workers='block') as ctx:

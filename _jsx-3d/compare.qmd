@@ -5,7 +5,7 @@ html-table-processing: none
 
 ```{=html}
 <link rel="stylesheet" href="distrib/jsxgraph.css">
-<link rel="stylesheet" href="labs/compare.css?v=2">
+<link rel="stylesheet" href="labs/compare.css?v=3">
 <section id="compare" data-revision="JSXGRAPH_REV" aria-labelledby="compare-title">
   <h1 id="compare-title">One surface, two renderers</h1>
   <p>Drag either picture to turn both. Each board uses the same JSXGraph camera, formula, sample grid and projection. The surface on the right uses the optional GL3D renderer.</p>
@@ -33,10 +33,17 @@ html-table-processing: none
   </div>
   <section id="pair-summary" tabindex="-1" aria-labelledby="pair-summary-title" hidden>
     <div class="pair-heading">
-      <h2 id="pair-summary-title">Results</h2>
-      <a id="pair-csv" download="jsxgraph-3d-benchmark.csv" hidden>Export CSV</a>
+      <div>
+        <h2 id="pair-summary-title">Results</h2>
+        <p id="pair-status" role="status"></p>
+      </div>
+      <div class="pair-actions" hidden>
+        <button id="pair-copy" type="button">Copy summary</button>
+        <a id="pair-csv" download="jsxgraph-3d-benchmark.csv">Export CSV</a>
+      </div>
     </div>
-    <p id="pair-status" role="status"></p>
+    <div id="copy-status" role="status"></div>
+    <textarea readonly rows="7" id="pair-plain" aria-label="Summary to copy" hidden></textarea>
     <table id="pair-results" hidden>
       <caption>Mean ms per step · 3 runs × 24 steps</caption>
       <thead><tr><th rowspan="2" scope="col">Scene</th><th colspan="2" scope="colgroup">Board update</th><th colspan="2" scope="colgroup">Next frame</th></tr>
@@ -44,8 +51,6 @@ html-table-processing: none
       <tbody></tbody>
     </table>
     <div id="pair-export" hidden>
-      <button id="pair-copy">Copy results</button>
-      <span id="copy-status" role="status"></span>
       <details><summary>Results and browser details</summary>
         <textarea readonly rows="8" id="pair-text" aria-label="Results to share"></textarea>
       </details>
@@ -78,14 +83,14 @@ html-table-processing: none
       <option value="geometry">Changing the shape</option>
     </select>
     <button id="pair-run">Measure this scene</button>
-    <p class="pair-note">For comparable results, use a window wide enough for two 460 px plots. Smaller screens use the available width. GL3D uses up to two device pixels per CSS pixel in each direction. The test runs locally. Nothing is sent. Export CSV saves all three runs and their means, with the browser version, plot size, camera settings and JSXGraph revision.</p>
+    <p class="pair-note">For comparable results, use a window wide enough for two 460 px plots. Smaller screens use the available width. GL3D uses up to two device pixels per CSS pixel in each direction. The test runs locally. Copy summary copies the averages as plain text. Export CSV saves all three runs and their means, with the browser version, plot size, camera settings and JSXGraph revision.</p>
     <p class="pair-note">Board update measures the time spent updating the construction synchronously. Time to the next frame also reflects browser scheduling and the display refresh rate. Neither measures GPU time directly. Keep this tab in the foreground.</p>
   </div>
   <noscript>JavaScript is needed for this interactive comparison.</noscript>
 </section>
 <script src="distrib/jsxgraphcore.js"></script>
 <script src="distrib/jsxgraph-gl3d.js"></script>
-<script type="module" src="labs/compare.js?v=2"></script>
+<script type="module" src="labs/compare.js?v=3"></script>
 ```
 
 ## How the comparison works
