@@ -169,7 +169,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="distrib/jsxgraph.css">
-<link rel="stylesheet" href="labs/compare.css">
+<link rel="stylesheet" href="labs/compare.css?v=2">
 <section id="compare" data-revision="e8e3e3777be607ac6f2406860eaf62f122c11dbe" aria-labelledby="compare-title">
   <h1 id="compare-title">One surface, two renderers</h1>
   <p>Drag either picture to turn both. Each board uses the same JSXGraph camera, formula, sample grid and projection. The surface on the right uses the optional GL3D renderer.</p>
@@ -195,6 +195,26 @@ ul.task-list li input[type="checkbox"] {
     <progress id="pair-meter" aria-label="Benchmark progress"></progress>
     <button id="pair-stop">Stop</button>
   </div>
+  <section id="pair-summary" tabindex="-1" aria-labelledby="pair-summary-title" hidden="">
+    <div class="pair-heading">
+      <h2 id="pair-summary-title">Results</h2>
+      <a id="pair-csv" download="jsxgraph-3d-benchmark.csv" hidden="">Export CSV</a>
+    </div>
+    <p id="pair-status" role="status"></p>
+    <table id="pair-results" hidden="">
+      <caption>Mean ms per step · 3 runs × 24 steps</caption>
+      <thead><tr><th rowspan="2" scope="col">Scene</th><th colspan="2" scope="colgroup">Board update</th><th colspan="2" scope="colgroup">Next frame</th></tr>
+        <tr><th scope="col">SVG</th><th scope="col">GL3D</th><th scope="col">SVG</th><th scope="col">GL3D</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="pair-export" hidden="">
+      <button id="pair-copy">Copy results</button>
+      <span id="copy-status" role="status"></span>
+      <details><summary>Results and browser details</summary>
+        <textarea readonly="" rows="8" id="pair-text" aria-label="Results to share"></textarea>
+      </details>
+    </div>
+  </section>
   <p id="compare-prompt"></p>
   <div class="pair-scenes">
     <div class="pair-pane">
@@ -215,35 +235,21 @@ ul.task-list li input[type="checkbox"] {
   <div class="pair-timing">
     <h2>Compare on this device</h2>
     <p>Try the two panels of the hinged book, then switch to the 1,936 cells of Twin summits. Change the camera or reshape the object to see where each renderer spends time.</p>
-    <p><strong>Run all scenes</strong> tests six rotations and four shape changes. Keep this tab visible and the window size fixed. Each renderer takes three runs of 24 steps, after warm-up. The boards take turns. Results are averages in milliseconds per step. Lower is faster.</p>
+    <p><strong>Run all scenes</strong> tests six rotations and four shape changes. Keep the plots in view and the phone in one orientation. The page will try to keep the screen awake during this test. Each renderer takes three runs of 24 steps, after warm-up. The boards take turns. Results are averages in milliseconds per step. Lower is faster.</p>
     <label for="pair-task">Measure</label>
     <select id="pair-task">
       <option value="orbit">Camera rotation</option>
       <option value="geometry">Changing the shape</option>
     </select>
     <button id="pair-run">Measure this scene</button>
-    <span id="pair-status" role="status"></span>
-    <table id="pair-results" hidden="">
-      <caption>Average milliseconds per step · 3 runs × 24 steps</caption>
-      <thead><tr><th rowspan="2" scope="col">Scene</th><th colspan="2" scope="colgroup">Board update</th><th colspan="2" scope="colgroup">To next frame</th></tr>
-        <tr><th scope="col">SVG</th><th scope="col">GL3D</th><th scope="col">SVG</th><th scope="col">GL3D</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <div id="pair-export" hidden="">
-      <button id="pair-copy">Copy results</button>
-      <span id="copy-status" role="status"></span>
-      <details><summary>Results and browser details</summary>
-        <textarea readonly="" rows="8" id="pair-text" aria-label="Results to share"></textarea>
-      </details>
-    </div>
-    <p class="pair-note">For comparable results, use a window wide enough for two 460 px plots. Smaller screens use the available width. GL3D uses up to two device pixels per CSS pixel in each direction. The test runs locally. Nothing is sent. The copy includes your browser version, plot size, camera settings and JSXGraph revision.</p>
+    <p class="pair-note">For comparable results, use a window wide enough for two 460 px plots. Smaller screens use the available width. GL3D uses up to two device pixels per CSS pixel in each direction. The test runs locally. Nothing is sent. Export CSV saves all three runs and their means, with the browser version, plot size, camera settings and JSXGraph revision.</p>
     <p class="pair-note">Board update measures the time spent updating the construction synchronously. Time to the next frame also reflects browser scheduling and the display refresh rate. Neither measures GPU time directly. Keep this tab in the foreground.</p>
   </div>
   <noscript>JavaScript is needed for this interactive comparison.</noscript>
 </section>
 <script src="distrib/jsxgraphcore.js"></script>
 <script src="distrib/jsxgraph-gl3d.js"></script>
-<script type="module" src="labs/compare.js"></script>
+<script type="module" src="labs/compare.js?v=2"></script>
 <section id="how-the-comparison-works" class="level2">
 <h2 data-anchor-id="how-the-comparison-works">How the comparison works</h2>
 <p>Both boards use ordinary View3D elements. The right board opts into WebGL for the surface. Its canvas sits inside the board’s SVG, so JSXGraph can still draw points and lines in front. The two panes share input controls. Each picture is a complete board.</p>

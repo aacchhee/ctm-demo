@@ -1,4 +1,4 @@
-https://github.com/aacchhee/ctm-demo/tree/7d9b2b6724933466640b93bc9c084bd929ee5fff
+https://github.com/aacchhee/ctm-demo/tree/bb64829bcaad87080262d26d4311308f13966cfe
 CTM demo licensing
 
 The following terms apply to material whose rights the course author owns.

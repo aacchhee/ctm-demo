@@ -125,11 +125,7 @@ function build(node, spec, gl) {
     view.create(type, spec.parents.slice(), attrs);
     if (spec === shapes.saddle) addTangent(view);
     board.unsuspendUpdate();
-    const resize = observeBoardSize(board, () => {
-        board.setBoundingBox([-r, r, r, -r], true);
-        // A resize can finish after cancellation. Keep the reason visible.
-        if (!busy && !$('pair-results').hidden) clearResults();
-    });
+    const resize = observeBoardSize(board, () => board.setBoundingBox([-r, r, r, -r], true));
     let lastFactor = factor;
     function pose(a, e) {
         const old = board._change3DView;
@@ -161,11 +157,9 @@ function draw() {
     }
 }
 function schedule() {
-    if (!$('pair-results').hidden) clearResults();
     pending ??= requestAnimationFrame(draw);
 }
 function home() {
-    clearResults();
     drag = null;
     az = 56;
     el = $('shape').value === 'fold' ? 54 : 28;
@@ -190,7 +184,6 @@ function change() {
         $('param-name').textContent = title;
         Object.assign($('param'), { min, max, step });
     }
-    clearResults();
     const current = pair[1], gl = current.view.glLayer();
     const mode = () => {
         if (pair[1] !== current) return;
@@ -240,15 +233,24 @@ const mean = values => values.reduce((sum, v) => sum + v, 0) / values.length;
 const sceneLabel = () => $('shape').selectedOptions[0].text;
 const taskLabel = changing => changing ? 'Shape change' : 'Rotation';
 
-function displayResults(results) {
+function displayResults(results, count, message) {
+    const summary = $('pair-summary');
+    $('pair-summary-title').textContent = results.length ? 'Results' : 'Run stopped';
+    const completed = count === 1 ? 'Complete' : results.length + ' of ' + count + ' comparisons complete';
+    $('pair-status').textContent = message ? message + (results.length ? ' ' + completed + '.' : '') : completed;
+    if (results.length) fillTable(results);
+    summary.hidden = false;
+    summary.focus({ preventScroll: true });
+    summary.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+function fillTable(results) {
     const body = $('pair-results').querySelector('tbody');
     body.replaceChildren();
-    const details = [
-        'JSXGraph View3D · milliseconds per step · 3 runs × 24 steps per renderer · full detail',
-        'JSXGraph ' + (window.JXG.version || '') + ' · ' + compare.dataset.revision,
-        navigator.userAgent,
-        'Scene\tTask\tPlot CSS px\tDPR\tGL mode\tBuffer px\tInitial camera and parameter\tRenderer\tRun\tBoard update ms\tNext frame ms'
-    ];
+    const revision = 'JSXGraph ' + (window.JXG.version || '') + ' · ' + compare.dataset.revision;
+    const headers = ['Scene', 'Task', 'Plot CSS px', 'DPR', 'GL mode', 'Buffer px', 'Initial camera and parameter',
+        'Renderer', 'Run', 'Board update ms', 'Next frame ms'];
+    const rows = [];
     for (const { name, task, size, dpr, mode, buffer, start, runs } of results) {
         const row = body.insertRow(), label = document.createElement('th'), activity = document.createElement('span');
         label.scope = 'row';
@@ -263,15 +265,22 @@ function displayResults(results) {
         }
         runs.forEach((series, i) => {
             [...series, averages[i]].forEach(({ sync, frame }, j) => {
-                details.push([name, task, size, dpr, mode, buffer, start, i ? 'GL3D' : 'SVG',
-                    j === series.length ? 'Mean' : j + 1, sync.toFixed(3), frame.toFixed(3)].join('\t'));
+                rows.push([name, task, size, dpr, mode, buffer, start, i ? 'GL3D' : 'SVG',
+                    j === series.length ? 'Mean' : j + 1, sync.toFixed(3), frame.toFixed(3)]);
             });
         });
     }
-    $('pair-text').value = details.join('\n');
+    $('pair-text').value = [
+        'JSXGraph View3D · milliseconds per step · 3 runs × 24 steps per renderer · full detail',
+        revision, navigator.userAgent, headers.join('\t'), ...rows.map(row => row.join('\t'))
+    ].join('\n');
+    const csv = [[...headers, 'JSXGraph', 'Browser'], ...rows.map(row => [...row, revision, navigator.userAgent])]
+        .map(row => row.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\r\n');
+    const file = new Blob(['\uFEFF', csv, '\r\n'], { type: 'text/csv;charset=utf-8' });
+    $('pair-csv').href = URL.createObjectURL(file);
+    $('pair-csv').hidden = false;
     $('pair-export').hidden = false;
     $('pair-results').hidden = false;
-    $('pair-status').textContent = results.length === 1 ? 'Complete' : 'All ' + results.length + ' comparisons complete';
 }
 
 // Timed stages run one board at a time. Reverse the starting renderer on the
@@ -335,7 +344,11 @@ async function measure(all) {
     const scenes = all ? Object.keys(shapes) : [original.shape], results = [];
     const count = all ? scenes.reduce((n, key) => n + (shapes[key].control ? 2 : 1), 0) : 1;
     let message = '';
-    const interrupt = () => { message = 'The window changed. Run again with the page visible.'; };
+    const width = window.innerWidth;
+    const interrupt = () => { message ||= 'Run interrupted. Keep both plots visible and the phone in one orientation.'; };
+    // Mobile browser toolbars change the window height without resizing the
+    // plots. The actual board and GL buffer dimensions are checked in sample().
+    const resize = () => { if (window.innerWidth !== width) interrupt(); };
     const check = () => {
         if (message) throw Error(message);
         if (document.hidden || !pair[1].view.glLayer().live) throw Error('Keep the pictures visible with WebGL enabled.');
@@ -346,7 +359,7 @@ async function measure(all) {
     }
     clearResults();
     controls.forEach(c => c.disabled = true);
-    $('pair-stop').onclick = () => { message = 'Stopped. No partial timings were saved.'; };
+    $('pair-stop').onclick = () => { message = 'Stopped.'; };
     $('pair-meter').max = count * RUNS * 4;
     $('pair-meter').value = 0;
     $('pair-now').textContent = 'Preparing…';
@@ -357,8 +370,11 @@ async function measure(all) {
     });
     for (const node of document.querySelectorAll('.pair-view')) visibility.observe(node);
     document.addEventListener('visibilitychange', interrupt);
-    window.addEventListener('resize', interrupt);
+    window.addEventListener('resize', resize);
     window.addEventListener('beforeprint', interrupt);
+    // A full run can outlast the phone's screen timeout. The benchmark also
+    // works when the browser lacks this API or power saving denies the request.
+    const wakeLock = all && navigator.wakeLock?.request('screen').catch(() => null);
     try {
         for (const key of scenes) {
             if (all) {
@@ -381,9 +397,10 @@ async function measure(all) {
     } catch (error) {
         message = error.message;
     } finally {
+        if (wakeLock) wakeLock.then(lock => lock?.release()).catch(() => {});
         visibility.disconnect();
         document.removeEventListener('visibilitychange', interrupt);
-        window.removeEventListener('resize', interrupt);
+        window.removeEventListener('resize', resize);
         window.removeEventListener('beforeprint', interrupt);
         if (original.shape !== compare.dataset.shape) {
             $('shape').value = original.shape;
@@ -398,9 +415,8 @@ async function measure(all) {
         $('pair-progress').hidden = true;
         busy = false;
     }
-    if (message) $('pair-status').textContent = message;
-    else displayResults(results);
-    document.querySelector('.pair-timing').scrollIntoView({ block: 'start', behavior: 'instant' });
+    // Only sample() calls that completed all three runs contribute a row.
+    displayResults(results, count, message);
 }
 
 $('pair-copy').onclick = async () => {
@@ -416,12 +432,17 @@ $('pair-copy').onclick = async () => {
     }
 };
 function clearResults() {
+    $('pair-summary').hidden = true;
+    const link = $('pair-csv');
+    if (link.href) URL.revokeObjectURL(link.href);
+    link.removeAttribute('href');
+    link.hidden = true;
+    $('pair-export').querySelector('details').open = false;
     $('pair-export').hidden = true;
     $('copy-status').textContent = '';
     $('pair-results').hidden = true;
     $('pair-status').textContent = '';
 }
-$('pair-task').onchange = clearResults;
 $('pair-run').onclick = () => measure(false);
 $('pair-all').onclick = () => measure(true);
 change();
