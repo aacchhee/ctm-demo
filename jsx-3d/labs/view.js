@@ -115,8 +115,14 @@ export function createView(root) {
     // Keep full colour detail, but avoid a synchronous GPU readback per frame.
     function previewDepth() {
         const layer = view.glLayer();
-        layer.setMotion(true, { overlayOnly: true });
         clearTimeout(depthTimer);
+        // The pendulum slice cannot hide a line. The scanner can also
+        // lose its last opaque disk before a pending preview settles.
+        if (!layer.occluders().length) {
+            if (layer.previewDepth) layer.setMotion(false);
+            return;
+        }
+        layer.setMotion(true, { overlayOnly: true });
         depthTimer = setTimeout(() => {
             layer.setMotion(false);
             board.update();
@@ -124,11 +130,12 @@ export function createView(root) {
     }
 
     function syncSurfaces(items = []) {
+        let changed = surfaces.length > items.length && view.glLayer().previewDepth;
         while (surfaces.length > items.length) view.removeObject(surfaces.pop().el);
         items.forEach(({ key, parents, attrs = {} }, i) => {
             const old = surfaces[i];
             if (old && key != null && key === old.key) return;
-            if (old && !drag?.active) previewDepth();
+            if (old) changed = true;
             // Keep the SVG fallback sparse enough for fine curves to remain
             // readable. A cutting plane needs only a few grid lines.
             const wireframe = {
@@ -147,6 +154,7 @@ export function createView(root) {
             }
             surfaces[i] = { key, attrs, el };
         });
+        if (changed && !drag?.active) previewDepth();
     }
 
     // Coordinates can change on every frame. Keep the existing elements and

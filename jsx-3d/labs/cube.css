@@ -1,0 +1,46 @@
+#puzzle { color:#172e45; margin-bottom:1.8rem; --rule:1px solid #d0dee3 }
+#puzzle h1 { font-size:clamp(1.65rem,3vw,2.05rem); margin:.1rem 0 .35rem; letter-spacing:-.04em }
+#puzzle h2 { font-size:1.18rem; letter-spacing:-.025em; margin:1rem 0 .4rem; border:0; padding:0 }
+#puzzle p { line-height:1.5; max-width:78ch }
+#puzzle button { font:inherit; font-weight:600; background:#fff; border:1px solid #bbced7; border-radius:9px; color:#18384e; min-width:42px; min-height:42px; padding:.28rem .5rem; touch-action:manipulation }
+#puzzle button:hover:enabled { background:#e8f5f5; border-color:#057478 }
+#puzzle button:active:enabled { background:#cbe7e4 }
+#puzzle button:disabled { opacity:.48 }
+#puzzle :focus-visible { outline:3px solid #116ea9; outline-offset:2px }
+#puzzle #cu-mix { background:#086b68; color:#fff; border-color:#086b68 }
+#puzzle #cu-mix:hover { background:#055653 }
+.cu-game, .cu-more { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(350px,1fr); border:var(--rule); border-radius:18px; overflow:hidden; background:white }
+.cu-display { padding:1rem; background:radial-gradient(ellipse at 55% 40%,#fff,#edf4f6 83%); min-width:0; display:flex; flex-direction:column; justify-content:center }
+.cu-display>p { margin:.6rem auto 0; font-size:.9rem; text-align:center; color:#466275 }
+#cu-board { position:relative; min-width:0; height:clamp(300px,36vw,415px); cursor:grab; overflow:hidden }
+#cu-board:active { cursor:grabbing }
+.cu-score,.cu-look,.cu-start,.cu-history { display:flex; gap:.45rem; align-items:center; justify-content:center }
+.cu-score { justify-content:space-between; color:#076865; line-height:1.4; font-size:1.03rem }
+#cu-count { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:650 }
+.cu-commands { padding:1.2rem 1.3rem; border-left:var(--rule) }
+.cu-start button,.cu-history button { flex:1 }
+.cu-history { margin-top:.45rem }
+.cu-commands p { font-size:.94rem; margin:0 0 .75rem }
+#cu-turns { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.5rem .7rem }
+.cu-pair { display:grid; grid-template-columns:1fr 1fr; column-gap:.25rem }
+.cu-face { display:flex; align-items:center; gap:.42rem; grid-column:1/-1; font-size:.88rem; font-weight:600; margin:0 0 .22rem }
+.cu-face i { background:var(--color); border:1px solid #17374b55; width:1.03em; height:1.03em; border-radius:4px }
+#puzzle .cu-pair button { font-size:1.09rem; letter-spacing:.03em; padding:.2rem }
+.cu-record { font-size:.93rem; line-height:1.55; margin-top:.8rem; color:#496374 }
+#cu-log,#cu-starting b { color:#172e45; word-spacing:.25rem; font-weight:650 }
+.cu-more { margin-top:1rem; padding:1.3rem; gap:1.2rem; align-items:center }
+#puzzle .cu-more h2 { margin-top:0 }
+.cu-more p { font-size:.97rem; margin-bottom:.6rem }
+#cu-net { width:min(100%,340px); margin:auto; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; grid-template-areas:". U . ." "L F R B" ". D . ." }
+#cu-net div { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:2px; border-radius:5px; background:#193342; aspect-ratio:1 }
+#cu-net span { border-radius:3px; display:grid; place-items:center; font-weight:600; font-size:.73rem; line-height:1 }
+#cu-net span:nth-child(5) { font-weight:900; outline:1px solid currentColor; outline-offset:-3px }
+@media(max-width:780px){
+  .cu-game,.cu-more { grid-template-columns:1fr }
+  .cu-display,.cu-commands,.cu-more { padding:.85rem }
+  #cu-board { height:clamp(220px,67vw,345px) }
+  .cu-commands { border:0; border-top:var(--rule) }
+  #puzzle .cu-look { gap:.24rem }
+  #puzzle .cu-look button { padding:.1rem .28rem; font-size:.91rem; min-width:38px }
+  #puzzle .cu-commands h2 { margin-top:.7rem }
+}
