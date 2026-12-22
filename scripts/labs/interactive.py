@@ -1,0 +1,213 @@
+"""Exercise the cube and linked renderer comparison on the rendered site."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import math
+import os
+from pathlib import Path
+import sys
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def wait_frames(page):
+    page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))")
+
+
+def angles(page):
+    return page.evaluate("""() => Object.values(JXG.boards).map(b => {
+        const v = b.objectsList.find(e => e.elType === 'view3d');
+        return [v.angles.az, v.angles.el];
+    })""")
+
+
+def drag(page, selector):
+    board = page.locator(selector)
+    board.scroll_into_view_if_needed()
+    box = board.bounding_box()
+    x, y = box['x'] + box['width'] * 0.34, box['y'] + box['height'] * 0.45
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 46, y + 16, steps=4)
+    page.mouse.up()
+    wait_frames(page)
+
+
+def mobile(page):
+    page.set_viewport_size({'width': 360, 'height': 800})
+    page.wait_for_function("""() => Object.values(JXG.boards).every(b =>
+        b.canvasWidth === b.containerObj.clientWidth && b.canvasHeight === b.containerObj.clientHeight)""")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
+def cube(page, origin, fallback):
+    page.goto(origin + '/cube.html')
+    page.wait_for_selector('#puzzle[data-ready="true"]')
+    page.wait_for_function("""cpu => {
+        const v = Object.values(JXG.boards)[0].objectsList.find(e => e.elType === 'view3d');
+        return v.glLayer().mode === (cpu ? 'cpu' : 'webgl2');
+    }""", arg=fallback)
+    assert len(angles(page)) == 1
+    assert page.locator('#cu-net span').count() == 54
+    if fallback:
+        assert page.locator('#cu-board svg polygon').count() >= 27
+    else:
+        assert page.locator('#cu-board foreignObject canvas').count() == 1
+
+    def moves(*commands):
+        page.evaluate("""items => {
+            for (const c of items) {
+                const b = c.startsWith('#') ? document.querySelector(c) :
+                    Array.from(document.querySelectorAll('[data-move]')).find(el => el.dataset.move === c);
+                b.click();
+            }
+        }""", list(commands))
+        page.wait_for_function("document.querySelector('#puzzle').getAttribute('aria-busy') !== 'true'")
+
+    def check(count, solved):
+        assert page.locator('#cu-count').text_content().split()[0] == str(count)
+        assert page.locator('#puzzle').get_attribute('data-solved') == str(solved).lower()
+        assert page.evaluate("""() => Array.from(document.querySelectorAll('#cu-net [data-side]'))
+            .every(f => f.textContent === f.dataset.side.repeat(9))""") == solved
+
+    check(0, True)
+    moves('R', '#cu-prev')
+    check(0, True)
+    moves('#cu-next')
+    check(1, False)
+    moves('#cu-prev', '#cu-next')
+    check(1, False)
+    moves('U', 'F', '#cu-reset')
+    check(0, True)
+    before = angles(page)
+    original = page.locator('#cu-net').text_content()
+    drag(page, '#cu-board')
+    assert angles(page) != before and page.locator('#cu-net').text_content() == original
+    page.locator('#cu-home').click()
+    assert angles(page) == before
+    page.evaluate("""() => {
+        const b = document.querySelector('#cu-board');
+        b.setPointerCapture = () => {};
+        for (const [type, x] of [['pointerdown', 30], ['pointermove', 70]]) {
+            b.dispatchEvent(new PointerEvent(type, { clientX:x, clientY:40, pointerId:18, isPrimary:true }));
+        }
+        document.querySelector('#cu-home').click();
+        b.dispatchEvent(new PointerEvent('pointerup', {pointerId:18, isPrimary:true}));
+    }""")
+    wait_frames(page)
+    assert angles(page) == before
+    page.locator('#cu-easy').click()
+    check(0, False)
+    moves('F', "U'", "R'")
+    check(3, True)
+    assert page.locator('#cu-status').text_content() == 'Solved!'
+    page.locator('#cu-mix').click()
+    check(0, False)
+    sequence = page.locator('#cu-starting b').text_content().split()
+    assert len(sequence) == 20
+    moves(*(m[0] if '′' in m else m + "'" for m in reversed(sequence)))
+    check(20, True)
+    page.locator('#cu-reset').click()
+    page.locator('#cu-board').focus()
+    page.keyboard.press('f')
+    page.keyboard.press('Shift+f')
+    page.wait_for_function("document.querySelector('#puzzle').getAttribute('aria-busy') === 'false'")
+    check(2, True)
+    page.locator('#cu-reset').click()
+    mobile(page)
+    page.get_by_role('button', name='Right clockwise').tap()
+    page.wait_for_function("document.querySelector('#puzzle').dataset.solved === 'false'")
+    check(1, False)
+    print('Cube turns, solution, undo/redo, mobile and orbit passed', 'SVG' if fallback else 'WebGL')
+
+
+def compare(page, origin):
+    page.goto(origin + '/compare.html')
+    page.wait_for_selector('#compare[data-mode="webgl2"]')
+
+    def check_cameras():
+        wait_frames(page)
+        a, b = angles(page)
+        assert a == b
+        assert page.locator('#gl-view canvas').count() == 1 and page.locator('#svg-view canvas').count() == 0
+        assert page.evaluate("""() => {
+            const views = Object.values(JXG.boards).map(b => b.objectsList.find(e => e.elType==='view3d'));
+            return [[0,0,0],[1,2,-1],[-2,1,4]].every(p => {
+                const [a,b] = views.map(v => v.project3DTo2D(p));
+                return a.every((x,i) => Math.abs(x-b[i]) < 1e-8);
+            });
+        }""")
+
+    def heights(expected):
+        wait_frames(page)
+        z = page.evaluate("""() => Object.values(JXG.boards).map(b => {
+            const v=b.objectsList.find(o=>o.elType==='view3d');
+            const surf=v.glLayer(false)?.drawables.find(d=>d.kind==='surface');
+            if(surf) return surf.mesh().positions.at(-1);
+            return b.objectsList.find(o=>o.points?.[70]?.[70]).points[70][70][3];
+        })""")
+        assert len(z) == 2 and all(math.isclose(x, expected, abs_tol=1e-6) for x in z), (z, expected)
+
+    for shape in ['saddle', 'klein', 'ripple', 'saddle']:
+        page.select_option('#shape', shape)
+        page.wait_for_selector(f'#compare[data-shape="{shape}"][data-mode="webgl2"]')
+        check_cameras()
+        if shape == 'saddle':
+            heights(4.75)
+            page.locator('#param').fill('-0.1')
+            heights(-0.5)
+            page.click('#pair-home')
+            heights(4.75)
+        for selector in ['#svg-view', '#gl-view']:
+            old = angles(page)
+            drag(page, selector)
+            check_cameras()
+            assert angles(page) != old
+    page.locator('#gl-view').press('ArrowRight')
+    check_cameras()
+    before = angles(page)
+    page.locator('#pair-run').click()
+    page.wait_for_selector('#pair-results tbody tr', timeout=60000)
+    assert page.locator('#pair-results tbody tr').count() == 2
+    assert all(float(s.split()[0]) > 0 for s in page.locator('#pair-results tbody td').all_text_contents())
+    assert angles(page) == before
+    mobile(page)
+    check_cameras()
+    print('SVG and WebGL camera alignment, surface heights, measurements and resize passed')
+
+
+def run(site):
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=site)) as server, sync_playwright() as pw:
+        Thread(target=server.serve_forever, daemon=True).start()
+        origin = f'http://127.0.0.1:{server.server_port}'
+        browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
+            args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
+        for test, cpu in [(compare, False), (cube, False), (cube, True)]:
+            with browser.new_context(viewport={'width': 1200, 'height': 960}, has_touch=True,
+                                     reduced_motion='reduce' if cpu else 'no-preference', service_workers='block') as ctx:
+                ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin + '/') else r.abort())
+                page = ctx.new_page()
+                page.set_default_timeout(15000)
+                errors = []
+                page.on('pageerror', lambda e: errors.append(str(e)))
+                if cpu:
+                    page.add_init_script("""const get = HTMLCanvasElement.prototype.getContext;
+                        HTMLCanvasElement.prototype.getContext = function (t, ...a) {
+                            return /webgl/i.test(t) ? null : get.call(this,t,...a);
+                        }""")
+                if test == cube:
+                    cube(page, origin, cpu)
+                else:
+                    compare(page, origin)
+                assert not errors, errors
+        browser.close()
+        server.shutdown()
+
+
+if __name__ == '__main__':
+    run(Path(sys.argv[1]).resolve())

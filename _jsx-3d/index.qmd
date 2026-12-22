@@ -9,6 +9,8 @@ Turn on **Directional derivative** below the plots. Drag the handle around P on 
 
 Try the [nine interactive physics labs](labs.qmd), from double pendulums to a railway that turns upside down. Then solve [three STACK questions in 3D](stack.qmd).
 
+For a different kind of challenge, [solve the 3×3 cube](cube.qmd) or [compare SVG and WebGL](compare.qmd) on the same shapes.
+
 ## Try the opposite direction
 
 The arrow on the red curve shows the direction of travel. Add 180° to your angle. What happens to the sign of the slope? Turn on **Gradient** and look for the direction where the two arrows align.

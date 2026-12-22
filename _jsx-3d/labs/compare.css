@@ -1,0 +1,40 @@
+#compare { color:#152f48; --line:1px solid #c9d8df }
+#compare h1 { font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:-.045em; font-weight:700; margin:.15rem 0 .45rem }
+#compare p { max-width:85ch; line-height:1.48 }
+#compare h2 { font-size:1.14rem; padding:0; margin:0 0 .6rem; border:0 }
+#compare input,#compare select,#compare button { font:inherit; color:inherit; border:var(--line); background:#fff; border-radius:.5rem; padding:.38rem .75rem; min-width:0; max-width:100%; min-height:42px }
+#compare button { cursor:pointer; font-weight:600 }
+#compare button:disabled,#compare select:disabled { cursor:wait; opacity:.6 }
+#compare :focus-visible { outline:3px solid #11749a; outline-offset:2px }
+.pair-controls,.pair-angles { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; font-weight:600 }
+.pair-controls { margin:.75rem 0 }
+.pair-controls select { font-weight:500 }
+.pair-angles { padding:.75rem 0; gap:1rem }
+.pair-angles label { flex:1 1 170px }
+#compare input { display:block; width:100%; accent-color:#087470; border:0; padding:0; min-height:27px }
+.pair-angles output { float:right; font-weight:500; font-variant-numeric:tabular-nums }
+.pair-scenes { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.pair-pane,.pair-timing { border:var(--line); background:white; border-radius:15px; overflow:hidden }
+#compare .pair-pane h2 { display:flex; margin:0; padding:.7rem .9rem; align-items:center; justify-content:space-between; border-bottom:var(--line) }
+.pair-pane h2 span:last-child { font-size:.88rem; color:#50697d; font-weight:500 }
+#gl-title { color:#006e69 }
+.pair-view { width:100%; aspect-ratio:1; position:relative; touch-action:pan-y pinch-zoom; cursor:grab; overflow:hidden }
+.pair-view:active { cursor:grabbing }
+#compare .pair-view:focus-visible { outline-offset:-4px }
+.pair-timing { padding:1.1rem; margin:1rem auto }
+#compare #pair-run { background:#076d68; color:white }
+#pair-status { display:inline-block; margin:.5rem; font-size:.95rem }
+#compare table { margin:1rem 0; width:100%; font-variant-numeric:tabular-nums }
+#compare th,#compare td { text-align:right; padding:.4rem; border-bottom:var(--line) }
+#compare th:first-child { text-align:left }
+#compare-prompt,#pair-detail,.pair-note { font-size:.95rem; color:#405d73; margin: .68rem 0 }
+@media (max-width:650px){
+  .pair-scenes { gap:.42rem }
+  #compare .pair-pane h2 { flex-wrap:wrap; font-size:.95rem; padding:.44rem .5rem }
+  .pair-pane h2 span:last-child { display:none }
+  .pair-controls label { display:none }
+  .pair-angles { gap:.5rem }
+  .pair-angles label { flex-basis:140px; font-size:.92rem }
+  .pair-timing { padding:.75rem }
+  #compare table { font-size:.86rem }
+}

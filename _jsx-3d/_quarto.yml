@@ -1,6 +1,6 @@
 project:
   type: website
-  render: [index.qmd, lessons.qmd, signals.qmd, question.qmd, stack.qmd, plot3d.qmd, gallery.qmd, optimize.qmd,
+  render: [index.qmd, lessons.qmd, signals.qmd, question.qmd, stack.qmd, plot3d.qmd, gallery.qmd, optimize.qmd, cube.qmd, compare.qmd,
            authoring.qmd, maintainers.qmd, labs.qmd, 'lab-*.qmd']
 website:
   title: "Surface explorer"
@@ -23,6 +23,10 @@ website:
             href: plot3d.qmd
           - text: Gallery
             href: gallery.qmd
+          - text: Cube puzzle
+            href: cube.qmd
+          - text: Compare renderers
+            href: compare.qmd
           - text: Optimisation
             href: optimize.qmd
       - text: Time plots

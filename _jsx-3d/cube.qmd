@@ -1,0 +1,62 @@
+---
+pagetitle: "3×3 cube puzzle"
+---
+
+```{=html}
+<link rel="stylesheet" href="distrib/jsxgraph.css">
+<link rel="stylesheet" href="labs/cube.css">
+<section id="puzzle" aria-labelledby="puzzle-title">
+  <h1 id="puzzle-title">Can you solve the cube?</h1>
+  <p>Make each face a single colour. Start with <strong>Three turns</strong> and work backwards from the moves shown. Try a full scramble when you’re ready.</p>
+  <div class="cu-game">
+    <div class="cu-display">
+      <div class="cu-score">
+        <strong id="cu-status" role="status">Loading cube…</strong>
+        <output id="cu-count" aria-label="Moves">0 moves</output>
+      </div>
+      <div id="cu-board" aria-label="3D cube. Drag or press arrow keys to look around. Home resets the view." tabindex="0"></div>
+      <div class="cu-look" role="group" aria-label="Rotate the view">
+        <button data-orbit="-20,0" aria-label="Look left">←</button>
+        <button data-orbit="0,20" aria-label="See the top">↑</button>
+        <button id="cu-home">Home view</button>
+        <button data-orbit="0,-20" aria-label="See the bottom">↓</button>
+        <button data-orbit="20,0" aria-label="Look right">→</button>
+      </div>
+      <p>Drag to look around. This costs no moves.</p>
+    </div>
+    <div class="cu-commands">
+      <div class="cu-start">
+        <button id="cu-easy">Three turns</button>
+        <button id="cu-mix">Scramble</button>
+      </div>
+      <div class="cu-history">
+        <button id="cu-prev" disabled>Undo</button>
+        <button id="cu-next" disabled>Redo</button>
+        <button id="cu-reset">Reset</button>
+      </div>
+      <h2>Turn a face</h2>
+      <p>Choose a face by its centre colour. Imagine looking straight at it. ↻ turns it clockwise and ↺ turns it back.</p>
+      <div id="cu-turns" role="group" aria-label="Quarter turns"></div>
+      <div class="cu-record">
+        <div id="cu-starting"></div>
+        <span>Your moves</span> <span id="cu-log">—</span>
+      </div>
+    </div>
+  </div>
+  <div class="cu-more">
+    <div>
+      <h2>Unfold the cube</h2>
+      <p>The centre letters stay fixed. In the home view, white is up, green is front and red is right. The letters on the other stickers show where each belongs.</p>
+      <p><strong>Try this on a solved cube.</strong> Turn R, then U. Does R′ followed by U′ put everything back? Reset. Now try R, U, U′, R′. Which order reverses the first two moves?</p>
+      <p>With focus inside the puzzle, press U, D, L, R, F or B. Hold Shift for the inverse turn. A prime (′) means the inverse.</p>
+    </div>
+    <div id="cu-net" role="group" aria-label="Unfolded cube"></div>
+  </div>
+  <noscript>JavaScript is required to turn the cube. To undo any sequence, reverse its order and invert each turn.</noscript>
+</section>
+<script src="distrib/jsxgraphcore.js"></script>
+<script src="distrib/jsxgraph-gl3d.js"></script>
+<script type="module" src="labs/cube.js"></script>
+```
+
+Inspired by Thomas Miller’s [3D Rubik’s Cube](https://jsxgraph.uni-bayreuth.de/share/example/3d-rubiks-cube) in the JSXGraph Examples Database, The Center of Mobile Learning with Digital Technology. The puzzle, controls and move model were built for this demo.

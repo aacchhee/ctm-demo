@@ -41,7 +41,7 @@ pins = json.loads((pages / 'pins.json').read_text())
 COUNTS = {'index': 1, 'lessons': 5, 'question': 1, 'signals': 2, 'plot3d': 2,
           'gallery': 7, 'optimize': 2, 'authoring': 0, 'maintainers': 0}
 LABS = ('pendulums', 'valley', 'bifurcation', 'springs', 'flood', 'waves', 'scan', 'knot', 'railway')
-COUNTS.update({'stack': 0, 'labs': 0, **{'lab-' + name: 0 for name in LABS}})
+COUNTS.update({'stack': 0, 'cube': 0, 'compare': 0, 'labs': 0, **{'lab-' + name: 0 for name in LABS}})
 INLINE = {'lessons', 'signals', 'plot3d', 'gallery', 'optimize'}
 # One window per scene, in page order, each shared through the page address.
 WINDOWS = {'gallery': ['mobius', 'intersect', 'vectors', 'wave', 'coordinates', 'planes', 'frenet'],
@@ -277,7 +277,7 @@ def assemble(work, local, require_pins=False, browser=False):
     check_pages(site, revisions)
     if browser:
         browser_tests(core, ext)
-        for suite in ('browser.py', 'assessment.py', 'ctm_browser.py'):
+        for suite in ('browser.py', 'assessment.py', 'ctm_browser.py', 'interactive.py'):
             run(root, sys.executable, 'scripts/labs/' + suite, str(site),
                 env=dict(os.environ, CHROMIUM=os.environ.get('CHROMIUM') or headless_chromium(core)))
     return site, drift
