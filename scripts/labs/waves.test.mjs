@@ -21,6 +21,27 @@ test('initial buoy matches the half-wavelength prediction without revealing its 
     assert.deepEqual(preview.scene.points, experiment.scene.points);
 });
 
+test('moving the buoy reuses the nodal lines and each control refreshes exactly the affected curves', () => {
+    const model = lab.create();
+    const s = { ...defaults, t: 0, predicted: true };
+    const nodes = model.frame(s).scene.lines[0].points;
+    for (const change of [
+        { t: 0.23 }, { x: 0.505 }, { y: -2.11 }, { a: -1.5 }, { b: 0.5 },
+        { wavelength: 5 }, { phase: 'reverse' }, { predicted: false }, { predicted: true }
+    ]) {
+        Object.assign(s, change);
+        const actual = model.frame(s);
+        const fresh = lab.create().frame(s);
+        if ('t' in change || 'x' in change || 'y' in change) {
+            assert.ok(actual.scene.lines[0].points === nodes);
+        }
+        assert.equal(actual.graphic, fresh.graphic);
+        assert.deepEqual(actual.metrics, fresh.metrics);
+        assert.deepEqual(actual.scene.lines, fresh.scene.lines);
+        assert.deepEqual(actual.scene.points, fresh.scene.points);
+    }
+});
+
 test('the map labels x and y and the text gives both contributions even when their traces overlap', () => {
     const s = { ...defaults, x: 0, t: .5, predicted: true };
     const { graphic, caption } = lab.create().frame(s);

@@ -83,7 +83,7 @@ function scene({ a, b, phase, wavelength, t, x, y }, model, nodes) {
             }
         }],
         lines: [
-            { points: nodes.flatMap(line => [...line.map(([u, v]) => [u, v, 0]), null]), color: ink, width: 2, dash: true },
+            { points: nodes.points, color: ink, width: 2, dash: true },
             { points: [[x, y, -2], buoy], color: orange, width: 2 }
         ],
         points: [
@@ -99,11 +99,17 @@ const mapX = x => map.cx + x * map.scale;
 const mapY = y => map.cy - y * map.scale;
 const fmt = n => Math.abs(n) < 0.0005 ? '0.000' : n.toFixed(3).replace('-', '−');
 
-function plan({ x, y, a, b, t, phase, wavelength }, nodes) {
-    const paths = nodes.map(line => {
+function nodeGeometry(s) {
+    const lines = s.predicted ? nodalLines(s) : [];
+    const paths = lines.map(line => {
         const points = line.map(([u, v]) => `${mapX(u).toFixed(2)},${mapY(v).toFixed(2)}`).join(' ');
         return `<polyline points="${points}" fill="none" stroke="${ink}" stroke-width="1.7" stroke-dasharray="4 3"/>`;
     }).join('');
+    const points = lines.flatMap(line => [...line.map(([u, v]) => [u, v, 0]), null]);
+    return { points, paths };
+}
+
+function plan({ x, y, a, b, t, phase, wavelength }, nodes) {
     const sources = [[a, blue, 'A'], [b, violet, 'B']];
     const rings = sources.map(([u, color, label]) => {
         // Each ring follows one crest of the corresponding incident wave.
@@ -124,7 +130,7 @@ function plan({ x, y, a, b, t, phase, wavelength }, nodes) {
         <path d="M25 106H169M97 34V178" stroke="${grid}"/>
         <clipPath id="wave-tank"><rect x="25" y="34" width="144" height="144"/></clipPath>
         <g clip-path="url(#wave-tank)">${rings}</g>
-        <g data-trace>${paths}</g>
+        <g data-trace>${nodes.paths}</g>
         <path d="M${mapX(a)} 106L${mapX(x)} ${mapY(y)}L${mapX(b)} 106" fill="none" stroke="${teal}" stroke-width="2"/>
         ${markers}
         <circle cx="${mapX(x)}" cy="${mapY(y)}" r="5" fill="${orange}" stroke="white" stroke-width="1.5"/>
@@ -132,27 +138,30 @@ function plan({ x, y, a, b, t, phase, wavelength }, nodes) {
         <text x="18" y="${mapY(v) + 4}" text-anchor="end">${v}</text>`).join('')}`;
 }
 
-function graphic(s, probe, nodes) {
+function traceCurves(probe, time) {
+    const traces = [
+        [probe.first, blue, '5 3', 'A', 189],
+        [probe.second, violet, '1 3', 'B', 234],
+        [probe.sum, orange, 'none', 'Sum', 279]
+    ];
+    return traces.map(([fn, color, dash, label, start]) => {
+        const points = sample(120, u => `${(207 + 144 * u).toFixed(1)},${(106 - 36 * fn(u * time)).toFixed(2)}`).join(' ');
+        return `<g stroke="${color}" stroke-width="${label === 'Sum' ? 2.8 : 2}" stroke-linecap="round" stroke-dasharray="${dash}">
+            <polyline data-trace points="${points}" fill="none"/><path d="M${start} 215h22"/>
+        </g><text x="${start + 26}" y="219">${label}</text>`;
+    }).join('');
+}
+
+function graphic(s, probe, nodes, curves) {
     if (!s.predicted) {
         return `<svg role="img" aria-label="Tank map with paths from A and B to P" viewBox="0 0 360 232" font-family="system-ui, sans-serif" font-size="12" fill="${ink}">
-            <g transform="translate(75 2) scale(1.08)">${plan(s, [])}
+            <g transform="translate(75 2) scale(1.08)">${plan(s, nodes)}
                 <text x="${mapX(s.x)}" y="${mapY(s.y) + 19}" fill="${orange}" font-weight="bold" text-anchor="middle">P</text>
             </g>
         </svg>`;
     }
     const time = period(s);
     const cursor = 207 + 144 * s.t / time;
-    const traces = [
-        [probe.first, blue, '5 3', 'A', 189],
-        [probe.second, violet, '1 3', 'B', 234],
-        [probe.sum, orange, 'none', 'Sum', 279]
-    ];
-    const curves = traces.map(([fn, color, dash, label, start]) => {
-        const points = sample(120, u => `${(207 + 144 * u).toFixed(1)},${(106 - 36 * fn(u * time)).toFixed(2)}`).join(' ');
-        return `<g stroke="${color}" stroke-width="${label === 'Sum' ? 2.8 : 2}" stroke-linecap="round" stroke-dasharray="${dash}">
-            <polyline data-trace points="${points}" fill="none"/><path d="M${start} 215h22"/>
-        </g><text x="${start + 26}" y="219">${label}</text>`;
-    }).join('');
     return `<svg role="img" aria-label="Tank map with x right and y up in metres. Heights from A and B and their sum at P in centimetres over one cycle in seconds." viewBox="0 0 360 232" font-family="system-ui, sans-serif" font-size="12" fill="${ink}">
         ${plan(s, nodes)}
         <text x="279" y="18" text-anchor="middle" font-weight="600">Height at P (cm)</text>
@@ -165,14 +174,14 @@ function graphic(s, probe, nodes) {
         <circle cx="${cursor}" cy="${106 - 36 * probe.sum(s.t)}" r="4.5" fill="${orange}" stroke="white" stroke-width="1.5"/>
         <text x="207" y="195">0</text><text x="279" y="195" text-anchor="middle">Time (s)</text>
         <text x="351" y="195" text-anchor="end">${time}</text>
-        ${nodes.length ? `<path d="M24 215h23" stroke="${ink}" stroke-width="2" stroke-dasharray="4 3"/>
+        ${nodes.points.length ? `<path d="M24 215h23" stroke="${ink}" stroke-width="2" stroke-dasharray="4 3"/>
         <text x="52" y="219">Nodes</text>` : ''}
         <circle cx="118" cy="215" r="4.5" fill="${orange}"/><text x="128" y="219">P</text>
     </svg>`;
 }
 
 function observation(s, probe, nodes) {
-    if (!nodes.length) return 'The sources are less than half a wavelength apart. The paths cannot differ enough for cancellation.';
+    if (!nodes.points.length) return 'The sources are less than half a wavelength apart. The paths cannot differ enough for cancellation.';
     if (!probe.node && probe.amplitude < 0.05) return 'A tap near a dashed line can leave a small amplitude. Check the readout and type precise Buoy x and Buoy y values.';
     if (probe.node) return 'Move Time to a crest of A. Where is B at the same instant? Compare their contributions again half a period later.';
     if (Math.abs(probe.amplitude - 2) < 1e-12) return 'Where A and B overlap, compare their values in the caption. Follow Sum through a zero crossing and on to a peak.';
@@ -247,6 +256,7 @@ export default {
     ],
     clock: { max: period, step: 0.01, speed: 0.3, unit: 's', label: 'Time', loop: true },
     create() {
+        let field, buoy;
         return {
             change(s, key) {
                 if (key === 'wavelength') s.t = 0;
@@ -257,9 +267,20 @@ export default {
                 s.y = Math.round(100 * (map.cy - y) / map.scale) / 100;
             },
             frame(s) {
-                const model = tank(s);
-                const probe = model.probe(s.x, s.y);
-                const nodes = s.predicted ? nodalLines(s) : [];
+                // Neither the nodal lines nor a whole cycle at P depends
+                // on the clock. Moving P changes only the latter.
+                const key = [s.a, s.b, s.phase, s.wavelength, s.predicted].join('/');
+                if (field?.key !== key) {
+                    field = { key, model: tank(s), nodes: nodeGeometry(s) };
+                    buoy = null;
+                }
+                const { model, nodes } = field;
+                if (!buoy || buoy.x !== s.x || buoy.y !== s.y) {
+                    const probe = model.probe(s.x, s.y);
+                    const curves = s.predicted ? traceCurves(probe, period(s)) : '';
+                    buoy = { x: s.x, y: s.y, probe, curves };
+                }
+                const { probe, curves } = buoy;
                 const amplitude = !probe.node && probe.amplitude < 0.0005
                     ? probe.amplitude.toPrecision(2) : fmt(probe.amplitude);
                 const paths = `Paths to P are ${fmt(probe.left)} m from A and ${fmt(probe.right)} m from B.`;
@@ -272,7 +293,7 @@ export default {
                         ['Buoy amplitude', amplitude + ' cm'],
                         ['Period', period(s) + ' s']
                     ] : [['Path difference', fmt(probe.delta) + ' m'], ['Wavelength', s.wavelength + ' m']],
-                    graphic: graphic(s, probe, nodes),
+                    graphic: graphic(s, probe, nodes, curves),
                     caption: s.predicted ? paths + ' ' + contributions : `P starts at (${s.x}, ${s.y}) m at time zero. ${paths}`,
                     note: s.predicted ? observation(s, probe, nodes) : ''
                 };

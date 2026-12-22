@@ -96,6 +96,29 @@ def scrub_with_fixed_traces(lab, value, count):
         traces.dispose()
 
 
+def check_depth_refresh(lab, value, *, occluding):
+    # After the depth preview settles, only an occluding surface needs a
+    # second board update to restore full-precision hidden lines.
+    state = lab.clock.evaluate('''async (input, value) => {
+        const board = Object.values(JXG.boards)[0];
+        const layer = board.objectsList.find(e => e.elType === 'view3d').glLayer();
+        let updates = 0;
+        const record = () => updates++;
+        board.on('update', record);
+        try {
+            input.valueAsNumber = value;
+            input.dispatchEvent(new Event('input', {bubbles:true}));
+            const preview = layer.previewDepth;
+            await new Promise(resolve => setTimeout(resolve, 220));
+            return [preview, layer.pickScale, updates];
+        } finally {
+            board.off('update', record);
+        }
+    }''', value)
+    assert state == [occluding, 1, 2 if occluding else 1], state
+    lab.measure_time(value)
+
+
 def pendulums(lab):
     lab.enter('upper', 120)
     lab.enter('lower', 10.1)
@@ -120,7 +143,7 @@ def pendulums(lab):
         o.observer.disconnect();
         return writes === 0 && o.curves.every((e, i) => e.pathVersion === versions[i]);
     }''', trails), 'the time control recomputed an unchanged 3D trail'
-    lab.scrub(0.61)
+    check_depth_refresh(lab, 0.61, occluding=False)
     before = lab.number('Gap at 120°')
     scrub_with_fixed_traces(lab, 0.71, 2)
     assert '0.71 s' in lab.plot.get_attribute('aria-label')
@@ -297,6 +320,9 @@ def scan(lab):
     lab.clock.press('End')
     near(lab.number('Slice area'), 0, 0.001)
     near(lab.number('Estimated total mass'), 8 * pi * (1 - 1 / (4 * 12 ** 2)), 0.005)
+    # At the tip the orange disk disappears, leaving a translucent scanner.
+    lab.scrub(3.9)
+    check_depth_refresh(lab, 4, occluding=False)
 
 
 def waves(lab):
@@ -307,6 +333,28 @@ def waves(lab):
     lab.enter('wavelength', 2)
     lab.enter('x', 0.5)
     lab.enter('y', 0)
+    # The tank changes with time but the nodal lines and complete time
+    # traces stay fixed. Count just the model's cosines, excluding WebGL.
+    work = lab.page.evaluate('''async () => {
+        const {default: waves} = await import('./labs/waves.js');
+        const s = Object.fromEntries(waves.controls.map(c => [c.key, c.value]));
+        const model = waves.create();
+        const {cos} = Math;
+        let calls = 0;
+        try {
+            Math.cos = angle => { calls++; return cos(angle); };
+            const start = model.frame({...s, predicted:true, x:0, t:0});
+            const first = calls;
+            calls = 0;
+            const next = model.frame({...s, predicted:true, x:0, t:0.25});
+            return [first, calls, start.scene.lines[0].points === next.scene.lines[0].points];
+        } finally {
+            Math.cos = cos;
+        }
+    }''')
+    first, tick, same_nodes = work
+    assert same_nodes and tick < first / 10, work
+    check_depth_refresh(lab, 0.15, occluding=True)
     nodes = lab.plot.locator('g[data-trace] polyline').first.element_handle()
     scrub_with_fixed_traces(lab, 0.25, 3)
     assert nodes.evaluate('p => p.isConnected && getComputedStyle(p.parentNode).willChange === "transform"')
