@@ -129,6 +129,41 @@ uses a fresh browser context. The 95th percentile highlights pauses that a
 median can miss. Software rendering times depend on the machine and load.
 The existing drag and animation tests still enforce their original limits.
 
+### Playback comparison from 22 December 2026
+
+The comparison used strict builds of [the previous demo](https://github.com/aacchhee/ctm-demo/commit/b205979d4c6eb2004ecf31fe13ac6955404bd7e4)
+and [the revised demo](https://github.com/aacchhee/ctm-demo/commit/cc2b2d763b1d5dff3f500d78f691bd6c8fa292bb).
+Both used the same unmodified JSXGraph core. Chromium 154 ran with ANGLE
+and SwiftShader at 1280 × 940. Each cell covers 80 animation intervals in
+two runs per build. Lower values mean shorter waits between frames.
+
+| Lab | Median before | Median after | 95th percentile before | 95th percentile after |
+| --- | ---: | ---: | ---: | ---: |
+| Twin pendulums | 74.70 ms | 36.90 ms | 138.10 ms | 57.40 ms |
+| Driven spring | 34.65 ms | 19.85 ms | 54.00 ms | 36.80 ms |
+| Waves | 78.30 ms | 51.45 ms | 104.80 ms | 68.10 ms |
+
+The pendulum and spring controls advanced in all 80 intervals on both
+builds. The wave control advanced in 73 before and 80 after. The lab clock
+rounds to its time step, so a frame need not advance the simulation.
+The results describe the software renderer on this runner. A physical GPU,
+display refresh rate and other work on the machine can change the timings.
+
+Four time changes on the pendulum page used to request depth four times
+and rebuild each 501-point trail four times. Both counts fell to zero.
+The moving plane is translucent and cannot hide a trail. The driven
+spring continued to move on the chart without updating its stationary
+3D response surface. The waves still needed all four depth queries.
+The three charts now keep their fixed SVG traces while the markers move.
+
+At 360 and 1280 CSS pixels wide, the two builds produced identical 3D board
+screenshots at each sampled camera angle, including after rotation. The
+separately composited
+2D chart traces showed small raster differences. The linked explorer's
+3D drag measured 19.2 ms median and 39.8 ms at the 95th percentile.
+It passed the existing 50 ms limit. The comparison does not establish
+a general speedup for camera rotation.
+
 CI runs `python3 scripts/build-jsx-3d.py --browser`. After the page checks it
 runs the plugin's browser suite with `JXG_REQUIRE_BROWSER=1`, so a missing
 Playwright fails instead of skipping, then renders the Quarto extension's
