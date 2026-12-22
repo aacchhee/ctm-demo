@@ -1,5 +1,7 @@
 // Adaptations of three JSXGraph Share examples, CC BY-SA 4.0.
 // The Center of Mobile Learning with Digital Technology. Links in compare.qmd.
+import { observeBoardSize } from './board-size.js';
+
 const $ = id => document.getElementById(id);
 const { JSXGraph, GL3D } = window.JXG;
 const rad = Math.PI / 180, tau = 2 * Math.PI;
@@ -123,15 +125,11 @@ function build(node, spec, gl) {
     view.create(type, spec.parents.slice(), attrs);
     if (spec === shapes.saddle) addTangent(view);
     board.unsuspendUpdate();
-    const resize = new ResizeObserver(() => {
-        const w = node.clientWidth, h = node.clientHeight;
-        if (!w || !h || (board.canvasWidth === w && board.canvasHeight === h)) return;
-        board.renderer.resize(w, h);
+    const resize = observeBoardSize(board, () => {
         board.setBoundingBox([-r, r, r, -r], true);
         // A resize can finish after cancellation. Keep the reason visible.
         if (!busy && !$('pair-results').hidden) clearResults();
     });
-    resize.observe(node);
     let lastFactor = factor;
     function pose(a, e) {
         const old = board._change3DView;
@@ -360,6 +358,7 @@ async function measure(all) {
     for (const node of document.querySelectorAll('.pair-view')) visibility.observe(node);
     document.addEventListener('visibilitychange', interrupt);
     window.addEventListener('resize', interrupt);
+    window.addEventListener('beforeprint', interrupt);
     try {
         for (const key of scenes) {
             if (all) {
@@ -385,6 +384,7 @@ async function measure(all) {
         visibility.disconnect();
         document.removeEventListener('visibilitychange', interrupt);
         window.removeEventListener('resize', interrupt);
+        window.removeEventListener('beforeprint', interrupt);
         if (original.shape !== compare.dataset.shape) {
             $('shape').value = original.shape;
             change();

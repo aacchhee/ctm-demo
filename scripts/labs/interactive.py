@@ -19,6 +19,42 @@ def wait_frames(page):
     page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))")
 
 
+def check_print(page):
+    page.emulate_media(media='print')
+    page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+    wait_frames(page)
+    page.evaluate("""async () => {
+        for (const board of Object.values(JXG.boards)) {
+            const view = board.objectsList.find(e => e.elType === 'view3d');
+            if (view.glLayer(false)?.live) {
+                const image = board.containerObj.querySelector('.jxg-gl-snapshot:not([hidden])');
+                await image.decode();
+            }
+        }
+    }""")
+    # A print engine can change the paper width and paint before ResizeObserver
+    # runs. Force both operations into a single layout pass.
+    fits = page.evaluate("""() => Promise.all(Object.values(JXG.boards).map(async board => {
+        const svg = board.renderer.svgRoot, host = board.containerObj;
+        const width = host.style.width;
+        try {
+            host.style.width = Math.floor(board.canvasWidth * 0.6) + 'px';
+            const box = host.getBoundingClientRect(), m = svg.getScreenCTM();
+            const a = new DOMPoint(0, 0).matrixTransform(m);
+            const b = new DOMPoint(board.canvasWidth, board.canvasHeight).matrixTransform(m);
+            await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+            return box.width < 0.65 * board.canvasWidth && a.x >= box.left - 1 && a.y >= box.top - 1 && b.x <= box.right + 1 &&
+                b.y <= box.bottom + 1 && b.x - a.x >= box.width - 2;
+        } finally {
+            host.style.width = width;
+        }
+    }))""")
+    assert fits and all(fits), fits
+    page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+    page.emulate_media(media='screen')
+    wait_frames(page)
+
+
 def angles(page):
     return page.evaluate("""() => Object.values(JXG.boards).map(b => {
         const v = b.objectsList.find(e => e.elType === 'view3d');
@@ -223,6 +259,9 @@ def compare(page, origin):
     assert page.locator('#pair-text').evaluate("t => t.selectionEnd - t.selectionStart === t.value.length")
     assert page.locator('#shape').input_value() == 'saddle'
     print(report, flush=True)
+    check_print(page)
+    assert page.locator('#pair-results').is_visible()
+    assert page.locator('#pair-text').input_value() == report
     mobile(page)
     check_cameras()
     page.locator('#pair-run').click()
@@ -259,6 +298,7 @@ def run(site):
                         }""")
                 if test == cube:
                     cube(page, origin, cpu)
+                    check_print(page)
                 else:
                     compare(page, origin)
                 assert not errors, errors

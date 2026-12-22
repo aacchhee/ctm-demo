@@ -80,6 +80,24 @@ section.level2 + section.level2 { margin-top: 2.2rem }
 }
 /* Long code names in table cells (the maintainer guide) wrap instead of widening a phone page. */
 main table code { overflow-wrap: anywhere }
+
+@media print {
+  /* Quarto's page grid can push an entire interactive section onto page two. */
+  body:has(#compare, #puzzle) #quarto-header { display: none }
+  body:has(#compare, #puzzle) { padding-top: 0 !important }
+  #quarto-content:has(#compare, #puzzle), main:has(#compare, #puzzle) { display: block }
+  .pair-view > svg, #cu-board > div > svg { position: absolute; inset: 0; width: 100%; height: 100% }
+  :is(#compare, #puzzle) :is(.jxg-gl-layer, .jxg-gl-snapshot) {
+    width: var(--board-w) !important;
+    height: var(--board-h) !important;
+  }
+  .pair-scenes, #pair-results, .cu-game, .cu-more { break-inside: avoid }
+  #pair-export, #puzzle #cu-turns, #puzzle .cu-look, .cu-display > p, .cu-commands > :not(.cu-record) { display: none }
+  #compare .pair-timing { overflow: visible }
+  #puzzle .cu-game { display: block }
+  #puzzle .cu-commands { padding: .35rem 1rem }
+  #puzzle #cu-board { height: 68mm }
+}
 @media(min-width:992px) {
   .navbar-nav { font-size:.92rem; gap:clamp(0px, calc(5vw - 52px), .6rem) }
   .navbar-nav .nav-link { white-space:nowrap }
