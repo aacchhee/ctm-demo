@@ -23,7 +23,13 @@
 #compare .pair-view:focus-visible { outline-offset:-4px }
 .pair-timing { padding:1.1rem; margin:1rem auto }
 #compare #pair-run, #compare #pair-all { background:#076d68; color:white }
-#pair-status { display:inline-block; margin:.5rem; font-size:.95rem }
+#pair-summary { scroll-margin-top:5.2rem; padding:.85rem; margin:.75rem 0; border:var(--line); border-radius:15px; background:white }
+.pair-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem }
+#compare #pair-summary-title { margin:0; font-size:1.25rem }
+#pair-csv { display:inline-flex; align-items:center; min-height:44px; padding:.4rem .85rem; border-radius:.5rem; color:white; background:#076d68; text-decoration:none; font-weight:600 }
+#pair-csv:hover { background:#064e4b }
+#pair-status { margin:.25rem 0; font-size:.95rem }
+#compare #pair-results { margin-top:.35rem }
 #compare table { margin:1rem 0; width:100%; font-variant-numeric:tabular-nums }
 #compare th,#compare td { text-align:right; padding:.4rem; border-bottom:var(--line) }
 #compare th:first-child { text-align:left }
@@ -54,12 +60,16 @@
 #pair-results th span { display:block; font-weight:400; color:#425a6b; font-size:.85em }
 #pair-results td { white-space:nowrap }
 #pair-results td:nth-child(2),#pair-results td:nth-child(4) { border-left:var(--line) }
-.pair-timing { scroll-margin-top:5.5rem }
 @media(max-width:520px) {
   #compare #pair-all { margin-left:0 }
-  #compare .pair-timing { padding:.55rem }
+  #compare .pair-timing, #pair-summary { padding:.55rem }
+  #pair-results caption { font-size:.82rem; padding:.2rem 0 }
   #compare #pair-results { font-size:.78rem; table-layout:fixed; line-height:1.32 }
   #compare #pair-results th, #compare #pair-results td { padding:.4rem .12rem; overflow-wrap:anywhere }
   #compare #pair-results th[rowspan] { width:29% }
 }
 #pair-progress { scroll-margin-top:5.2rem }
+@media print {
+  #pair-csv { display:none }
+  #pair-summary { break-inside:avoid }
+}

@@ -1,4 +1,5 @@
 """Exercise the cube and linked renderer comparison on the rendered site."""
+import csv
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import math
@@ -162,6 +163,65 @@ def cube(page, origin, fallback):
     print('Cube turns, solution, undo/redo, mobile and orbit passed', 'SVG' if fallback else 'WebGL')
 
 
+def check_summary(page):
+    assert page.locator('#pair-results').is_visible(), page.locator('#pair-status').inner_text()
+    assert page.evaluate("""() => {
+        const visible = s => {
+            const r = document.querySelector(s).getBoundingClientRect();
+            return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
+        };
+        const csv = document.querySelector('#pair-csv'), rect = csv.getBoundingClientRect();
+        return ['#pair-summary h2', '#pair-csv', '#pair-results tbody tr'].every(visible) &&
+            document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === csv;
+    }""")
+    report = page.locator('#pair-text').input_value().splitlines()
+    with page.expect_download() as saved:
+        page.get_by_text('Export CSV', exact=True).click()
+    assert saved.value.suggested_filename.endswith('.csv')
+    with saved.value.path().open(encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.reader(stream))
+    assert rows[0] == report[3].split('\t') + ['JSXGraph', 'Browser']
+    assert rows[1:] == [line.split('\t') + report[1:3] for line in report[4:]]
+
+
+def phone(page, origin):
+    page.add_init_script("""window.screenRequests = [];
+        Object.defineProperty(navigator, 'wakeLock', {value: {
+            async request(kind) {
+                screenRequests.push(kind);
+                return { async release() { screenRequests.push('released'); } };
+            }
+        }});""")
+    page.goto(origin + '/compare.html')
+    page.wait_for_selector('#compare[data-mode="webgl2"]')
+    page.select_option('#shape', 'fold')
+    page.locator('#pair-run').tap()
+    page.wait_for_function("document.getElementById('pair-meter').value > 0")
+    # The toolbar retracts, leaving both plots exactly the same size.
+    page.set_viewport_size({'width': 360, 'height': 740})
+    page.wait_for_function("!document.querySelector('#pair-run').disabled", timeout=60000)
+    wait_frames(page)
+    check_summary(page)
+    report = page.locator('#pair-text').input_value()
+    page.set_viewport_size({'width': 740, 'height': 360})
+    wait_frames(page)
+    assert page.locator('#pair-results').is_visible()
+    assert page.locator('#pair-text').input_value() == report
+    page.set_viewport_size({'width': 360, 'height': 680})
+    page.locator('#pair-all').tap()
+    assert page.evaluate('screenRequests') == ['screen']
+    page.wait_for_function("document.getElementById('pair-meter').value > 12", timeout=120000)
+    page.locator('#pair-stop').tap()
+    page.wait_for_function("!document.querySelector('#pair-run').disabled")
+    wait_frames(page)
+    assert page.evaluate('screenRequests') == ['screen', 'released']
+    assert 'Stopped' in page.locator('#pair-status').inner_text()
+    assert page.locator('#pair-results tbody tr').count() >= 1
+    assert 'Radial waves' in page.locator('#pair-results tbody').inner_text()
+    check_summary(page)
+    print('Phone toolbar, rotation, completed comparisons and CSV passed')
+
+
 def compare(page, origin):
     page.goto(origin + '/compare.html')
     page.wait_for_selector('#compare[data-mode="webgl2"]')
@@ -240,6 +300,7 @@ def compare(page, origin):
     page.wait_for_function("!document.querySelector('#pair-all').disabled", timeout=360000)
     assert page.locator('#pair-results').is_visible(), page.locator('#pair-status').text_content()
     assert page.locator('#pair-results tbody tr').count() == 10
+    check_summary(page)
     assert angles(page) == before
     check_cameras()
     report = page.locator('#pair-text').input_value()
@@ -283,8 +344,10 @@ def run(site):
         origin = f'http://127.0.0.1:{server.server_port}'
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
             args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        for test, cpu in [(compare, False), (cube, False), (cube, True)]:
-            with browser.new_context(viewport={'width': 1200, 'height': 960}, has_touch=True,
+        for test, cpu in [(phone, False), (compare, False), (cube, False), (cube, True)]:
+            device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625)
+                      if test == phone else dict(viewport={'width': 1200, 'height': 960}))
+            with browser.new_context(**device, has_touch=True,
                                      reduced_motion='reduce' if cpu else 'no-preference', service_workers='block') as ctx:
                 ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin + '/') else r.abort())
                 page = ctx.new_page()
@@ -300,7 +363,7 @@ def run(site):
                     cube(page, origin, cpu)
                     check_print(page)
                 else:
-                    compare(page, origin)
+                    test(page, origin)
                 assert not errors, errors
         browser.close()
         server.shutdown()
