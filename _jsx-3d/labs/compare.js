@@ -128,7 +128,8 @@ function build(node, spec, gl) {
         if (!w || !h || (board.canvasWidth === w && board.canvasHeight === h)) return;
         board.renderer.resize(w, h);
         board.setBoundingBox([-r, r, r, -r], true);
-        if (!busy) clearResults();
+        // A resize can finish after cancellation. Keep the reason visible.
+        if (!busy && !$('pair-results').hidden) clearResults();
     });
     resize.observe(node);
     let lastFactor = factor;

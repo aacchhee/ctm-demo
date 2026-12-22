@@ -1,5 +1,6 @@
 ---
 pagetitle: "SVG and WebGL in one View3D"
+html-table-processing: none
 ---
 
 ```{=html}

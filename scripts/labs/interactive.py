@@ -129,6 +129,9 @@ def cube(page, origin, fallback):
 def compare(page, origin):
     page.goto(origin + '/compare.html')
     page.wait_for_selector('#compare[data-mode="webgl2"]')
+    # Quarto's table float can duplicate the ID and leave the inner table hidden.
+    assert page.locator('[id="pair-results"]').count() == 1
+    assert page.locator('table#pair-results').is_hidden()
 
     def check_cameras():
         wait_frames(page)
@@ -190,6 +193,13 @@ def compare(page, origin):
     assert page.locator('#pair-results').is_hidden()
     assert 'Stopped' in page.locator('#pair-status').inner_text()
     assert angles(page) == before
+    page.locator('#pair-run').click()
+    page.wait_for_selector('#pair-progress')
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    page.wait_for_function("!document.querySelector('#pair-run').disabled")
+    assert 'visible' in page.locator('#pair-status').inner_text()
+    assert page.locator('#pair-results').is_hidden() and page.locator('#pair-export').is_hidden()
+    assert angles(page) == before
     page.locator('#pair-all').click()
     page.wait_for_function("!document.querySelector('#pair-all').disabled", timeout=360000)
     assert page.locator('#pair-results').is_visible(), page.locator('#pair-status').text_content()
@@ -214,6 +224,16 @@ def compare(page, origin):
     assert page.locator('#shape').input_value() == 'saddle'
     print(report, flush=True)
     mobile(page)
+    check_cameras()
+    page.locator('#pair-run').click()
+    page.wait_for_selector('#pair-progress')
+    page.set_viewport_size({'width': 375, 'height': 800})
+    page.wait_for_function("!document.querySelector('#pair-run').disabled")
+    # A second layout pass after cancellation must preserve its explanation.
+    mobile(page)
+    wait_frames(page)
+    assert page.locator('#pair-results').is_hidden()
+    assert 'visible' in page.locator('#pair-status').inner_text()
     check_cameras()
     print('SVG and WebGL camera alignment, surface heights, measurements and resize passed')
 
