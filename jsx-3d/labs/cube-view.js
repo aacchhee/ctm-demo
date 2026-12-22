@@ -1,6 +1,7 @@
 // A single JSXGraph View3D. Only a face turn changes the mesh. Moving the
 // camera changes the projection, never the meanings of U, R, F, D, L and B.
 import { COLORS, rotation, slots } from './cube-model.js';
+import { observeBoardSize } from './board-size.js';
 
 const rad = Math.PI / 180;
 const homeAngle = [36, 27];
@@ -179,13 +180,7 @@ export function createCubeView(node, cube) {
         svg = needSVG() ? fallback(board, view, colors, twist) : null;
     });
     board.unsuspendUpdate();
-    const observer = new ResizeObserver(() => {
-        if (destroyed || !host.clientWidth || !host.clientHeight ||
-            (board.canvasWidth === host.clientWidth && board.canvasHeight === host.clientHeight)) return;
-        board.renderer.resize(host.clientWidth, host.clientHeight);
-        board.setBoundingBox(bounds(), false);
-    });
-    observer.observe(host);
+    const observer = observeBoardSize(board, () => board.setBoundingBox(bounds(), false));
 
     function draw(nextColors, nextTwist) {
         colors = nextColors;
