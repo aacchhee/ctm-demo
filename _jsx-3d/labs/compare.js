@@ -19,6 +19,14 @@ function rainbow(x, y, z) {
     });
 }
 
+// A folded sheet can be represented by just two planar quadrilaterals.
+// Compare this with a sparse net and a changing, densely sampled height field.
+const canopy = (x, y) => factor * (x * x - y * y);
+function terrain(x, y) {
+    const peak = (cx, cy) => Math.exp(-0.34 * ((x - cx) ** 2 + (y - cy) ** 2));
+    return 4.5 * (peak(-factor, 0.55) + peak(factor, -0.55)) - 2.45;
+}
+
 const shapes = {
     ripple: {
         title: 'Colour map', grid: [40, 40], projection: 'central', extent: 1.95,
@@ -47,12 +55,46 @@ const shapes = {
         gl: { colorMap: '#f97c40', fillOpacity: 0.7, wire: { visible: false } }
     },
     saddle: {
+        control: ['Slope factor', -0.16, 0.16, 0.01, 0.11],
         title: 'Wireframe', grid: [70, 70], projection: 'parallel', extent: 1.94,
         prompt: 'Move the slope factor through zero. Watch how the red tangent plane tilts at the marked point.',
         detail: '70 × 70 cells · Parallel projection · z = sxy + 2. The red patch touches the surface at x = y = 2. The point and patch are SVG on both boards.',
         parents: [(x, y) => factor * x * y + 2, box, box],
         svg: { strokeWidth: 0.5, strokeColor: '#166c7c' },
         gl: { dataKey: () => factor, colorMap: '#36b4b6', wire: { visible: true, lines: 70, strength: 0.36 } }
+    },
+    fold: {
+        title: 'Two faces', grid: [2, 1], projection: 'parallel', extent: 1.43,
+        control: ['Opening angle', 30, 180, 1, 115],
+        prompt: 'Close the book halfway, then look along the spine. How many faces have to move as it opens?',
+        detail: '2 × 1 cells · Parallel projection · Two rigid pages rotate around a common edge. The slider sets the angle between them in degrees.',
+        parents: [
+            (u, v) => u * Math.sin(factor * rad / 2), (u, v) => v,
+            (u, v) => factor === 180 ? -1 : Math.abs(u) * Math.cos(factor * rad / 2) - 1,
+            [-4.6, 4.6], [-3.6, 3.6]
+        ],
+        svg: { type: 'shader', tiling: 'rectangle', polyhedron: { fillOpacity: 1, strokeColor: '#14465f',
+            strokeWidth: 1, shader: { type: 'angle', hue: 200, saturation: 70, minLightness: 30, maxLightness: 74 } } },
+        gl: { dataKey: () => factor, colorMap: '#348eca', wire: { visible: false } }
+    },
+    canopy: {
+        title: 'Cable net', grid: [6, 6], projection: 'parallel', extent: 1.66,
+        control: ['Curvature', -0.16, 0.16, 0.01, 0.12],
+        prompt: 'Move the curvature across zero. Which two sides go up when the other two come down?',
+        detail: '6 × 6 cells · Parallel projection · The roof follows z = a(x² − y²). Compare the sparse SVG net with a filled, triangulated skin.',
+        parents: [canopy, box, box],
+        svg: { strokeWidth: 2, strokeColor: '#5d4ba0' },
+        gl: { dataKey: () => factor, colorMap: '#9a86e2', wire: { visible: true, lines: 6, strength: 0.8 } }
+    },
+    terrain: {
+        title: 'Colour map', grid: [44, 44], projection: 'parallel', extent: 1.66,
+        control: ['Peak offset', 1, 3.5, 0.01, 2.2],
+        prompt: 'Bring the summits closer. Watch how the height of the pass between the peaks changes.',
+        detail: '44 × 44 cells · Parallel projection · Two Gaussian hills overlap. Turning the camera preserves the heights. Moving the peaks recalculates them.',
+        parents: [terrain, box, box],
+        svg: { type: 'colormap', tiling: 'rectangle', colormap: { min: [-3.5, 240], max: [3.5, 0], s: 0.7, v: 0.9 },
+            polyhedron: { strokeWidth: 0.25, fillOpacity: 1 } },
+        gl: { dataKey: () => factor, colorMap: rainbow, lighting: false, wire: { visible: true, lines: 44, strength: 0.16 } }
     }
 };
 
@@ -86,7 +128,7 @@ function build(node, spec, gl) {
         if (!w || !h || (board.canvasWidth === w && board.canvasHeight === h)) return;
         board.renderer.resize(w, h);
         board.setBoundingBox([-r, r, r, -r], true);
-        $('pair-results').hidden = true;
+        if (!busy) clearResults();
     });
     resize.observe(node);
     let lastFactor = factor;
@@ -120,13 +162,15 @@ function draw() {
     }
 }
 function schedule() {
+    if (!$('pair-results').hidden) clearResults();
     pending ??= requestAnimationFrame(draw);
 }
 function home() {
+    clearResults();
     drag = null;
     az = 56;
-    el = 28;
-    factor = 0.11;
+    el = $('shape').value === 'fold' ? 54 : 28;
+    factor = shapes[$('shape').value].control?.[4] ?? 0;
     if (pending != null) cancelAnimationFrame(pending);
     draw();
 }
@@ -134,13 +178,20 @@ function change() {
     const spec = shapes[$('shape').value];
     drag = null;
     for (const item of pair) item.destroy();
+    factor = spec.control?.[4] ?? 0;
     pair = [build($('svg-view'), spec, false), build($('gl-view'), spec, true)];
     $('left-kind').textContent = spec.title;
     $('compare-prompt').textContent = spec.prompt;
     $('pair-detail').textContent = spec.detail;
-    $('param-label').hidden = spec !== shapes.saddle;
-    $('pair-results').hidden = true;
-    $('pair-status').textContent = '';
+    $('param-label').hidden = !spec.control;
+    $('pair-task').querySelector('[value=geometry]').disabled = !spec.control;
+    if (!spec.control) $('pair-task').value = 'orbit';
+    if (spec.control) {
+        const [title, min, max, step] = spec.control;
+        $('param-name').textContent = title;
+        Object.assign($('param'), { min, max, step });
+    }
+    clearResults();
     const current = pair[1], gl = current.view.glLayer();
     const mode = () => {
         if (pair[1] !== current) return;
@@ -185,65 +236,191 @@ $('az').oninput = () => { az = $('az').valueAsNumber; schedule(); };
 $('el').oninput = () => { el = $('el').valueAsNumber; schedule(); };
 $('param').oninput = () => { factor = $('param').valueAsNumber; schedule(); };
 
-function median(values) {
-    const sorted = values.slice().sort((a, b) => a - b);
-    return (sorted[11] + sorted[12]) / 2;
+const RUNS = 3, HALF = 12, WARMUP = 3;
+const mean = values => values.reduce((sum, v) => sum + v, 0) / values.length;
+const sceneLabel = () => $('shape').selectedOptions[0].text;
+const taskLabel = changing => changing ? 'Shape change' : 'Rotation';
+
+function displayResults(results) {
+    const body = $('pair-results').querySelector('tbody');
+    body.replaceChildren();
+    const details = [
+        'JSXGraph View3D · milliseconds per step · 3 runs × 24 steps per renderer · full detail',
+        'JSXGraph ' + (window.JXG.version || '') + ' · ' + compare.dataset.revision,
+        navigator.userAgent,
+        'Scene\tTask\tPlot CSS px\tDPR\tGL mode\tBuffer px\tInitial camera and parameter\tRenderer\tRun\tBoard update ms\tNext frame ms'
+    ];
+    for (const { name, task, size, dpr, mode, buffer, start, runs } of results) {
+        const row = body.insertRow(), label = document.createElement('th'), activity = document.createElement('span');
+        label.scope = 'row';
+        activity.textContent = task;
+        label.append(name, activity);
+        row.append(label);
+        const averages = runs.map(series => ({
+            sync: mean(series.map(r => r.sync)), frame: mean(series.map(r => r.frame))
+        }));
+        for (const key of ['sync', 'frame']) {
+            for (const result of averages) row.insertCell().textContent = result[key].toFixed(2);
+        }
+        runs.forEach((series, i) => {
+            [...series, averages[i]].forEach(({ sync, frame }, j) => {
+                details.push([name, task, size, dpr, mode, buffer, start, i ? 'GL3D' : 'SVG',
+                    j === series.length ? 'Mean' : j + 1, sync.toFixed(3), frame.toFixed(3)].join('\t'));
+            });
+        });
+    }
+    $('pair-text').value = details.join('\n');
+    $('pair-export').hidden = false;
+    $('pair-results').hidden = false;
+    $('pair-status').textContent = results.length === 1 ? 'Complete' : 'All ' + results.length + ' comparisons complete';
 }
-async function measure() {
-    if (busy) return;
-    busy = true;
-    drag = null;
-    let interrupted = false;
-    const interrupt = () => { interrupted = true; };
-    window.addEventListener('resize', interrupt);
-    document.addEventListener('visibilitychange', interrupt);
-    const controls = compare.querySelectorAll('button,select,input');
-    controls.forEach(c => c.disabled = true);
-    const status = $('pair-status'), table = $('pair-results'), rows = table.querySelector('tbody');
-    table.hidden = true;
-    rows.replaceChildren();
+
+// Timed stages run one board at a time. Reverse the starting renderer on the
+// next pass, and give each renderer both an early and a late block per run.
+async function sample(changing, check) {
+    const control = shapes[$('shape').value].control;
+    const initial = factor, runs = [[], []], name = sceneLabel(), task = taskLabel(changing);
+    const b = pair[0].board, layer = pair[1].view.glLayer();
+    const size = b.canvasWidth + '×' + b.canvasHeight;
+    const initialMode = layer.mode, dpr = devicePixelRatio;
+    const start = az.toFixed(1) + '° / ' + el.toFixed(1) + '°' + (control ? ' / ' + control[0] + ' ' + initial : '');
+    const buffer = layer.gl.drawingBufferWidth + '×' + layer.gl.drawingBufferHeight;
     try {
-        if (document.hidden || !pair[1].view.glLayer().live) throw Error('Keep the pictures visible with WebGL enabled.');
-        const samples = pair.map(() => ({ sync: [], frames: [] }));
-        // Two passes in opposite order. Both views traverse the same path in isolation.
-        for (const [index, offset] of [[0, 0], [1, 0], [1, 12], [0, 12]]) {
-            status.textContent = 'Measuring ' + (index ? 'WebGL' : 'SVG') + '…';
-            const item = pair[index];
-            await next();
-            for (let i = -3; i < 12; i++) {
-                if (document.hidden || !pair[1].view.glLayer().live) throw Error('Keep the pictures visible with WebGL enabled.');
-                if (interrupted) throw Error('The window changed. Run again with the page visible.');
-                const t = performance.now();
-                item.pose(az + (offset + i + 1) * 1.2, el);
-                const dt = performance.now() - t;
+        for (let run = 0; run < RUNS; run++) {
+            const samples = pair.map(() => ({ sync: [], frames: [] }));
+            for (const [side, offset] of [[0, 0], [1, 0], [1, HALF], [0, HALF]]) {
+                const index = side ^ (run % 2), item = pair[index];
+                $('pair-now').textContent = name + ' · ' + task + ' · ' + (index ? 'GL3D' : 'SVG') +
+                    ' · run ' + (run + 1) + ' of ' + RUNS;
                 await next();
-                if (i >= 0) {
-                    samples[index].sync.push(dt);
-                    samples[index].frames.push(performance.now() - t);
+                for (let i = -WARMUP; i < HALF; i++) {
+                    check();
+                    const step = offset + i + 1;
+                    if (changing) {
+                        const t = (step + WARMUP - 1) / (2 * HALF + WARMUP - 1);
+                        factor = control[1] + (control[2] - control[1]) * t;
+                    }
+                    const t = performance.now();
+                    item.pose(changing ? az : az + step * 1.2, el);
+                    const sync = performance.now() - t;
+                    await next();
+                    const frame = performance.now() - t;
+                    if (i >= 0) {
+                        samples[index].sync.push(sync);
+                        samples[index].frames.push(frame);
+                    }
                 }
+                check();
+                if (devicePixelRatio !== dpr || initialMode !== layer.mode ||
+                    pair.some(p => p.board.canvasWidth + '×' + p.board.canvasHeight !== size) ||
+                    layer.gl.drawingBufferWidth + '×' + layer.gl.drawingBufferHeight !== buffer) {
+                    throw Error('The plot or renderer changed. Repeat at a fixed window size.');
+                }
+                $('pair-meter').value++;
             }
+            samples.forEach(({ sync, frames }, i) => runs[i].push({ sync: mean(sync), frame: mean(frames) }));
         }
-        if (interrupted) throw Error('The window changed. Run again with the page visible.');
-        for (const [i, { sync, frames }] of samples.entries()) {
-            const row = rows.insertRow();
-            const label = document.createElement('th');
-            label.scope = 'row';
-            label.textContent = i ? 'WebGL' : 'SVG';
-            row.append(label);
-            for (const series of [sync, frames]) row.insertCell().textContent = median(series).toFixed(1) + ' ms';
-        }
-        status.textContent = '24 poses each · median time';
-        table.hidden = false;
-    } catch (e) {
-        status.textContent = e.message;
+        return { name, task, size, buffer, dpr: devicePixelRatio, mode: layer.mode, start, runs };
     } finally {
-        window.removeEventListener('resize', interrupt);
-        document.removeEventListener('visibilitychange', interrupt);
+        factor = initial;
         draw();
-        busy = false;
-        controls.forEach(c => c.disabled = false);
     }
 }
 
-$('pair-run').onclick = measure;
+async function measure(all) {
+    if (busy) return;
+    busy = true;
+    drag = null;
+    const original = { shape: $('shape').value, task: $('pair-task').value, az, el, factor };
+    const controls = compare.querySelectorAll('button:not(#pair-stop),select,input');
+    const scenes = all ? Object.keys(shapes) : [original.shape], results = [];
+    const count = all ? scenes.reduce((n, key) => n + (shapes[key].control ? 2 : 1), 0) : 1;
+    let message = '';
+    const interrupt = () => { message = 'The window changed. Run again with the page visible.'; };
+    const check = () => {
+        if (message) throw Error(message);
+        if (document.hidden || !pair[1].view.glLayer().live) throw Error('Keep the pictures visible with WebGL enabled.');
+    };
+    if (pending != null) {
+        cancelAnimationFrame(pending);
+        draw();
+    }
+    clearResults();
+    controls.forEach(c => c.disabled = true);
+    $('pair-stop').onclick = () => { message = 'Stopped. No partial timings were saved.'; };
+    $('pair-meter').max = count * RUNS * 4;
+    $('pair-meter').value = 0;
+    $('pair-now').textContent = 'Preparing…';
+    $('pair-progress').hidden = false;
+    $('pair-progress').scrollIntoView({ block: 'start', behavior: 'instant' });
+    const visibility = new IntersectionObserver(entries => {
+        if (entries.some(entry => !entry.isIntersecting)) interrupt();
+    });
+    for (const node of document.querySelectorAll('.pair-view')) visibility.observe(node);
+    document.addEventListener('visibilitychange', interrupt);
+    window.addEventListener('resize', interrupt);
+    try {
+        for (const key of scenes) {
+            if (all) {
+                $('shape').value = key;
+                if (compare.dataset.shape !== key) change();
+                else home();
+            }
+            // Wait for layout, the intersection observer and the first GL frame.
+            await next();
+            await next();
+            for (let i = 0; i < 20 && pair[1].view.glLayer().mode === 'pending' && !message; i++) await next();
+            check();
+            const tasks = all ? (shapes[key].control ? [false, true] : [false]) : [original.task === 'geometry'];
+            for (const changing of tasks) {
+                $('pair-task').value = changing ? 'geometry' : 'orbit';
+                results.push(await sample(changing, check));
+            }
+        }
+        check();
+    } catch (error) {
+        message = error.message;
+    } finally {
+        visibility.disconnect();
+        document.removeEventListener('visibilitychange', interrupt);
+        window.removeEventListener('resize', interrupt);
+        if (original.shape !== compare.dataset.shape) {
+            $('shape').value = original.shape;
+            change();
+        }
+        $('pair-task').value = original.task;
+        az = original.az;
+        el = original.el;
+        factor = original.factor;
+        draw();
+        controls.forEach(c => c.disabled = false);
+        $('pair-progress').hidden = true;
+        busy = false;
+    }
+    if (message) $('pair-status').textContent = message;
+    else displayResults(results);
+    document.querySelector('.pair-timing').scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+$('pair-copy').onclick = async () => {
+    const text = $('pair-text');
+    try {
+        await navigator.clipboard.writeText(text.value);
+        $('copy-status').textContent = 'Results copied.';
+    } catch {
+        text.parentElement.open = true;
+        text.focus();
+        text.select();
+        $('copy-status').textContent = 'Use the copy command on the selected text.';
+    }
+};
+function clearResults() {
+    $('pair-export').hidden = true;
+    $('copy-status').textContent = '';
+    $('pair-results').hidden = true;
+    $('pair-status').textContent = '';
+}
+$('pair-task').onchange = clearResults;
+$('pair-run').onclick = () => measure(false);
+$('pair-all').onclick = () => measure(true);
 change();

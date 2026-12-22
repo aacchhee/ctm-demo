@@ -13,7 +13,7 @@
 .pair-angles label { flex:1 1 170px }
 #compare input { display:block; width:100%; accent-color:#087470; border:0; padding:0; min-height:27px }
 .pair-angles output { float:right; font-weight:500; font-variant-numeric:tabular-nums }
-.pair-scenes { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.pair-scenes { display:grid; max-width:940px; margin:auto; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr)) }
 .pair-pane,.pair-timing { border:var(--line); background:white; border-radius:15px; overflow:hidden }
 #compare .pair-pane h2 { display:flex; margin:0; padding:.7rem .9rem; align-items:center; justify-content:space-between; border-bottom:var(--line) }
 .pair-pane h2 span:last-child { font-size:.88rem; color:#50697d; font-weight:500 }
@@ -22,7 +22,7 @@
 .pair-view:active { cursor:grabbing }
 #compare .pair-view:focus-visible { outline-offset:-4px }
 .pair-timing { padding:1.1rem; margin:1rem auto }
-#compare #pair-run { background:#076d68; color:white }
+#compare #pair-run, #compare #pair-all { background:#076d68; color:white }
 #pair-status { display:inline-block; margin:.5rem; font-size:.95rem }
 #compare table { margin:1rem 0; width:100%; font-variant-numeric:tabular-nums }
 #compare th,#compare td { text-align:right; padding:.4rem; border-bottom:var(--line) }
@@ -38,3 +38,28 @@
   .pair-timing { padding:.75rem }
   #compare table { font-size:.86rem }
 }
+
+#pair-export { margin:.5rem 0 }
+#pair-export details { margin:.7rem 0 }
+#pair-text { display:block; margin:.5rem 0; width:100%; font: .84rem/1.5 monospace; border:var(--line); padding:.5rem }
+#compare .pair-timing select, #compare .pair-timing button { margin:.22rem 0 }
+#compare [hidden] { display:none!important }
+
+#compare #pair-all { margin-left:auto }
+#pair-progress { display:flex; flex-wrap:wrap; gap:.55rem; justify-content:space-between; align-items:center; margin:.6rem 0; padding:.4rem .6rem; background:#e4f4f1; border-radius:10px; color:#164f50 }
+#pair-now { flex:1 1 270px; font-weight:600 }
+#pair-meter { accent-color:#08746a; max-width:60%; flex:1 1 140px }
+#pair-results caption { caption-side:top; color:#465d6d; text-align:left; font-size:.91rem }
+#pair-results th[colspan] { text-align:center }
+#pair-results th span { display:block; font-weight:400; color:#425a6b; font-size:.85em }
+#pair-results td { white-space:nowrap }
+#pair-results td:nth-child(2),#pair-results td:nth-child(4) { border-left:var(--line) }
+.pair-timing { scroll-margin-top:5.5rem }
+@media(max-width:520px) {
+  #compare #pair-all { margin-left:0 }
+  #compare .pair-timing { padding:.55rem }
+  #compare #pair-results { font-size:.78rem; table-layout:fixed; line-height:1.32 }
+  #compare #pair-results th, #compare #pair-results td { padding:.4rem .12rem; overflow-wrap:anywhere }
+  #compare #pair-results th[rowspan] { width:29% }
+}
+#pair-progress { scroll-margin-top:5.2rem }

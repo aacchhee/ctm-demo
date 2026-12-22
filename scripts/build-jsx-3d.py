@@ -226,6 +226,8 @@ def assemble(work, local, require_pins=False, browser=False):
         for file in pages.glob(pattern):
             shutil.copy2(file, lesson)
     # Link the maintainer guide to the source behind this specific build.
+    comparison = lesson / 'compare.qmd'
+    comparison.write_text(comparison.read_text().replace('JSXGRAPH_REV', revisions['jsxgraph']))
     guide = lesson / 'maintainers.qmd'
     guide.write_text(guide.read_text().replace('JSXGRAPH_REV', revisions['jsxgraph'])
                      .replace('QUARTO_REV', revisions['jsxgraph-quarto']))

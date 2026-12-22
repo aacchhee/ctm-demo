@@ -153,10 +153,18 @@ def compare(page, origin):
         })""")
         assert len(z) == 2 and all(math.isclose(x, expected, abs_tol=1e-6) for x in z), (z, expected)
 
-    for shape in ['saddle', 'klein', 'ripple', 'saddle']:
+    for shape in ['saddle', 'klein', 'ripple', 'fold', 'canopy', 'terrain', 'saddle']:
         page.select_option('#shape', shape)
         page.wait_for_selector(f'#compare[data-shape="{shape}"][data-mode="webgl2"]')
         check_cameras()
+        if shape == 'fold':
+            for opening in ['180', '70']:
+                page.locator('#param').fill(opening)
+                wait_frames(page)
+                assert page.evaluate("""() => Object.values(JXG.boards).some(b => {
+                    const v = b.objectsList.find(e => e.elType === 'view3d');
+                    return v.glLayer(false)?.drawables.find(s => s.kind === 'surface')?.mesh().indices.length === 12;
+                })"""), opening
         if shape == 'saddle':
             heights(4.75)
             page.locator('#param').fill('-0.1')
@@ -173,9 +181,38 @@ def compare(page, origin):
     before = angles(page)
     page.locator('#pair-run').click()
     page.wait_for_selector('#pair-results tbody tr', timeout=60000)
-    assert page.locator('#pair-results tbody tr').count() == 2
-    assert all(float(s.split()[0]) > 0 for s in page.locator('#pair-results tbody td').all_text_contents())
+    assert page.locator('#pair-results tbody tr').count() == 1
+    assert all(float(s) >= 0 for s in page.locator('#pair-results tbody td').all_text_contents())
     assert angles(page) == before
+    page.evaluate("document.getElementById('pair-all').click()")
+    page.locator('#pair-stop').click()
+    page.wait_for_function("!document.querySelector('#pair-all').disabled")
+    assert page.locator('#pair-results').is_hidden()
+    assert 'Stopped' in page.locator('#pair-status').inner_text()
+    assert angles(page) == before
+    page.locator('#pair-all').click()
+    page.wait_for_function("!document.querySelector('#pair-all').disabled", timeout=360000)
+    assert page.locator('#pair-results').is_visible(), page.locator('#pair-status').text_content()
+    assert page.locator('#pair-results tbody tr').count() == 10
+    assert angles(page) == before
+    check_cameras()
+    report = page.locator('#pair-text').input_value()
+    assert page.locator('#compare').get_attribute('data-revision') in report
+    rows = [s.split('\t') for s in report.splitlines()[4:]]
+    assert len(rows) == 80 and len({r[0] for r in rows}) == 6
+    for i in range(0, len(rows), 4):
+        group = rows[i:i+4]
+        assert [r[-3] for r in group] == ['1', '2', '3', 'Mean']
+        assert group[0][-4] == ('SVG' if i % 8 == 0 else 'GL3D')
+        for column in [-1, -2]:
+            average = sum(float(row[column]) for row in group[:3]) / 3
+            assert abs(float(group[-1][column]) - average) < 0.0011
+    page.evaluate("Object.defineProperty(navigator, 'clipboard', { value: null })")
+    page.locator('#pair-copy').click()
+    assert page.locator('#pair-text').is_visible()
+    assert page.locator('#pair-text').evaluate("t => t.selectionEnd - t.selectionStart === t.value.length")
+    assert page.locator('#shape').input_value() == 'saddle'
+    print(report, flush=True)
     mobile(page)
     check_cameras()
     print('SVG and WebGL camera alignment, surface heights, measurements and resize passed')
