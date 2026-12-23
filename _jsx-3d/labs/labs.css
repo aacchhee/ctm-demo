@@ -161,7 +161,7 @@
 #lab .lab-model p, #lab .lab-formats p { max-width:85ch; margin-top:.35rem }
 .lab-route { margin:0 0 .8rem }
 #lab .lab-read { font-size:.95rem; margin:.8rem .25rem }
-.lab-focus { background:#edf4fa; border-radius:12px; padding:.75rem 1.1rem; scroll-margin-top:5rem }
+.lab-focus { background:#edf4fa; border-radius:12px; padding:.75rem 1.1rem; scroll-margin-top:.5rem }
 #lab .lab-focus h2 { margin:.25rem 0 }
 #lab .lab-record-prompt { margin-top:.3rem; font-weight:580; font-size:.93rem; color:#285478 }
 .lab-observation { padding:.85rem 0 0; border-top:1px solid var(--line); margin-top:.55rem }
@@ -185,7 +185,7 @@
 }
 
 /* The first experiment keeps one adjustable quantity next to one live reading. */
-#lab .lab-start, #lab .lab-route, #lab .lab-maths, #lab .lab-quiz, #lab .lab-checks { scroll-margin-top:5rem }
+#lab .lab-start, #lab .lab-route, #lab .lab-maths, #lab .lab-quiz, #lab .lab-checks { scroll-margin-top:.5rem }
 #lab .lab-start { background:#e5f3f0; border-radius:12px; margin-bottom:.7rem; padding:.65rem 1rem }
 #lab .lab-start strong, #lab .lab-maths strong { color:var(--sea); margin-right:.45em }
 #lab .lab-comparison { grid-area:1 / 1 / 2 / -1; background:#f4f9fa; padding:.55rem 1rem; border-bottom:1px solid var(--line) }
