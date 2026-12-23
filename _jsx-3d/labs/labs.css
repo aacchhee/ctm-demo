@@ -235,3 +235,7 @@
   #lab .lab-after-start .lab-subhead { margin-bottom:.47rem }
   #lab .lab-maths { padding:.8rem }
 }
+
+@media (forced-colors: active) {
+  #lab svg text { fill:CanvasText !important }
+}

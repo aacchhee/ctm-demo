@@ -207,6 +207,22 @@ def check_summary(page):
     assert rows[1:] == [line.split('\t') + report[1:3] for line in report[4:]]
 
 
+def forced_colours(page, origin):
+    page.emulate_media(forced_colors='active', color_scheme='dark')
+    page.goto(origin + '/lab-waves.html')
+    page.wait_for_selector('.lab-graphic svg text')
+    assert page.evaluate("""() => {
+        const sample = document.createElement('span');
+        sample.style.color = 'CanvasText';
+        document.body.append(sample);
+        const foreground = getComputedStyle(sample).color;
+        sample.remove();
+        const labels = [...document.querySelectorAll('.lab-graphic svg text')]
+            .filter(t => t.textContent.trim() && t.getBoundingClientRect().width);
+        return labels.length > 0 && labels.every(t => getComputedStyle(t).fill === foreground);
+    }"""), 'lab axis labels must follow the forced foreground colour'
+
+
 def keyboard_scroll(page, origin):
     # Returning to a control near the top of the viewport must leave it in view.
     page.set_viewport_size({'width': 1280, 'height': 720})
@@ -398,7 +414,7 @@ def run(site):
         origin = f'http://127.0.0.1:{server.server_port}'
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
             args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        for test, cpu in [(keyboard_scroll, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
+        for test, cpu in [(forced_colours, False), (keyboard_scroll, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
             device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625,
                            user_agent='Mozilla/5.0 (Linux; Android 16; wv) AppleWebKit/537.36 '
                                       'Version/4.0 Chrome/154.0.0.0 Mobile Safari/537.36')
