@@ -237,5 +237,5 @@
 }
 
 @media (forced-colors: active) {
-  #lab svg text { fill:CanvasText !important }
+  #lab svg text { fill:CanvasText !important; stroke:Canvas !important; stroke-width:3px !important; paint-order:stroke }
 }

@@ -268,8 +268,9 @@ def forced_colours(page, origin):
         sample.remove();
         const labels = [...document.querySelectorAll('.lab-graphic svg text')]
             .filter(t => t.textContent.trim() && t.getBoundingClientRect().width);
-        return labels.length > 0 && labels.every(t => getComputedStyle(t).fill === foreground);
-    }"""), 'lab axis labels must follow the forced foreground colour'
+        return labels.length > 0 && labels.every(t => getComputedStyle(t).fill === foreground
+            && getComputedStyle(t).stroke !== foreground);
+    }"""), 'lab labels must follow the forced foreground colour and keep an outline in the other one'
 
 
 def keyboard_scroll(page, origin):
