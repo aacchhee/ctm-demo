@@ -189,3 +189,17 @@ test('the paper case supplies both tip positions from an independent half-degree
     assert.match(length.method, /sin/);
     assert.match(length.options[length.answer], /starting gap doubles/i);
 });
+
+test('a moving flat time slice uses a small grid and keeps the original wire density', () => {
+    const model = lab.create();
+    for (const t of [0, 0.71, 5]) {
+        const frame = model.frame({ upper: 120, lower: 10.1, predicted: true, t });
+        const [{ parents: [height, u, v], attrs }] = frame.scene.surfaces;
+        assert.deepEqual([u, v], [[-2, 2], [-2, 2]]);
+        assert.ok(attrs.resolution <= 2);
+        assert.equal(attrs.wire.lines, 4);
+        for (const x of [-2, -0.13, 2]) for (const y of [-2, 0.19, 2]) {
+            assert.equal(height(x, y), t);
+        }
+    }
+});
