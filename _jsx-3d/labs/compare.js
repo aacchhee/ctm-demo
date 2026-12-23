@@ -112,7 +112,7 @@ function addTangent(view) {
 function build(node, spec, gl) {
     const r = spec.extent;
     const board = JSXGraph.initBoard(node.id, {
-        boundingbox: [-r, r, r, -r], axis: false, showNavigation: false, showCopyright: false,
+        title: (gl ? 'WebGL' : 'SVG') + ' plot', boundingbox: [-r, r, r, -r], axis: false, showNavigation: false, showCopyright: false,
         keepaspectratio: true, registerEvents: false, pan: { enabled: false }, zoom: { enabled: false }
     });
     board.suspendUpdate();

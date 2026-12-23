@@ -82,7 +82,7 @@ section.level2 + section.level2 { margin-top: 2.2rem }
 }
 /* Long commands and table cells in the guide must fit a phone screen. */
 main :is(p, li, table) code { white-space: normal; overflow-wrap: anywhere }
-main :is(th, td) { overflow-wrap: anywhere }
+@media (max-width: 340px) { main :is(th, td) { overflow-wrap: anywhere } }
 
 @media print {
   /* Quarto's page grid can push an entire interactive section onto page two. */

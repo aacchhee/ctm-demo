@@ -87,7 +87,7 @@ python3 scripts/build-jsx-3d.py
 python3 scripts/labs/ctm_browser.py _jsx-3d/_site
 ```
 
-Commit the XML alongside its sources. CI runs the native browser test with `--browser`. The CTM page has its own Quarto project. [ctm_native.py](../scripts/labs/ctm_native.py) fetches three exact CTM commits, the verified Maxima runtime-v4 release and local MathJax assets. This step needs network access even with `--local`. Only the staged CTM board switches from its stock core to the combined script. Its sandbox, input bridge and policy stay in place. The runtime includes its licence and source notices. See `stack/build.json` and `stack/sources.txt` in the output.
+Commit the XML alongside its sources. CI runs the native browser test with `--browser`. The CTM page has its own Quarto project. [ctm_native.py](../scripts/labs/ctm_native.py) fetches three exact CTM commits, the verified Maxima runtime-v4 release and local MathJax assets. This step needs network access even with `--local`. Only the staged CTM board switches from its stock core to the combined script. Its sandbox and policy stay in place, and its input bridge gets one more line for answers typed after a failed plot. The runtime includes its licence and source notices. See `stack/build.json` and `stack/sources.txt` in the output.
 
 The Moodle exports use STACK's `overridejs` to load that same combined file at the demo URL. For a course, host a trusted copy and change the URL before import. Preview it with the site's actual script policy. The builder verifies both new hashes in `pins.json`. The combined bytes are `jsxgraphcore.js`, a newline, a semicolon, a newline and `jsxgraph-gl3d.js`, in that order. Review both hashes when changing the JSXGraph pin.
 
