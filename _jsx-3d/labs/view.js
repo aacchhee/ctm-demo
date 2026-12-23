@@ -54,6 +54,8 @@ export function createView(root, isPlaying = () => false) {
     }
     const observer = new ResizeObserver(resize);
     observer.observe(host);
+    // Print layout can finish before the observer runs on this event-free board.
+    matchMedia('print').addEventListener('change', resize, { signal: events.signal });
 
     function start() {
         board = JSXGraph.initBoard(host, {

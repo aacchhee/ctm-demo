@@ -20,6 +20,28 @@ def wait_frames(page):
     page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))")
 
 
+def lab_print(page, origin):
+    page.goto(origin + '/lab-knot.html')
+    page.wait_for_selector('#lab[data-ready=true] .lab-board canvas')
+    wait_frames(page)
+    before = page.evaluate("""() => {
+        const b = Object.values(JXG.boards).find(b => b.containerObj.closest('.lab-board'));
+        const size = () => [b.canvasWidth, b.canvasHeight, b.containerObj.clientWidth, b.containerObj.clientHeight,
+            b.unitX, b.unitY];
+        window.labSize = size;
+        matchMedia('print').addEventListener('change', e => {
+            if (e.matches) window.paperSize = size();
+        });
+        return size();
+    }""")
+    page.pdf(format='A4')
+    w, h, width, height, sx, sy = page.evaluate('paperSize')
+    assert width < before[0] and abs(w - width) <= 1 and abs(h - height) <= 1, (w, h, width, height)
+    assert math.isclose(sx, sy), (sx, sy)
+    page.wait_for_function('width => labSize()[0] === width', arg=before[0])
+    assert page.evaluate('labSize()') == before
+
+
 def check_print(page):
     page.emulate_media(media='print')
     page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
@@ -469,7 +491,7 @@ def run(site):
         origin = f'http://127.0.0.1:{server.server_port}'
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
             args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        for test, cpu in [(page_controls, False), (forced_colours, False), (keyboard_scroll, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
+        for test, cpu in [(lab_print, False), (page_controls, False), (forced_colours, False), (keyboard_scroll, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
             device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625,
                            user_agent='Mozilla/5.0 (Linux; Android 16; wv) AppleWebKit/537.36 '
                                       'Version/4.0 Chrome/154.0.0.0 Mobile Safari/537.36')
