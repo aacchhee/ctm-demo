@@ -80,8 +80,9 @@ section.level2 + section.level2 { margin-top: 2.2rem }
 @media(max-width:600px) {
   section.level2 > div.jsxgraph-scene:has(> .sx-scene) { padding: 6px; border-radius: 10px }
 }
-/* Long code names in table cells (the maintainer guide) wrap instead of widening a phone page. */
-main table code { overflow-wrap: anywhere }
+/* Long commands and table cells in the guide must fit a phone screen. */
+main :is(p, li, table) code { white-space: normal; overflow-wrap: anywhere }
+main :is(th, td) { overflow-wrap: anywhere }
 
 @media print {
   /* Quarto's page grid can push an entire interactive section onto page two. */

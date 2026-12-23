@@ -18,9 +18,9 @@ The practice page runs STACK with Maxima in your browser. The Maxima runtime is 
 
 | Question | Moodle XML | CTM XML |
 |:---|:---|:---|
-| Flood the pass | [Download](stack/moodle/flood.xml){download="flood-moodle.xml" aria-label="Flood the pass for Moodle"} | [Download](stack/flood.xml){download="flood.xml" aria-label="Flood the pass for CTM"} |
-| The last stable tilt | [Download](stack/moodle/fold.xml){download="fold-moodle.xml" aria-label="The last stable tilt for Moodle"} | [Download](stack/fold.xml){download="fold.xml" aria-label="The last stable tilt for CTM"} |
-| Find a wave node | [Download](stack/moodle/waves.xml){download="waves-moodle.xml" aria-label="Find a wave node for Moodle"} | [Download](stack/waves.xml){download="waves.xml" aria-label="Find a wave node for CTM"} |
+| Flood the pass | [Download](stack/moodle/flood.xml){download="flood-moodle.xml" aria-label="Download Flood the pass for Moodle"} | [Download](stack/flood.xml){download="flood.xml" aria-label="Download Flood the pass for CTM"} |
+| The last stable tilt | [Download](stack/moodle/fold.xml){download="fold-moodle.xml" aria-label="Download The last stable tilt for Moodle"} | [Download](stack/fold.xml){download="fold.xml" aria-label="Download The last stable tilt for CTM"} |
+| Find a wave node | [Download](stack/moodle/waves.xml){download="waves-moodle.xml" aria-label="Download Find a wave node for Moodle"} | [Download](stack/waves.xml){download="waves.xml" aria-label="Download Find a wave node for CTM"} |
 
 **Moodle with STACK 4.15.** Import the Moodle XML into your question bank using the Moodle XML format. These examples load a [combined JSXGraph and GL3D script](stack/jsxgraph-3d.js){download="jsxgraph-3d.js"} from this demo with `overridejs`. For a course, review and host the file on a trusted HTTPS server, update the URL in the XML before importing and check the question in Preview. Your site must allow the script to load.
 

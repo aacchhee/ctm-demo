@@ -41,3 +41,11 @@ for (const id of 'pendulums valley bifurcation springs waves flood scan knot rai
         }
     });
 }
+
+test('both saddle descriptions give the five visible contour heights', async () => {
+    const {readFile} = await import('node:fs/promises');
+    for (const page of ['plot3d', 'authoring']) {
+        const text = await readFile(new URL('../../_jsx-3d/' + page + '.qmd', import.meta.url), 'utf8');
+        assert.match(text, /fallback="The saddle [^"]*five level curves/, page);
+    }
+});

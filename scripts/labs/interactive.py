@@ -207,6 +207,33 @@ def check_summary(page):
     assert rows[1:] == [line.split('\t') + report[1:3] for line in report[4:]]
 
 
+def page_controls(page, origin):
+    page.goto(origin + '/cube.html')
+    page.wait_for_selector('#puzzle[data-ready=true]')
+    assert page.locator('#cu-board').get_attribute('role') == 'group'
+    assert page.locator('.navbar-brand-logo img').first.get_attribute('alt')
+    assert page.locator('[data-move]').evaluate_all(
+        'buttons => buttons.length === 12 && buttons.every(b => b.ariaLabel.startsWith(b.textContent))')
+    for side, sign in [('left', 1), ('right', -1)]:
+        page.locator('#cu-home').click()
+        start = angles(page)[0][0]
+        page.get_by_role('button', name='Look ' + side).click()
+        assert sign * (angles(page)[0][0] - start) > 0, side
+    page.locator('[data-move=U]').press('Enter')
+    for action, other in [('prev', 'next'), ('next', 'prev')]:
+        page.wait_for_selector('#puzzle[aria-busy=false]')
+        page.locator('#cu-' + action).press('Enter')
+        page.wait_for_selector('#puzzle[aria-busy=false]')
+        assert page.evaluate('document.activeElement.id') == 'cu-' + other
+        assert page.locator('#cu-' + other).is_enabled()
+    page.goto(origin + '/stack.html')
+    assert page.locator('table a[download]').evaluate_all(
+        'links => links.length === 6 && links.every(a => a.ariaLabel.startsWith(a.textContent.trim()))')
+    page.set_viewport_size({'width': 320, 'height': 640})
+    page.goto(origin + '/maintainers.html')
+    assert page.evaluate('document.documentElement.scrollWidth') == 320
+
+
 def forced_colours(page, origin):
     page.emulate_media(forced_colors='active', color_scheme='dark')
     page.goto(origin + '/lab-waves.html')
@@ -414,7 +441,7 @@ def run(site):
         origin = f'http://127.0.0.1:{server.server_port}'
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
             args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        for test, cpu in [(forced_colours, False), (keyboard_scroll, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
+        for test, cpu in [(page_controls, False), (forced_colours, False), (keyboard_scroll, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
             device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625,
                            user_agent='Mozilla/5.0 (Linux; Android 16; wv) AppleWebKit/537.36 '
                                       'Version/4.0 Chrome/154.0.0.0 Mobile Safari/537.36')

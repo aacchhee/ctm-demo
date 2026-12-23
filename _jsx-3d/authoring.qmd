@@ -32,7 +32,7 @@ Other explorer scenes include `slope`, `saddle`, `plane`, `level`, `critical`, `
 ## A 3D plot of your own
 
 ````markdown
-```{.jsxgraph scene="plot3d" spec='{"objects":[{"id":"S","type":"graph","z":"x^2-y^2","x":[-1.5,1.5],"y":[-1.5,1.5]},{"id":"L","type":"levels","of":"S","levels":7,"on":"floor"}]}' fallback="The saddle z = x² − y² with seven level curves on the floor."}
+```{.jsxgraph scene="plot3d" spec='{"objects":[{"id":"S","type":"graph","z":"x^2-y^2","x":[-1.5,1.5],"y":[-1.5,1.5]},{"id":"L","type":"levels","of":"S","levels":7,"on":"floor"}]}' fallback="The saddle z = x² − y² with five level curves on the floor."}
 ```
 ````
 

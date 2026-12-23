@@ -8,6 +8,7 @@ website:
   favicon: mesh.svg
   navbar:
     logo: mesh.svg
+    logo-alt: Surface explorer home
     background: light
     foreground: dark
     left:
