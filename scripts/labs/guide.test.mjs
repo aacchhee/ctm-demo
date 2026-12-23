@@ -49,3 +49,13 @@ test('both saddle descriptions give the five visible contour heights', async () 
         assert.match(text, /fallback="The saddle [^"]*five level curves/, page);
     }
 });
+
+test('dependency instructions link to the demo core and identify upstream fixes', async () => {
+    const {readFile} = await import('node:fs/promises');
+    const guide = await readFile(new URL('../../_jsx-3d/maintainers.qmd', import.meta.url), 'utf8');
+    const updates = guide.split('### Updating a dependency')[1].split('\n2.')[0];
+    assert.ok(updates.includes('https://github.com/aacchhee/jsxgraph/tree/feature/linked-surface'));
+    for (const number of [956, 957, 958]) {
+        assert.ok(guide.includes('https://github.com/jsxgraph/jsxgraph/pull/' + number));
+    }
+});
