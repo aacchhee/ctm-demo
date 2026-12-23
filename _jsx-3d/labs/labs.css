@@ -129,6 +129,10 @@
   .lab-view-buttons button { min-height:38px }
   .lab-actions .choice { text-align:left }
 }
+/* Leave room for both the clock and the site header when tabbing backwards. */
+@media(min-width:761px) {
+  html:has(.lab-work > .lab-clock) { scroll-padding-top:9rem }
+}
 .lab-work > .lab-clock {
   position:sticky; top:60px; z-index:5; border-radius:16px 16px 0 0;
   background:white; padding:.75rem 1rem; border-bottom:1px solid var(--line)
@@ -141,7 +145,7 @@
   width:8px; height:12px; border:solid currentColor; border-width:0 3px; margin-right:7px
 }
 @media(max-width:760px) {
-  .lab-work > .lab-clock { padding:.5rem .7rem; gap:.4rem; font-size:.86rem }
+  .lab-work > .lab-clock { position:static; padding:.5rem .7rem; gap:.4rem; font-size:.86rem }
   #lab .lab-clock button:first-child { min-width:4.8rem }
 }
 #lab:not([data-ready]) .lab-work { visibility:hidden; height:0; overflow:hidden }

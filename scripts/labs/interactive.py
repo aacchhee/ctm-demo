@@ -207,6 +207,29 @@ def check_summary(page):
     assert rows[1:] == [line.split('\t') + report[1:3] for line in report[4:]]
 
 
+def keyboard_scroll(page, origin):
+    # Returning to a control near the top of the viewport must leave it in view.
+    page.set_viewport_size({'width': 1280, 'height': 720})
+    for slug, target in [('cube', '[data-move=R]'), ('lab-waves', '[aria-label="Buoy x (m)"]')]:
+        page.goto(f'{origin}/{slug}.html')
+        if slug == 'lab-waves':
+            page.locator('.lab-measure').click()
+        control = page.locator(target)
+        control.wait_for(state='visible')
+        control.focus()
+        page.keyboard.press('Tab')
+        page.keyboard.press('Shift+Tab')
+        assert control.evaluate('el => document.activeElement === el')
+        control.evaluate("el => el.scrollIntoView({block:'start', behavior:'instant'})")
+        wait_frames(page)
+        assert control.evaluate("""el => {
+            const r = el.getBoundingClientRect();
+            return el.contains(document.elementFromPoint(r.x + r.width/2, r.y + r.height/2));
+        }"""), f'{slug} hides {target} behind a fixed bar'
+    page.set_viewport_size({'width': 360, 'height': 680})
+    assert page.locator('.lab-clock').evaluate("el => getComputedStyle(el).position !== 'sticky'")
+
+
 def phone(page, origin):
     page.add_init_script("""window.screenRequests = [];
         Object.defineProperty(navigator, 'wakeLock', {value: {
@@ -375,7 +398,7 @@ def run(site):
         origin = f'http://127.0.0.1:{server.server_port}'
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
             args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        for test, cpu in [(phone, False), (compare, False), (cube, False), (cube, True)]:
+        for test, cpu in [(keyboard_scroll, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
             device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625,
                            user_agent='Mozilla/5.0 (Linux; Android 16; wv) AppleWebKit/537.36 '
                                       'Version/4.0 Chrome/154.0.0.0 Mobile Safari/537.36')
