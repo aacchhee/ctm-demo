@@ -1,8 +1,8 @@
 {
-  "jsxgraph": "e8e3e3777be607ac6f2406860eaf62f122c11dbe",
-  "jsxgraph-quarto": "46944768adb1126f5062481d7c1f98df4ae13fa4",
+  "jsxgraph": "e59271e08232559d67ec111117a11dc85b478025",
+  "jsxgraph-quarto": "46ab77d9f0ee8de08fd227dd31052a8d9f11c205",
   "runtime": {
-    "jsxgraphcore.js": "04365963291c47fb5562dd999132677f93df2e48f5a178e53d19b74509022b28",
+    "jsxgraphcore.js": "35349c6545a8f2b18dbae20ced15ce064ef7b4bee8ace9d60654171bcc199876",
     "jsxgraph.css": "03899cf509a058c131b898f3ffaf01e99f26bd91c681515647c76ded470562ee",
     "jsxgraph-surface.js": "b4a8d8ae63d189971fb7e69a85b2e3b532c430909e2a2ea927a9ca6ba4951eda",
     "jsxgraph-time.js": "59618cfb5899a49e71e8860c3e55982c9a98352ebfb52c00e917197bb0f592ef"
@@ -11,8 +11,8 @@
     "jsxgraph-gl3d.js": "bd19ee7f5efa96db121d29c7d9ffa2c696c862dd2b0437cd780f1d46a6b7db37"
   },
   "stack": {
-    "jsxgraph-3d.js": "bfef7d0e68380d80170d49947d4ac60c36978004ac1f7b54a1b1c9ffcfd92da8",
-    "build.json": "b91ca5bf590c7e77585eb4748cdebacff5e7477a8ab8a27280711ec1ec7c136b",
+    "jsxgraph-3d.js": "14e61d055423155eda8b862b422cf190663543f44180d0e3a96ab8747825b7b6",
+    "build.json": "d0ecaad4a98acb8d2d7eaef0bbd6f6a047c91902f587f2d6e84042e4914a5a80",
     "flood.xml": "4486cfa9b98b2301177193ad3413b15360360c5c7c615b327c790f797bca7dc8",
     "fold.xml": "5c1e77e715b0343d6ca09f2dc1c61f8243f28686526aeb7e5a6d85afff737bfc",
     "moodle/flood.xml": "e17c02261f0faa54576c64a36f558809f82e95e6829eac5abfa544ba9b12d962",
