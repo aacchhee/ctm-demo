@@ -307,6 +307,10 @@ function fillTable(results) {
     $('pair-results').hidden = false;
 }
 
+// Core defers SVG face colours to 1 ms timers. A timer with the same
+// delay runs after all writes scheduled so far.
+const afterColours = () => new Promise(resolve => setTimeout(resolve, 1));
+
 // Timed stages run one board at a time. Reverse the starting renderer on the
 // next pass, and give each renderer both an early and a late block per run.
 async function sample(changing, check) {
@@ -317,6 +321,8 @@ async function sample(changing, check) {
     const initialMode = layer.mode, dpr = devicePixelRatio;
     const start = az.toFixed(1) + '° / ' + el.toFixed(1) + '°' + (control ? ' / ' + control[0] + ' ' + initial : '');
     const buffer = layer.gl.drawingBufferWidth + '×' + layer.gl.drawingBufferHeight;
+    // Scene setup and restoring the previous pose can also queue writes.
+    await afterColours();
     try {
         for (let run = 0; run < RUNS; run++) {
             const samples = pair.map(() => ({ sync: [], frames: [] }));
@@ -335,7 +341,7 @@ async function sample(changing, check) {
                     const t = performance.now();
                     item.pose(changing ? az : az + step * 1.2, el);
                     const sync = performance.now() - t;
-                    await next();
+                    await Promise.all([next(), afterColours()]);
                     const frame = performance.now() - t;
                     if (i >= 0) {
                         samples[index].sync.push(sync);

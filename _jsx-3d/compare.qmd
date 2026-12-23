@@ -84,7 +84,7 @@ html-table-processing: none
     </select>
     <button id="pair-run">Measure this scene</button>
     <p class="pair-note">For comparable results, use a window wide enough for two 460 px plots. Smaller screens use the available width. GL3D uses up to two device pixels per CSS pixel in each direction. The test runs locally. Copy summary copies the averages as plain text. Export CSV saves all three runs and their means, with the browser version, plot size, camera settings and JSXGraph revision.</p>
-    <p class="pair-note">Board update measures the time spent updating the construction synchronously. Time to the next frame also reflects browser scheduling and the display refresh rate. Neither measures GPU time directly. Keep this tab in the foreground.</p>
+    <p class="pair-note">Board update measures the time spent updating the construction synchronously. The frame interval includes delayed SVG colour updates, browser scheduling and the time until the next display refresh. Neither measures GPU time directly. Keep this tab in the foreground.</p>
   </div>
   <noscript>JavaScript is needed for this interactive comparison.</noscript>
 </section>

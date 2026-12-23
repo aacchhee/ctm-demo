@@ -317,6 +317,32 @@ def phone(page, origin):
     print('Phone toolbar, rotation, completed comparisons and CSV passed')
 
 
+def watch_writes(page):
+    # Core defers SVG face colours to 1 ms timers. Measure outstanding work,
+    # independently of how fast a frame happens to run on this machine.
+    page.evaluate(r"""() => {
+        const schedule = window.setTimeout;
+        let waiting = 0;
+        window.pendingWrites = [];
+        window.setTimeout = function (fn, delay, ...args) {
+            if (delay !== 1) return schedule.call(this, fn, delay, ...args);
+            waiting++;
+            return schedule.call(this, () => { waiting--; fn(...args); }, delay);
+        };
+        const progress = document.getElementById('pair-now');
+        new MutationObserver(() => {
+            if (/run \d+ of/.test(progress.textContent))
+                pendingWrites.push([progress.textContent, waiting]);
+        }).observe(progress, {childList: true});
+    }""")
+
+
+def check_writes(page, blocks):
+    counts = page.evaluate('pendingWrites')
+    assert len(counts) == blocks, counts
+    assert all(waiting == 0 for _, waiting in counts), [item for item in counts if item[1]]
+
+
 def compare(page, origin):
     page.goto(origin + '/compare.html')
     page.wait_for_selector('#compare[data-mode="webgl2"]')
@@ -392,8 +418,10 @@ def compare(page, origin):
     assert 'visible' in page.locator('#pair-status').inner_text()
     assert page.locator('#pair-results').is_hidden() and page.locator('#pair-export').is_hidden()
     assert angles(page) == before
+    watch_writes(page)
     page.locator('#pair-all').click()
     page.wait_for_function("!document.querySelector('#pair-all').disabled", timeout=360000)
+    check_writes(page, 120)
     assert page.locator('#pair-results').is_visible(), page.locator('#pair-status').text_content()
     assert page.locator('#pair-results tbody tr').count() == 10
     check_summary(page)
