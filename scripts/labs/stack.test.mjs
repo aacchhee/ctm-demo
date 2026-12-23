@@ -26,7 +26,7 @@ function board(value, options={}) {
     };
     const updates = [], styles = {}, elements = {};
     const api = {
-        JSXGraph: {initBoard: () => ({update() {}})},
+        JSXGraph: {initBoard: (id, options) => { styles.board = options; return {update() {}}; }},
         GL3D: {createSurfaceView: () => ({
             create(type, parents, attrs) {
                 styles[type] = attrs;
@@ -41,8 +41,8 @@ function board(value, options={}) {
         ...(options.missing ? {} : {JXG:api})
     });
     const [plot, controls] = host.children[0].children;
-    const [,slider,readout] = controls.children;
-    return {field, document, plot, controls, slider, readout, updates, styles, elements};
+    const [,slider,readout,note] = controls.children;
+    return {field, document, plot, controls, slider, readout, note, updates, styles, elements};
 }
 
 test('A late Moodle blur message cannot undo a subsequent slider edit', () => {
@@ -97,4 +97,22 @@ test('the wave buoy uses its own sheet for visibility at the sharp node', () => 
     const {styles, elements} = board('1', {question:'waves'});
     assert.ok(elements.glsurface3d);
     assert.equal(styles.point3d.occlusion.on, elements.glsurface3d);
+});
+
+test('the focusable 3D board keeps its rotation instructions at startup', () => {
+    for (const question of ['fold', 'flood', 'waves']) {
+        const {styles} = board('', {question});
+        assert.match(styles.board.title, /Rotate .* arrow keys/);
+    }
+});
+
+test('only refer to a previous slider position after a representable answer', () => {
+    const {field, note} = board('6/3');
+    assert.match(note.textContent, /cannot show/i);
+    assert.doesNotMatch(note.textContent, /last slider position/i);
+    for (const text of ['2', '6/3']) {
+        field.value = text;
+        field.dispatchEvent(new Event('change'));
+    }
+    assert.match(note.textContent, /last slider position/i);
 });

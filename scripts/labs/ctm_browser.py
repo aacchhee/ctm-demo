@@ -3,6 +3,7 @@ import argparse
 from functools import partial
 from http.server import ThreadingHTTPServer
 import os
+import re
 from pathlib import Path
 from threading import Thread
 
@@ -43,6 +44,7 @@ def attempt(page, name, wrong, right, equivalent):
     frame = iframe.content_frame
     scene = frame.locator('#scene3d')
     slider = frame.locator('#setting3d')
+    expect(scene).to_have_attribute('aria-label', re.compile('Rotate .* arrow keys'))
     expect(scene.locator('canvas').first).to_be_visible(timeout=30000)
     assert scene.evaluate("() => origin === 'null' && !!JXG.GL3D && !!stack_jxg")
     expect(frame.locator('script[src$="/jsxgraph-3d.js"]')).to_have_attribute(
@@ -67,6 +69,7 @@ def attempt(page, name, wrong, right, equivalent):
     slider.fill(wrong)
     expect(answer).to_have_value(wrong)
     submit('retry')
+    expect(card.locator('.stack-generalfeedback')).to_be_hidden()
     expect(result.locator('.stack-prt-feedback')).to_be_visible()
 
     # The other direction must also work. An invalid expression cannot grade.
@@ -87,6 +90,9 @@ def attempt(page, name, wrong, right, equivalent):
     submit('correct')
     expect(result.locator('.stack-prt-feedback')).to_be_visible()
 
+    expect(card.locator('.stack-generalfeedback')).to_be_visible()
+    assert card.locator('.stack-generalfeedback').inner_text().strip()
+
     # The slider cannot represent an expression. A board flush on Check must
     # preserve the written expression, which STACK grades by equivalence.
     answer.fill(equivalent)
@@ -100,15 +106,41 @@ def attempt(page, name, wrong, right, equivalent):
     print(f'Passed STACK {name}', flush=True)
 
 
+def typed_without_board(page, origin):
+    page.goto(origin + '/stack/index.html')
+    for name, _, right, _ in CASES:
+        card = page.locator(f'#{name} .ctm-stack')
+        card.scroll_into_view_if_needed()
+        expect(card.locator('.stack-jsxgraph-error')).to_be_visible(timeout=30000)
+        answer = card.locator('input.stack-answer')
+        answer.fill(right)
+        card.locator('.stack-check').click()
+        result = card.locator('.stack-result')
+        expect(result).to_have_attribute('data-state', re.compile(r'^(correct|error|retry|invalid)$'), timeout=180000)
+        assert result.get_attribute('data-state') == 'correct', result.inner_text()
+        expect(answer).to_have_value(right)
+        print(f'Passed typed answer without the {name} plot', flush=True)
+
+
 def run(site):
     errors, loaded = [], set()
 
     class Assets(QuietHandler):
+        missing_board = False
+
+        def do_GET(self):
+            if self.missing_board and self.path.endswith('/stack/jsxgraph-3d.js'):
+                self.send_error(404)
+                return
+            super().do_GET()
+
         # Chromium can start an opaque frame before Playwright sees its
         # subrequests. Record what the HTTP server actually delivered.
         def log_request(self, code, size=None):
             if code == 200:
                 loaded.add(self.path.split('/')[-1])
+            elif code == 404 and self.missing_board and self.path.endswith('/stack/jsxgraph-3d.js'):
+                return
             elif code >= 400 and self.path != '/favicon.ico':
                 errors.append(f'HTTP {code} {self.path}')
 
@@ -142,6 +174,11 @@ def run(site):
                 assert not errors, '\n'.join(errors)
                 required = {'maxima.wasm', 'board.html', 'jsxgraph-3d.js', 'tex-chtml.js'}
                 assert required <= loaded, f'Missing local assets: {required - loaded}'
+                Assets.missing_board = True
+                with browser.new_context(service_workers='block') as fallback:
+                    fallback.route('**/*', local_only)
+                    typed_without_board(fallback.new_page(), origin)
+                assert not errors, '\n'.join(errors)
                 browser.close()
         finally:
             server.shutdown()

@@ -90,6 +90,7 @@ def notices(out, extensions, source_offer):
                 shutil.copy2(path, target)
                 links.append(target.relative_to(out).as_posix())
     links += ['', 'The demo frame loads jsxgraph-3d.js in place of the stock JSXGraph core.',
+              'The demo host accepts the typed answer if the optional board reports a failure.',
               'The pinned source follows. See ../build.json for any local changes.',
               f'https://github.com/aacchhee/jsxgraph/tree/{jsxgraph}',
               '../licenses/LICENSE.MIT.txt', '../licenses/LICENSE.LGPL.txt', '../licenses/COPYRIGHT.txt',
@@ -117,6 +118,31 @@ def fixed_questions(page, names):
     return page
 
 
+def insert_reviews(page):
+    """Use each fixed variant's own review paragraph next to its result."""
+    empty = '<div class="stack-generalfeedback" hidden=""></div>'
+    cards = re.findall(r'<script type="application/json" class="ctm-stack-data">(.*?)</script>', page, re.S)
+    if page.count(empty) != len(cards):
+        raise ValueError('Unexpected STACK review markup')
+    for card in cards:
+        review = json.loads(card)['variants'][0]['display']['generalfeedback_html']
+        if not re.fullmatch(r'<p>[^<>]+</p>', review):
+            raise ValueError('Expected a plain review paragraph')
+        page = page.replace(empty, f'<div class="stack-generalfeedback">{review}</div>', 1)
+    return page
+
+
+def allow_typed_answers(host):
+    """Only these optional plots share an answer with an ordinary text field."""
+    source = host.read_text()
+    guard = 'if (!this.ready) { this.mount(); return Promise.resolve(false); }'
+    if source.count(guard) != 1:
+        raise ValueError('Unexpected board readiness check in the pinned host')
+    # Wait for a healthy board to flush. After a reported failure the parent
+    # field is the only available answer. A board still loading must wait.
+    host.write_text(source.replace(guard, 'if (!this.ready && this.error) return Promise.resolve(true);\n      ' + guard))
+
+
 def build(site, bundle, work):
     out = site / 'stack'
     if bundle != out / 'jsxgraph-3d.js':
@@ -137,7 +163,7 @@ def build(site, bundle, work):
     rendered = project / '_site'
     shutil.move(work / 'mathjax', rendered / 'mathjax')
     page = fixed_questions((rendered / 'index.html').read_text(), QUESTIONS)
-    (rendered / 'index.html').write_text(page)
+    (rendered / 'index.html').write_text(insert_reviews(page))
     for name in QUESTIONS:
         if f'data-stack-id="{name}" data-backend="maxima"' not in page:
             raise ValueError(f'Missing Maxima card for {name}')
@@ -147,7 +173,9 @@ def build(site, bundle, work):
         raise ValueError('Remote resource on the native page')
     [offer] = rendered.rglob('SOURCE-OFFER.txt')
     [board] = rendered.rglob('board.html')
-    # The shell is sandboxed by CTM's original host.js. Keep its CSP, frame.js,
+    host = board.with_name('host.js')
+    allow_typed_answers(host)
+    # Keep the original sandbox, CSP, frame.js,
     # CSS and STACK bindings intact. Only these three cards use the 3D build.
     template = board.read_text()
     if template.count('src="jsxgraphcore.min.js"') != 1:
@@ -170,7 +198,7 @@ def build(site, bundle, work):
     record = dict(REVISIONS, cas='maxima', runtime=spec['runtimeTag'], releaseSHA256=spec['releaseRecordSha256'],
                   stack=provenance['revision'], bindingSHA256=binding,
                   mathjax=MATHJAX, mathjaxSHA256=MATHJAX_SHA256,
-                  board=board.relative_to(rendered).as_posix(), bundleSHA256=digest(bundle),
+                  hostSHA256=digest(host), board=board.relative_to(rendered).as_posix(), bundleSHA256=digest(bundle),
                   sourceOffer=offer.relative_to(rendered).as_posix(),
                   questions={name: digest(project / f'{name}.xml') for name in QUESTIONS})
     (rendered / 'build.json').write_text(json.dumps(record, indent=2) + '\n')

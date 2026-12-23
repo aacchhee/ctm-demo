@@ -15,7 +15,8 @@ const plot = document.createElement('div');
 plot.id = 'scene3d';
 plot.tabIndex = 0;
 plot.style.cssText = 'position:relative;min-height:0;touch-action:pan-y pinch-zoom;overflow:hidden;cursor:grab';
-plot.setAttribute('aria-label', 'Rotate the 3D plot by dragging or using the arrow keys.');
+const instructions = 'Rotate the 3D plot by dragging or using the arrow keys.';
+plot.setAttribute('aria-label', instructions);
 const controls = document.createElement('div');
 controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:6px 10px;background:#edf6f5';
 const label = document.createElement('label');
@@ -42,7 +43,7 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
 } else {
     const limit = Number(range.max);
     const board = JXG.JSXGraph.initBoard(plot.id, {
-        boundingbox:[-2,2,2,-2], axis:false, showNavigation:false, showCopyright:false,
+        title:instructions, boundingbox:[-2,2,2,-2], axis:false, showNavigation:false, showCopyright:false,
         showInfobox:false, registerEvents:false, resize:{enabled:false},
         pan:{enabled:false}, zoom:{enabled:false}, keyboard:{enabled:false}
     });
@@ -147,7 +148,7 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
         draw();
         board.update();
     }
-    let editing = false;
+    let editing = false, hasPosition = false;
     range.addEventListener('blur',() => { editing = false; });
     function reflect() {
         // Moodle can deliver the previous text field's blur after the learner
@@ -155,12 +156,16 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
         if (editing && document.hasFocus() && document.activeElement === range) field.value = range.value;
         const text = field.value.trim();
         if (!text) {
+            hasPosition = false;
             redraw(0,'Drag to rotate. Move the slider or type an answer below.');
             return;
         }
         const n = Number(text);
         if (Number.isFinite(n) && n >= 0 && n <= limit && Math.abs(10*n-Math.round(10*n)) < 1e-9) {
+            hasPosition = true;
             redraw(n);
+        } else if (!hasPosition) {
+            redraw(0, 'The slider cannot show this answer. STACK checks your typed expression.');
         } else {
             redraw(value, 'Showing the last slider position. STACK checks your typed expression.');
         }

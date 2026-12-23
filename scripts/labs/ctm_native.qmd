@@ -17,6 +17,7 @@ format:
         .stack-question-group { margin: .8rem 0 }
         .stack-question-group > .ctm-stack { background: #fff; border: 1px solid #d9e2e9; border-radius: 14px }
         .downloads { font-size: .9rem; color: #466075 }
+        .stack-result:not([data-state="correct"]) + .stack-generalfeedback { display: none }
         .stack-jsxgraph-frame { margin-inline: auto }
         h2 { scroll-margin-top: .75rem }
         @media(max-width: 560px) { .stack-question-group > .ctm-stack { padding: .6rem } }
