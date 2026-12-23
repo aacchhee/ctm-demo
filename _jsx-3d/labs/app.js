@@ -56,12 +56,12 @@ export function mount(lab) {
         node.focus({preventScroll:true});
         node.scrollIntoView({block:'start', behavior:'instant'});
     };
-    const view = createView(board);
+    let animation = 0;
+    const view = createView(board, () => !!animation);
     const settings = [];
     const maxTime = () => typeof clock.max === 'function' ? clock.max(s) : clock.max;
     const defaults = () => Object.fromEntries(lab.controls.map(c => [c.key, c.value]));
     let s, model, answers, active, play, slider, timeValue;
-    let animation = 0;
     let last = 0, elapsed = 0;
     let contact = null;
     let lastGraphic = '';

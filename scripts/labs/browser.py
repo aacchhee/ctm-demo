@@ -119,6 +119,44 @@ def check_depth_refresh(lab, value, *, occluding):
     lab.measure_time(value)
 
 
+def check_playback_depth(lab, *, hold=False):
+    # A slow frame can outlast the 150 ms depth preview. Recover full depth
+    # on pause, or when a second tick moves only the bead on a static surface.
+    state = lab.page.evaluate('''async hold => {
+        const board = Object.values(JXG.boards)[0];
+        const layer = board.objectsList.find(e => e.elType === 'view3d').glLayer();
+        const play = document.querySelector('.lab-clock button');
+        const raf = window.requestAnimationFrame;
+        // Capture the clock frame requested by Play and hold its successor.
+        let next, updates = 0;
+        const increment = () => updates++;
+        board.on('update', increment);
+        window.requestAnimationFrame = callback => {
+            if (next && callback !== next) return raf.call(window, callback);
+            next = callback;
+            return 1e8;
+        };
+        try {
+            play.click();
+            const now = performance.now();
+            next(now + 100);
+            if (hold) next(now + 200);
+            const preview = layer.previewDepth;
+            await new Promise(resolve => setTimeout(resolve, 230));
+            const state = [preview, layer.previewDepth, updates];
+            play.click();
+            await new Promise(resolve => setTimeout(resolve, 220));
+            return [...state, layer.previewDepth, updates];
+        } finally {
+            window.requestAnimationFrame = raf;
+            if (play.hasAttribute('data-playing')) play.click();
+            board.off('update', increment);
+        }
+    }''', hold)
+    expected = [True, False, 3, False, 3] if hold else [True, True, 1, False, 2]
+    assert state == expected, state
+
+
 def pendulums(lab):
     lab.enter('upper', 120)
     lab.enter('lower', 10.1)
@@ -175,6 +213,7 @@ def valley(lab):
     near(lab.x(), -sqrt(3), 0.001)
     assert lab.metric('Shape a, tilt h') == '3, 0'
     before = lab.scene()
+    check_playback_depth(lab, hold=True)
     lab.scrub(10.95)
     assert lab.x() < -1
     lab.scrub(19)
@@ -298,7 +337,29 @@ def railway(lab):
     near(lab.number('Normal · starting normal'), 1, 0.001)
     near(lab.plot_value('circle[data-rail]', 'cy'), 33.5, 0.01)
     near(lab.plot_value('circle[fill="#c64828"]', 'cy'), 110, 0.001)
-    lab.choose('ribbon', 'ring')
+    # Playing immediately after a track change only moves the cart.
+    # The fixed track should regain full depth without waiting for Pause.
+    state = lab.root.locator('#lab-ribbon').evaluate('''async input => {
+        const board = Object.values(JXG.boards)[0];
+        const layer = board.objectsList.find(e => e.elType === 'view3d').glLayer();
+        const play = document.querySelector('.lab-clock button');
+        input.value = 'ring';
+        input.dispatchEvent(new Event('change', {bubbles: true}));
+        const preview = layer.previewDepth;
+        // Keep the first cart frame pending so the track must settle on its own.
+        const raf = window.requestAnimationFrame;
+        try {
+            window.requestAnimationFrame = () => 1e8;
+            play.click();
+        } finally {
+            window.requestAnimationFrame = raf;
+        }
+        await new Promise(resolve => setTimeout(resolve, 220));
+        const state = [preview, layer.previewDepth, play.hasAttribute('data-playing')];
+        play.click();
+        return state;
+    }''')
+    assert state == [True, False, True], state
     lab.scrub(1)
     near(lab.number('Normal · starting normal'), 1, 0.001)
     near(lab.plot_value('circle[data-rail]', 'cy'), 33.5, 0.01)
@@ -355,6 +416,7 @@ def waves(lab):
     first, tick, same_nodes = work
     assert same_nodes and tick < first / 10, work
     check_depth_refresh(lab, 0.15, occluding=True)
+    check_playback_depth(lab)
     nodes = lab.plot.locator('g[data-trace] polyline').first.element_handle()
     scrub_with_fixed_traces(lab, 0.25, 3)
     assert nodes.evaluate('p => p.isConnected && getComputedStyle(p.parentNode).willChange === "transform"')

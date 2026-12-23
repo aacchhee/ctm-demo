@@ -25,7 +25,7 @@ export function viewport(width, height, scene, zoom = 1) {
     return [-width / 2 / scale, height / 2 / scale, width / 2 / scale, -height / 2 / scale];
 }
 
-export function createView(root) {
+export function createView(root, isPlaying = () => false) {
     const { JSXGraph, GL3D } = window.JXG;
     const host = document.createElement('div');
     do {
@@ -42,6 +42,7 @@ export function createView(root) {
     const events = new AbortController();
     const on = (name, fn) => root.addEventListener(name, fn, { signal: events.signal });
     let board, view, axes, scene, drag, pending, depthTimer, disposed = false;
+    let animatingSurface = false;
     let azimuth, elevation, magnification = 1;
     const surfaces = [], lines = [], arrows = [], points = [];
 
@@ -123,7 +124,14 @@ export function createView(root) {
             return;
         }
         layer.setMotion(true, { overlayOnly: true });
-        depthTimer = setTimeout(() => {
+        // Defer readback across slow animation frames. A static edit
+        // (e.g. changing the railway track) can settle during playback.
+        animatingSurface = isPlaying();
+        depthTimer = setTimeout(function settle() {
+            if (animatingSurface && isPlaying()) {
+                depthTimer = setTimeout(settle, 150);
+                return;
+            }
             layer.setMotion(false);
             board.update();
         }, 150);
@@ -171,6 +179,8 @@ export function createView(root) {
     }
 
     function draw(next, timeOnly = false) {
+        // The clock can keep moving a point while the surface holds still.
+        animatingSurface = false;
         // Models may reuse the same scene object while only their chart changes.
         if (disposed || next === scene) return;
         const prior = scene;
