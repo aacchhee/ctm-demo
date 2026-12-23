@@ -16,11 +16,11 @@ pagetitle: "3×3 cube puzzle"
       </div>
       <div id="cu-board" role="group" aria-label="3D cube. Drag or press arrow keys to look around. Home resets the view." tabindex="0"></div>
       <div class="cu-look" role="group" aria-label="Rotate the view">
-        <button data-orbit="20,0" aria-label="Look left">←</button>
+        <button data-orbit="-20,0" aria-label="See the right side">←</button>
         <button data-orbit="0,20" aria-label="See the top">↑</button>
         <button id="cu-home">Home view</button>
         <button data-orbit="0,-20" aria-label="See the bottom">↓</button>
-        <button data-orbit="-20,0" aria-label="Look right">→</button>
+        <button data-orbit="20,0" aria-label="See the left side">→</button>
       </div>
       <p>Drag to look around. This costs no moves.</p>
     </div>

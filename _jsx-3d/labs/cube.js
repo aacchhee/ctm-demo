@@ -41,8 +41,8 @@ function updateHistory() {
     const focused = document.activeElement;
     undo.disabled = history.length === 0;
     again.disabled = redo.length === 0;
-    if (focused === undo && undo.disabled && !again.disabled) again.focus();
-    if (focused === again && again.disabled && !undo.disabled) undo.focus();
+    // The board, not the other button: one Enter too many must not redo the moves.
+    if ((focused === undo || focused === again) && focused.disabled) el('board').focus({ preventScroll: true });
 }
 
 function render() {

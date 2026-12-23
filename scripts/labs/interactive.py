@@ -236,17 +236,22 @@ def page_controls(page, origin):
     assert page.locator('.navbar-brand-logo img').first.get_attribute('alt')
     assert page.locator('[data-move]').evaluate_all(
         'buttons => buttons.length === 12 && buttons.every(b => b.ariaLabel.startsWith(b.textContent))')
-    for side, sign in [('left', 1), ('right', -1)]:
-        page.locator('#cu-home').click()
-        start = angles(page)[0][0]
-        page.get_by_role('button', name='Look ' + side).click()
-        assert sign * (angles(page)[0][0] - start) > 0, side
+    # The buttons turn the cube like the arrow keys.
+    for side, key in [('right', 'ArrowLeft'), ('left', 'ArrowRight')]:
+        turns = []
+        for turn in (lambda: page.get_by_role('button', name=f'See the {side} side').click(),
+                     lambda: page.locator('#cu-board').press(key)):
+            page.locator('#cu-home').click()
+            start = angles(page)[0][0]
+            turn()
+            turns.append(angles(page)[0][0] - start)
+        assert turns[0] * turns[1] > 0, (side, turns)
     page.locator('[data-move=U]').press('Enter')
     for action, other in [('prev', 'next'), ('next', 'prev')]:
         page.wait_for_selector('#puzzle[aria-busy=false]')
         page.locator('#cu-' + action).press('Enter')
         page.wait_for_selector('#puzzle[aria-busy=false]')
-        assert page.evaluate('document.activeElement.id') == 'cu-' + other
+        assert page.evaluate('document.activeElement.id') == 'cu-board'
         assert page.locator('#cu-' + other).is_enabled()
     page.goto(origin + '/stack.html')
     assert page.locator('table a[download]').evaluate_all(
