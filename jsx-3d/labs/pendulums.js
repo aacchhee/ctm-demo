@@ -80,7 +80,9 @@ function scene(run, t, revealed) {
             parents: [() => t, [-2, 2], [-2, 2]],
             key: 'slice-' + t,
             attrs: {
-                colorMap: '#64b2ce', fillOpacity: 0.24, resolution: 24,
+                // A flat slice is exact at every resolution. Its grid lines
+                // are drawn from the surface parameters, independently.
+                colorMap: '#64b2ce', fillOpacity: 0.24, resolution: 2,
                 lighting: false, wire: { visible: true, lines: 4, strength: 0.25 }
             }
         }],

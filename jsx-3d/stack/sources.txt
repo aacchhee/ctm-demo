@@ -1,4 +1,4 @@
-https://github.com/aacchhee/ctm-demo/tree/cf3c9b956002f372ac82b87f8a5d22660490ddd0
+https://github.com/aacchhee/ctm-demo/tree/866fc54ef7550d3896581b456b3d37cbbde5725b
 CTM demo licensing
 
 The following terms apply to material whose rights the course author owns.
@@ -61,7 +61,7 @@ licenses/ctm-libs/NOTICE
 
 The demo frame loads jsxgraph-3d.js in place of the stock JSXGraph core.
 The pinned source follows. See ../build.json for any local changes.
-https://github.com/aacchhee/jsxgraph/tree/e59271e08232559d67ec111117a11dc85b478025
+https://github.com/aacchhee/jsxgraph/tree/1f187ac6ceee1ee15d54c056517ce27c8bccfef8
 ../licenses/LICENSE.MIT.txt
 ../licenses/LICENSE.LGPL.txt
 ../licenses/COPYRIGHT.txt

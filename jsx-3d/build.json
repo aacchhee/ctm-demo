@@ -1,8 +1,8 @@
 {
-  "jsxgraph": "e59271e08232559d67ec111117a11dc85b478025",
-  "jsxgraph-quarto": "46ab77d9f0ee8de08fd227dd31052a8d9f11c205",
+  "jsxgraph": "1f187ac6ceee1ee15d54c056517ce27c8bccfef8",
+  "jsxgraph-quarto": "97c90db76762c39b8cfa09af4f60c6cfcde7c6ae",
   "runtime": {
-    "jsxgraphcore.js": "35349c6545a8f2b18dbae20ced15ce064ef7b4bee8ace9d60654171bcc199876",
+    "jsxgraphcore.js": "158e7438da52877e7709e1a826e32f00eb6717307bcbaa3afe7322d35ff0392f",
     "jsxgraph.css": "03899cf509a058c131b898f3ffaf01e99f26bd91c681515647c76ded470562ee",
     "jsxgraph-surface.js": "b4a8d8ae63d189971fb7e69a85b2e3b532c430909e2a2ea927a9ca6ba4951eda",
     "jsxgraph-time.js": "59618cfb5899a49e71e8860c3e55982c9a98352ebfb52c00e917197bb0f592ef"
@@ -11,8 +11,8 @@
     "jsxgraph-gl3d.js": "bd19ee7f5efa96db121d29c7d9ffa2c696c862dd2b0437cd780f1d46a6b7db37"
   },
   "stack": {
-    "jsxgraph-3d.js": "14e61d055423155eda8b862b422cf190663543f44180d0e3a96ab8747825b7b6",
-    "build.json": "d0ecaad4a98acb8d2d7eaef0bbd6f6a047c91902f587f2d6e84042e4914a5a80",
+    "jsxgraph-3d.js": "68b26bfaacf9393af59cd04e362a9bda59eeddd7166b50b2aa32d0de99ce8d52",
+    "build.json": "3bc114476f2e0797f95f2ce1451b15d82108d14841eb274a24dc98e46f0b3547",
     "flood.xml": "4486cfa9b98b2301177193ad3413b15360360c5c7c615b327c790f797bca7dc8",
     "fold.xml": "5c1e77e715b0343d6ca09f2dc1c61f8243f28686526aeb7e5a6d85afff737bfc",
     "moodle/flood.xml": "e17c02261f0faa54576c64a36f558809f82e95e6829eac5abfa544ba9b12d962",
@@ -22,7 +22,7 @@
   },
   "labs": {
     "answers.js": "d3ab711a168980e8d8695470b8c1eebcfd0712c7a3d61e088c536a7b959c831c",
-    "app.js": "c2f7d9c95630cc215af2dcf5c8614b10644967fbb2678d5c18422a9376c15290",
+    "app.js": "cb74d362d3031e051501077b64c481f29ae17d9f713866ef6d229a3da1661595",
     "bead.js": "84a300e6509137cae7beec838d24de3b16517dd49143ec9cb0733fb3f4e425d3",
     "bifurcation.js": "4a22b204df5006c116dc00baf3b395b554a082c5f9fa124ea53ef48e582e5299",
     "board-size.js": "f886e47aee262afc96dab69abf9325aff46778b5e75396bb971efd557050242c",
@@ -36,13 +36,13 @@
     "guide.js": "cd90a3bb83132b816056d93b4d879a95aaefa5fae54187ecd1baf1fbc9c410d1",
     "knot.js": "1388744331373844aa98151531a7cfe0fd5e250ffae3f07a967c8f3bd0e0980e",
     "labs.css": "72fa3c0c75e88158c5190615fae34240621c1421dcb2a3624c4db52578fc02a3",
-    "pendulums.js": "64250bc088d9fc6d745d7a823f18e5e1a61ee8ed338b0a1807f2e6dd68d34bb5",
+    "pendulums.js": "bbfe72f43614054e09d0350887be42e2715b5b4f136232b5a51fa1508c60a462",
     "questions.js": "5d2dbefd27cd032c31b0fe84718a8acba52433e0f9dee6858a4e0644a9cbe2ed",
     "railway.js": "a433d8c65aad2d63c0f019ccf9cdf6b63f58a56cca52e24dade011716d94dd3c",
     "scan.js": "fe888e2186ff4987d5c2b48d526671bce809425ad1ae854b46e38bfd95278e86",
     "springs.js": "d4d71fef1d9811e99a1f17ab09638a06bad07ffd5b8302c59f410ea258c4433a",
     "valley.js": "5a3a7621445df0d36061c01047609fe7e062275eb30e21c00440df4c68793011",
-    "view.js": "73a14cd992bfbc3d8e5274e7a57271345d688e8ede228f059dd76ce73397eb96",
+    "view.js": "f60673da3e708377cf2db11070058e561fbc47ef99305efa1e9371981ce1da43",
     "waves.js": "bdf28cfc14176f6b329f65ba8f9a70994e7ac3257259e9fdf56e4e4d60031a3d"
   },
   "quarto": "1.8.27"
