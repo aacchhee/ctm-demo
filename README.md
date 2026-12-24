@@ -75,9 +75,9 @@ CTM_VARIANTS=review quarto render pages/stack-oppgaver.qmd --profile variants-re
 ```
 
 This local preview leaves all teaching decisions unchanged. The four questions
-have 99 proposals and 44 approvals. These cover 7 triangles, 6 values, 25
-angles and 6 tangents. Only approved candidates appear in the normal
-student build.
+have 99 retained examples. Earlier decisions remain in the histories, but a
+changed question or grading rule needs a fresh review. Required mode needs
+current approvals in each family before the student site can build.
 
 After a push to main, the Pages workflow checks the generated questions
 before publication. If a decision is needed it opens a review with the proposed

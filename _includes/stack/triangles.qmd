@@ -9,13 +9,30 @@
 #|   offset = pick([1, 2, 3, 4])
 #|   bc = ab + offset
 #|   ratio = bc/sqrt(ab**2 + bc**2)
+#| tests:
+#|   - name: Tre desimaler etter siste regneoperasjon
+#|     answers: [floor(1000*ratio+1/2)/1000]
+#|     expect: correct
+#|   - name: Én tusendel over avrundet svar
+#|     answers: [(floor(1000*ratio+1/2)+1)/1000]
+#|     expect: wrong
+#|   - name: Én tusendel under avrundet svar
+#|     answers: [(floor(1000*ratio+1/2)-1)/1000]
+#|     expect: wrong
+#|   - name: Feil katet
+#|     answers: [ab/sqrt(ab^2+bc^2)]
+#|     expect: wrong
+#|   - name: Omvendt forhold
+#|     answers: [1/ratio]
+#|     expect: wrong
 #| boards: stack-triangles-board
 #| board-title: Formlike trekanter med justerbar størrelse
 #| note: AB={@ab@}, BC={@bc@}. Rettvinklede, formlike trekanter.
 
 I trekantene $ABC$ og $DEF$ er $\angle B=\angle E=90^\circ$ og $\angle C=\angle F$.
 $AB={@ab@}$ og $BC={@bc@}$. Finn forholdet $EF/DF$.
-Svar med **3 desimaler**. Et eksakt uttrykk eller flere riktige desimaler godtas også.
+Bruk lengdene $AB$ og $BC$ fra oppgaven. Målene for $EF$ og $DF$ i figuren er avrundet.
+Svar med et eksakt uttrykk eller med minst **tre desimaler**. Avrund først til slutt.
 
 $\displaystyle\frac{EF}{DF}=$ _[{@bc@}/sqrt({@ab@}^2+{@bc@}^2)]
 
@@ -24,5 +41,5 @@ $\displaystyle\frac{EF}{DF}=$ _[{@bc@}/sqrt({@ab@}^2+{@bc@}^2)]
 Trekantene er formlike fordi to par vinkler er like. Siden $EF$ svarer til $BC$ og hypotenusen $DF$ svarer til $AC$, får vi
 
 $$\frac{EF}{DF}=\frac{BC}{AC}=\frac{{@bc@}}{\sqrt{{@ab@}^2+{@bc@}^2}}\approx {@dispdp(ratio, 3)@}.$$
-En endring av størrelsen på trekant $DEF$ endrer ikke forholdet.
+Når du endrer størrelsen på trekant $DEF$, blir begge lengdene ganget med samme faktor. Derfor er forholdet uendret. Fikk du et tall større enn 1? Sjekk at hypotenusen står i nevneren. Hvis bare siste desimal er feil, prøv igjen uten å avrunde underveis.
 ```

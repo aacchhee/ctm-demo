@@ -1,15 +1,25 @@
 # Native variants authoring fixture
 
 The four questions use Python/SymPy `variables`, `pick`/`require`, display
-placeholders, named answer fields, and body `#| solution` sections. They keep
-the original mathematics and explicit numeric tolerances. Mandatory teacher
-checks replace the old duplicate model-answer test tables.
+placeholders, named answer fields, and body `#| solution` sections.
+The tangent, triangle and values templates include declarative grading tests.
+CTM runs these alongside the mandatory teacher answer on each replay.
+
+After setup, run `python scripts/test-stack-grading.py` for literal student
+inputs such as a rounded line, a removable hole, rounded diagram measurements
+and readings at the tolerance boundary. This uses the installed CTM resolver
+and checker with fixed choices. It does not record decisions.
+
+The tangent fields each count for half the score. The values exercise checks
+a complete set of eight readings, awarding one eighth per correct field.
+Its custom checker uses CTM numeric comparisons for both the range [−1, 1]
+and the inclusive 0.02 tolerance around the two-decimal solution.
 
 The checked-in `_variants/stack-*.yml` files contain 99 tested proposals:
 24 triangles (the full finite space), and 25 each for values, angle and tangent.
-The saved decisions approve 44 proposals (7 triangles, 6 values, 25 angles and
-6 tangents). The other 55 await review. Only an explicit approval assigns a
-stable positive number. Recheck each decision after a question changes.
+The histories include earlier decisions. Trust the current review status
+after a template edit, since changes can invalidate previous approvals.
+Only an explicit approval assigns a stable positive number.
 
 With the reviewed CTM installation, inspect the current candidates:
 
@@ -43,11 +53,10 @@ For a nonstudent page preview:
 CTM_VARIANTS=review quarto render pages/stack-oppgaver.qmd --profile variants-review
 ```
 
-Run `quarto render` for the student site. Required mode publishes only the
-44 current approvals. A warning about fewer than 25 approved variants in a
-question means its pool is smaller than the target. The explicit review
-command above shows all 99 proposals, including the 55 awaiting decisions.
-Reviewing a page leaves all decisions unchanged.
+Run `quarto render` for the student site once each template has current
+approvals. Required mode excludes stale decisions and stops if a question
+has no current approvals. The explicit review above shows all retained
+examples without recording decisions.
 
 Each question declares its board iframe and title. The maintained figure sources
 consume the generic `ctm-variant` public `values` projection. Regenerate embedded

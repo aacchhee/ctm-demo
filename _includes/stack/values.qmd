@@ -1,8 +1,7 @@
 ```{math-exercise}
 #| label: stack-values
 #| context: stack-conventions, stack-values-context
-#| mode: numeric
-#| tolerance: 0.02
+#| mode: custom
 #| partial-credit: true
 #| field-labels: Sinus til første radianvinkel, Cosinus til første radianvinkel, Sinus til andre radianvinkel, Cosinus til andre radianvinkel, Sinus til første gradvinkel, Cosinus til første gradvinkel, Sinus til andre gradvinkel, Cosinus til andre gradvinkel
 #| variables: |
@@ -19,37 +18,73 @@
 #|   c3 = round(cos(d1*pi/180),2)+0
 #|   s4 = round(sin(d2*pi/180),2)+0
 #|   c4 = round(cos(d2*pi/180),2)+0
-#|   t1 = sigfig(sin(r1),2)
-#|   t2 = sigfig(cos(r1),2)
-#|   t3 = sigfig(sin(r2),2)
-#|   t4 = sigfig(cos(r2),2)
-#|   t5 = sigfig(sin(d1*pi/180),2)
-#|   t6 = sigfig(cos(d1*pi/180),2)
-#|   t7 = sigfig(sin(d2*pi/180),2)
-#|   t8 = sigfig(cos(d2*pi/180),2)
+#| checker: |
+#|   def check(response, symbols):
+#|       from ctm_checkers.math_exercise import check as numeric_check
+#|
+#|       # Compare the original input with CTM's inclusive decimal tolerances.
+#|       # The allowed interval is [target - 0.02, target + 0.02] intersected with [-1, 1].
+#|       def compare(text, target, tolerance):
+#|           return numeric_check(dict(mode="numeric", student=text, correct=str(target),
+#|                                     tolerance=tolerance, vars="", decplaces="", sigfigs="",
+#|                                     forbid_calls="sin, cos"))
+#|
+#|       fields = {}
+#|       hints = []
+#|       for name, text in zip(response["answers"], response["raw"]):
+#|           bounds = compare(text, 0, "1")
+#|           if bounds["status"] == "rejected":
+#|               hints.append("Les av verdiene i figuren uten å bruke sin eller cos i svarfeltene.")
+#|           elif bounds["status"] != "correct":
+#|               hints.append("Sinus og cosinus må ligge mellom −1 og 1.")
+#|           else:
+#|               bounds = compare(text, response["teacher"][name], "0.02")
+#|           fields[name] = bounds
+#|       wrong = [name for name, result in fields.items() if result["status"] != "correct"]
+#|       if wrong:
+#|           hints.append("Sjekk disse feltene: " + ", ".join(wrong) + ".")
+#|           hints.append("Les av y for sinus og x for cosinus. Sjekk vinkelenheten og fortegnene.")
+#|       return {"score": 1 - len(wrong) / len(fields), "assessment": {"fields": fields},
+#|               "feedback": " ".join(dict.fromkeys(hints))}
+#| tests:
+#|   - name: Inntil to hundredeler fra avrundet fasit
+#|     answers: ["Min(1,s1+0.02)", "Max(-1,c1-0.02)", "Max(-1,s2-0.02)", "Min(1,c2+0.02)", "Min(1,s3+0.02)", "Max(-1,c3-0.02)", "Min(1,s4+0.02)", "Max(-1,c4-0.02)"]
+#|     expect: correct
+#|   - name: Begge yttergrensene gjelder også nær aksene
+#|     answers: [raw("1.01"), raw("-1.01"), s2, c2, s3, c3, s4, c4]
+#|     expect: [wrong, wrong, correct, correct, correct, correct, correct, correct]
+#|     score: 0.75
+#|   - name: For stort avvik i ett felt
+#|     answers: [s1, c1, s2, c2, s3+0.03, c3, s4, c4]
+#|     expect: partial
+#|     score: 0.875
+#|   - name: Les av i stedet for å skrive funksjonskall
+#|     answers: [raw("sin(1)"), raw("cos(1)"), s2, c2, s3, c3, s4, c4]
+#|     expect: [rejected, rejected, correct, correct, correct, correct, correct, correct]
+#|     score: 0.75
 #| boards: stack-values-board
 #| board-title: Enhetssirkel for avlesning av sinus og cosinus
-#| note: Radianer {@r1@}, {@r2@}; grader {@d1@}, {@d2@}. Avlesningstoleranse 0.02.
+#| note: Radianer {@dispdp(r1, 3)@}, {@dispdp(r2, 3)@}; grader {@d1@}, {@d2@}. Avlesningstoleranse 0.02.
 
-Flytt punktet A i figuren og les av verdiene. Bruk **2 desimaler**, uten kalkulator.
-Avlesningsavvik inntil 0.02 godtas.
+Flytt punktet $A$ til hver av de fire vinklene uten å bruke kalkulator. Les av $y$ først (sinus) og deretter $x$ (cosinus).
+Skriv helst **to desimaler** med punktum. Hvert svar må ligge i $[-1,1]$ og kan avvike med høyst 0.02 fra fasiten avrundet til to desimaler. Fyll ut alle åtte feltene. Hvert felt teller like mye.
 
 Vinkler i **radianer**:\
-$\sin({@r1@})\approx$ _[{@t1@}], $\cos({@r1@})\approx$ _[{@t2@}]\
-$\sin({@r2@})\approx$ _[{@t3@}], $\cos({@r2@})\approx$ _[{@t4@}]
+$\sin({@dispdp(r1, 3)@})\approx$ _[{@s1@}], $\cos({@dispdp(r1, 3)@})\approx$ _[{@c1@}]\
+$\sin({@dispdp(r2, 3)@})\approx$ _[{@s2@}], $\cos({@dispdp(r2, 3)@})\approx$ _[{@c2@}]
 
 Vinkler i **grader**:\
-$\sin({@d1@}^\circ)\approx$ _[{@t5@}], $\cos({@d1@}^\circ)\approx$ _[{@t6@}]\
-$\sin({@d2@}^\circ)\approx$ _[{@t7@}], $\cos({@d2@}^\circ)\approx$ _[{@t8@}]
+$\sin({@d1@}^\circ)\approx$ _[{@s3@}], $\cos({@d1@}^\circ)\approx$ _[{@c3@}]\
+$\sin({@d2@}^\circ)\approx$ _[{@s4@}], $\cos({@d2@}^\circ)\approx$ _[{@c4@}]
 
 #| solution
 
-På enhetssirkelen er $A=(\cos v,\sin v)$. Les cosinus på x-aksen og sinus på y-aksen. Fortegnene følger av kvadranten.
+På enhetssirkelen er $A=(\cos v,\sin v)$. Les cosinus på x-aksen og sinus på y-aksen. Til venstre for y-aksen er cosinus negativ, og under x-aksen er sinus negativ. På en akse er den ene koordinaten null. Ved $90^\circ$ er for eksempel $A=(0,1)$.
 
 | Vinkel | Sinus | Cosinus |
 | --- | --- | --- |
-| ${@r1@}$ | ${@dispdp(s1, 2)@}$ | ${@dispdp(c1, 2)@}$ |
-| ${@r2@}$ | ${@dispdp(s2, 2)@}$ | ${@dispdp(c2, 2)@}$ |
+| ${@dispdp(r1, 3)@}$ | ${@dispdp(s1, 2)@}$ | ${@dispdp(c1, 2)@}$ |
+| ${@dispdp(r2, 3)@}$ | ${@dispdp(s2, 2)@}$ | ${@dispdp(c2, 2)@}$ |
 | ${@d1@}^\circ$ | ${@dispdp(s3, 2)@}$ | ${@dispdp(c3, 2)@}$ |
 | ${@d2@}^\circ$ | ${@dispdp(s4, 2)@}$ | ${@dispdp(c4, 2)@}$ |
 ```

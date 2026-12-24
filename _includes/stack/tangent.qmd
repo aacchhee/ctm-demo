@@ -3,24 +3,38 @@
 #| context: stack-conventions, stack-tangent-context
 #| mode: equivalent
 #| vars: x
+#| decimals: exact
+#| check-domain: true
+#| forbid-calls: diff
 #| partial-credit: true
-#| field-labels: u derivert, v derivert, f derivert, Tangentens høyreside
+#| field-labels: Den deriverte, Tangentens høyreside
 #| variables: |
 #|   p1 = pick([-3, -2, -1, 2, 3, 4])
 #|   p2 = pick([-3, -2, -1, 1, 2, 3, 4])
 #|   x0 = pick([-2, -1, 0, 1, 2])
 #|   require(p1 != p2)
 #|   require(x0 != p2)
+#| tests:
+#|   - name: Likeverdige uttrykk for den deriverte og linja
+#|     answers: ["diff((x-p1)/(x-p2), x)", expand((x0-p1)/(x0-p2)+(p1-p2)*(x-x0)/(x0-p2)^2)]
+#|     expect: correct
+#|   - name: Omvendt fortegn i brøkregelen
+#|     answers: [(p2-p1)/(x-p2)^2, (x0-p1)/(x0-p2)+(p1-p2)*(x-x0)/(x0-p2)^2]
+#|     expect: [wrong, correct]
+#|     score: 0.5
+#|   - name: Riktig stigningstall med feil høyde
+#|     answers: [(p1-p2)/(x-p2)^2, 1+(x0-p1)/(x0-p2)+(p1-p2)*(x-x0)/(x0-p2)^2]
+#|     expect: [correct, wrong]
+#|     score: 0.5
 #| solution-target: stack-tangent-solution
 #| boards: stack-tangent-board
 #| board-title: Rasjonal funksjon med bevegelig tangent
 #| note: f(x)=(x-({@p1@}))/(x-({@p2@})); tangentpunkt x0={@x0@}.
 
-Finn den deriverte og tangenten til $f(x)=\dfrac{x-({@p1@})}{x-({@p2@})}$ i punktet $({@x0@},f({@x0@}))$. Funksjonen er ikke definert når $x={@p2@}$.
+Finn den deriverte $f'(x)$ og likningen for tangenten til grafen til $f(x)=\dfrac{x-({@p1@})}{x-({@p2@})}$ i punktet $({@x0@},f({@x0@}))$. Funksjonen er ikke definert når $x={@p2@}$.
 Bruk brøkregelen $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$, med $u(x)=x-({@p1@})$ og $v(x)=x-({@p2@})$.
-Skriv **eksakte uttrykk**; bruk brøker i stedet for avrundede desimaltall.
-
-$u'(x)=$ _[1], $v'(x)=$ _[1]
+Finn først $u'(x)$ og $v'(x)$ på kladdearket. Skriv **eksakte svar** i de to feltene. Bruk brøk hvis du ellers må avrunde. Skriv bare høyresiden, uten å bruke «diff».
+Den deriverte skal være definert for alle $x\ne {@p2@}$, og tangentlinja for alle reelle $x$.
 
 $f'(x)=$ __[({@p1@}-({@p2@}))/(x-({@p2@}))^2]
 
@@ -34,5 +48,7 @@ $$f'(x)=\frac{(x-({@p2@}))-(x-({@p1@}))}{(x-({@p2@}))^2}=\frac{ {@p1@}-({@p2@}) 
 Tangentpunktets høyde er $f({@x0@})=\frac{ {@x0@}-({@p1@}) }{ {@x0@}-({@p2@}) }$, og stigningstallet er $f'({@x0@})=\frac{ {@p1@}-({@p2@}) }{({@x0@}-({@p2@}))^2}$.
 
 $$y=\frac{ {@x0@}-({@p1@}) }{ {@x0@}-({@p2@}) }+\frac{ {@p1@}-({@p2@}) }{({@x0@}-({@p2@}))^2}(x-({@x0@})).$$
-Algebraisk likeverdige former godtas. I figuren under kan du flytte tangentpunktet og se hvordan stigningstallet endres.
+Kontroller at du får $f({@x0@})$ når du setter inn $x={@x0@}$ i likningen for linja. Er stigningstallet lik $f'({@x0@})$? Hvis fortegnet er feil, sjekk rekkefølgen på leddene i telleren i brøkregelen.
+
+I **Utforsk tangenten** kan du flytte tangentpunktet og se hvordan stigningstallet endres. Tallene i figuren er avrundet.
 ```
