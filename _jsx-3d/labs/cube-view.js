@@ -145,7 +145,7 @@ export function createCubeView(node, cube) {
     node.append(host);
     node.tabIndex = 0;
     node.style.touchAction = 'pan-y pinch-zoom';
-    if (!node.hasAttribute('aria-label')) node.setAttribute('aria-label', 'Cube. Drag or use arrow keys to rotate. Home resets the view.');
+    if (!node.hasAttribute('aria-label')) node.setAttribute('aria-label', 'Cube. Drag or use arrow keys to rotate. Up raises the viewpoint. Home resets the view.');
     const bounds = () => {
         const w = host.clientWidth || 1, h = host.clientHeight || 1;
         const scale = 2.82 / Math.min(w, h);

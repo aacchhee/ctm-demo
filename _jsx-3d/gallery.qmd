@@ -5,7 +5,7 @@ jsxgraph:
   scene-share: true
 ---
 
-Drag any figure to turn it, or focus it and use the arrow keys. Zoom with + and −. **Copy link** saves your view, sliders and points.
+Drag any figure to turn it, or focus it and use the arrow keys. Up raises the viewpoint. Zoom with + and −. **Copy link** saves your view, sliders and points.
 
 ## A parametric surface: the Möbius strip
 

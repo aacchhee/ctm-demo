@@ -63,7 +63,7 @@ for (const [i, [id,tag,view,chart]] of courses.entries()) {
       <section class="lab-space">
         <div class="lab-subhead"><h2>${view}</h2><div class="lab-view-buttons"></div></div>
         <div class="lab-board" role="group"></div>
-        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Zoom with + and −.</p>
+        <p class="lab-guide">Drag the 3D view or use the arrow keys to look around. Up raises the viewpoint. Zoom with + and −.</p>
       </section>
       <section class="lab-comparison">
         <div class="lab-stop-row">

@@ -37,7 +37,7 @@ export function createView(root, isPlaying = () => false) {
     root.tabIndex = 0;
     root.style.touchAction = 'pan-y pinch-zoom';
     if (!root.hasAttribute('aria-label')) {
-        root.setAttribute('aria-label', '3D scene. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset.');
+        root.setAttribute('aria-label', '3D scene. Drag or use arrow keys to rotate (Up raises the viewpoint), plus and minus to zoom, Home to reset.');
     }
     const events = new AbortController();
     const on = (name, fn) => root.addEventListener(name, fn, { signal: events.signal });

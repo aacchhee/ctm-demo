@@ -4,7 +4,7 @@ jsxgraph:
   scene-frame: inline
 ---
 
-A 3D plot is a list of objects in one View3D scene. The surface is drawn by the GPU. Curves, points, vectors and labels are ordinary JSXGraph elements, and the parts of them that the surface hides are faded. Drag a plot to turn it, or focus it and use the arrow keys. The [gallery](gallery.qmd) has one window per kind of object.
+A 3D plot is a list of objects in one View3D scene. The surface is drawn by the GPU. Curves, points, vectors and labels are ordinary JSXGraph elements, and the parts of them that the surface hides are faded. Drag a plot to turn it, or focus it and use the arrow keys. Up raises the viewpoint. The [gallery](gallery.qmd) has one window per kind of object.
 
 ## A plot from a spec
 

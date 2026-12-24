@@ -15,7 +15,7 @@ const plot = document.createElement('div');
 plot.id = 'scene3d';
 plot.tabIndex = 0;
 plot.style.cssText = 'position:relative;min-height:0;touch-action:pan-y pinch-zoom;overflow:hidden;cursor:grab';
-const instructions = 'Rotate the 3D plot by dragging or using the arrow keys.';
+const instructions = 'Rotate the 3D plot by dragging or using the arrow keys. Up raises the viewpoint.';
 plot.setAttribute('aria-label', instructions);
 const controls = document.createElement('div');
 controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:6px 10px;background:#edf6f5';
