@@ -26,7 +26,7 @@ class Exercises(HTMLParser):
             self.records[label] = json.loads(attrs['data-variants'])
 
 
-def verify_rows(label, rows, decisions):
+def verify_rows(label, rows, decisions, *, approval='required'):
     """A saved decision applies only to the same ID and content hash."""
     approved = 0
     for row in rows:
@@ -39,7 +39,7 @@ def verify_rows(label, rows, decisions):
             assert row['state'] == 'current', label
             assert row['n'] == decision['n'] and not row['proposal'], label
             assert row['status'] == decision['status'], label
-            if row['status'] == 'approved' and 'agent' not in decision:
+            if row['status'] == 'approved' and (approval == 'agent' or 'agent' not in decision):
                 approved += 1
     return approved
 
@@ -58,7 +58,7 @@ def verify_page(path):
         assert len({row['id'] for row in rows}) == count, label
         manifest = json.loads((Path('_variants') / (label + '.yml')).read_text(encoding='utf-8'))
         decisions = {row['id']: row for row in manifest['decisions']}
-        approved = verify_rows(label, rows, decisions)
+        approved = verify_rows(label, rows, decisions, approval=data['approval'])
         approved_total += approved
         if not approved:
             pending.append(label)
@@ -66,9 +66,9 @@ def verify_page(path):
         assert label + '-question' in parser.ids, label
         assert label + '-board' in parser.frames, label
     print(f'Explicit review render: {sum(EXPECTED.values())} distinct candidates, '
-          f'{approved_total} current teacher approvals, four question contexts and board iframes.')
+          f'{approved_total} current approvals under the page policy, four question contexts and board iframes.')
     if pending:
-        print('Awaiting teacher approval for ' + ', '.join(pending))
+        print('Awaiting approval for ' + ', '.join(pending))
     return pending
 
 

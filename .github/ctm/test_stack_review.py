@@ -15,8 +15,8 @@ class StackReviewTest(unittest.TestCase):
         self.changed = dict(id='a', hash='edited', n=None, state='changed',
                             proposal=True, status='undecided')
 
-    def count(self, *rows):
-        return verify_rows('stack-triangles', rows, {'a': self.decision})
+    def count(self, *rows, approval='required'):
+        return verify_rows('stack-triangles', rows, {'a': self.decision}, approval=approval)
 
     def test_changed_has_no_approval(self):
         self.assertEqual(self.count(self.changed), 0)
@@ -35,3 +35,16 @@ class StackReviewTest(unittest.TestCase):
     def test_agent_approval_does_not_count_as_teacher_approval(self):
         self.decision.update(agent='test', by='agent')
         self.assertEqual(self.count(self.current), 0)
+
+    def test_agent_policy_accepts_current_teacher_and_agent_approvals(self):
+        self.assertEqual(self.count(self.current, approval='agent'), 1)
+        self.decision.update(agent='test', by='agent')
+        self.assertEqual(self.count(self.current, approval='agent'), 1)
+
+    def test_agent_policy_excludes_stale_new_and_rejected_variants(self):
+        self.decision.update(agent='test', by='agent')
+        new = dict(self.changed, id='b', state='new')
+        self.assertEqual(self.count(self.changed, new, approval='agent'), 0)
+        self.decision['status'] = 'rejected'
+        rejected = dict(self.current, status='rejected')
+        self.assertEqual(self.count(rejected, approval='agent'), 0)
