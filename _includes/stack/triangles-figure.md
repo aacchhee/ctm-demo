@@ -65,7 +65,7 @@ function draw(){
   scaleInput.oninput=function(){smallBase=Number(scaleInput.value);board.update();};
   button('Nullstill',function(){smallBase=2;scaleInput.value='2';board.update();});
   ratioReadout=output();
-  function update(){ratioReadout.textContent='DE = '+smallBase.toFixed(2)+' · EF = '+(bc*smallBase/ab).toFixed(2)+' · DF = '+(Math.hypot(ab,bc)*smallBase/ab).toFixed(2);}
+  function update(){ratioReadout.textContent='DE = '+smallBase.toFixed(2)+' · EF ≈ '+(bc*smallBase/ab).toFixed(2)+' · DF ≈ '+(Math.hypot(ab,bc)*smallBase/ab).toFixed(2);}
   board.on('update',update);update();
 }
 

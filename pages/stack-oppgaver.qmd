@@ -31,7 +31,8 @@ Trekantene ABC og DEF er rettvinklede ved B og E, og vinklene C og F er
 like. Korresponderende hjørner er A–D, B–E og C–F. Lengdene AB og BC står i
 oppgaven. Finn forholdet EF/DF ved formlikhet og Pytagoras. Figuren har
 samme målestokk i begge retninger. Glidebryteren endrer bare størrelsen på
-DEF, og vinklene bevares.
+DEF, og vinklene bevares. Bruk de oppgitte lengdene AB og BC i beregningen.
+De viste lengdene EF og DF er avrundet.
 
 :::
 
@@ -67,7 +68,8 @@ $A=(\cos v,\sin v)$. Vinkelen måles mot klokka fra positiv x-akse.
 Oppgaven gir to vinkler i radianer og to i grader. Les av sinus og cosinus
 for hver av disse fire vinklene, uten kalkulator. Blå projeksjon viser
 x-koordinaten, og grønn projeksjon viser y-koordinaten. Det er
-avlesningsverdier som etterspørres, med to desimaler og toleranse 0.02.
+avlesningsverdier som etterspørres, med to desimaler. Hvert svar må ligge mellom −1 og 1 og kan
+avvike med høyst 0.02 fra den avrundede fasiten.
 Pass på forskjellen mellom grader og radianer og fortegn i hver kvadrant.
 
 :::
@@ -83,7 +85,7 @@ vises under figuren, også på små skjermer.
 
 **Forklar med egne ord**
 
-Velg én av vinklene i oppgaven. Forklar hvordan du leser av sinus og cosinus i figuren, og hvordan kvadranten bestemmer fortegnene.
+Velg én av vinklene i oppgaven. Forklar hvordan du leser av sinus og cosinus i figuren, og hvordan plasseringen på sirkelen bestemmer fortegnene. Hva skjer hvis punktet ligger på en akse?
 
 ::: {.feedback-criteria}
 Gi kort, konkret tilbakemelding på elevens forklaring av den aktive varianten.
@@ -143,8 +145,9 @@ lineære med koeffisient 1 foran x, samt en x-koordinat for tangentpunktet.
 Finn først de deriverte av teller og nevner, og bruk deretter brøkregelen
 $f'=(u'v-uv')/v^2$. Tangenten i $x_0$ har likning
 $y=f(x_0)+f'(x_0)(x-x_0)$. x er en reell variabel, og verdien der nevneren
-blir null, er utelatt fra definisjonsmengden. Svarene skal være eksakte
-uttrykk. Algebraisk likeverdige former godtas.
+blir null, er utelatt fra definisjonsmengden. Skriv eksakte uttrykk for den deriverte og tangentens høyreside.
+Begge svarene teller like mye. Algebraisk likeverdige former med samme
+definisjonsmengde godtas. Tangentlinja er definert for alle reelle $x$.
 
 :::
 
