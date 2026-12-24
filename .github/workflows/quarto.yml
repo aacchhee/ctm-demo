@@ -40,9 +40,22 @@ jobs:
         run: python -m pip install -r requirements.txt -r _stack-audit/requirements.txt sympy==1.13.3
       - name: Install Quarto extensions
         run: python scripts/setup.py --review-refs "$CTM_REVIEW_REFS"
-      - name: Render website
+      - name: Test STACK grading with literal learner inputs
+        run: python scripts/test-stack-grading.py
+      # The review profile writes to _variants-review-site, never the student artifact.
+      - name: Render the course for teacher review
+        env:
+          CTM_VARIANTS: review
+        run: quarto render --profile variants-review
+      - name: Verify generated STACK variants
+        id: variants
+        run: python scripts/check-stack-native-authoring.py _variants-review-site/pages/stack-oppgaver.html --github-output "$GITHUB_OUTPUT"
+      - name: Render student website
+        id: student
+        if: github.event_name != 'pull_request' || steps.variants.outputs.pending != 'true'
         run: quarto render
       - name: Record Similar problems guide provenance
+        if: steps.student.outcome == 'success'
         run: python scripts/build-similar-problems.py --record-only
       - name: Build the temporary JSXGraph reproduction (old commits)
         run: scripts/build-jsxgraph-repro.sh
@@ -50,13 +63,8 @@ jobs:
         run: python scripts/test-stack-audit-statistics.py
       - name: Build the standalone STACK question audit
         run: python scripts/build-stack-audit.py
-      - name: Render optional STACK review
-        env:
-          CTM_VARIANTS: review
-        run: quarto render pages/stack-oppgaver.qmd --profile variants-review
-      - name: Verify generated STACK variants
-        run: python scripts/check-stack-native-authoring.py _variants-review-site/pages/stack-oppgaver.html
       - name: Save rendered website
+        if: steps.student.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
           name: ctm-demo-site
