@@ -16,6 +16,7 @@ function board(value, options={}) {
         appendChild(item) { this.append(item); }
         hasAttribute(key) { return key === 'readonly' && options.readonly; }
         setAttribute() {}
+        setPointerCapture() {}
     }
     const field = new Element(), host = new Element();
     field.value = value;
@@ -24,7 +25,7 @@ function board(value, options={}) {
         createElement: () => new Element(),
         hasFocus: () => !!document.activeElement
     };
-    const updates = [], styles = {}, elements = {};
+    const updates = [], turns = [], styles = {}, elements = {};
     const api = {
         JSXGraph: {initBoard: (id, options) => { styles.board = options; return {update() {}}; }},
         GL3D: {createSurfaceView: () => ({
@@ -32,8 +33,9 @@ function board(value, options={}) {
                 styles[type] = attrs;
                 elements[type] = {setPath: points => updates.push(points), setData() {}};
                 return elements[type];
-            }
-        }), createBoxAxes() {}}
+            },
+            setView: (...angles) => turns.push(angles)
+        }), createBoxAxes() {}, toViewAngles: ({azimuth, elevation}) => ({az:azimuth, el:elevation})}
     };
     runInNewContext(source, {
         BOARDID:'board', ans1Ref:'ans1', document, Event,
@@ -42,7 +44,7 @@ function board(value, options={}) {
     });
     const [plot, controls] = host.children[0].children;
     const [,slider,readout,note] = controls.children;
-    return {field, document, plot, controls, slider, readout, note, updates, styles, elements};
+    return {field, document, plot, controls, slider, readout, note, updates, turns, styles, elements};
 }
 
 test('A late Moodle blur message cannot undo a subsequent slider edit', () => {
@@ -103,6 +105,27 @@ test('the focusable 3D board keeps its rotation instructions at startup', () => 
     for (const question of ['fold', 'flood', 'waves']) {
         const {styles} = board('', {question});
         assert.match(styles.board.title, /Rotate .* arrow keys/);
+    }
+});
+
+test('a second finger ends the turn of a 3D board', () => {
+    for (const question of ['fold', 'flood', 'waves']) {
+        const {plot, turns} = board('1', {question});
+        const touch = (type, pointerId, clientX) => plot.dispatchEvent(Object.assign(new Event(type), {
+            pointerId, isPrimary:pointerId === 1, button:0, pointerType:'touch', clientX, clientY:0
+        }));
+        const turn = () => {
+            touch('pointerdown', 1, 0);
+            touch('pointermove', 1, 20);
+        };
+        turn();
+        assert.equal(turns.length, 1);
+        touch('pointerdown', 2, 90);
+        touch('pointermove', 1, 10);
+        touch('pointermove', 2, 100);
+        assert.equal(turns.length, 1, question + ' turns during a pinch');
+        turn();
+        assert.equal(turns.length, 2, question + ' does not turn after a pinch');
     }
 });
 

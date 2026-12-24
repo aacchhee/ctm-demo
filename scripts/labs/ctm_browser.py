@@ -131,6 +131,38 @@ def attempt(page, name, wrong, right, equivalent):
     print(f'Passed STACK {name}', flush=True)
 
 
+def pinch(page, origin):
+    page.goto(origin + '/stack/index.html')
+    card = page.locator('#flood .ctm-stack')
+    scene = card.locator('iframe').content_frame.locator('#scene3d')
+    card.scroll_into_view_if_needed()
+    expect(scene.locator('canvas').first).to_be_visible(timeout=60000)
+    scene.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+    box = scene.bounding_box()
+    x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+    device = page.context.new_cdp_session(page)
+
+    def touch(kind, *fingers):
+        device.send('Input.dispatchTouchEvent', dict(type='touch' + kind, touchPoints=[
+            dict(id=i, x=x, y=y) for i, (x, y) in enumerate(fingers)]))
+        # The gesture reaches the sandboxed frame after a frame or two.
+        return scene.evaluate("""async () => {
+            for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+            const {az, el} = Object.values(JXG.boards)[0].objectsList.find(o => o.elType === 'view3d').angles;
+            return [az, el];
+        }""")
+
+    start = touch('Start', (x, y))
+    turned = touch('Move', (x + 30, y + 15))
+    assert turned != start, 'one finger must turn the board'
+    touch('Start', (x + 30, y + 15), (x - 30, y - 30))
+    for i in range(5, 41, 5):
+        now = touch('Move', (x + 30 + i, y + 15 + i), (x - 30 - i, y - 30 - i))
+        assert now == turned, 'a pinch must not turn the board'
+    touch('End')
+    print('Passed pinch on a STACK board', flush=True)
+
+
 def typed_without_board(page, origin):
     page.goto(origin + '/stack/index.html')
     for name, _, right, _ in CASES:
@@ -199,6 +231,10 @@ def run(site):
                 assert not errors, '\n'.join(errors)
                 required = {'maxima.wasm', 'board.html', 'jsxgraph-3d.js', 'tex-chtml.js'}
                 assert required <= loaded, f'Missing local assets: {required - loaded}'
+                with browser.new_context(viewport={'width': 360, 'height': 800}, is_mobile=True, has_touch=True,
+                                         service_workers='block') as phone:
+                    phone.route('**/*', local_only)
+                    pinch(phone.new_page(), origin)
                 Assets.missing_board = True
                 with browser.new_context(service_workers='block') as fallback:
                     fallback.route('**/*', local_only)
