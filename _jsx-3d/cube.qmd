@@ -14,7 +14,9 @@ pagetitle: "3×3 cube puzzle"
         <strong id="cu-status" role="status">Loading cube…</strong>
         <output id="cu-count" aria-label="Moves">0 moves</output>
       </div>
-      <div id="cu-board" role="group" aria-label="3D cube. Drag or press arrow keys to look around. Home resets the view." tabindex="0"></div>
+      <div id="cu-board" role="group" aria-label="3D cube. Drag or press arrow keys to look around. Home resets the view." tabindex="0">
+        <p class="cu-fallback">Loading the cube requires JavaScript. If it does not appear, check that the page scripts can load and refresh this page.</p>
+      </div>
       <div class="cu-look" role="group" aria-label="Rotate the view">
         <button data-orbit="-20,0" aria-label="See the right side">←</button>
         <button data-orbit="0,20" aria-label="See the top">↑</button>

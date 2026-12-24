@@ -261,6 +261,24 @@ def page_controls(page, origin):
     assert page.evaluate('document.documentElement.scrollWidth') == 320
 
 
+def missing_scripts(page, origin):
+    pages = [('lab-waves', '#lab'), ('cube', '#puzzle'), ('compare', '#compare')]
+    for slug, root in pages:
+        page.goto(f'{origin}/{slug}.html')
+        page.wait_for_selector(f'{root}:is([data-ready], [data-shape])')
+        assert 'requires JavaScript' not in page.locator(root).inner_text(), slug
+    page.route('**/labs/*.js*', lambda route: route.abort())
+    for width in [1280, 390]:
+        page.set_viewport_size({'width': width, 'height': 900})
+        for slug, root in pages:
+            page.goto(f'{origin}/{slug}.html')
+            message = page.locator(root).get_by_text('requires JavaScript')
+            assert message.is_visible(), slug + ' says nothing without its script'
+            box, title = message.bounding_box(), page.locator('h1').bounding_box()
+            assert title['x'] <= box['x'] < title['x'] + 60 and box['width'] > 300, (slug, width, box, title)
+            assert box['y'] + box['height'] < 900, (slug, width, box)
+
+
 def forced_colours(page, origin):
     page.emulate_media(forced_colors='active', color_scheme='dark')
     page.goto(origin + '/lab-waves.html')
@@ -543,7 +561,7 @@ def run(site):
         origin = f'http://127.0.0.1:{server.server_port}'
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
             args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        for test, cpu in [(lab_print, False), (page_controls, False), (forced_colours, False), (keyboard_scroll, False), (touches, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
+        for test, cpu in [(lab_print, False), (page_controls, False), (missing_scripts, False), (forced_colours, False), (keyboard_scroll, False), (touches, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
             device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625,
                            user_agent='Mozilla/5.0 (Linux; Android 16; wv) AppleWebKit/537.36 '
                                       'Version/4.0 Chrome/154.0.0.0 Mobile Safari/537.36')

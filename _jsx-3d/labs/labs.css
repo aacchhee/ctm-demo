@@ -150,6 +150,8 @@
 }
 #lab:not([data-ready]) .lab-work { visibility:hidden; height:0; overflow:hidden }
 #lab[data-ready] .lab-fallback { display:none }
+/* The theme moves every aside into the page margin. */
+#lab .lab-fallback { grid-column:body-content !important }
 #lab .lab-fallback p { max-width:72ch; margin-bottom:.75rem }
 
 /* The initial question, observation and subsequent mathematical argument. */
