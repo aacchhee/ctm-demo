@@ -198,14 +198,21 @@ function change() {
 
 for (const node of document.querySelectorAll('.pair-view')) {
     node.addEventListener('pointerdown', e => {
+        // A second finger starts a pinch, which belongs to the browser.
+        if (!e.isPrimary) drag = null;
         if (busy || drag || !e.isPrimary || e.button !== 0) return;
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, az, el };
         node.setPointerCapture(e.pointerId);
     });
     node.addEventListener('pointermove', e => {
         if (busy || drag?.id !== e.pointerId) return;
-        az = wrap(drag.az + (e.clientX - drag.x) * 0.48);
-        el = clamp(drag.el + (e.clientY - drag.y) * 0.4);
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        // A touch that starts vertically scrolls the page.
+        if (e.pointerType === 'touch' && !drag.active &&
+            (Math.hypot(dx, dy) < 5 || Math.abs(dy) > Math.abs(dx))) return;
+        drag.active = true;
+        az = wrap(drag.az + dx * 0.48);
+        el = clamp(drag.el + dy * 0.4);
         schedule();
     });
     for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {

@@ -345,6 +345,52 @@ def phone(page, origin):
     print('Phone toolbar, rotation, completed comparisons and CSV passed')
 
 
+def touches(page, origin):
+    device = page.context.new_cdp_session(page)
+
+    def touch(kind, *fingers):
+        device.send('Input.dispatchTouchEvent', dict(type='touch' + kind, touchPoints=[
+            dict(id=i, x=x, y=y) for i, (x, y) in enumerate(fingers)]))
+        wait_frames(page)
+
+    def middle(slug, selector):
+        # A blank page in between also resets the zoom.
+        page.goto('about:blank')
+        page.goto(f'{origin}/{slug}.html')
+        page.wait_for_selector(selector + ' canvas')
+        board = page.locator(selector)
+        board.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+        wait_frames(page)
+        box = board.bounding_box()
+        return box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+
+    for figure in [('lab-waves', '#lab .lab-board'), ('compare', '#gl-view'), ('cube', '#cu-board')]:
+        x, y = middle(*figure)
+        start, scroll = angles(page), page.evaluate('scrollY')
+        touch('Start', (x, y))
+        for i in range(1, 13):
+            touch('Move', (x + 1, y - 10*i))
+        touch('End')
+        page.wait_for_function('y => scrollY > y', arg=scroll)
+        assert angles(page) == start, f'{figure[0]}: a page scroll must not tilt the figure'
+
+        # One finger turns the figure first in the second round.
+        for turn in [0, 40]:
+            x, y = middle(*figure)
+            start = angles(page)
+            touch('Start', (x, y))
+            for i in range(10, turn + 1, 10):
+                touch('Move', (x + i, y + i/2))
+            turned = angles(page)
+            assert (turned != start) == bool(turn), f'{figure[0]}: one finger must turn the figure'
+            touch('Start', (x + turn, y + turn/2), (x - 30, y - 30))
+            for i in range(5, 41, 5):
+                touch('Move', (x + turn + i, y + turn/2 + i), (x - 30 - i, y - 30 - i))
+            touch('End')
+            assert angles(page) == turned, f'{figure[0]}: a pinch must not turn the figure'
+    print('One finger turns the figures, a pinch and a page scroll leave them alone')
+
+
 def watch_writes(page):
     # Core defers SVG face colours to 1 ms timers. Measure outstanding work,
     # independently of how fast a frame happens to run on this machine.
@@ -497,11 +543,11 @@ def run(site):
         origin = f'http://127.0.0.1:{server.server_port}'
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
             args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        for test, cpu in [(lab_print, False), (page_controls, False), (forced_colours, False), (keyboard_scroll, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
+        for test, cpu in [(lab_print, False), (page_controls, False), (forced_colours, False), (keyboard_scroll, False), (touches, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
             device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625,
                            user_agent='Mozilla/5.0 (Linux; Android 16; wv) AppleWebKit/537.36 '
                                       'Version/4.0 Chrome/154.0.0.0 Mobile Safari/537.36')
-                      if test == phone else dict(viewport={'width': 1200, 'height': 960}))
+                      if test in (phone, touches) else dict(viewport={'width': 1200, 'height': 960}))
             with browser.new_context(**device, has_touch=True,
                                      reduced_motion='reduce' if cpu else 'no-preference', service_workers='block') as ctx:
                 ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin + '/') else r.abort())

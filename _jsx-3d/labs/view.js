@@ -287,6 +287,8 @@ export function createView(root, isPlaying = () => false) {
     });
 
     on('pointerdown', e => {
+        // A second finger starts a pinch, which belongs to the browser.
+        if (!e.isPrimary && drag) end({ pointerId: drag.id });
         if (!view || !e.isPrimary || e.button !== 0 || drag) return;
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, azimuth, elevation };
         root.setPointerCapture(e.pointerId);

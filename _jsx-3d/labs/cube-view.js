@@ -251,6 +251,8 @@ export function createCubeView(node, cube) {
         e.preventDefault();
     });
     on('pointerdown', e => {
+        // A second finger starts a pinch, which belongs to the browser.
+        if (!e.isPrimary) cancelDrag();
         if (drag || !e.isPrimary || e.button !== 0) return;
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, az, el };
         node.setPointerCapture(e.pointerId);
