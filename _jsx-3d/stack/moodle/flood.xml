@@ -30,7 +30,7 @@ range.setAttribute('data-stack-3d', 'true');
 range.min = '0';
 range.max = '6';
 range.value = '0';
-range.step = '0.1';
+range.step = '0.3';
 range.style.cssText = 'flex:1;min-width:100px;height:32px;accent-color:#00796f';
 label.htmlFor = range.id;
 label.textContent = 'Water level w';
@@ -95,8 +95,7 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
         edge.setPath(lines);
     }
     function describe(w) {
-        return w < parameter**2 ? 'The pools are separate.' :
-            w > parameter**2 ? 'A channel connects the pools.' : 'The two shorelines touch at one point.';
+        return w < parameter**2 ? 'The pools are separate.' : 'The pools are connected.';
     }
     function fit() {
         const w = plot.clientWidth, h = plot.clientHeight;
@@ -180,7 +179,7 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
     reflect();
 }
 [[/jsxgraph]]
-<p>Enter your answer here or use the graph.</p>
+<p>The slider only gives an estimate. Enter the exact value here.</p>
 <div>Answer [[input:ans1]] [[validation:ans1]]</div>]]></text></questiontext>
     <generalfeedback format="html"><text><![CDATA[<p>At the critical height 4, the shoreline satisfies y² = x²(4 − x²). Near the origin it follows the two crossing directions y = 2x and y = −2x. Just below that level there is a dry gap.</p>]]></text></generalfeedback>
     <defaultgrade>1</defaultgrade>

@@ -39,7 +39,7 @@ stack:
 
 Each question has fixed values. A solid blue line is in view. Faint dashes trace the part hidden behind the surface. Drag to rotate and check the view.
 
-Move a slider or type an answer, then press **Check answer** for feedback. Use **Validate answers** to preview an expression before checking it. The first check can take a few seconds while Maxima starts in your browser.
+The first two questions ask for an exact value. Their sliders only give an estimate, so calculate the value and type it. Press **Check answer** for feedback. Use **Validate answers** to preview an expression before checking it. The first check can take a few seconds while Maxima starts in your browser.
 
 [Water level](#flood) · [Stability](#fold) · [Waves](#waves)
 

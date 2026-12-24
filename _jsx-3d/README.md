@@ -73,7 +73,7 @@ The strict build runs the model tests every time. With `--browser` it also runs 
 
 ## STACK in 3D
 
-[Try the three questions](https://aacchhee.github.io/ctm-demo/jsx-3d/stack/index.html) or [download the XML for a course](https://aacchhee.github.io/ctm-demo/jsx-3d/stack.html). Each answer is one algebraic STACK input, scored with `AlgEquiv`. All three share a keyboard-accessible camera and slider. Each has a worked solution, a hint, a review explanation and four question tests. The site saves no attempts.
+[Try the three questions](https://aacchhee.github.io/ctm-demo/jsx-3d/stack/index.html) or [download the XML for a course](https://aacchhee.github.io/ctm-demo/jsx-3d/stack.html). Each answer is one algebraic STACK input, scored with `AlgEquiv`. All three share a keyboard-accessible camera and slider. In the two questions that ask for an exact value, the slider steps skip the answer. Each has a worked solution, a hint, a review explanation and four question tests. The site saves no attempts.
 
 The examples use fixed constants. The renderer checks that each native payload has one deterministic instance and removes the unused version toolbar. It leaves CTM’s grading data unchanged. Rotate the view to see the solid part of the profile change to faint dashes wherever the surface hides it.
 

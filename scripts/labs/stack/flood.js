@@ -23,6 +23,5 @@
         edge.setPath(lines);
     }
     function describe(w) {
-        return w < parameter**2 ? 'The pools are separate.' :
-            w > parameter**2 ? 'A channel connects the pools.' : 'The two shorelines touch at one point.';
+        return w < parameter**2 ? 'The pools are separate.' : 'The pools are connected.';
     }

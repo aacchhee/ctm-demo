@@ -24,7 +24,7 @@ range.setAttribute('data-stack-3d', 'true');
 range.min = '0';
 range.max = 'MAXIMUM';
 range.value = '0';
-range.step = '0.1';
+range.step = 'STEP';
 range.style.cssText = 'flex:1;min-width:100px;height:32px;accent-color:#00796f';
 label.htmlFor = range.id;
 label.textContent = 'LABEL';

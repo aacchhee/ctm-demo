@@ -14,8 +14,8 @@ from browser import QuietHandler, check_horizontal_rotation, check_mobile_width
 
 # The expected answers here are independent of the generated XML and its qtests.
 CASES = [
-    ('flood', '2', '4', '2^2'),
-    ('fold', '1', '2', '6/3'),
+    ('flood', '2.1', '4', '2^2'),
+    ('fold', '0.9', '2', '6/3'),
     ('waves', '2', '1', '3-2'),
 ]
 
@@ -32,6 +32,27 @@ def wave_cut(scene):
     assert 0 < hidden[0] < visible[0] == 1 and 0 < hidden[1] < visible[1] <= 2, parts
     assert hidden[3] > 5 and visible[2] > 10, parts
     return visible[2]
+
+
+def skips_answer(slider, answer, exact):
+    # From the typed answer one key press leads to either side of it. The
+    # browser itself decides which values its slider can take.
+    for key, side in [('ArrowRight', 1), ('ArrowLeft', -1)]:
+        answer.fill(f'{exact:g}')
+        slider.press(key)
+        expect(answer).not_to_have_value(f'{exact:g}')
+        assert (float(answer.input_value()) - exact) * side > 0, (key, answer.input_value())
+    values = []
+    slider.press('Home')
+    for _ in range(100):
+        values.append(float(slider.input_value()))
+        if values[-1] == float(slider.get_attribute('max')):
+            break
+        slider.press('ArrowRight')
+    assert values[0] == 0 and values[-1] == float(slider.get_attribute('max')), values
+    assert all(abs(x - exact) > 0.05 for x in values), values
+    slider.press('End')
+    expect(answer).to_have_value(slider.get_attribute('max'))
 
 
 def attempt(page, name, wrong, right, equivalent):
@@ -76,8 +97,9 @@ def attempt(page, name, wrong, right, equivalent):
     answer.fill('1+')
     submit('invalid')
     answer.fill(right)
-    expect(slider).to_have_value(right)
+    expect(frame.locator('strong')).to_have_text(f'{float(right):.1f}')
     if name == 'waves':
+        expect(slider).to_have_value(right)
         # The buoy at the sharp zero-amplitude minimum is visible from
         # above. The surrounding mesh alone can wrongly hide it here.
         for _ in range(7):
@@ -86,6 +108,9 @@ def attempt(page, name, wrong, right, equivalent):
             scene.press('ArrowLeft')
             expect(scene.locator('[fill="#b83918"]').first).to_have_attribute('fill-opacity', '1')
         expect(answer).to_have_value(right)
+    else:
+        skips_answer(slider, answer, float(right))
+        answer.fill(right)
     submit('valid', 'validate')
     submit('correct')
     expect(result.locator('.stack-prt-feedback')).to_be_visible()

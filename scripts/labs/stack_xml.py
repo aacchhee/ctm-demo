@@ -25,9 +25,9 @@ def _qtest(index, description, value, score, penalty, note):
     </qtest>"""
 
 
-def question(slug, name, prompt, variables, answer, feedback, hint, review, code,
+def question(slug, name, prompt, entry, variables, answer, feedback, hint, review, code,
              right, wrong, equivalent, override=None):
-    """Return a quiz. The prompt and feedback are HTML or CASText.
+    """Return a quiz. The prompt, entry and feedback are HTML or CASText.
 
     The variables define the teacher expression (usually ta). Test answers
     are literal learner responses. Only Moodle STACK accepts overridejs.
@@ -44,7 +44,7 @@ def question(slug, name, prompt, variables, answer, feedback, hint, review, code
 [[jsxgraph width="100%" height="440px" input-ref-ans1="ans1Ref"{asset}]]
 {code.strip()}
 [[/jsxgraph]]
-<p>Enter your answer here or use the graph.</p>
+{entry}
 <div>Answer [[input:ans1]] [[validation:ans1]]</div>"""
     cases = [
         ("Correct integer", right, 1, 0, "prt1-1-T"),

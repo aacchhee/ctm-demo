@@ -8,7 +8,7 @@ function board(value, options={}) {
     const name = options.question || 'fold';
     const source = readFileSync(new URL('../../_jsx-3d/stack/' + name + '.xml', import.meta.url),'utf8')
         .split('input-ref-ans1="ans1Ref"]]')[1].split('[[/jsxgraph]]')[0]
-        .replace('{#parval#}', name === 'waves' ? '4' : '3');
+        .replace('{#parval#}', {flood:'2', fold:'3', waves:'4'}[name]);
     class Element extends EventTarget {
         style = {};
         children = [];
@@ -115,4 +115,50 @@ test('only refer to a previous slider position after a representable answer', ()
         field.dispatchEvent(new Event('change'));
     }
     assert.match(note.textContent, /last slider position/i);
+});
+
+// The first question test of an export holds the teacher's answer.
+const exports = ['flood', 'fold', 'waves'].map(question => {
+    const xml = readFileSync(new URL('../../_jsx-3d/stack/' + question + '.xml', import.meta.url),'utf8');
+    return {question, prompt:xml.split('[[jsxgraph')[0], answer:Number(xml.match(/<value>RAW:(.+?)</)[1])};
+});
+const exact = exports.filter(({prompt}) => /\bexact\b/.test(prompt));
+
+test('a slider skips the answer of a question for an exact value and reaches both sides', () => {
+    assert.deepEqual(exact.map(({question}) => question), ['flood', 'fold']);
+    for (const {question, answer} of exact) {
+        const {slider, field, readout, note} = board('', {question});
+        const said = [];
+        // Whole steps, since adding 0.3 repeatedly could hide a hit in rounding noise.
+        const steps = (slider.max-slider.min)/slider.step, last = Math.round(steps);
+        assert.ok(Math.abs(steps-last) < 1e-9, question + ' cannot reach the end of its slider');
+        for (let i=0;i<=last;i++) {
+            slider.value = String(+(slider.min*1 + i*slider.step).toFixed(6));
+            slider.dispatchEvent(new Event('input'));
+            const x = Number(field.value);
+            assert.ok(Math.abs(x-answer) > 0.05, question + ' slider step ' + i + ' is the answer ' + answer);
+            assert.equal(Number(readout.textContent), x);
+            said.push([x, note.textContent]);
+        }
+        const below = said.filter(([x]) => x < answer), above = said.filter(([x]) => x > answer);
+        assert.ok(below.length > 2 && above.length > 2);
+        // A typed answer is drawn with the words of its neighbours.
+        field.value = String(answer);
+        field.dispatchEvent(new Event('change'));
+        assert.equal(field.value, String(answer));
+        assert.equal(readout.textContent, answer.toFixed(1));
+        assert.ok([below.at(-1)[1], above[0][1]].includes(note.textContent), note.textContent);
+    }
+});
+
+test('a restored answer between two slider steps is drawn and keeps its text', () => {
+    for (const [question, value] of [['flood', '4.1'], ['fold', '1.9'], ['flood', '4'], ['fold', '2']]) {
+        for (const readonly of [false, true]) {
+            const {field, slider, readout, document} = board(value, {question, readonly});
+            assert.equal(readout.textContent, Number(value).toFixed(1));
+            document.activeElement = slider;
+            field.dispatchEvent(new Event('change'));
+            assert.equal(field.value, value);
+        }
+    }
 });

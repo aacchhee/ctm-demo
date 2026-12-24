@@ -2,7 +2,7 @@
 title: "STACK in 3D"
 ---
 
-Find a mountain pass, tip a bead out of a well or locate a buoy that never moves. Rotate each plot, try a value with the slider, then use algebra to check your prediction.
+Find a mountain pass, tip a bead out of a well or locate a buoy that never moves. Rotate each plot, estimate the value with the slider, then use algebra to find it exactly.
 
 [Open all three questions →](stack/index.html){.btn .btn-primary}
 

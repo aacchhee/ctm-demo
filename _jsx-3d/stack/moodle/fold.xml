@@ -30,7 +30,7 @@ range.setAttribute('data-stack-3d', 'true');
 range.min = '0';
 range.max = '3';
 range.value = '0';
-range.step = '0.1';
+range.step = '0.3';
 range.style.cssText = 'flex:1;min-width:100px;height:32px;accent-color:#00796f';
 label.htmlFor = range.id;
 label.textContent = 'Tilt h';
@@ -85,8 +85,7 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
     }
     function describe(h) {
         const g = 2*(parameter/3)**1.5;
-        return h < g ? 'Two minima and a barrier along the dark profile.' :
-            h > g ? 'Only the right minimum remains.' : 'The left minimum and barrier have merged.';
+        return h < g ? 'Two minima and a barrier along the dark profile.' : 'Only the right minimum remains.';
     }
     function fit() {
         const w = plot.clientWidth, h = plot.clientHeight;
@@ -170,7 +169,7 @@ if (typeof JXG === 'undefined' || !JXG.GL3D) {
     reflect();
 }
 [[/jsxgraph]]
-<p>Enter your answer here or use the graph.</p>
+<p>The slider only gives an estimate. Enter the exact value here.</p>
 <div>Answer [[input:ans1]] [[validation:ans1]]</div>]]></text></questiontext>
     <generalfeedback format="html"><text><![CDATA[<p>At h = 2 the slope along the profile factors as (x + 1)²(x − 2). The double root at −1 is a flat point where the slope keeps its sign. The minimum at 2 survives.</p>]]></text></generalfeedback>
     <defaultgrade>1</defaultgrade>

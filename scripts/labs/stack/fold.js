@@ -13,6 +13,5 @@
     }
     function describe(h) {
         const g = 2*(parameter/3)**1.5;
-        return h < g ? 'Two minima and a barrier along the dark profile.' :
-            h > g ? 'Only the right minimum remains.' : 'The left minimum and barrier have merged.';
+        return h < g ? 'Two minima and a barrier along the dark profile.' : 'Only the right minimum remains.';
     }
