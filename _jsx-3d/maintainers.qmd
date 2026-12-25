@@ -105,7 +105,7 @@ A pick reads (u, v) from the buffer and refines it with Newton steps in screen s
 
 The default budget is six WebGL contexts per runtime. Scrolling through the seven gallery figures can release an offscreen context and leave a snapshot. During print, the layer redraws a snapshot if the board changes size. A figure beyond the context budget can print as a wireframe. An inline figure that has never loaded prints its text description.
 
-**Translucent surfaces.** Colour blending is approximate where translucent layers overlap. Rotate the torus on [3D plots](plot3d.qmd) to see why ordering matters. Depth tests are a separate decision. By default a surface begins to hide other objects at a fill opacity of 0.75.
+**Translucent surfaces.** WebGL 2 orders layers during turns and at rest. Flat slices split the surfaces they cross. The [torus](plot3d.qmd) uses approximate triangle ordering. The depth test starts hiding marks at opacity 0.75 by default.
 
 ## SurfaceScene: several objects in one view
 
@@ -204,7 +204,7 @@ CI runs `python3 scripts/build-jsx-3d.py --browser`. After the page checks it ru
 
 ### Updating a dependency
 
-1. Commit and push the plugin on the JSXGraph fork. The demo pin comes from [the course candidate](https://github.com/aacchhee/jsxgraph/tree/candidate/course-2027-01-repairs), which includes core edits. Use the exact commit in [pins.json][pins] for reproduction. Review changes to both core and the extension before selecting a new commit. Run `npm test` and build with `make core surface scene`. Review the new hashes.
+1. Commit and push the plugin on the JSXGraph fork. The demo pin comes from [the course branch](https://github.com/aacchhee/jsxgraph/tree/course/2027-01), which includes core edits. Use the exact commit in [pins.json][pins] for reproduction. Review changes to both core and the extension before selecting a new commit. Run `npm test` and build with `make core surface scene`. Review the new hashes.
 2. Update [`surface-runtime.json`][runtime] in the Quarto fork, run the sync and the browser tests, then push the tested revision.
 3. Update both full commit IDs and the scene and STACK hashes in [`_jsx-3d/pins.json`][pins]. Hash the standalone `jsxgraph-scene.js` separately. The standalone renderer hash covers `jsxgraph-gl3d.js`. The combined hash covers the bytes of `jsxgraphcore.js`, the separator `\n;\n` and the bytes of `jsxgraph-gl3d.js`, in that order. With both siblings clean at those commits, `python3 scripts/build-jsx-3d.py --local --require-pins` must finish without a WARNING before you push. The [demo workflow][workflow] builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact.
 
