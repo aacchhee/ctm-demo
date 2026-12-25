@@ -1,24 +1,25 @@
 {
-  "jsxgraph": "1f187ac6ceee1ee15d54c056517ce27c8bccfef8",
-  "jsxgraph-quarto": "97c90db76762c39b8cfa09af4f60c6cfcde7c6ae",
+  "jsxgraph": "8a1e4bf9a5f8526bf9bdd907b37b7eb8107fb7d0",
+  "jsxgraph-quarto": "b54066536d51d5e2a5966375b2c21bc42d53d090",
   "runtime": {
-    "jsxgraphcore.js": "158e7438da52877e7709e1a826e32f00eb6717307bcbaa3afe7322d35ff0392f",
+    "jsxgraphcore.js": "87dd45cf5a1fea600f5ca75cee23ceb8329b04a01c3f2a15bfd8f209a333f26e",
     "jsxgraph.css": "03899cf509a058c131b898f3ffaf01e99f26bd91c681515647c76ded470562ee",
-    "jsxgraph-surface.js": "b4a8d8ae63d189971fb7e69a85b2e3b532c430909e2a2ea927a9ca6ba4951eda",
-    "jsxgraph-time.js": "59618cfb5899a49e71e8860c3e55982c9a98352ebfb52c00e917197bb0f592ef"
+    "jsxgraph-surface.js": "84e6dac8ea89a40c7cb8e9896452fa5fb9b88d30181199163188a2c5368d9432",
+    "jsxgraph-time.js": "74152c16e33526fa39304105d2272f583c510cf9421750916a493b72e6d1fc71"
   },
   "standalone": {
-    "jsxgraph-gl3d.js": "bd19ee7f5efa96db121d29c7d9ffa2c696c862dd2b0437cd780f1d46a6b7db37"
+    "jsxgraph-gl3d.js": "b1003e31eb659faa2c4db99f42506d06b54839f1173fdc73dd75d8ae31332064",
+    "jsxgraph-scene.js": "814977a9c95b03e42acd3ee153e542800e878817bb0282ec2962e6def8f029fd"
   },
   "stack": {
-    "jsxgraph-3d.js": "68b26bfaacf9393af59cd04e362a9bda59eeddd7166b50b2aa32d0de99ce8d52",
-    "build.json": "3bc114476f2e0797f95f2ce1451b15d82108d14841eb274a24dc98e46f0b3547",
-    "flood.xml": "4486cfa9b98b2301177193ad3413b15360360c5c7c615b327c790f797bca7dc8",
-    "fold.xml": "5c1e77e715b0343d6ca09f2dc1c61f8243f28686526aeb7e5a6d85afff737bfc",
-    "moodle/flood.xml": "e17c02261f0faa54576c64a36f558809f82e95e6829eac5abfa544ba9b12d962",
-    "moodle/fold.xml": "7e353f9d7a305261168d013c4aa4eb9b4cd65d322ad7bf53cceebe01534a9de8",
-    "moodle/waves.xml": "72b779d4a2e6becfa7ac35e298a6399870cdf37e9f36d24c8a6cc83a24a2587c",
-    "waves.xml": "532e2a6c3c634a33eb7ee4a28f0148c3c91706447c7521683869dcaee381151d"
+    "jsxgraph-3d.js": "980bc63ca98bebb471a048b51e11785117abfa7a46cfb842fcb4e34101ef3eb5",
+    "build.json": "30e4b31f1adec1e8611d3ddfb4354d47dbc4db2f2148d1cd6c258e5cd7d49a7e",
+    "flood.xml": "26ac02b580991a183fb3a1aebf812fccf9a7c8a1d03360090146004c04d91b0d",
+    "fold.xml": "135e99a62f61d421713009b25a290d57b055de77b42c7397ca5a85db843593c5",
+    "moodle/flood.xml": "ee360cf82a31fd09d016f50974e8562e8803f81f3c87fece04bc7f624820b869",
+    "moodle/fold.xml": "64bd86d7a8dcda1bf3bec07f0342391edc00b2ae924f2c555114ba8c2996497e",
+    "moodle/waves.xml": "5779324537f3c791d62981803c45f0d96906647cd84bfea49158d3abe5445b57",
+    "waves.xml": "8b67105663c2172d4a4bf8423fbf679a21484d5f3ac8c35c20e87db070d6f6a9"
   },
   "labs": {
     "answers.js": "d3ab711a168980e8d8695470b8c1eebcfd0712c7a3d61e088c536a7b959c831c",
@@ -26,23 +27,23 @@
     "bead.js": "84a300e6509137cae7beec838d24de3b16517dd49143ec9cb0733fb3f4e425d3",
     "bifurcation.js": "4a22b204df5006c116dc00baf3b395b554a082c5f9fa124ea53ef48e582e5299",
     "board-size.js": "f886e47aee262afc96dab69abf9325aff46778b5e75396bb971efd557050242c",
-    "compare.css": "e2db88ab6cb3ae6b5e9452372b8f3e11bda9df30c09fd7a390affee49d793cba",
-    "compare.js": "4709b06366fc7a3a5ab1cc8a32805d1913a63f059e79ecdda591667e02ade697",
+    "compare.css": "dd3df3e5359d6e0c501f08d7ff13dcd7bcd7572bd29d082ffa8fceb178f5a792",
+    "compare.js": "bd86355cd5116a1f0b8b88d1a7bf7839c317c5b366f90e2e37d18c288d3b3858",
     "cube-model.js": "d3e5578f315697d795467d62880184c29b717a7cf1970d682debc4357a764924",
-    "cube-view.js": "2f77c6b0f145c70cda732288209ba080515b5ec9f6106c480caaf6c1ea0c0874",
-    "cube.css": "57ab9088eee4a25f8e483e8454692e0cb19c3ed2e7d12004a44a3dd233aacb4f",
-    "cube.js": "25bae7bc7d78c2053696fc09cee093df40d42678031416fe966e039ffa8bfb76",
+    "cube-view.js": "d2f975e37e325ce7b03ca2370e47361250500cab21fd8e4f3eae0996b586cb84",
+    "cube.css": "713f75b10164ab8d992ec703f5c8d90aa77e32f157b24e561d0caf40034e2275",
+    "cube.js": "18d9ef0605b358392bc70528bbf7a5e7dad8f90639523d5d60c81e64fc29c0ab",
     "flood.js": "13b57781607ee2f5a5e4ed392fff084c14b2b053a38c412b185831133179cb19",
     "guide.js": "cd90a3bb83132b816056d93b4d879a95aaefa5fae54187ecd1baf1fbc9c410d1",
     "knot.js": "1388744331373844aa98151531a7cfe0fd5e250ffae3f07a967c8f3bd0e0980e",
-    "labs.css": "72fa3c0c75e88158c5190615fae34240621c1421dcb2a3624c4db52578fc02a3",
+    "labs.css": "3fa78eaf8cb752be3352fc3ee9977ef07a4da3f77007c8cae8a391487a639820",
     "pendulums.js": "bbfe72f43614054e09d0350887be42e2715b5b4f136232b5a51fa1508c60a462",
     "questions.js": "5d2dbefd27cd032c31b0fe84718a8acba52433e0f9dee6858a4e0644a9cbe2ed",
     "railway.js": "a433d8c65aad2d63c0f019ccf9cdf6b63f58a56cca52e24dade011716d94dd3c",
     "scan.js": "fe888e2186ff4987d5c2b48d526671bce809425ad1ae854b46e38bfd95278e86",
     "springs.js": "d4d71fef1d9811e99a1f17ab09638a06bad07ffd5b8302c59f410ea258c4433a",
     "valley.js": "5a3a7621445df0d36061c01047609fe7e062275eb30e21c00440df4c68793011",
-    "view.js": "f60673da3e708377cf2db11070058e561fbc47ef99305efa1e9371981ce1da43",
+    "view.js": "50949768c5646b94e908d8002f6011eea550e317795e166dff7c50e3eee46448",
     "waves.js": "bdf28cfc14176f6b329f65ba8f9a70994e7ac3257259e9fdf56e4e4d60031a3d"
   },
   "quarto": "1.8.27"

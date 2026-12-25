@@ -203,6 +203,7 @@
       // A display-only graph cannot change an answer. An answer-producing
       // graph must acknowledge its latest state before the card grades.
       if (!this.names.length) return Promise.resolve(true);
+      if (!this.ready && this.error) return Promise.resolve(true);
       if (!this.ready) { this.mount(); return Promise.resolve(false); }
       return new Promise(resolve => {
         const requestId = nonce(), timer = setTimeout(() => { this.flushes.delete(requestId); resolve(false); }, 2000);

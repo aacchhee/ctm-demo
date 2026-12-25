@@ -21,8 +21,8 @@ for (const [face, name] of Object.entries(names)) {
         const move = clockwise ? face : inverse(face);
         const button = document.createElement('button');
         button.dataset.move = move;
-        button.ariaLabel = name + (clockwise ? ' clockwise' : ' counterclockwise');
         button.textContent = display([move]) + (clockwise ? ' ↻' : ' ↺');
+        button.ariaLabel = button.textContent + ' ' + name + (clockwise ? ' clockwise' : ' counterclockwise');
         button.addEventListener('click', () => turn(move));
         pair.append(button);
     }
@@ -37,8 +37,12 @@ for (const [face, name] of Object.entries(names)) {
 }
 
 function updateHistory() {
-    el('prev').disabled = history.length === 0;
-    el('next').disabled = redo.length === 0;
+    const undo = el('prev'), again = el('next');
+    const focused = document.activeElement;
+    undo.disabled = history.length === 0;
+    again.disabled = redo.length === 0;
+    // The board, not the other button: one Enter too many must not redo the moves.
+    if ((focused === undo || focused === again) && focused.disabled) el('board').focus({ preventScroll: true });
 }
 
 function render() {

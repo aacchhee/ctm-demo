@@ -14,6 +14,7 @@
 .cu-display>p { margin:.6rem auto 0; font-size:.9rem; text-align:center; color:#466275 }
 #cu-board { position:relative; min-width:0; height:clamp(300px,36vw,415px); cursor:grab; overflow:hidden }
 #cu-board:active { cursor:grabbing }
+#puzzle[data-ready] .cu-fallback { display:none }
 .cu-score,.cu-look,.cu-start,.cu-history { display:flex; gap:.45rem; align-items:center; justify-content:center }
 .cu-score { justify-content:space-between; color:#076865; line-height:1.4; font-size:1.03rem }
 #cu-count { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:650 }

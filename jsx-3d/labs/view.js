@@ -37,7 +37,7 @@ export function createView(root, isPlaying = () => false) {
     root.tabIndex = 0;
     root.style.touchAction = 'pan-y pinch-zoom';
     if (!root.hasAttribute('aria-label')) {
-        root.setAttribute('aria-label', '3D scene. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset.');
+        root.setAttribute('aria-label', '3D scene. Drag or use arrow keys to rotate (Up raises the viewpoint), plus and minus to zoom, Home to reset.');
     }
     const events = new AbortController();
     const on = (name, fn) => root.addEventListener(name, fn, { signal: events.signal });
@@ -54,6 +54,8 @@ export function createView(root, isPlaying = () => false) {
     }
     const observer = new ResizeObserver(resize);
     observer.observe(host);
+    // Print layout can finish before the observer runs on this event-free board.
+    matchMedia('print').addEventListener('change', resize, { signal: events.signal });
 
     function start() {
         board = JSXGraph.initBoard(host, {
@@ -212,13 +214,12 @@ export function createView(root, isPlaying = () => false) {
             // Point3D prepends a homogeneous coordinate to an array returned
             // by a function. A point may share its coordinates with a path.
             sync(points, scene.points, ({ color, size, label }, i) =>
-                view.create('point3d', [() => scene.points[i].xyz.slice()], {
+                GL3D.occlude(view.create('point3d', [() => scene.points[i].xyz.slice()], {
                     name: label ?? '', withLabel: !!label, fixed: true, highlight: false,
-                    occlusion,
                     label: { display: 'internal', fontSize: 14, strokeColor: ink, offset: [10, 10],
                         cssStyle: 'font-weight:bold;' + outline },
                     strokeColor: '#fff', strokeWidth: 2, fillColor: color ?? ink, size: size ?? 5
-                }));
+                }), occlusion));
         } finally {
             // unsuspendUpdate requests a full layout, including hidden planes.
             // Only the view and its live children need an ordinary frame.
@@ -285,6 +286,8 @@ export function createView(root, isPlaying = () => false) {
     });
 
     on('pointerdown', e => {
+        // A second finger starts a pinch, which belongs to the browser.
+        if (!e.isPrimary && drag) end({ pointerId: drag.id });
         if (!view || !e.isPrimary || e.button !== 0 || drag) return;
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, azimuth, elevation };
         root.setPointerCapture(e.pointerId);

@@ -23,7 +23,7 @@
 #compare .pair-view:focus-visible { outline-offset:-4px }
 .pair-timing { padding:1.1rem; margin:1rem auto }
 #compare #pair-run, #compare #pair-all { background:#076d68; color:white }
-#pair-summary { scroll-margin-top:5.2rem; padding:.85rem; margin:.75rem 0; border:var(--line); border-radius:15px; background:white }
+#pair-summary { scroll-margin-top:.7rem; padding:.85rem; margin:.75rem 0; border:var(--line); border-radius:15px; background:white }
 .pair-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem }
 #compare #pair-summary-title { margin:0; font-size:1.25rem }
 .pair-actions { display:flex; gap:.5rem; flex-wrap:wrap }
@@ -74,7 +74,7 @@
   #compare #pair-results th, #compare #pair-results td { padding:.4rem .12rem; overflow-wrap:anywhere }
   #compare #pair-results th[rowspan] { width:29% }
 }
-#pair-progress { scroll-margin-top:5.2rem }
+#pair-progress { scroll-margin-top:.7rem }
 @media print {
   .pair-actions, #pair-plain, #copy-status { display:none }
   #pair-summary { break-inside:avoid }

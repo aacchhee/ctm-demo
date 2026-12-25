@@ -65,8 +65,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./mesh.svg" alt="" class="navbar-logo light-content">
-    <img src="./mesh.svg" alt="" class="navbar-logo dark-content">
+    <img src="./mesh.svg" alt="Surface explorer home" class="navbar-logo light-content">
+    <img src="./mesh.svg" alt="Surface explorer home" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Surface explorer</span>
@@ -170,7 +170,7 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="distrib/jsxgraph.css">
 <link rel="stylesheet" href="labs/compare.css?v=3">
-<section id="compare" data-revision="1f187ac6ceee1ee15d54c056517ce27c8bccfef8" aria-labelledby="compare-title">
+<section id="compare" data-revision="8a1e4bf9a5f8526bf9bdd907b37b7eb8107fb7d0" aria-labelledby="compare-title">
   <h1 id="compare-title">One surface, two renderers</h1>
   <p>Drag either picture to turn both. Each board uses the same JSXGraph camera, formula, sample grid and projection. The surface on the right uses the optional GL3D renderer.</p>
   <div class="pair-controls">
@@ -220,7 +220,7 @@ ul.task-list li input[type="checkbox"] {
       </details>
     </div>
   </section>
-  <p id="compare-prompt"></p>
+  <p id="compare-prompt">Loading the plots requires JavaScript. If they do not appear, check that the page scripts can load and refresh this page.</p>
   <div class="pair-scenes">
     <div class="pair-pane">
       <h2>SVG <span id="left-kind"></span></h2>
@@ -248,7 +248,7 @@ ul.task-list li input[type="checkbox"] {
     </select>
     <button id="pair-run">Measure this scene</button>
     <p class="pair-note">For comparable results, use a window wide enough for two 460 px plots. Smaller screens use the available width. GL3D uses up to two device pixels per CSS pixel in each direction. The test runs locally. Copy summary copies the averages as plain text. Export CSV saves all three runs and their means, with the browser version, plot size, camera settings and JSXGraph revision.</p>
-    <p class="pair-note">Board update measures the time spent updating the construction synchronously. Time to the next frame also reflects browser scheduling and the display refresh rate. Neither measures GPU time directly. Keep this tab in the foreground.</p>
+    <p class="pair-note">Board update measures the time spent updating the construction synchronously. The frame interval includes delayed SVG colour updates, browser scheduling and the time until the next display refresh. Neither measures GPU time directly. Keep this tab in the foreground.</p>
   </div>
   <noscript>JavaScript is needed for this interactive comparison.</noscript>
 </section>
@@ -257,8 +257,8 @@ ul.task-list li input[type="checkbox"] {
 <script type="module" src="labs/compare.js?v=3"></script>
 <section id="how-the-comparison-works" class="level2">
 <h2 data-anchor-id="how-the-comparison-works">How the comparison works</h2>
-<p>Both boards use ordinary View3D elements. The right board opts into WebGL for the surface. Its canvas sits inside the board’s SVG, so JSXGraph can still draw points and lines in front. The two panes share input controls. Each picture is a complete board.</p>
-<p>The gallery originals use different controls and axes. These adaptations centre the geometry, hide the walls and share the camera. The radial waves use the same colour scale with flat SVG faces and interpolated WebGL triangles. Lighting differs on the bottle. The saddle and the cable canopy compare wireframes with filled surfaces. The hinged book and the twin summits use filled faces on both sides. These are different drawing tasks, so the timings apply to the pictures shown.</p>
+<p>Both boards use View3D. The left board creates a native SVG surface. The right board creates a <code>glsurface3d</code> element. Its canvas sits inside the board’s SVG, so JSXGraph can still draw points and lines in front. The two panes share input controls. Each picture is a complete board.</p>
+<p>The original JSXGraph Share examples use different controls and axes. These adaptations centre the geometry, hide the walls and share the camera. The radial waves use the same colour scale with flat SVG faces and interpolated WebGL triangles. Lighting differs on the bottle. The saddle and the cable canopy compare wireframes with filled surfaces. The hinged book and the twin summits use filled faces on both sides. These are different drawing tasks, so the timings apply to the pictures shown.</p>
 <p>The first three scenes are adapted from <a href="https://jsxgraph.uni-bayreuth.de/share/example/3d-parametric-surface-with-type-colormap">colour map</a>, <a href="https://jsxgraph.uni-bayreuth.de/share/example/3d-parametric-surface-with-type-shader">shader</a> and <a href="https://jsxgraph.uni-bayreuth.de/share/example/3d-function-graph-with-gradient-plane">gradient plane</a> in JSXGraph Share. Credit to The Center of Mobile Learning with Digital Technology. The adapted examples are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 
 

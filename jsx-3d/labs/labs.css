@@ -129,6 +129,10 @@
   .lab-view-buttons button { min-height:38px }
   .lab-actions .choice { text-align:left }
 }
+/* Leave room for both the clock and the site header when tabbing backwards. */
+@media(min-width:761px) {
+  html:has(.lab-work > .lab-clock) { scroll-padding-top:9rem }
+}
 .lab-work > .lab-clock {
   position:sticky; top:60px; z-index:5; border-radius:16px 16px 0 0;
   background:white; padding:.75rem 1rem; border-bottom:1px solid var(--line)
@@ -141,11 +145,13 @@
   width:8px; height:12px; border:solid currentColor; border-width:0 3px; margin-right:7px
 }
 @media(max-width:760px) {
-  .lab-work > .lab-clock { padding:.5rem .7rem; gap:.4rem; font-size:.86rem }
+  .lab-work > .lab-clock { position:static; padding:.5rem .7rem; gap:.4rem; font-size:.86rem }
   #lab .lab-clock button:first-child { min-width:4.8rem }
 }
 #lab:not([data-ready]) .lab-work { visibility:hidden; height:0; overflow:hidden }
 #lab[data-ready] .lab-fallback { display:none }
+/* The theme moves every aside into the page margin. */
+#lab .lab-fallback { grid-column:body-content !important }
 #lab .lab-fallback p { max-width:72ch; margin-bottom:.75rem }
 
 /* The initial question, observation and subsequent mathematical argument. */
@@ -157,7 +163,7 @@
 #lab .lab-model p, #lab .lab-formats p { max-width:85ch; margin-top:.35rem }
 .lab-route { margin:0 0 .8rem }
 #lab .lab-read { font-size:.95rem; margin:.8rem .25rem }
-.lab-focus { background:#edf4fa; border-radius:12px; padding:.75rem 1.1rem; scroll-margin-top:5rem }
+.lab-focus { background:#edf4fa; border-radius:12px; padding:.75rem 1.1rem; scroll-margin-top:.5rem }
 #lab .lab-focus h2 { margin:.25rem 0 }
 #lab .lab-record-prompt { margin-top:.3rem; font-weight:580; font-size:.93rem; color:#285478 }
 .lab-observation { padding:.85rem 0 0; border-top:1px solid var(--line); margin-top:.55rem }
@@ -181,7 +187,7 @@
 }
 
 /* The first experiment keeps one adjustable quantity next to one live reading. */
-#lab .lab-start, #lab .lab-route, #lab .lab-maths, #lab .lab-quiz, #lab .lab-checks { scroll-margin-top:5rem }
+#lab .lab-start, #lab .lab-route, #lab .lab-maths, #lab .lab-quiz, #lab .lab-checks { scroll-margin-top:.5rem }
 #lab .lab-start { background:#e5f3f0; border-radius:12px; margin-bottom:.7rem; padding:.65rem 1rem }
 #lab .lab-start strong, #lab .lab-maths strong { color:var(--sea); margin-right:.45em }
 #lab .lab-comparison { grid-area:1 / 1 / 2 / -1; background:#f4f9fa; padding:.55rem 1rem; border-bottom:1px solid var(--line) }
@@ -230,4 +236,8 @@
   #lab .lab-notice { font-size:.88rem; min-height:2.65em }
   #lab .lab-after-start .lab-subhead { margin-bottom:.47rem }
   #lab .lab-maths { padding:.8rem }
+}
+
+@media (forced-colors: active) {
+  #lab svg text { fill:CanvasText !important; stroke:Canvas !important; stroke-width:3px !important; paint-order:stroke }
 }

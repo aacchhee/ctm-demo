@@ -42,7 +42,7 @@ const shapes = {
     klein: {
         title: 'Shaded faces', grid: [16, 25], projection: 'central', extent: 1.28,
         prompt: 'Look through the neck of the bottle. Turn it until the narrow tube passes through the wider wall.',
-        detail: '16 × 25 cells · Central projection · The gallery’s translucent Klein bottle. Transparency and light are calculated differently.',
+        detail: '16 × 25 cells · Central projection · The translucent Klein bottle from JSXGraph Share. Transparency and light are calculated differently.',
         parents: [
             (u, v) => (1 - Math.sin(u)) * Math.cos(u) + (2 - Math.cos(u)) * Math.cos(v) *
                 (2 * Math.exp(-((u / 2 - Math.PI) ** 2)) - 1),
@@ -112,7 +112,7 @@ function addTangent(view) {
 function build(node, spec, gl) {
     const r = spec.extent;
     const board = JSXGraph.initBoard(node.id, {
-        boundingbox: [-r, r, r, -r], axis: false, showNavigation: false, showCopyright: false,
+        title: (gl ? 'WebGL' : 'SVG') + ' plot', boundingbox: [-r, r, r, -r], axis: false, showNavigation: false, showCopyright: false,
         keepaspectratio: true, registerEvents: false, pan: { enabled: false }, zoom: { enabled: false }
     });
     board.suspendUpdate();
@@ -120,9 +120,10 @@ function build(node, spec, gl) {
         box3D: [box.slice(), box.slice(), box.slice()], projection: spec.projection, sliderLabels: false
     });
     const [stepsU, stepsV] = spec.grid;
-    const type = spec.parents.length === 3 ? 'functiongraph3d' : 'parametricsurface3d';
-    const attrs = gl ? { renderer: 'webgl', resolution: spec.grid.slice(), ...spec.gl } : { stepsU, stepsV, ...spec.svg };
-    view.create(type, spec.parents.slice(), attrs);
+    // GL3D leaves the native SVG creators unchanged.
+    const svgType = spec.parents.length === 3 ? 'functiongraph3d' : 'parametricsurface3d';
+    const attrs = gl ? { resolution: spec.grid.slice(), ...spec.gl } : { stepsU, stepsV, ...spec.svg };
+    view.create(gl ? 'glsurface3d' : svgType, spec.parents.slice(), attrs);
     if (spec === shapes.saddle) addTangent(view);
     board.unsuspendUpdate();
     const resize = observeBoardSize(board, () => board.setBoundingBox([-r, r, r, -r], true));
@@ -187,7 +188,7 @@ function change() {
     const current = pair[1], gl = current.view.glLayer();
     const mode = () => {
         if (pair[1] !== current) return;
-        $('gl-kind').textContent = gl.mode === 'cpu' ? 'CPU fallback' : 'WebGL';
+        $('gl-kind').textContent = gl.mode === 'lost' ? 'Context lost · wireframe' : gl.mode === 'cpu' ? 'CPU fallback' : 'WebGL';
         compare.dataset.mode = gl.mode;
     };
     current.board.on('glmode', mode);
@@ -198,14 +199,21 @@ function change() {
 
 for (const node of document.querySelectorAll('.pair-view')) {
     node.addEventListener('pointerdown', e => {
+        // A second finger starts a pinch, which belongs to the browser.
+        if (!e.isPrimary) drag = null;
         if (busy || drag || !e.isPrimary || e.button !== 0) return;
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, az, el };
         node.setPointerCapture(e.pointerId);
     });
     node.addEventListener('pointermove', e => {
         if (busy || drag?.id !== e.pointerId) return;
-        az = wrap(drag.az + (e.clientX - drag.x) * 0.48);
-        el = clamp(drag.el + (e.clientY - drag.y) * 0.4);
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        // A touch that starts vertically scrolls the page.
+        if (e.pointerType === 'touch' && !drag.active &&
+            (Math.hypot(dx, dy) < 5 || Math.abs(dy) > Math.abs(dx))) return;
+        drag.active = true;
+        az = wrap(drag.az + dx * 0.48);
+        el = clamp(drag.el + dy * 0.4);
         schedule();
     });
     for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
@@ -307,6 +315,10 @@ function fillTable(results) {
     $('pair-results').hidden = false;
 }
 
+// Core defers SVG face colours to 1 ms timers. A timer with the same
+// delay runs after all writes scheduled so far.
+const afterColours = () => new Promise(resolve => setTimeout(resolve, 1));
+
 // Timed stages run one board at a time. Reverse the starting renderer on the
 // next pass, and give each renderer both an early and a late block per run.
 async function sample(changing, check) {
@@ -317,6 +329,8 @@ async function sample(changing, check) {
     const initialMode = layer.mode, dpr = devicePixelRatio;
     const start = az.toFixed(1) + '° / ' + el.toFixed(1) + '°' + (control ? ' / ' + control[0] + ' ' + initial : '');
     const buffer = layer.gl.drawingBufferWidth + '×' + layer.gl.drawingBufferHeight;
+    // Scene setup and restoring the previous pose can also queue writes.
+    await afterColours();
     try {
         for (let run = 0; run < RUNS; run++) {
             const samples = pair.map(() => ({ sync: [], frames: [] }));
@@ -335,7 +349,7 @@ async function sample(changing, check) {
                     const t = performance.now();
                     item.pose(changing ? az : az + step * 1.2, el);
                     const sync = performance.now() - t;
-                    await next();
+                    await Promise.all([next(), afterColours()]);
                     const frame = performance.now() - t;
                     if (i >= 0) {
                         samples[index].sync.push(sync);

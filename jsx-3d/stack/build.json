@@ -9,12 +9,13 @@
   "bindingSHA256": "8149713fd7bf1b530284431c90324d483b62d4fe4e3cfb013443f4a0ab0d3d93",
   "mathjax": "3.2.2",
   "mathjaxSHA256": "1b9c0a1c44df864e915690558e72adb9cc5203360daefd385084ced3b6c64c09",
+  "hostSHA256": "48b6cf47d18113ec463c6de72531822c8c68790965755d705c76fa2bb18ed8cf",
   "board": "site_libs/quarto-contrib/ctm-stack-jsxgraph-0.4.0/board.html",
-  "bundleSHA256": "68b26bfaacf9393af59cd04e362a9bda59eeddd7166b50b2aa32d0de99ce8d52",
+  "bundleSHA256": "980bc63ca98bebb471a048b51e11785117abfa7a46cfb842fcb4e34101ef3eb5",
   "sourceOffer": "site_libs/quarto-contrib/ctm-stack-runtime-0.4.0/runtime-v4/SOURCE-OFFER.txt",
   "questions": {
-    "flood": "4486cfa9b98b2301177193ad3413b15360360c5c7c615b327c790f797bca7dc8",
-    "fold": "5c1e77e715b0343d6ca09f2dc1c61f8243f28686526aeb7e5a6d85afff737bfc",
-    "waves": "532e2a6c3c634a33eb7ee4a28f0148c3c91706447c7521683869dcaee381151d"
+    "flood": "26ac02b580991a183fb3a1aebf812fccf9a7c8a1d03360090146004c04d91b0d",
+    "fold": "135e99a62f61d421713009b25a290d57b055de77b42c7397ca5a85db843593c5",
+    "waves": "8b67105663c2172d4a4bf8423fbf679a21484d5f3ac8c35c20e87db070d6f6a9"
   }
 }

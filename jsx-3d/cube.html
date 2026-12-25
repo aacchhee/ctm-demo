@@ -65,8 +65,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./mesh.svg" alt="" class="navbar-logo light-content">
-    <img src="./mesh.svg" alt="" class="navbar-logo dark-content">
+    <img src="./mesh.svg" alt="Surface explorer home" class="navbar-logo light-content">
+    <img src="./mesh.svg" alt="Surface explorer home" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Surface explorer</span>
@@ -179,13 +179,15 @@ ul.task-list li input[type="checkbox"] {
         <strong id="cu-status" role="status">Loading cube…</strong>
         <output id="cu-count" aria-label="Moves">0 moves</output>
       </div>
-      <div id="cu-board" aria-label="3D cube. Drag or press arrow keys to look around. Home resets the view." tabindex="0"></div>
+      <div id="cu-board" role="group" aria-label="3D cube. Drag or press arrow keys to look around. Up raises the viewpoint. Home resets the view." tabindex="0">
+        <p class="cu-fallback">Loading the cube requires JavaScript. If it does not appear, check that the page scripts can load and refresh this page.</p>
+      </div>
       <div class="cu-look" role="group" aria-label="Rotate the view">
-        <button data-orbit="-20,0" aria-label="Look left">←</button>
+        <button data-orbit="-20,0" aria-label="See the right side">←</button>
         <button data-orbit="0,20" aria-label="See the top">↑</button>
         <button id="cu-home">Home view</button>
         <button data-orbit="0,-20" aria-label="See the bottom">↓</button>
-        <button data-orbit="20,0" aria-label="Look right">→</button>
+        <button data-orbit="20,0" aria-label="See the left side">→</button>
       </div>
       <p>Drag to look around. This costs no moves.</p>
     </div>
