@@ -596,6 +596,14 @@ def walkthrough(page, origin, cpu=False):
     x, y, z = page.evaluate("part('wt-saddle', 'point3d').find(o => o.name === 'P').coords.slice(1)")
     h = page.evaluate("part('wt-saddle', 'slider')[0].Value()")
     assert abs(x - before[0]) > 0.05 and abs(z - (0.6 * (x * x - y * y) + h)) < 1e-6, (before, x, y, z, h)
+    # A click on the dark line leaves no frame around it.
+    spot = page.evaluate("""() => { const line = part('wt-saddle', 'curve').map(c => c.rendNode)
+        .find(n => n.tagName === 'path' && n.getTotalLength() > 60 && n.hasAttribute('tabindex'));
+        const at = line.getPointAtLength(line.getTotalLength() * 0.35), m = line.getScreenCTM();
+        return [at.x * m.a + m.e, at.y * m.d + m.f]; }""")
+    page.mouse.click(*spot)
+    assert page.evaluate("document.activeElement.tagName") == 'path'
+    assert page.evaluate("getComputedStyle(document.activeElement).outlineStyle") == 'none'
     # P and h can be reached and moved with the keyboard.
     page.locator('#wt-saddle').evaluate("e => { e.tabIndex = -1; e.focus(); }")
     for name in ('Height of the saddle', 'Point P'):
