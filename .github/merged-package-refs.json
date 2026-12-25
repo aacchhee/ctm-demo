@@ -1,10 +1,10 @@
 {
-  "ctm-libs": "0c21aa4414d0de22706e40969afddf14a134c51f",
-  "py-exercise": "a14721ffbf640cedbeb9222c5827de3e29ad71d8",
-  "math-exercise": "7963696e6bd435039b1a710aa066b2cc895c8ab0",
-  "ctm-checkers": "d3a698dc7d0e58922de1f962f9a4a507eefe98de",
-  "pyodide-interaktiv": "d1fc04afae7051b4303f55a8bbefd056db80c53c",
-  "jsxgraph": "5cd0d1eeb85817922a75155aef135bec4c243a55",
-  "ctm-assessment": "a4c2c3624ca69b4fa80cd6540fada9abce835ea9",
-  "ctm-stack": "bbe53e36fae1192d5bdbcfd3812333409016452e"
+  "ctm-libs": "aa483631a60bf6fa1664eb000e062323d3c472aa",
+  "py-exercise": "4555ed6a791a26a3d704a7a4fdaa1a8e7195286c",
+  "math-exercise": "86accb9baa8287875c0ea24901bfd70fe4d10ae9",
+  "ctm-checkers": "7113af12ede9947864c20e030f9fdf01519a629f",
+  "pyodide-interaktiv": "2d6de64bc1f5b041f3c74abba43ddda0f2a6a377",
+  "jsxgraph": "7a6cc3580b95a7bfc672ee87c03e98ff172a1c3a",
+  "ctm-assessment": "58d5821ce14d5a5aeb91c5ed7b6687d74e88c589",
+  "ctm-stack": "99633afc740d4bb65071c24fc236a1661b060e72"
 }
