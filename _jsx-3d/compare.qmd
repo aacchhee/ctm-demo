@@ -95,8 +95,8 @@ html-table-processing: none
 
 ## How the comparison works
 
-Both boards use ordinary View3D elements. The right board opts into WebGL for the surface. Its canvas sits inside the board’s SVG, so JSXGraph can still draw points and lines in front. The two panes share input controls. Each picture is a complete board.
+Both boards use View3D. The left board creates a native SVG surface. The right board creates a `glsurface3d` element. Its canvas sits inside the board’s SVG, so JSXGraph can still draw points and lines in front. The two panes share input controls. Each picture is a complete board.
 
-The gallery originals use different controls and axes. These adaptations centre the geometry, hide the walls and share the camera. The radial waves use the same colour scale with flat SVG faces and interpolated WebGL triangles. Lighting differs on the bottle. The saddle and the cable canopy compare wireframes with filled surfaces. The hinged book and the twin summits use filled faces on both sides. These are different drawing tasks, so the timings apply to the pictures shown.
+The original JSXGraph Share examples use different controls and axes. These adaptations centre the geometry, hide the walls and share the camera. The radial waves use the same colour scale with flat SVG faces and interpolated WebGL triangles. Lighting differs on the bottle. The saddle and the cable canopy compare wireframes with filled surfaces. The hinged book and the twin summits use filled faces on both sides. These are different drawing tasks, so the timings apply to the pictures shown.
 
 The first three scenes are adapted from [colour map](https://jsxgraph.uni-bayreuth.de/share/example/3d-parametric-surface-with-type-colormap), [shader](https://jsxgraph.uni-bayreuth.de/share/example/3d-parametric-surface-with-type-shader) and [gradient plane](https://jsxgraph.uni-bayreuth.de/share/example/3d-function-graph-with-gradient-plane) in JSXGraph Share. Credit to The Center of Mobile Learning with Digital Technology. The adapted examples are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

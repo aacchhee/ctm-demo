@@ -54,7 +54,10 @@ test('dependency instructions link to the demo core and identify upstream fixes'
     const {readFile} = await import('node:fs/promises');
     const guide = await readFile(new URL('../../_jsx-3d/maintainers.qmd', import.meta.url), 'utf8');
     const updates = guide.split('### Updating a dependency')[1].split('\n2.')[0];
-    assert.ok(updates.includes('https://github.com/aacchhee/jsxgraph/tree/feature/linked-surface'));
+    assert.ok(updates.includes('https://github.com/aacchhee/jsxgraph/tree/candidate/course-2027-01-repairs'));
+    assert.ok(guide.includes("JXG.GL3D.occlude("));
+    assert.ok(guide.includes("jsxgraph-scene.js"));
+    assert.ok(!guide.includes("ctm-demo/blob/feature/"));
     for (const number of [956, 957, 958]) {
         assert.ok(guide.includes('https://github.com/jsxgraph/jsxgraph/pull/' + number));
     }

@@ -4,7 +4,7 @@ jsxgraph:
   scene-frame: inline
 ---
 
-A 3D plot is a list of objects in one View3D scene. The surface is drawn by the GPU. Curves, points, vectors and labels are ordinary JSXGraph elements, and the parts of them that the surface hides are faded. Drag a plot to turn it, or focus it and use the arrow keys. Up raises the viewpoint. The [gallery](gallery.qmd) has one window per kind of object.
+A 3D plot is a list of objects in one View3D scene. WebGL shades the surface. If WebGL is unavailable, an SVG wireframe shows its shape. Curves, points, vectors and labels are ordinary JSXGraph elements, and the parts of them that the surface hides are faded. Drag a plot to turn it, or focus it and use the arrow keys. Up raises the viewpoint. The [gallery](gallery.qmd) has one window per kind of object.
 
 ## A plot from a spec
 
@@ -17,7 +17,7 @@ The `spec` attribute is plain JSON with formulas as strings. They go through the
 
 ## A parametric surface
 
-Two angles $u$ and $v$ locate a point $(x(u,v),y(u,v),z(u,v))$ on the torus. A helix winds around it, and three vectors start on it. The torus is translucent, so it hides nothing. Raise **Opacity** to 1. Which parts of the helix fade now?
+Two angles $u$ and $v$ locate a point $(x(u,v),y(u,v),z(u,v))$ on the torus. A helix winds around it, and three vectors start on it. At the initial opacity of 0.6 the torus leaves the helix visible. Raise **Opacity** to 1. Which parts of the helix fade now?
 
 ```{.jsxgraph scene="parametric"}
 ```

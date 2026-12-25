@@ -28,7 +28,7 @@ python3 -m http.server 4321 --directory _jsx-3d/_site --bind 127.0.0.1
 ```
 
 The build fetches the exact two Git objects in pins.json into temporary
-checkouts. It runs npm ci, make core, make surface, the plugin's Node tests
+checkouts. It runs npm ci, make core, make surface scene, the plugin's Node tests
 (`node --test 'extensions/surface/test/*.test.js'`), the strict extension
 staging with its hash check, and a standalone Quarto website render. The site
 uses the compiled local runtime in both the plain and Quarto demos: the
@@ -48,6 +48,8 @@ checker and the runtime digests.
 ## Single-board View3D example
 
 [The moving saddle](https://aacchhee.github.io/ctm-demo/jsx-3d/extensions/surface/gl3d.html) loads core and the standalone WebGL renderer. One board contains a 2D slider and a View3D with a draggable point on a surface. The site browser test loads these files from the rendered site, drags the point, checks the camera and changes the slider. The release workflow compares the live HTML and GL3D script with the tested artifact.
+
+The moving intersection (`extensions/surface/intersection.html`) adds `jsxgraph-scene.js` after GL3D. Its SHA-256 is pinned separately from the full lesson bundle.
 
 ## Physics labs
 
@@ -176,11 +178,12 @@ build script without network, Quarto or a browser.
 ## Updates
 
 1. Push the plugin changes to the JSXGraph fork. Build that commit with
-   `npm ci && make core surface`. Update the JSXGraph revision and the
+   `npm ci && make core surface scene`. Update the JSXGraph revision and the
    digests in the Quarto fork's surface-runtime.json. Stage and test its
    scenes.
 2. Push the tested Quarto revision. Update both full commit IDs in pins.json
-   here. A dependency repository push by itself cannot change a pinned site.
+   and the standalone scene and STACK hashes. A dependency repository push
+   by itself cannot change a pinned site.
 3. Relevant pull requests run the separate read-only demo build. Changes to
    the pages, pins, builder or workflow pushed to feature/linked-surface also
    publish the built output to the jsx-3d directory of gh-pages. Both publishers

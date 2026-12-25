@@ -42,7 +42,7 @@ const shapes = {
     klein: {
         title: 'Shaded faces', grid: [16, 25], projection: 'central', extent: 1.28,
         prompt: 'Look through the neck of the bottle. Turn it until the narrow tube passes through the wider wall.',
-        detail: '16 × 25 cells · Central projection · The gallery’s translucent Klein bottle. Transparency and light are calculated differently.',
+        detail: '16 × 25 cells · Central projection · The translucent Klein bottle from JSXGraph Share. Transparency and light are calculated differently.',
         parents: [
             (u, v) => (1 - Math.sin(u)) * Math.cos(u) + (2 - Math.cos(u)) * Math.cos(v) *
                 (2 * Math.exp(-((u / 2 - Math.PI) ** 2)) - 1),
@@ -188,7 +188,7 @@ function change() {
     const current = pair[1], gl = current.view.glLayer();
     const mode = () => {
         if (pair[1] !== current) return;
-        $('gl-kind').textContent = gl.mode === 'cpu' ? 'CPU fallback' : 'WebGL';
+        $('gl-kind').textContent = gl.mode === 'lost' ? 'Context lost · wireframe' : gl.mode === 'cpu' ? 'CPU fallback' : 'WebGL';
         compare.dataset.mode = gl.mode;
     };
     current.board.on('glmode', mode);

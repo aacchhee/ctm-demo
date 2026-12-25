@@ -230,7 +230,7 @@ def assemble(work, local, require_pins=False, browser=False):
     comparison.write_text(comparison.read_text().replace('JSXGRAPH_REV', revisions['jsxgraph']))
     guide = lesson / 'maintainers.qmd'
     guide.write_text(guide.read_text().replace('JSXGRAPH_REV', revisions['jsxgraph'])
-                     .replace('QUARTO_REV', revisions['jsxgraph-quarto']))
+                     .replace('QUARTO_REV', revisions['jsxgraph-quarto']).replace('DEMO_REV', head(root)))
     shutil.copytree(ext / '_extensions/jsxgraph', lesson / '_extensions/jsxgraph')
     (lesson / 'examples').mkdir()
     for name in ('parent.lua', 'parent.js'):
