@@ -35,6 +35,223 @@
     "text": "← All labs03 / 09   ·   Stability\n  Bifurcation Lab\n  Where will the bead settle?\n  Drag Time from 0 to 1. Follow bead B on the slope and the red ring on the purple line.Bead B moves downhill on the energy surface V = x⁴/4 − ax²/2 − hx + y²/2. Its velocities are dx/dt = f(x) = ax − x³ + h and dy/dt = −y. Rest requires y = 0 and f(x) = 0. At a root, negative slope attracts and positive slope repels. For zero slope, inspect the signs of f on both sides.\n    Loading the experiment requires JavaScript. If it does not appear, check that the lesson scripts can load and refresh this page.\n    Enable JavaScript to run the experiment and check answers.\n  \n    Start here Drag Time from 0 to 1. Follow bead B on the slope and the red ring on the purple line.\n  \n  \n    When does a resting place disappear, and when does the bead move away?Revisit first experiment\n    What’s given and how to read the plots\n      Given At shape a = 3 and tilt h = 0, bead B starts at (−1.1, 0). All quantities are dimensionless and its velocity is dx/dt = f(x) = ax − x³ + h, with y fixed at zero for this release.\n      Find As h rises, locate the fold where the negative-x well meets the barrier, then compare motion at and just beyond that tilt.\n      Read the plots In Tilt by hand, read h horizontally and x vertically. The left well on the 3D surface has negative x, below zero on the graph. Solid stable branches attract, the dashed unstable branch repels and diamonds mark folds. The red ring tracks B. Tilt h moves the purple line. In Flow, up means increasing x.\n    \n    \n  \n  \n    \n      \n        Energy landscape\n        \n        Drag the 3D view or use the arrow keys to look around. Up raises the viewpoint. Zoom with + and −.\n      \n      \n        \n          \n          \n        \n        \n      \n      \n        Equilibria\n        \n        \n      \n    \n    \n      Next, take measurementsStart measuring →\n      When does a resting place disappear, and when does the bead move away?\n      Make a prediction (optional)\n    \n    \n    \n      \n      \n      \n      Review your observations\n        \n      \n      \n        See a worked example →\n        New attempt\n      \n    \n  \n  \n    From a reading to a calculation\n    Worked example\n    Read At zero tilt, read the first number in Bead (x, y) at Time 0. The starting position is x = −1.1.Calculate Use the velocity rule with a = 3 and h = 0. The starting velocity is 3 × (−1.1) − (−1.1)³ = −1.969.Interpret The minus sign means x decreases. That explains why the ring moves down on a graph where larger x is higher.\n    Mathematical modelBead B moves downhill on the energy surface V = x⁴/4 − ax²/2 − hx + y²/2. Its velocities are dx/dt = f(x) = ax − x³ + h and dy/dt = −y. Rest requires y = 0 and f(x) = 0. At a root, negative slope attracts and positive slope repels. For zero slope, inspect the signs of f on both sides.\n    Connect the mathematics At a fold the velocity has a repeated zero. Solve f(x) = 0 and f′(x) = a − 3x² = 0 together. Check the signs of f on each side. Slowing in a short run is only evidence. Under this smooth law, a moving solution cannot reach a resting one in finite time because only one trajectory passes through each point at a given time.\n    \n      Try the questions →\n      Back to the plots\n    \n  \n  \n  Try a related STACK question in 3D →\n  All nine labsNext · Spring Lab →"
   },
   {
+    "objectID": "authoring.html",
+    "href": "authoring.html",
+    "title": "Use a figure in a lesson",
+    "section": "",
+    "text": "Install the matching Quarto extension with its scene files. Set filters: [jsxgraph] in the document and copy one block per figure. The build manifest lists the versions used here."
+  },
+  {
+    "objectID": "authoring.html#an-editable-explorer",
+    "href": "authoring.html#an-editable-explorer",
+    "title": "Use a figure in a lesson",
+    "section": "An editable explorer",
+    "text": "An editable explorer\n```{.jsxgraph scene=\"explorer\" expression=\"x^2+y^2\" x=\"1\" y=\"1\" overlays=\"direction\"}\n```"
+  },
+  {
+    "objectID": "authoring.html#a-signed-direction",
+    "href": "authoring.html#a-signed-direction",
+    "title": "Use a figure in a lesson",
+    "section": "A signed direction",
+    "text": "A signed direction\n```{.jsxgraph scene=\"slope\" angle=\"-45\"}\n```\nThe slider opens at 315°, the same direction as −45°. Select 135° to reverse the direction. P stays at (2, −1)."
+  },
+  {
+    "objectID": "authoring.html#a-constrained-walk",
+    "href": "authoring.html#a-constrained-walk",
+    "title": "Use a figure in a lesson",
+    "section": "A constrained walk",
+    "text": "A constrained walk\n```{.jsxgraph scene=\"road\" x=\"0.8\"}\n```\nOther explorer scenes include slope, saddle, plane, level, critical, lagrange and horizontal. The time plots are clock and circuit. The plain JavaScript example uses the same mathematics and graphics, and the plain scene page shows every 3D scene with an editor for your own spec."
+  },
+  {
+    "objectID": "authoring.html#a-3d-plot-of-your-own",
+    "href": "authoring.html#a-3d-plot-of-your-own",
+    "title": "Use a figure in a lesson",
+    "section": "A 3D plot of your own",
+    "text": "A 3D plot of your own\n```{.jsxgraph scene=\"plot3d\" spec='{\"objects\":[{\"id\":\"S\",\"type\":\"graph\",\"z\":\"x^2-y^2\",\"x\":[-1.5,1.5],\"y\":[-1.5,1.5]},{\"id\":\"L\",\"type\":\"levels\",\"of\":\"S\",\"levels\":7,\"on\":\"floor\"}]}' fallback=\"The saddle z = x² − y² with five level curves on the floor.\"}\n```\nEnclose the JSON in single quotes. Write a fallback description for print, screen readers and readers without JavaScript. The available objects are graph (also x = f(y, z) and y = f(x, z) with \"axis\"), parametric, cylindrical, spherical, plane, curve, line, vector, point, levels, intersection, gradient, normal and frame. Use the explorer’s formula syntax. Start each id with a letter. Error messages identify the field, such as objects[1].of. At maximum resolution, allow up to 32 objects, about 15 curved surfaces and 64 level curves (each level on \"both\" counts twice) or 8 intersections. The ready-made 3D scenes are plot3d, parametric, mobius, intersect, vectors, wave, coordinates, planes and frenet. 3D plots shows a graph and a parametric surface. The gallery shows the other seven scenes."
+  },
+  {
+    "objectID": "authoring.html#parameters",
+    "href": "authoring.html#parameters",
+    "title": "Use a figure in a lesson",
+    "section": "Parameters",
+    "text": "Parameters\n```{.jsxgraph scene=\"wave\" a=\"1.5\"}\n```\nA spec can declare up to six parameters with sliders, for example \"params\":[{\"name\":\"a\",\"min\":0,\"max\":2,\"value\":1,\"animate\":true}]. Every formula of the scene can use them. An animated parameter gets a Play button. Autoplay is off when the reader prefers reduced motion. On wave and frenet the attributes a and s set the starting value."
+  },
+  {
+    "objectID": "authoring.html#frames-inline-scenes-and-links",
+    "href": "authoring.html#frames-inline-scenes-and-links",
+    "title": "Use a figure in a lesson",
+    "section": "Frames, inline scenes and links",
+    "text": "Frames, inline scenes and links\nBy default each figure is a sandboxed frame that loads when it comes near the screen. With jsxgraph: {scene-frame: inline} in the front matter, all figures of the page share one copy of JSXGraph, as on Sections and the gallery. A block with assessment_id is always a frame, so the assessment host can address it.\nWith share=\"true\" on a block, or jsxgraph: {scene-share: true} in the front matter, a figure keeps its camera, sliders and points in the page address and gets a Copy link button. Assessed blocks are never shared, because a link must not carry an answer. Add lang=\"nb\" to a block for Norwegian labels and fallback text."
+  },
+  {
+    "objectID": "authoring.html#what-the-displays-mean",
+    "href": "authoring.html#what-the-displays-mean",
+    "title": "Use a figure in a lesson",
+    "section": "What the displays mean",
+    "text": "What the displays mean\nThe surface uses a sampled mesh with depth testing. When the surface blocks your view, curves, vectors and tangents turn thin and pale, and P becomes a hollow circle. Rotate the surface to reveal them. The tangent plane stays translucent. Derivatives, critical points and constrained extrema are numerical estimates. The gradient arrow shows direction, with components in the readout. Small features and discontinuities can fall between samples.\nAt a horizontal tangent plane both partial derivatives vanish. For the practice question they are fx=4x(x2−1)f_x=4x(x^2-1) and fy=2yf_y=2y. The three solutions are (−1,0)(-1,0), (0,0)(0,0) and (1,0)(1,0). The middle point is a saddle. The browser checks distance in the domain, with a tolerance of 0.08 for pointing.\nThe page reads only the selected coordinates and checks them in the browser. It sends no grades.\nMaintainer guide · JSXGraph licence · Quarto extension licence"
+  },
+  {
+    "objectID": "cube.html",
+    "href": "cube.html",
+    "title": "Can you solve the cube?",
+    "section": "",
+    "text": "Can you solve the cube?\n  Make each face a single colour. Start with Three turns and work backwards from the moves shown. Try a full scramble when you’re ready.\n  \n    \n      \n        Loading cube…\n        0 moves\n      \n      \n        Loading the cube requires JavaScript. If it does not appear, check that the page scripts can load and refresh this page.\n      \n      \n        ←\n        ↑\n        Home view\n        ↓\n        →\n      \n      Drag to look around. This costs no moves.\n    \n    \n      \n        Three turns\n        Scramble\n      \n      \n        Undo\n        Redo\n        Reset\n      \n      Turn a face\n      Choose a face by its centre colour. Imagine looking straight at it. ↻ turns it clockwise and ↺ turns it back.\n      \n      \n        \n        Your moves —\n      \n    \n  \n  \n    \n      Unfold the cube\n      The centre letters stay fixed. In the home view, white is up, green is front and red is right. The letters on the other stickers show where each belongs.\n      Try this on a solved cube. Turn R, then U. Does R′ followed by U′ put everything back? Reset. Now try R, U, U′, R′. Which order reverses the first two moves?\n      With focus inside the puzzle, press U, D, L, R, F or B. Hold Shift for the inverse turn. A prime (′) means the inverse.\n    \n    \n  \n  JavaScript is required to turn the cube. To undo any sequence, reverse its order and invert each turn.\n\n\n\n\nInspired by Thomas Miller’s 3D Rubik’s Cube in the JSXGraph Examples Database, The Center of Mobile Learning with Digital Technology. The puzzle, controls and move model were built for this demo."
+  },
+  {
+    "objectID": "gallery.html",
+    "href": "gallery.html",
+    "title": "3D gallery",
+    "section": "",
+    "text": "Drag any figure to turn it, or focus it and use the arrow keys. Up raises the viewpoint. Zoom with + and −. Copy link saves your view, sliders and points."
+  },
+  {
+    "objectID": "gallery.html#a-parametric-surface-the-möbius-strip",
+    "href": "gallery.html#a-parametric-surface-the-möbius-strip",
+    "title": "3D gallery",
+    "section": "A parametric surface: the Möbius strip",
+    "text": "A parametric surface: the Möbius strip\nFollow the blue face around the strip, rotating as you go. Where does it become orange? Trace the red edge. How many turns bring you back to the same point?\nA Möbius strip: x = (2 + v cos(u/2)) cos u, y = (2 + v cos(u/2)) sin u, z = v sin(u/2) for 0 ≤ u ≤ 2π and −0.8 ≤ v ≤ 0.8. The strip has only one side. The blue and orange colours show the front and the back of each patch, and they swap where the strip meets itself. The red edge goes round twice before it closes. Parts of the edge and of the dashed centre line behind the strip are faded. Drag P along the strip.A Möbius strip: x = (2 + v cos(u/2)) cos u, y = (2 + v cos(u/2)) sin u, z = v sin(u/2) for 0 ≤ u ≤ 2π and −0.8 ≤ v ≤ 0.8. The strip has only one side. The blue and orange colours show the front and the back of each patch, and they swap where the strip meets itself. The red edge goes round twice before it closes. Parts of the edge and of the dashed centre line behind the strip are faded. Drag P along the strip."
+  },
+  {
+    "objectID": "gallery.html#several-surfaces-a-paraboloid-cut-by-a-plane",
+    "href": "gallery.html#several-surfaces-a-paraboloid-cut-by-a-plane",
+    "title": "3D gallery",
+    "section": "Several surfaces: a paraboloid cut by a plane",
+    "text": "Several surfaces: a paraboloid cut by a plane\nThe red curve shows where the paraboloid z=x2+y2z=x^2+y^2 meets the plane z=1+x2z=1+\\frac{x}{2}. Drag P on the paraboloid from underneath the plane to outside the red curve. When does it become solid?\nTwo graphs in one scene: the paraboloid z = x² + y² (blue) and the plane z = 1 + x/2 (orange). They meet in the red curve. Seen from above it is the circle with centre (1/4, 0) and radius √17/4. Where one surface hides the other, the hidden parts are faded. Drag P on the paraboloid.Two graphs in one scene: the paraboloid z = x² + y² (blue) and the plane z = 1 + x/2 (orange). They meet in the red curve. Seen from above it is the circle with centre (1/4, 0) and radius √17/4. Where one surface hides the other, the hidden parts are faded. Drag P on the paraboloid.\nView the curve from above. Set the two heights equal and complete the square in xx. Can you show that its shadow on the floor is a circle with centre (14,0)(\\frac14,0) and radius 174\\frac{\\sqrt{17}}4?"
+  },
+  {
+    "objectID": "gallery.html#vectors-gradient-and-normal-at-a-point",
+    "href": "gallery.html#vectors-gradient-and-normal-at-a-point",
+    "title": "3D gallery",
+    "section": "Vectors: gradient and normal at a point",
+    "text": "Vectors: gradient and normal at a point\nDrag P on the surface. The gradient ∇f\\nabla f on the floor points uphill, and the normal nn stands perpendicular to the surface. Where is ∇f\\nabla f shortest? Turn the view until an arrow passes behind the surface and watch it fade. In the corner, check that a×ba\\times b is perpendicular to both aa and bb.\nP lies on a bell-shaped hill. At horizontal distance r from the centre, the height is 1.5 divided by e raised to the power r²/2. The gradient ∇f at P is drawn on the floor and points uphill. The normal vector n stands perpendicular to the surface at P. In the corner, a = (1, 0.5, 0), b = (0.2, 1, 0.4) and a × b = (0.2, −0.4, 0.9) start at the same point. Arrows or parts of arrows behind the surface are faded. Drag P and turn the view.P lies on a bell-shaped hill. At horizontal distance r from the centre, the height is 1.5 divided by e raised to the power r²/2. The gradient ∇f at P is drawn on the floor and points uphill. The normal vector n stands perpendicular to the surface at P. In the corner, a = (1, 0.5, 0), b = (0.2, 1, 0.4) and a × b = (0.2, −0.4, 0.9) start at the same point. Arrows or parts of arrows behind the surface are faded. Drag P and turn the view."
+  },
+  {
+    "objectID": "gallery.html#a-parameter-with-play",
+    "href": "gallery.html#a-parameter-with-play",
+    "title": "3D gallery",
+    "section": "A parameter with Play",
+    "text": "A parameter with Play\nPress Play and watch the surface z=asinxcosyz=a\\sin x\\cos y rise and fall. The colours and the level curves on the floor stand for fixed heights. For which value of aa is the surface flat? Why do the floor curves move as aa changes, and why do some of them disappear?\nThe family of surfaces z = a sin x cos y for 0 ≤ a ≤ 2. Move the slider or press Play to change a. The colours keep their heights, so the surface flattens to the plane z = 0 at a = 0 and has its highest peaks at a = 2. The level curves on the floor are at the fixed heights −1.5, −1, …, 1.5, so they move as a changes, and the levels above a or below −a disappear.The family of surfaces z = a sin x cos y for 0 ≤ a ≤ 2. Move the slider or press Play to change a. The colours keep their heights, so the surface flattens to the plane z = 0 at a = 0 and has its highest peaks at a = 2. The level curves on the floor are at the fixed heights −1.5, −1, …, 1.5, so they move as a changes, and the levels above a or below −a disappear."
+  },
+  {
+    "objectID": "gallery.html#other-coordinate-systems",
+    "href": "gallery.html#other-coordinate-systems",
+    "title": "3D gallery",
+    "section": "Other coordinate systems",
+    "text": "Other coordinate systems\nRotate the bumpy ball. Its distance from the origin is ρ=0.9+0.12sin(4θ)sin(3ϕ)\\rho=0.9+0.12\\sin(4\\theta)\\sin(3\\phi). Imagine removing the wave term. What is the radius of the smooth sphere?\nFind the dish below it and the two walls. The dish uses cylindrical coordinates z=f(r,θ)z=f(r,\\theta), while the walls use x=f(y,z)x=f(y,z) and y=f(x,z)y=f(x,z).\nFour graphs in other coordinates. In spherical coordinates the bumpy ball is ρ = 0.9 + 0.12 sin 4θ sin 3φ. In cylindrical coordinates the dish below it is z = −1.4 + 0.12r² + 0.08r cos 3θ. The two walls are the graphs x = 2.4 + 0.1 sin 2y cos 2z and y = 2.4 + 0.1 cos 2x sin 2z. Each surface has its own colour.Four graphs in other coordinates. In spherical coordinates the bumpy ball is ρ = 0.9 + 0.12 sin 4θ sin 3φ. In cylindrical coordinates the dish below it is z = −1.4 + 0.12r² + 0.08r cos 3θ. The two walls are the graphs x = 2.4 + 0.1 sin 2y cos 2z and y = 2.4 + 0.1 cos 2x sin 2z. Each surface has its own colour."
+  },
+  {
+    "objectID": "gallery.html#planes-lines-and-the-trace-curve",
+    "href": "gallery.html#planes-lines-and-the-trace-curve",
+    "title": "3D gallery",
+    "section": "Planes, lines and the trace curve",
+    "text": "Planes, lines and the trace curve\nThe orange plane passes through (0,0,2)(0,0,2) and has normal vector (1,1,2)(1,1,2). Write its equation. The dashed line through Q has the direction of the normal, so it meets the plane at a right angle. The red trace curve is where the plane cuts the paraboloid z=4−x2−y2z=4-x^2-y^2.\nThe plane through (0, 0, 2) with normal vector (1, 1, 2), that is x + y + 2z = 4, cuts the paraboloid z = 4 − x² − y² in the red trace curve. The dashed line through the point Q = (0.5, 0.5, 1.5) on the plane has direction (1, 1, 2), so it is the normal line of the plane at Q.The plane through (0, 0, 2) with normal vector (1, 1, 2), that is x + y + 2z = 4, cuts the paraboloid z = 4 − x² − y² in the red trace curve. The dashed line through the point Q = (0.5, 0.5, 1.5) on the plane has direction (1, 1, 2), so it is the normal line of the plane at Q."
+  },
+  {
+    "objectID": "gallery.html#a-space-curve-and-its-moving-frame",
+    "href": "gallery.html#a-space-curve-and-its-moving-frame",
+    "title": "3D gallery",
+    "section": "A space curve and its moving frame",
+    "text": "A space curve and its moving frame\nPress Play to move the point along Viviani’s curve. It carries the unit tangent TT, the principal normal NN, the binormal BB and the osculating circle. Watch the readout. Where is the curvature κ\\kappa largest? Where does the torsion τ\\tau change sign?\nViviani's curve r(t) = (1 + cos t, sin t, 2 sin(t/2)). Press Play or move the slider to move the point along the curve. At the point you see the unit tangent T (red), the principal normal N (green), the binormal B (blue) and the osculating circle. The readout gives the curvature κ and the torsion τ.Viviani's curve r(t) = (1 + cos t, sin t, 2 sin(t/2)). Press Play or move the slider to move the point along the curve. At the point you see the unit tangent T (red), the principal normal N (green), the binormal B (blue) and the osculating circle. The readout gives the curvature κ and the torsion τ.\nNext, explore critical points and Lagrange multipliers."
+  },
+  {
+    "objectID": "stack.html",
+    "href": "stack.html",
+    "title": "STACK in 3D",
+    "section": "",
+    "text": "Find a mountain pass, tip a bead out of a well or locate a buoy that never moves. Rotate each plot, estimate the value with the slider, then use algebra to find it exactly.\nOpen all three questions →\nThe practice page runs STACK with Maxima in your browser. The Maxima runtime is about 47 MB before compression. You can type an exact expression even if you skip the graph. Reloading starts a fresh attempt. The site sends no grades to Moodle."
+  },
+  {
+    "objectID": "stack.html#use-the-questions-in-a-course",
+    "href": "stack.html#use-the-questions-in-a-course",
+    "title": "STACK in 3D",
+    "section": "Use the questions in a course",
+    "text": "Use the questions in a course\n\n\n\nQuestion\nMoodle XML\nCTM XML\n\n\n\n\nFlood the pass\nDownload\nDownload\n\n\nThe last stable tilt\nDownload\nDownload\n\n\nFind a wave node\nDownload\nDownload\n\n\n\nMoodle with STACK 4.15. Import the Moodle XML into your question bank using the Moodle XML format. These examples load a combined JSXGraph and GL3D script from this demo with overridejs. For a course, review and host the file on a trusted HTTPS server, update the URL in the XML before importing and check the question in Preview. Your site must allow the script to load.\nCTM with native Maxima. Use the CTM XML with the demo build. The standard CTM board needs the GL3D extension installed in its own frame to display these surfaces. These questions require the Maxima backend.\nBuild details · Sources and licences · All nine physics labs"
+  },
+  {
+    "objectID": "signals.html",
+    "href": "signals.html",
+    "title": "One time, two views",
+    "section": "",
+    "text": "ClockCircuit\n\n\nThe signals are tt and t−at-a for a≤t&lt;4a\\leq t&lt;4. Both vanish outside that interval. Compare the open and filled endpoints at t=4t=4.\nFor a ≤ t &lt; 4 the signals are t and t − a. Both are zero outside this interval. The left endpoint belongs to the rising segment and the right endpoint to the zero segment.For a ≤ t &lt; 4 the signals are t and t − a. Both are zero outside this interval. The left endpoint belongs to the rising segment and the right endpoint to the zero segment.\n\n\nFollow the voltage VV and current II. When the voltage reaches a peak, where is the point on the phase curve?\nThe voltage trace and phase plot share t between 0 and 2π. V = 5 − 5 exp(−t)(sin t + cos t) and I = 10 exp(−t) sin t. Both start at zero.The voltage trace and phase plot share t between 0 and 2π. V = 5 − 5 exp(−t)(sin t + cos t) and I = 10 exp(−t) sin t. Both start at zero.\nFor 0≤t≤2π0\\leq t\\leq 2\\pi, the voltage is V=5−5e−t(sint+cost)V=5-5e^{-t}(\\sin t+\\cos t) and the current is I=10e−tsintI=10e^{-t}\\sin t."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "How steep is the surface?",
+    "section": "",
+    "text": "Turn on Directional derivative below the plots. Drag the handle around P on the map and watch the slope DufD_u f. Which direction gives the largest positive reading?\nOn [−2, 2]², f(x,y) = 7xy/exp(x²+y²). At (0.5, 0.25) the height is about 0.640 and the gradient is about (0.640, 2.241). Project the gradient onto a unit vector to find the slope.\nTry the nine interactive physics labs, from double pendulums to a railway that turns upside down. Then solve three STACK questions in 3D.\nFor a different kind of challenge, solve the 3×3 cube or compare SVG and WebGL on the same shapes."
+  },
+  {
+    "objectID": "index.html#try-the-opposite-direction",
+    "href": "index.html#try-the-opposite-direction",
+    "title": "How steep is the surface?",
+    "section": "Try the opposite direction",
+    "text": "Try the opposite direction\nThe arrow on the red curve shows the direction of travel. Add 180° to your angle. What happens to the sign of the slope? Turn on Gradient and look for the direction where the two arrows align.\nThe slope measures how fast the height changes per unit of travel. For a unit direction uu it is Duf(P)=∇f(P)⋅uD_u f(P)=\\nabla f(P)\\cdot u. The dot product picks out the part of the gradient pointing along your chosen direction.\nTo rotate the surface, drag it or focus it and use the arrow keys. Up raises the viewpoint. Use + and − to zoom. The dashed line is a tangent. The ≈ symbol marks numerical estimates.\nCompare a road, saddle and hemisphere, find critical points and constrained extrema, browse the 3D gallery, or try a question in Norwegian."
+  },
+  {
+    "objectID": "lessons.html",
+    "href": "lessons.html",
+    "title": "Sections and level curves",
+    "section": "",
+    "text": "RoadSlopeSaddlePlaneLevel\n\n\nWhere along the road y=2−xy=2-x is the distance to the origin smallest? Watch the level circle as it touches the road.\nThe road y = 2 − x on the bowl lifts to z = 2(x − 1)² + 2. At (1, 1) the level circle is tangent to the road. The minimum distance is √2 km.The road y = 2 − x on the bowl lifts to z = 2(x − 1)² + 2. At (1, 1) the level circle is tangent to the road. The minimum distance is √2 km.\n\n\nStarting at (2,−1)(2,-1), compare the slopes at 45° and 225°. The arrow on the red curve shows increasing signed distance tt, which runs to the right on the profile. Compare the dashed tangents at t=0t=0.\nFor z = sin(xy) at (2, −1), the profile along u is sin((2 + t cos θ)(−1 + t sin θ)). Its slope at t = 0 is cos(−2)(−cos θ + 2 sin θ).For z = sin(xy) at (2, −1), the profile along u is sin((2 + t cos θ)(−1 + t sin θ)). Its slope at t = 0 is cos(−2)(−cos θ + 2 sin θ).\n\n\nCompare the profiles at 0°, 45° and 90°. Does a horizontal tangent guarantee a minimum?\nThrough the saddle at the origin the profile is t² cos(2θ). It bends up at 0°, is flat at 45° and bends down at 90°.Through the saddle at the origin the profile is t² cos(2θ). It bends up at 0°, is flat at 45° and bends down at 90°.\n\n\nMove along (a,a)(a,a) to a=2a=2. Increasing aa by one moves the point 2\\sqrt{2} units in the base plane. How does this affect the two slopes?\nOn the hemisphere the diagonal has height √(9 − 2a²). At a = 2 the parameter slope is −4 and the unit slope is −2√2.On the hemisphere the diagonal has height √(9 − 2a²). At a = 2 the parameter slope is −4 and the unit slope is −2√2.\n\n\nThe intersection with z=cz=c has radius c\\sqrt{c}. Rotate the bowl and watch which parts of the circle fade behind its wall. What remains at c=0c=0?\nIntersect z = x² + y² with z = c. The radius is √c for c &gt; 0 and the intersection is the origin for c = 0.Intersect z = x² + y² with z = c. The radius is √c for c &gt; 0 and the intersection is the origin for c = 0."
+  },
+  {
+    "objectID": "question.html",
+    "href": "question.html",
+    "title": "Vannrett tangentplan",
+    "section": "",
+    "text": "Finn et punkt på flaten z=(x2−1)2+y2z=(x^2-1)^2+y^2 der tangentplanet er vannrett. Du kan velge punktet på flaten eller i nivåkurvekartet.\nAvstanden fra svaret til et riktig punkt kan være høyst 0,08 i xyxy-planet.\nVelg et punkt på flaten z = (x² − 1)² + y² der tangentplanet er vannrett. Begge koordinatene må ligge mellom −1,5 og 1,5.Velg et punkt på flaten z = (x² − 1)² + y² der tangentplanet er vannrett. Begge koordinatene må ligge mellom −1,5 og 1,5.\nSvaret sjekkes i nettleseren. Ingen svar lagres eller sendes inn."
+  },
+  {
+    "objectID": "plot3d.html",
+    "href": "plot3d.html",
+    "title": "3D plots",
+    "section": "",
+    "text": "A 3D plot is a list of objects in one View3D scene. WebGL shades the surface. If WebGL is unavailable, an SVG wireframe shows its shape. Curves, points, vectors and labels are ordinary JSXGraph elements, and the parts of them that the surface hides are faded. Drag a plot to turn it, or focus it and use the arrow keys. Up raises the viewpoint. The gallery has one window per kind of object."
+  },
+  {
+    "objectID": "plot3d.html#a-plot-from-a-spec",
+    "href": "plot3d.html#a-plot-from-a-spec",
+    "title": "3D plots",
+    "section": "A plot from a spec",
+    "text": "A plot from a spec\nThe saddle z=x2−y22z=\\frac{x^2-y^2}{2} has level curves on the surface and on the floor. A helix winds around it. Lower Clip above z to 0 to cut the saddle off at that height. Which part of the helix lies above the cut? Which level curves on the floor belong to negative heights?\nThe saddle z = (x² − y²)/2 with five level curves on the surface and on the floor, and a helix of radius 1.2 that rises from z = −0.6 through the saddle.The saddle z = (x² − y²)/2 with five level curves on the surface and on the floor, and a helix of radius 1.2 that rises from z = −0.6 through the saddle.\nThe spec attribute is plain JSON with formulas as strings. They go through the same restricted parser as the explorer, so a lesson cannot run its own JavaScript. For teachers shows the keys."
+  },
+  {
+    "objectID": "plot3d.html#a-parametric-surface",
+    "href": "plot3d.html#a-parametric-surface",
+    "title": "3D plots",
+    "section": "A parametric surface",
+    "text": "A parametric surface\nTwo angles uu and vv locate a point (x(u,v),y(u,v),z(u,v))(x(u,v),y(u,v),z(u,v)) on the torus. A helix winds around it, and three vectors start on it. At the initial opacity of 0.6 the torus leaves the helix visible. Raise Opacity to 1. Which parts of the helix fade now?\nA translucent torus with a helix and three vectors. Drag to rotate and use the controls to change the opacity and the projection.A translucent torus with a helix and three vectors. Drag to rotate and use the controls to change the opacity and the projection."
+  },
+  {
+    "objectID": "optimize.html",
+    "href": "optimize.html",
+    "title": "Critical points and constraints",
+    "section": "",
+    "text": "As in the explorer, you can edit the formula. Copy link saves it along with the point and camera angle."
+  },
+  {
+    "objectID": "optimize.html#critical-points",
+    "href": "optimize.html#critical-points",
+    "title": "Critical points and constraints",
+    "section": "Critical points",
+    "text": "Critical points\nSet P to (1,1)(1,1) below the plots and turn on Tangent plane. Rotate the surface. Can you see it rising above the plane in one direction and dipping below it in another?\nThe surface z = x³ − 3x − y³ + 3y has four critical points, where ∇f = 0. The map and surface mark a local maximum at (−1, 1), a local minimum at (1, −1) and saddle points at (−1, −1) and (1, 1). To calculate D, multiply the two pure second derivatives and subtract the square of the mixed derivative. For x⁴ + y⁴ and the monkey saddle, D is zero at the origin and the test is inconclusive.The surface z = x³ − 3x − y³ + 3y has four critical points, where ∇f = 0. The map and surface mark a local maximum at (−1, 1), a local minimum at (1, −1) and saddle points at (−1, −1) and (1, 1). To calculate D, multiply the two pure second derivatives and subtract the square of the mixed derivative. For x⁴ + y⁴ and the monkey saddle, D is zero at the origin and the test is inconclusive.\nCheck the point’s label below the plots. At a critical point ∇f=0\\nabla f=0. Compute the second derivatives there and form D=fxxfyy−(fxy)2D=f_{xx}f_{yy}-(f_{xy})^2. A negative value means a saddle. For D&gt;0D&gt;0, the sign of fxxf_{xx} distinguishes a minimum (positive) from a maximum (negative).\nChoose Monkey saddle or Flat bowl. Why does D=0D=0 leave the test inconclusive? With Fold family, lower aa through zero and watch two critical points merge and disappear."
+  },
+  {
+    "objectID": "optimize.html#lagrange-multipliers",
+    "href": "optimize.html#lagrange-multipliers",
+    "title": "Critical points and constraints",
+    "section": "Lagrange multipliers",
+    "text": "Lagrange multipliers\nDrag P around the circle g(x,y)=x2+y2=1g(x,y)=x^2+y^2=1. Look for places where the level curve of f(x,y)=xyf(x,y)=xy just touches the circle. Which give the largest and smallest values of ff?\nFind the largest and smallest values of f(x, y) = xy on the circle x² + y² = 1. P moves on the circle. The map shows the level curve of f through P and the gradients ∇f and ∇g. At a constrained extremum the level curve touches the circle and ∇f = λ∇g. The readout gives λ. Turn on Extrema to mark the four solutions (±1/√2, ±1/√2), and change c to move the circle.Find the largest and smallest values of f(x, y) = xy on the circle x² + y² = 1. P moves on the circle. The map shows the level curve of f through P and the gradients ∇f and ∇g. At a constrained extremum the level curve touches the circle and ∇f = λ∇g. The readout gives λ. Turn on Extrema to mark the four solutions (±1/√2, ±1/√2), and change c to move the circle.\nAt each contact the two gradients lie on the same line. Read the multiplier λ\\lambda in ∇f=λ∇g\\nabla f=\\lambda\\nabla g. Turn on Extrema to check your four points, then change the constraint to g(x,y)=cg(x,y)=c. How does λ\\lambda depend on cc?"
+  },
+  {
+    "objectID": "compare.html#how-the-comparison-works",
+    "href": "compare.html#how-the-comparison-works",
+    "title": "One surface, two renderers",
+    "section": "How the comparison works",
+    "text": "How the comparison works\nBoth boards use View3D. The left board creates a native SVG surface. The right board creates a glsurface3d element. Its canvas sits inside the board’s SVG, so JSXGraph can still draw points and lines in front. The two panes share input controls. Each picture is a complete board.\nThe original JSXGraph Share examples use different controls and axes. These adaptations centre the geometry, hide the walls and share the camera. The radial waves use the same colour scale with flat SVG faces and interpolated WebGL triangles. Lighting differs on the bottle. The saddle and the cable canopy compare wireframes with filled surfaces. The hinged book and the twin summits use filled faces on both sides. These are different drawing tasks, so the timings apply to the pictures shown.\nThe first three scenes are adapted from colour map, shader and gradient plane in JSXGraph Share. Credit to The Center of Mobile Learning with Digital Technology. The adapted examples are available under CC BY-SA 4.0."
+  },
+  {
     "objectID": "maintainers.html",
     "href": "maintainers.html",
     "title": "How the linked plots work",
@@ -67,7 +284,7 @@
     "href": "maintainers.html#gl3d-a-webgl-backend-for-view3d",
     "title": "How the linked plots work",
     "section": "gl3d: a WebGL backend for View3D",
-    "text": "gl3d: a WebGL backend for View3D\nThe folder gl3d/ is the part meant for JSXGraph itself. It knows nothing about lessons. install(JXG) registers elements with JXG.registerElement and adds methods to JXG.View3D.prototype only where they do not exist yet.\nElements. view.create('glsurface3d', [F, [x0, x1], [y0, y1]], attrs) draws a graph, and the five-argument form draws a parametric surface. The native functiongraph3d and parametricsurface3d creators ignore renderer: 'webgl'. Choose glsurface3d explicitly for either shape. Attributes include resolution (up to 250, or 'auto'), colorMap, colorRange, backColor for two-sided shading, seam for glued edges, fillOpacity and zClip. Further elements are glbox3d (floor and back walls), polyline3d, arrow3d and contour3d (marching triangles chained into polylines, on the surface or the floor).\nThe GL layer. A view with WebGL has one GLLayer. On an SVG board, glpicture3d places a canvas in a foreignObject. In the saddle example an SVG disk sits on layer 0, WebGL on layer 1 and the point and slider above both. Set webglLayer on the view or call view.setAttribute({webglLayer: 4}) to move it. The picture reads view.camera() as the board updates. The core applies the display proportions from boxAspect to both SVG and WebGL.\nDepth and picking. At rest the layer normally renders the occluding surfaces into an offscreen framebuffer and reads it back. One RGBA8 target holds the 24-bit depth and the surface id. A second holds the surface parameters (u, v) at 16 bits each. WebGL 2 writes both in one pass with two colour attachments, and WebGL 1 draws twice. layer.pickScale sets the buffer pixels per CSS pixel and layer.renderScale the colour canvas resolution. During an orbit preview, colour is rendered at half scale. The colour and depth passes use the same preview mesh, usually with up to 32 steps per axis. The CPU rasterises it into a quarter-scale depth buffer for the current camera. The preview retains extra samples or the full mesh where needed to preserve holes. Both return to full resolution on release. If the WebGL 2 queue is still busy, the CPU supplies the full-resolution pick buffer for that pose.\nPicking and occlusion. Three view methods share the same depth and surface data.\nview.pick([sx, sy])          // {element, uv, xyz, screen, depth} of the front-most surface, or null\nview.isOccluded([x, y, z])   // is this point hidden behind a surface?\nview.occlusionInfo(p, opts)  // {occluded, by, depth, test: 'uv' | 'depth'}\nA pick reads (u, v) from the buffer and refines it with Newton steps in screen space on the analytic surface. For points on a surface the visibility test compares nearby parameter values. Declare the seam and keep a curve’s parameter continuous across it. Reducing the parameter modulo its period can cause a jump. Check where two seams meet and where a hidden sheet overlaps a visible one. A drag can switch sheets. A point in free space is compared with the neighbouring depths. For a native point, text, curve or line, opt in after creation with JXG.GL3D.occlude(element, {opacity: 0.35}). The extension’s polyline3d, arrow3d and contour3d accept an occlusion attribute directly. Hidden spans of curves fade or dash, a hidden point becomes hollow and an arrow head fades with its tip.\nFallbacks. The layer uses WebGL 2 or WebGL 1 when available. In CPU mode an SVG wireframe replaces shading and the CPU computes depth and picking. Losing a context also switches to a wireframe until the browser restores it. The cube draws coloured SVG stickers in either case.\nThe default budget is six WebGL contexts per runtime. Scrolling through the seven gallery figures can release an offscreen context and leave a snapshot. During print, the layer redraws a snapshot if the board changes size. A figure beyond the context budget can print as a wireframe. An inline figure that has never loaded prints its text description.\nTranslucent surfaces. WebGL 2 orders layers during turns and at rest. Flat slices split the surfaces they cross. The torus uses approximate triangle ordering. The depth test starts hiding marks at opacity 0.75 by default."
+    "text": "gl3d: a WebGL backend for View3D\nThe folder gl3d/ is a separate extension. It knows nothing about lessons. install(JXG) registers elements with JXG.registerElement and adds methods to JXG.View3D.prototype only where they do not exist yet.\nElements. view.create('glsurface3d', [F, [x0, x1], [y0, y1]], attrs) draws a graph, and the five-argument form draws a parametric surface. The native functiongraph3d and parametricsurface3d creators ignore renderer: 'webgl'. Choose glsurface3d explicitly for either shape. Attributes include resolution (up to 250, or 'auto'), colorMap, colorRange, backColor for two-sided shading, seam for glued edges, fillOpacity and zClip. Further elements are glbox3d (floor and back walls), polyline3d, arrow3d and contour3d (marching triangles chained into polylines, on the surface or the floor).\nThe GL layer. A view with WebGL has one GLLayer. On an SVG board, glpicture3d places a canvas in a foreignObject. In the saddle example an SVG disk sits on layer 0, WebGL on layer 1 and the point and slider above both. Set webglLayer on the view or call view.setAttribute({webglLayer: 4}) to move it. The picture reads view.camera() as the board updates. The core applies the display proportions from boxAspect to both SVG and WebGL.\nDepth and picking. At rest the layer normally renders the occluding surfaces into an offscreen framebuffer and reads it back. One RGBA8 target holds the 24-bit depth and the surface id. A second holds the surface parameters (u, v) at 16 bits each. WebGL 2 writes both in one pass with two colour attachments, and WebGL 1 draws twice. layer.pickScale sets the buffer pixels per CSS pixel and layer.renderScale the colour canvas resolution. During an orbit preview, colour is rendered at half scale. The colour and depth passes use the same preview mesh, usually with up to 32 steps per axis. The CPU rasterises it into a quarter-scale depth buffer for the current camera. The preview retains extra samples or the full mesh where needed to preserve holes. Both return to full resolution on release. If the WebGL 2 queue is still busy, the CPU supplies the full-resolution pick buffer for that pose.\nPicking and occlusion. Three view methods share the same depth and surface data.\nview.pick([sx, sy])          // {element, uv, xyz, screen, depth} of the front-most surface, or null\nview.isOccluded([x, y, z])   // is this point hidden behind a surface?\nview.occlusionInfo(p, opts)  // {occluded, by, depth, test: 'uv' | 'depth'}\nA pick reads (u, v) from the buffer and refines it with Newton steps in screen space on the analytic surface. For points on a surface the visibility test compares nearby parameter values. Declare the seam and keep a curve’s parameter continuous across it. Reducing the parameter modulo its period can cause a jump. Check where two seams meet and where a hidden sheet overlaps a visible one. A drag can switch sheets. A point in free space is compared with the neighbouring depths. For a native point, text, curve or line, opt in after creation with JXG.GL3D.occlude(element, {opacity: 0.35}). The extension’s polyline3d, arrow3d and contour3d accept an occlusion attribute directly. Hidden spans of curves fade or dash, a hidden point becomes hollow and an arrow head fades with its tip.\nFallbacks. The layer uses WebGL 2 or WebGL 1 when available. In CPU mode an SVG wireframe replaces shading and the CPU computes depth and picking. Losing a context also switches to a wireframe until the browser restores it. The cube draws coloured SVG stickers in either case.\nThe default budget is six WebGL contexts per runtime. Scrolling through the seven gallery figures can release an offscreen context and leave a snapshot. During print, the layer redraws a snapshot if the board changes size. A figure beyond the context budget can print as a wireframe. An inline figure that has never loaded prints its text description.\nTranslucent surfaces. WebGL 2 orders layers during turns and at rest. Flat slices split the surfaces they cross. The torus uses approximate triangle ordering. The depth test starts hiding marks at opacity 0.75 by default."
   },
   {
     "objectID": "maintainers.html#surfacescene-several-objects-in-one-view",
@@ -130,224 +347,7 @@
     "href": "maintainers.html#reproduce-this-build",
     "title": "How the linked plots work",
     "section": "Reproduce this build",
-    "text": "Reproduce this build\nThe build manifest records the two source commits and the runtime file hashes. With Git, Node 24.19.0, GNU Make, Python 3.12 and Quarto 1.8.27 installed, run these commands in a fresh directory.\ngit clone https://github.com/aacchhee/ctm-demo.git\ncd ctm-demo\ngit checkout --detach 23ca39b942cbf8af9b021778db25cd5abf781924\npython3 -m venv .venv\n. .venv/bin/activate\npython3 -m pip install sympy==1.13.3 PyYAML==6.0.3\npython3 scripts/build-jsx-3d.py\npython3 -m http.server 4321 --bind 127.0.0.1 --directory _jsx-3d/_site\nOpen http://127.0.0.1:4321/. The command builds the checked-out demo revision. To reproduce an older deployment, first check out the corresponding demo commit and compare its pins with the saved manifest.\nThe build script fetches both commits, runs npm ci, make core and make surface scene, the plugin’s Node tests, the strict staging with its hash check and the Quarto render. Then it checks every page. With sibling checkouts ../jsxgraph and ../jsxgraph-quarto, python3 scripts/build-jsx-3d.py --local builds from those working trees instead, including uncommitted files. That build is for development only, and its manifest says \"local\": true. A local build also compares itself with the pins. When pins.json does not name the sibling HEADs, a sibling has uncommitted changes to tracked files, or the built bundles differ from surface-runtime.json, it prints a WARNING that lists each mismatch and records the list as \"drift\" in the manifest. With --local --require-pins any mismatch is an error. Run that before pushing, with both siblings clean at the pinned commits.\nCI runs python3 scripts/build-jsx-3d.py --browser. After the page checks it runs the plugin’s browser suite with JXG_REQUIRE_BROWSER=1, so a missing Playwright fails the build instead of skipping every test. Then it renders the Quarto extension’s example pages and runs tests/linked.py. --browser needs Node Playwright with Chromium (on NODE_PATH) and Python Playwright, and it also works with --local. To run the suites by hand, follow the sibling checkout instructions.\n\nUpdating a dependency\n\nCommit and push the plugin on the JSXGraph fork. The demo pin comes from the course branch, which includes core edits. Use the exact commit in pins.json for reproduction. Review changes to both core and the extension before selecting a new commit. Run npm test and build with make core surface scene. Review the new hashes.\nUpdate surface-runtime.json in the Quarto fork, run the sync and the browser tests, then push the tested revision.\nUpdate both full commit IDs and the scene and STACK hashes in _jsx-3d/pins.json. Hash the standalone jsxgraph-scene.js separately. The standalone renderer hash covers jsxgraph-gl3d.js. The combined hash covers the bytes of jsxgraphcore.js, the separator \\n;\\n and the bytes of jsxgraph-gl3d.js, in that order. With both siblings clean at those commits, python3 scripts/build-jsx-3d.py --local --require-pins must finish without a WARNING before you push. The demo workflow builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact."
-  },
-  {
-    "objectID": "compare.html#how-the-comparison-works",
-    "href": "compare.html#how-the-comparison-works",
-    "title": "One surface, two renderers",
-    "section": "How the comparison works",
-    "text": "How the comparison works\nBoth boards use View3D. The left board creates a native SVG surface. The right board creates a glsurface3d element. Its canvas sits inside the board’s SVG, so JSXGraph can still draw points and lines in front. The two panes share input controls. Each picture is a complete board.\nThe original JSXGraph Share examples use different controls and axes. These adaptations centre the geometry, hide the walls and share the camera. The radial waves use the same colour scale with flat SVG faces and interpolated WebGL triangles. Lighting differs on the bottle. The saddle and the cable canopy compare wireframes with filled surfaces. The hinged book and the twin summits use filled faces on both sides. These are different drawing tasks, so the timings apply to the pictures shown.\nThe first three scenes are adapted from colour map, shader and gradient plane in JSXGraph Share. Credit to The Center of Mobile Learning with Digital Technology. The adapted examples are available under CC BY-SA 4.0."
-  },
-  {
-    "objectID": "optimize.html",
-    "href": "optimize.html",
-    "title": "Critical points and constraints",
-    "section": "",
-    "text": "As in the explorer, you can edit the formula. Copy link saves it along with the point and camera angle."
-  },
-  {
-    "objectID": "optimize.html#critical-points",
-    "href": "optimize.html#critical-points",
-    "title": "Critical points and constraints",
-    "section": "Critical points",
-    "text": "Critical points\nSet P to (1,1)(1,1) below the plots and turn on Tangent plane. Rotate the surface. Can you see it rising above the plane in one direction and dipping below it in another?\nThe surface z = x³ − 3x − y³ + 3y has four critical points, where ∇f = 0. The map and surface mark a local maximum at (−1, 1), a local minimum at (1, −1) and saddle points at (−1, −1) and (1, 1). To calculate D, multiply the two pure second derivatives and subtract the square of the mixed derivative. For x⁴ + y⁴ and the monkey saddle, D is zero at the origin and the test is inconclusive.The surface z = x³ − 3x − y³ + 3y has four critical points, where ∇f = 0. The map and surface mark a local maximum at (−1, 1), a local minimum at (1, −1) and saddle points at (−1, −1) and (1, 1). To calculate D, multiply the two pure second derivatives and subtract the square of the mixed derivative. For x⁴ + y⁴ and the monkey saddle, D is zero at the origin and the test is inconclusive.\nCheck the point’s label below the plots. At a critical point ∇f=0\\nabla f=0. Compute the second derivatives there and form D=fxxfyy−(fxy)2D=f_{xx}f_{yy}-(f_{xy})^2. A negative value means a saddle. For D&gt;0D&gt;0, the sign of fxxf_{xx} distinguishes a minimum (positive) from a maximum (negative).\nChoose Monkey saddle or Flat bowl. Why does D=0D=0 leave the test inconclusive? With Fold family, lower aa through zero and watch two critical points merge and disappear."
-  },
-  {
-    "objectID": "optimize.html#lagrange-multipliers",
-    "href": "optimize.html#lagrange-multipliers",
-    "title": "Critical points and constraints",
-    "section": "Lagrange multipliers",
-    "text": "Lagrange multipliers\nDrag P around the circle g(x,y)=x2+y2=1g(x,y)=x^2+y^2=1. Look for places where the level curve of f(x,y)=xyf(x,y)=xy just touches the circle. Which give the largest and smallest values of ff?\nFind the largest and smallest values of f(x, y) = xy on the circle x² + y² = 1. P moves on the circle. The map shows the level curve of f through P and the gradients ∇f and ∇g. At a constrained extremum the level curve touches the circle and ∇f = λ∇g. The readout gives λ. Turn on Extrema to mark the four solutions (±1/√2, ±1/√2), and change c to move the circle.Find the largest and smallest values of f(x, y) = xy on the circle x² + y² = 1. P moves on the circle. The map shows the level curve of f through P and the gradients ∇f and ∇g. At a constrained extremum the level curve touches the circle and ∇f = λ∇g. The readout gives λ. Turn on Extrema to mark the four solutions (±1/√2, ±1/√2), and change c to move the circle.\nAt each contact the two gradients lie on the same line. Read the multiplier λ\\lambda in ∇f=λ∇g\\nabla f=\\lambda\\nabla g. Turn on Extrema to check your four points, then change the constraint to g(x,y)=cg(x,y)=c. How does λ\\lambda depend on cc?"
-  },
-  {
-    "objectID": "plot3d.html",
-    "href": "plot3d.html",
-    "title": "3D plots",
-    "section": "",
-    "text": "A 3D plot is a list of objects in one View3D scene. WebGL shades the surface. If WebGL is unavailable, an SVG wireframe shows its shape. Curves, points, vectors and labels are ordinary JSXGraph elements, and the parts of them that the surface hides are faded. Drag a plot to turn it, or focus it and use the arrow keys. Up raises the viewpoint. The gallery has one window per kind of object."
-  },
-  {
-    "objectID": "plot3d.html#a-plot-from-a-spec",
-    "href": "plot3d.html#a-plot-from-a-spec",
-    "title": "3D plots",
-    "section": "A plot from a spec",
-    "text": "A plot from a spec\nThe saddle z=x2−y22z=\\frac{x^2-y^2}{2} has level curves on the surface and on the floor. A helix winds around it. Lower Clip above z to 0 to cut the saddle off at that height. Which part of the helix lies above the cut? Which level curves on the floor belong to negative heights?\nThe saddle z = (x² − y²)/2 with five level curves on the surface and on the floor, and a helix of radius 1.2 that rises from z = −0.6 through the saddle.The saddle z = (x² − y²)/2 with five level curves on the surface and on the floor, and a helix of radius 1.2 that rises from z = −0.6 through the saddle.\nThe spec attribute is plain JSON with formulas as strings. They go through the same restricted parser as the explorer, so a lesson cannot run its own JavaScript. For teachers shows the keys."
-  },
-  {
-    "objectID": "plot3d.html#a-parametric-surface",
-    "href": "plot3d.html#a-parametric-surface",
-    "title": "3D plots",
-    "section": "A parametric surface",
-    "text": "A parametric surface\nTwo angles uu and vv locate a point (x(u,v),y(u,v),z(u,v))(x(u,v),y(u,v),z(u,v)) on the torus. A helix winds around it, and three vectors start on it. At the initial opacity of 0.6 the torus leaves the helix visible. Raise Opacity to 1. Which parts of the helix fade now?\nA translucent torus with a helix and three vectors. Drag to rotate and use the controls to change the opacity and the projection.A translucent torus with a helix and three vectors. Drag to rotate and use the controls to change the opacity and the projection."
-  },
-  {
-    "objectID": "question.html",
-    "href": "question.html",
-    "title": "Vannrett tangentplan",
-    "section": "",
-    "text": "Finn et punkt på flaten z=(x2−1)2+y2z=(x^2-1)^2+y^2 der tangentplanet er vannrett. Du kan velge punktet på flaten eller i nivåkurvekartet.\nAvstanden fra svaret til et riktig punkt kan være høyst 0,08 i xyxy-planet.\nVelg et punkt på flaten z = (x² − 1)² + y² der tangentplanet er vannrett. Begge koordinatene må ligge mellom −1,5 og 1,5.Velg et punkt på flaten z = (x² − 1)² + y² der tangentplanet er vannrett. Begge koordinatene må ligge mellom −1,5 og 1,5.\nSvaret sjekkes i nettleseren. Ingen svar lagres eller sendes inn."
-  },
-  {
-    "objectID": "lessons.html",
-    "href": "lessons.html",
-    "title": "Sections and level curves",
-    "section": "",
-    "text": "RoadSlopeSaddlePlaneLevel\n\n\nWhere along the road y=2−xy=2-x is the distance to the origin smallest? Watch the level circle as it touches the road.\nThe road y = 2 − x on the bowl lifts to z = 2(x − 1)² + 2. At (1, 1) the level circle is tangent to the road. The minimum distance is √2 km.The road y = 2 − x on the bowl lifts to z = 2(x − 1)² + 2. At (1, 1) the level circle is tangent to the road. The minimum distance is √2 km.\n\n\nStarting at (2,−1)(2,-1), compare the slopes at 45° and 225°. The arrow on the red curve shows increasing signed distance tt, which runs to the right on the profile. Compare the dashed tangents at t=0t=0.\nFor z = sin(xy) at (2, −1), the profile along u is sin((2 + t cos θ)(−1 + t sin θ)). Its slope at t = 0 is cos(−2)(−cos θ + 2 sin θ).For z = sin(xy) at (2, −1), the profile along u is sin((2 + t cos θ)(−1 + t sin θ)). Its slope at t = 0 is cos(−2)(−cos θ + 2 sin θ).\n\n\nCompare the profiles at 0°, 45° and 90°. Does a horizontal tangent guarantee a minimum?\nThrough the saddle at the origin the profile is t² cos(2θ). It bends up at 0°, is flat at 45° and bends down at 90°.Through the saddle at the origin the profile is t² cos(2θ). It bends up at 0°, is flat at 45° and bends down at 90°.\n\n\nMove along (a,a)(a,a) to a=2a=2. Increasing aa by one moves the point 2\\sqrt{2} units in the base plane. How does this affect the two slopes?\nOn the hemisphere the diagonal has height √(9 − 2a²). At a = 2 the parameter slope is −4 and the unit slope is −2√2.On the hemisphere the diagonal has height √(9 − 2a²). At a = 2 the parameter slope is −4 and the unit slope is −2√2.\n\n\nThe intersection with z=cz=c has radius c\\sqrt{c}. Rotate the bowl and watch which parts of the circle fade behind its wall. What remains at c=0c=0?\nIntersect z = x² + y² with z = c. The radius is √c for c &gt; 0 and the intersection is the origin for c = 0.Intersect z = x² + y² with z = c. The radius is √c for c &gt; 0 and the intersection is the origin for c = 0."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "How steep is the surface?",
-    "section": "",
-    "text": "Turn on Directional derivative below the plots. Drag the handle around P on the map and watch the slope DufD_u f. Which direction gives the largest positive reading?\nOn [−2, 2]², f(x,y) = 7xy/exp(x²+y²). At (0.5, 0.25) the height is about 0.640 and the gradient is about (0.640, 2.241). Project the gradient onto a unit vector to find the slope.\nTry the nine interactive physics labs, from double pendulums to a railway that turns upside down. Then solve three STACK questions in 3D.\nFor a different kind of challenge, solve the 3×3 cube or compare SVG and WebGL on the same shapes."
-  },
-  {
-    "objectID": "index.html#try-the-opposite-direction",
-    "href": "index.html#try-the-opposite-direction",
-    "title": "How steep is the surface?",
-    "section": "Try the opposite direction",
-    "text": "Try the opposite direction\nThe arrow on the red curve shows the direction of travel. Add 180° to your angle. What happens to the sign of the slope? Turn on Gradient and look for the direction where the two arrows align.\nThe slope measures how fast the height changes per unit of travel. For a unit direction uu it is Duf(P)=∇f(P)⋅uD_u f(P)=\\nabla f(P)\\cdot u. The dot product picks out the part of the gradient pointing along your chosen direction.\nTo rotate the surface, drag it or focus it and use the arrow keys. Up raises the viewpoint. Use + and − to zoom. The dashed line is a tangent. The ≈ symbol marks numerical estimates.\nCompare a road, saddle and hemisphere, find critical points and constrained extrema, browse the 3D gallery, or try a question in Norwegian."
-  },
-  {
-    "objectID": "signals.html",
-    "href": "signals.html",
-    "title": "One time, two views",
-    "section": "",
-    "text": "ClockCircuit\n\n\nThe signals are tt and t−at-a for a≤t&lt;4a\\leq t&lt;4. Both vanish outside that interval. Compare the open and filled endpoints at t=4t=4.\nFor a ≤ t &lt; 4 the signals are t and t − a. Both are zero outside this interval. The left endpoint belongs to the rising segment and the right endpoint to the zero segment.For a ≤ t &lt; 4 the signals are t and t − a. Both are zero outside this interval. The left endpoint belongs to the rising segment and the right endpoint to the zero segment.\n\n\nFollow the voltage VV and current II. When the voltage reaches a peak, where is the point on the phase curve?\nThe voltage trace and phase plot share t between 0 and 2π. V = 5 − 5 exp(−t)(sin t + cos t) and I = 10 exp(−t) sin t. Both start at zero.The voltage trace and phase plot share t between 0 and 2π. V = 5 − 5 exp(−t)(sin t + cos t) and I = 10 exp(−t) sin t. Both start at zero.\nFor 0≤t≤2π0\\leq t\\leq 2\\pi, the voltage is V=5−5e−t(sint+cost)V=5-5e^{-t}(\\sin t+\\cos t) and the current is I=10e−tsintI=10e^{-t}\\sin t."
-  },
-  {
-    "objectID": "stack.html",
-    "href": "stack.html",
-    "title": "STACK in 3D",
-    "section": "",
-    "text": "Find a mountain pass, tip a bead out of a well or locate a buoy that never moves. Rotate each plot, estimate the value with the slider, then use algebra to find it exactly.\nOpen all three questions →\nThe practice page runs STACK with Maxima in your browser. The Maxima runtime is about 47 MB before compression. You can type an exact expression even if you skip the graph. Reloading starts a fresh attempt. The site sends no grades to Moodle."
-  },
-  {
-    "objectID": "stack.html#use-the-questions-in-a-course",
-    "href": "stack.html#use-the-questions-in-a-course",
-    "title": "STACK in 3D",
-    "section": "Use the questions in a course",
-    "text": "Use the questions in a course\n\n\n\nQuestion\nMoodle XML\nCTM XML\n\n\n\n\nFlood the pass\nDownload\nDownload\n\n\nThe last stable tilt\nDownload\nDownload\n\n\nFind a wave node\nDownload\nDownload\n\n\n\nMoodle with STACK 4.15. Import the Moodle XML into your question bank using the Moodle XML format. These examples load a combined JSXGraph and GL3D script from this demo with overridejs. For a course, review and host the file on a trusted HTTPS server, update the URL in the XML before importing and check the question in Preview. Your site must allow the script to load.\nCTM with native Maxima. Use the CTM XML with the demo build. The standard CTM board needs the GL3D extension installed in its own frame to display these surfaces. These questions require the Maxima backend.\nBuild details · Sources and licences · All nine physics labs"
-  },
-  {
-    "objectID": "gallery.html",
-    "href": "gallery.html",
-    "title": "3D gallery",
-    "section": "",
-    "text": "Drag any figure to turn it, or focus it and use the arrow keys. Up raises the viewpoint. Zoom with + and −. Copy link saves your view, sliders and points."
-  },
-  {
-    "objectID": "gallery.html#a-parametric-surface-the-möbius-strip",
-    "href": "gallery.html#a-parametric-surface-the-möbius-strip",
-    "title": "3D gallery",
-    "section": "A parametric surface: the Möbius strip",
-    "text": "A parametric surface: the Möbius strip\nFollow the blue face around the strip, rotating as you go. Where does it become orange? Trace the red edge. How many turns bring you back to the same point?\nA Möbius strip: x = (2 + v cos(u/2)) cos u, y = (2 + v cos(u/2)) sin u, z = v sin(u/2) for 0 ≤ u ≤ 2π and −0.8 ≤ v ≤ 0.8. The strip has only one side. The blue and orange colours show the front and the back of each patch, and they swap where the strip meets itself. The red edge goes round twice before it closes. Parts of the edge and of the dashed centre line behind the strip are faded. Drag P along the strip.A Möbius strip: x = (2 + v cos(u/2)) cos u, y = (2 + v cos(u/2)) sin u, z = v sin(u/2) for 0 ≤ u ≤ 2π and −0.8 ≤ v ≤ 0.8. The strip has only one side. The blue and orange colours show the front and the back of each patch, and they swap where the strip meets itself. The red edge goes round twice before it closes. Parts of the edge and of the dashed centre line behind the strip are faded. Drag P along the strip."
-  },
-  {
-    "objectID": "gallery.html#several-surfaces-a-paraboloid-cut-by-a-plane",
-    "href": "gallery.html#several-surfaces-a-paraboloid-cut-by-a-plane",
-    "title": "3D gallery",
-    "section": "Several surfaces: a paraboloid cut by a plane",
-    "text": "Several surfaces: a paraboloid cut by a plane\nThe red curve shows where the paraboloid z=x2+y2z=x^2+y^2 meets the plane z=1+x2z=1+\\frac{x}{2}. Drag P on the paraboloid from underneath the plane to outside the red curve. When does it become solid?\nTwo graphs in one scene: the paraboloid z = x² + y² (blue) and the plane z = 1 + x/2 (orange). They meet in the red curve. Seen from above it is the circle with centre (1/4, 0) and radius √17/4. Where one surface hides the other, the hidden parts are faded. Drag P on the paraboloid.Two graphs in one scene: the paraboloid z = x² + y² (blue) and the plane z = 1 + x/2 (orange). They meet in the red curve. Seen from above it is the circle with centre (1/4, 0) and radius √17/4. Where one surface hides the other, the hidden parts are faded. Drag P on the paraboloid.\nView the curve from above. Set the two heights equal and complete the square in xx. Can you show that its shadow on the floor is a circle with centre (14,0)(\\frac14,0) and radius 174\\frac{\\sqrt{17}}4?"
-  },
-  {
-    "objectID": "gallery.html#vectors-gradient-and-normal-at-a-point",
-    "href": "gallery.html#vectors-gradient-and-normal-at-a-point",
-    "title": "3D gallery",
-    "section": "Vectors: gradient and normal at a point",
-    "text": "Vectors: gradient and normal at a point\nDrag P on the surface. The gradient ∇f\\nabla f on the floor points uphill, and the normal nn stands perpendicular to the surface. Where is ∇f\\nabla f shortest? Turn the view until an arrow passes behind the surface and watch it fade. In the corner, check that a×ba\\times b is perpendicular to both aa and bb.\nP lies on a bell-shaped hill. At horizontal distance r from the centre, the height is 1.5 divided by e raised to the power r²/2. The gradient ∇f at P is drawn on the floor and points uphill. The normal vector n stands perpendicular to the surface at P. In the corner, a = (1, 0.5, 0), b = (0.2, 1, 0.4) and a × b = (0.2, −0.4, 0.9) start at the same point. Arrows or parts of arrows behind the surface are faded. Drag P and turn the view.P lies on a bell-shaped hill. At horizontal distance r from the centre, the height is 1.5 divided by e raised to the power r²/2. The gradient ∇f at P is drawn on the floor and points uphill. The normal vector n stands perpendicular to the surface at P. In the corner, a = (1, 0.5, 0), b = (0.2, 1, 0.4) and a × b = (0.2, −0.4, 0.9) start at the same point. Arrows or parts of arrows behind the surface are faded. Drag P and turn the view."
-  },
-  {
-    "objectID": "gallery.html#a-parameter-with-play",
-    "href": "gallery.html#a-parameter-with-play",
-    "title": "3D gallery",
-    "section": "A parameter with Play",
-    "text": "A parameter with Play\nPress Play and watch the surface z=asinxcosyz=a\\sin x\\cos y rise and fall. The colours and the level curves on the floor stand for fixed heights. For which value of aa is the surface flat? Why do the floor curves move as aa changes, and why do some of them disappear?\nThe family of surfaces z = a sin x cos y for 0 ≤ a ≤ 2. Move the slider or press Play to change a. The colours keep their heights, so the surface flattens to the plane z = 0 at a = 0 and has its highest peaks at a = 2. The level curves on the floor are at the fixed heights −1.5, −1, …, 1.5, so they move as a changes, and the levels above a or below −a disappear.The family of surfaces z = a sin x cos y for 0 ≤ a ≤ 2. Move the slider or press Play to change a. The colours keep their heights, so the surface flattens to the plane z = 0 at a = 0 and has its highest peaks at a = 2. The level curves on the floor are at the fixed heights −1.5, −1, …, 1.5, so they move as a changes, and the levels above a or below −a disappear."
-  },
-  {
-    "objectID": "gallery.html#other-coordinate-systems",
-    "href": "gallery.html#other-coordinate-systems",
-    "title": "3D gallery",
-    "section": "Other coordinate systems",
-    "text": "Other coordinate systems\nRotate the bumpy ball. Its distance from the origin is ρ=0.9+0.12sin(4θ)sin(3ϕ)\\rho=0.9+0.12\\sin(4\\theta)\\sin(3\\phi). Imagine removing the wave term. What is the radius of the smooth sphere?\nFind the dish below it and the two walls. The dish uses cylindrical coordinates z=f(r,θ)z=f(r,\\theta), while the walls use x=f(y,z)x=f(y,z) and y=f(x,z)y=f(x,z).\nFour graphs in other coordinates. In spherical coordinates the bumpy ball is ρ = 0.9 + 0.12 sin 4θ sin 3φ. In cylindrical coordinates the dish below it is z = −1.4 + 0.12r² + 0.08r cos 3θ. The two walls are the graphs x = 2.4 + 0.1 sin 2y cos 2z and y = 2.4 + 0.1 cos 2x sin 2z. Each surface has its own colour.Four graphs in other coordinates. In spherical coordinates the bumpy ball is ρ = 0.9 + 0.12 sin 4θ sin 3φ. In cylindrical coordinates the dish below it is z = −1.4 + 0.12r² + 0.08r cos 3θ. The two walls are the graphs x = 2.4 + 0.1 sin 2y cos 2z and y = 2.4 + 0.1 cos 2x sin 2z. Each surface has its own colour."
-  },
-  {
-    "objectID": "gallery.html#planes-lines-and-the-trace-curve",
-    "href": "gallery.html#planes-lines-and-the-trace-curve",
-    "title": "3D gallery",
-    "section": "Planes, lines and the trace curve",
-    "text": "Planes, lines and the trace curve\nThe orange plane passes through (0,0,2)(0,0,2) and has normal vector (1,1,2)(1,1,2). Write its equation. The dashed line through Q has the direction of the normal, so it meets the plane at a right angle. The red trace curve is where the plane cuts the paraboloid z=4−x2−y2z=4-x^2-y^2.\nThe plane through (0, 0, 2) with normal vector (1, 1, 2), that is x + y + 2z = 4, cuts the paraboloid z = 4 − x² − y² in the red trace curve. The dashed line through the point Q = (0.5, 0.5, 1.5) on the plane has direction (1, 1, 2), so it is the normal line of the plane at Q.The plane through (0, 0, 2) with normal vector (1, 1, 2), that is x + y + 2z = 4, cuts the paraboloid z = 4 − x² − y² in the red trace curve. The dashed line through the point Q = (0.5, 0.5, 1.5) on the plane has direction (1, 1, 2), so it is the normal line of the plane at Q."
-  },
-  {
-    "objectID": "gallery.html#a-space-curve-and-its-moving-frame",
-    "href": "gallery.html#a-space-curve-and-its-moving-frame",
-    "title": "3D gallery",
-    "section": "A space curve and its moving frame",
-    "text": "A space curve and its moving frame\nPress Play to move the point along Viviani’s curve. It carries the unit tangent TT, the principal normal NN, the binormal BB and the osculating circle. Watch the readout. Where is the curvature κ\\kappa largest? Where does the torsion τ\\tau change sign?\nViviani's curve r(t) = (1 + cos t, sin t, 2 sin(t/2)). Press Play or move the slider to move the point along the curve. At the point you see the unit tangent T (red), the principal normal N (green), the binormal B (blue) and the osculating circle. The readout gives the curvature κ and the torsion τ.Viviani's curve r(t) = (1 + cos t, sin t, 2 sin(t/2)). Press Play or move the slider to move the point along the curve. At the point you see the unit tangent T (red), the principal normal N (green), the binormal B (blue) and the osculating circle. The readout gives the curvature κ and the torsion τ.\nNext, explore critical points and Lagrange multipliers."
-  },
-  {
-    "objectID": "cube.html",
-    "href": "cube.html",
-    "title": "Can you solve the cube?",
-    "section": "",
-    "text": "Can you solve the cube?\n  Make each face a single colour. Start with Three turns and work backwards from the moves shown. Try a full scramble when you’re ready.\n  \n    \n      \n        Loading cube…\n        0 moves\n      \n      \n        Loading the cube requires JavaScript. If it does not appear, check that the page scripts can load and refresh this page.\n      \n      \n        ←\n        ↑\n        Home view\n        ↓\n        →\n      \n      Drag to look around. This costs no moves.\n    \n    \n      \n        Three turns\n        Scramble\n      \n      \n        Undo\n        Redo\n        Reset\n      \n      Turn a face\n      Choose a face by its centre colour. Imagine looking straight at it. ↻ turns it clockwise and ↺ turns it back.\n      \n      \n        \n        Your moves —\n      \n    \n  \n  \n    \n      Unfold the cube\n      The centre letters stay fixed. In the home view, white is up, green is front and red is right. The letters on the other stickers show where each belongs.\n      Try this on a solved cube. Turn R, then U. Does R′ followed by U′ put everything back? Reset. Now try R, U, U′, R′. Which order reverses the first two moves?\n      With focus inside the puzzle, press U, D, L, R, F or B. Hold Shift for the inverse turn. A prime (′) means the inverse.\n    \n    \n  \n  JavaScript is required to turn the cube. To undo any sequence, reverse its order and invert each turn.\n\n\n\n\nInspired by Thomas Miller’s 3D Rubik’s Cube in the JSXGraph Examples Database, The Center of Mobile Learning with Digital Technology. The puzzle, controls and move model were built for this demo."
-  },
-  {
-    "objectID": "authoring.html",
-    "href": "authoring.html",
-    "title": "Use a figure in a lesson",
-    "section": "",
-    "text": "Install the matching Quarto extension with its scene files. Set filters: [jsxgraph] in the document and copy one block per figure. The build manifest lists the versions used here."
-  },
-  {
-    "objectID": "authoring.html#an-editable-explorer",
-    "href": "authoring.html#an-editable-explorer",
-    "title": "Use a figure in a lesson",
-    "section": "An editable explorer",
-    "text": "An editable explorer\n```{.jsxgraph scene=\"explorer\" expression=\"x^2+y^2\" x=\"1\" y=\"1\" overlays=\"direction\"}\n```"
-  },
-  {
-    "objectID": "authoring.html#a-signed-direction",
-    "href": "authoring.html#a-signed-direction",
-    "title": "Use a figure in a lesson",
-    "section": "A signed direction",
-    "text": "A signed direction\n```{.jsxgraph scene=\"slope\" angle=\"-45\"}\n```\nThe slider opens at 315°, the same direction as −45°. Select 135° to reverse the direction. P stays at (2, −1)."
-  },
-  {
-    "objectID": "authoring.html#a-constrained-walk",
-    "href": "authoring.html#a-constrained-walk",
-    "title": "Use a figure in a lesson",
-    "section": "A constrained walk",
-    "text": "A constrained walk\n```{.jsxgraph scene=\"road\" x=\"0.8\"}\n```\nOther explorer scenes include slope, saddle, plane, level, critical, lagrange and horizontal. The time plots are clock and circuit. The plain JavaScript example uses the same mathematics and graphics, and the plain scene page shows every 3D scene with an editor for your own spec."
-  },
-  {
-    "objectID": "authoring.html#a-3d-plot-of-your-own",
-    "href": "authoring.html#a-3d-plot-of-your-own",
-    "title": "Use a figure in a lesson",
-    "section": "A 3D plot of your own",
-    "text": "A 3D plot of your own\n```{.jsxgraph scene=\"plot3d\" spec='{\"objects\":[{\"id\":\"S\",\"type\":\"graph\",\"z\":\"x^2-y^2\",\"x\":[-1.5,1.5],\"y\":[-1.5,1.5]},{\"id\":\"L\",\"type\":\"levels\",\"of\":\"S\",\"levels\":7,\"on\":\"floor\"}]}' fallback=\"The saddle z = x² − y² with five level curves on the floor.\"}\n```\nEnclose the JSON in single quotes. Write a fallback description for print, screen readers and readers without JavaScript. The available objects are graph (also x = f(y, z) and y = f(x, z) with \"axis\"), parametric, cylindrical, spherical, plane, curve, line, vector, point, levels, intersection, gradient, normal and frame. Use the explorer’s formula syntax. Start each id with a letter. Error messages identify the field, such as objects[1].of. At maximum resolution, allow up to 32 objects, about 15 curved surfaces and 64 level curves (each level on \"both\" counts twice) or 8 intersections. The ready-made 3D scenes are plot3d, parametric, mobius, intersect, vectors, wave, coordinates, planes and frenet. 3D plots shows a graph and a parametric surface. The gallery shows the other seven scenes."
-  },
-  {
-    "objectID": "authoring.html#parameters",
-    "href": "authoring.html#parameters",
-    "title": "Use a figure in a lesson",
-    "section": "Parameters",
-    "text": "Parameters\n```{.jsxgraph scene=\"wave\" a=\"1.5\"}\n```\nA spec can declare up to six parameters with sliders, for example \"params\":[{\"name\":\"a\",\"min\":0,\"max\":2,\"value\":1,\"animate\":true}]. Every formula of the scene can use them. An animated parameter gets a Play button. Autoplay is off when the reader prefers reduced motion. On wave and frenet the attributes a and s set the starting value."
-  },
-  {
-    "objectID": "authoring.html#frames-inline-scenes-and-links",
-    "href": "authoring.html#frames-inline-scenes-and-links",
-    "title": "Use a figure in a lesson",
-    "section": "Frames, inline scenes and links",
-    "text": "Frames, inline scenes and links\nBy default each figure is a sandboxed frame that loads when it comes near the screen. With jsxgraph: {scene-frame: inline} in the front matter, all figures of the page share one copy of JSXGraph, as on Sections and the gallery. A block with assessment_id is always a frame, so the assessment host can address it.\nWith share=\"true\" on a block, or jsxgraph: {scene-share: true} in the front matter, a figure keeps its camera, sliders and points in the page address and gets a Copy link button. Assessed blocks are never shared, because a link must not carry an answer. Add lang=\"nb\" to a block for Norwegian labels and fallback text."
-  },
-  {
-    "objectID": "authoring.html#what-the-displays-mean",
-    "href": "authoring.html#what-the-displays-mean",
-    "title": "Use a figure in a lesson",
-    "section": "What the displays mean",
-    "text": "What the displays mean\nThe surface uses a sampled mesh with depth testing. When the surface blocks your view, curves, vectors and tangents turn thin and pale, and P becomes a hollow circle. Rotate the surface to reveal them. The tangent plane stays translucent. Derivatives, critical points and constrained extrema are numerical estimates. The gradient arrow shows direction, with components in the readout. Small features and discontinuities can fall between samples.\nAt a horizontal tangent plane both partial derivatives vanish. For the practice question they are fx=4x(x2−1)f_x=4x(x^2-1) and fy=2yf_y=2y. The three solutions are (−1,0)(-1,0), (0,0)(0,0) and (1,0)(1,0). The middle point is a saddle. The browser checks distance in the domain, with a tolerance of 0.08 for pointing.\nThe page reads only the selected coordinates and checks them in the browser. It sends no grades.\nMaintainer guide · JSXGraph licence · Quarto extension licence"
+    "text": "Reproduce this build\nThe build manifest records the two source commits and the runtime file hashes. With Git, Node 24.19.0, GNU Make, Python 3.12 and Quarto 1.8.27 installed, run these commands in a fresh directory.\ngit clone https://github.com/aacchhee/ctm-demo.git\ncd ctm-demo\ngit checkout --detach b84094de13c6d438506970da6844344f4cbf9881\npython3 -m venv .venv\n. .venv/bin/activate\npython3 -m pip install sympy==1.13.3 PyYAML==6.0.3\npython3 scripts/build-jsx-3d.py\npython3 -m http.server 4321 --bind 127.0.0.1 --directory _jsx-3d/_site\nOpen http://127.0.0.1:4321/. The command builds the checked-out demo revision. To reproduce an older deployment, first check out the corresponding demo commit and compare its pins with the saved manifest.\nThe build script fetches both commits, runs npm ci, make core and make surface scene, the plugin’s Node tests, the strict staging with its hash check and the Quarto render. Then it checks every page. With sibling checkouts ../jsxgraph and ../jsxgraph-quarto, python3 scripts/build-jsx-3d.py --local builds from those working trees instead, including uncommitted files. That build is for development only, and its manifest says \"local\": true. A local build also compares itself with the pins. When pins.json does not name the sibling HEADs, a sibling has uncommitted changes to tracked files, or the built bundles differ from surface-runtime.json, it prints a WARNING that lists each mismatch and records the list as \"drift\" in the manifest. With --local --require-pins any mismatch is an error. Run that before pushing, with both siblings clean at the pinned commits.\nCI runs python3 scripts/build-jsx-3d.py --browser. After the page checks it runs the plugin’s browser suite with JXG_REQUIRE_BROWSER=1, so a missing Playwright fails the build instead of skipping every test. Then it renders the Quarto extension’s example pages and runs tests/linked.py. --browser needs Node Playwright with Chromium (on NODE_PATH) and Python Playwright, and it also works with --local. To run the suites by hand, follow the sibling checkout instructions.\n\nUpdating a dependency\n\nCommit and push the plugin on the JSXGraph fork. The demo pin comes from the course branch, which includes core edits. Use the exact commit in pins.json for reproduction. Review changes to both core and the extension before selecting a new commit. Run npm test and build with make core surface scene. Review the new hashes.\nUpdate surface-runtime.json in the Quarto fork, run the sync and the browser tests, then push the tested revision.\nUpdate both full commit IDs and the scene and STACK hashes in _jsx-3d/pins.json. Hash the standalone jsxgraph-scene.js separately. The standalone renderer hash covers jsxgraph-gl3d.js. The combined hash covers the bytes of jsxgraphcore.js, the separator \\n;\\n and the bytes of jsxgraph-gl3d.js, in that order. With both siblings clean at those commits, python3 scripts/build-jsx-3d.py --local --require-pins must finish without a WARNING before you push. The demo workflow builds relevant pull requests. Only pushes to the deployment branch or a dispatch on that branch can publish this demo. The workflow checks the live files against the artifact."
   },
   {
     "objectID": "labs.html",
