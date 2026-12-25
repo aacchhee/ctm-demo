@@ -28,7 +28,10 @@ function board(value, options={}) {
     const updates = [], turns = [], styles = {}, elements = {};
     const api = {
         JSXGraph: {initBoard: (id, options) => { styles.board = options; return {update() {}}; }},
-        GL3D: {createSurfaceView: () => ({
+        GL3D: {occlude(point, settings) {
+            point.occlusion = settings;
+            return point;
+        }, createSurfaceView: () => ({
             create(type, parents, attrs) {
                 styles[type] = attrs;
                 elements[type] = {setPath: points => updates.push(points), setData() {}};
@@ -96,9 +99,9 @@ test('the cut has a fine continuous foreground and a fainter dashed background',
 });
 
 test('the wave buoy uses its own sheet for visibility at the sharp node', () => {
-    const {styles, elements} = board('1', {question:'waves'});
+    const {elements} = board('1', {question:'waves'});
     assert.ok(elements.glsurface3d);
-    assert.equal(styles.point3d.occlusion.on, elements.glsurface3d);
+    assert.equal(elements.point3d.occlusion.on, elements.glsurface3d);
 });
 
 test('the focusable 3D board keeps its rotation instructions at startup', () => {

@@ -416,6 +416,9 @@ def waves(lab):
     first, tick, same_nodes = work
     assert same_nodes and tick < first / 10, work
     check_depth_refresh(lab, 0.15, occluding=True)
+    # Native points need explicit depth testing, independently of their stems.
+    assert lab.board.evaluate('''() => Object.values(JXG.boards)[0].objectsList
+        .some(e => e.elType === "point3d" && typeof e.occluded === "boolean")''')
     check_playback_depth(lab)
     nodes = lab.plot.locator('g[data-trace] polyline').first.element_handle()
     scrub_with_fixed_traces(lab, 0.25, 3)
@@ -575,6 +578,17 @@ def check_single_board(page, origin):
     assert abs(state()[-1]) < 1e-6
 
 
+def check_intersection(page, origin):
+    """The standalone scene has its own script and stylesheet."""
+    response = page.goto(origin + '/extensions/surface/intersection.html')
+    assert response and response.ok
+    page.wait_for_selector('#scene .sx-view canvas')
+    assert page.evaluate("() => !!JXG.SurfaceScene && !window.SurfaceScene")
+    slider = page.locator('#scene [name=param-a]')
+    slider.fill('-0.25')
+    page.wait_for_function('section.shareState().par.a === -0.25')
+
+
 def run(site):
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=site))
     thread = Thread(target=server.serve_forever, daemon=True)
@@ -595,6 +609,7 @@ def run(site):
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             check_single_board(page, origin)
+            check_intersection(page, origin)
             lab = Experiment(page)
             for check in CHECKS:
                 slug = check.__name__

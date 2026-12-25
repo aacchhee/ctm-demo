@@ -447,6 +447,14 @@ def compare(page, origin):
         a, b = angles(page)
         assert a == b
         assert page.locator('#gl-view canvas').count() == 1 and page.locator('#svg-view canvas').count() == 0
+        # A live canvas alone can sit over a second SVG construction. The
+        # comparison must actually send one surface to the WebGL renderer.
+        assert page.evaluate("""() => {
+            const board = Object.values(JXG.boards).find(b => b.container === 'gl-view');
+            const view = board.objectsList.find(e => e.elType === 'view3d');
+            const surfaces = view.glLayer(false).drawables.filter(d => d.kind === 'surface');
+            return surfaces.length === 1 && surfaces[0].mesh().indices.length > 0;
+        }""")
         assert page.evaluate("""() => {
             const views = Object.values(JXG.boards).map(b => b.objectsList.find(e => e.elType==='view3d'));
             return [[0,0,0],[1,2,-1],[-2,1,4]].every(p => {

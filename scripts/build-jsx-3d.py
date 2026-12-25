@@ -1,7 +1,7 @@
 """Build only the surface site, using the two immutable fork revisions.
 
 Default (CI): fetch the exact commits in _jsx-3d/pins.json, run npm ci,
-make core surface, the plugin and extension tests, the strict staging with
+make core surface scene, the plugin and extension tests, the strict staging with
 its hash check, and the Quarto render. Every page check below applies.
 
 --local (development only, never in CI): build from the sibling working trees
@@ -204,7 +204,7 @@ def assemble(work, local, require_pins=False, browser=False):
     if not local:
         run(core, 'npm', 'ci', '--no-audit', '--no-fund')
     run(core, 'make', 'core')
-    run(core, 'make', 'surface')
+    run(core, 'make', 'surface', 'scene')
     run(core, 'node', '--test', 'extensions/surface/test/*.test.js')
     if local:
         drift = pin_drift(core, source, runtime)
@@ -268,7 +268,16 @@ def assemble(work, local, require_pins=False, browser=False):
     stack = stage_stack(core, site, not local or require_pins, drift)
     if digest(site / 'distrib' / gl) != digest(core / 'distrib' / gl):
         raise ValueError('The standalone WebGL renderer differs from the STACK renderer')
-    record = dict(revisions, runtime=expected, standalone={gl: digest(site / 'distrib' / gl)}, stack=stack,
+    # The moving intersection loads the small scene API after standalone GL3D.
+    scene = 'jsxgraph-scene.js'
+    shutil.copy2(core / 'distrib' / scene, site / 'distrib' / scene)
+    standalone = {name: digest(site / 'distrib' / name) for name in (gl, scene)}
+    if standalone[scene] != pins[scene]:
+        mismatch = f'pins.json records {scene} as {pins[scene]}, but this build made {standalone[scene]}'
+        if not local or require_pins:
+            raise ValueError(mismatch)
+        drift.append(mismatch)
+    record = dict(revisions, runtime=expected, standalone=standalone, stack=stack,
                   labs={f.name: digest(f) for f in sorted(assets.iterdir())},
                   quarto=subprocess.check_output(['quarto', '--version'], text=True).strip())
     if local:

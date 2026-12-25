@@ -120,9 +120,10 @@ function build(node, spec, gl) {
         box3D: [box.slice(), box.slice(), box.slice()], projection: spec.projection, sliderLabels: false
     });
     const [stepsU, stepsV] = spec.grid;
-    const type = spec.parents.length === 3 ? 'functiongraph3d' : 'parametricsurface3d';
-    const attrs = gl ? { renderer: 'webgl', resolution: spec.grid.slice(), ...spec.gl } : { stepsU, stepsV, ...spec.svg };
-    view.create(type, spec.parents.slice(), attrs);
+    // GL3D leaves the native SVG creators unchanged.
+    const svgType = spec.parents.length === 3 ? 'functiongraph3d' : 'parametricsurface3d';
+    const attrs = gl ? { resolution: spec.grid.slice(), ...spec.gl } : { stepsU, stepsV, ...spec.svg };
+    view.create(gl ? 'glsurface3d' : svgType, spec.parents.slice(), attrs);
     if (spec === shapes.saddle) addTangent(view);
     board.unsuspendUpdate();
     const resize = observeBoardSize(board, () => board.setBoundingBox([-r, r, r, -r], true));

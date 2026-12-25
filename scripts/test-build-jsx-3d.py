@@ -123,7 +123,7 @@ class LocalAssemble(Siblings):
             self.build.assemble(work, True, require_pins=True)
         self.assertIn('does not match the pins', str(raised.exception))
         self.assertIn('f' * 40, str(raised.exception))
-        self.assertIn(('make', 'surface'), self.calls)
+        self.assertIn(('make', 'surface', 'scene'), self.calls)
         self.assertFalse([c for c in self.calls if 'quarto' in c or 'scripts/sync-surface.py' in c], self.calls)
 
     def test_require_pins_passes_when_pins_match(self):

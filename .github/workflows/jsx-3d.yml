@@ -107,6 +107,8 @@ jobs:
             if verify index.html && verify build.json && verify style.css && verify lessons.html &&
               verify cube.html && verify compare.html &&
               verify extensions/surface/gl3d.html && verify distrib/jsxgraph-gl3d.js &&
+              verify extensions/surface/intersection.html && verify distrib/jsxgraph-scene.js &&
+              verify extensions/surface/scene.css &&
               verify signals.html && verify plot3d.html && verify gallery.html && verify optimize.html &&
               verify maintainers.html && verify authoring.html && verify question.html &&
               verify "$assets/linked-loader.js" && verify "$assets/jsxgraphcore.js" &&
