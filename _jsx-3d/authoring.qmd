@@ -2,7 +2,7 @@
 title: "Use a figure in a lesson"
 ---
 
-The [development build](build.json) pairs a JSXGraph plugin with a Quarto filter. Install the [matching extension](maintainers.qmd#reproduce-this-build) with its linked scene files, then set `filters: [jsxgraph]` in the document. One empty code block creates each figure. No JavaScript goes into the lesson.
+Install the [matching Quarto extension](maintainers.qmd#reproduce-this-build) with its scene files. Set `filters: [jsxgraph]` in the document and copy one block per figure. The [build manifest](build.json) lists the versions used here.
 
 ## An editable explorer
 
@@ -36,7 +36,7 @@ Other explorer scenes include `slope`, `saddle`, `plane`, `level`, `critical`, `
 ```
 ````
 
-Write the JSON in single quotes, and give the block a `fallback` that describes your figure: it is the text for readers without JavaScript, for print and for screen readers. Without it the page gets a generic text that only names the object types. The object types are `graph` (also x = f(y, z) and y = f(x, z) with `"axis"`), `parametric`, `cylindrical`, `spherical`, `plane`, `curve`, `line`, `vector`, `point`, `levels`, `intersection`, `gradient`, `normal` and `frame`. Formulas are strings for the same restricted parser as the explorer. A mistake in the spec shows a message with the path of the faulty field, for example `objects[1].of`. An `id` starts with a letter. A spec has a work budget: up to 32 objects, about 15 curved surfaces, and 64 level curves (a level on `"both"` counts twice) or 8 intersections at the highest resolution. A larger spec shows a message at `objects` that says what to reduce. The ready-made 3D scenes are `plot3d`, `parametric`, `mobius`, `intersect`, `vectors`, `wave`, `coordinates`, `planes` and `frenet`. [3D plots](plot3d.qmd) shows a graph and a parametric surface. The [gallery](gallery.qmd) shows the other seven scenes.
+Enclose the JSON in single quotes. Write a `fallback` description for print, screen readers and readers without JavaScript. The available objects are `graph` (also x = f(y, z) and y = f(x, z) with `"axis"`), `parametric`, `cylindrical`, `spherical`, `plane`, `curve`, `line`, `vector`, `point`, `levels`, `intersection`, `gradient`, `normal` and `frame`. Use the explorer’s formula syntax. Start each `id` with a letter. Error messages identify the field, such as `objects[1].of`. At maximum resolution, allow up to 32 objects, about 15 curved surfaces and 64 level curves (each level on `"both"` counts twice) or 8 intersections. The ready-made 3D scenes are `plot3d`, `parametric`, `mobius`, `intersect`, `vectors`, `wave`, `coordinates`, `planes` and `frenet`. [3D plots](plot3d.qmd) shows a graph and a parametric surface. The [gallery](gallery.qmd) shows the other seven scenes.
 
 ## Parameters
 
@@ -59,8 +59,6 @@ The surface uses a sampled mesh with depth testing. When the surface blocks your
 
 At a horizontal tangent plane both partial derivatives vanish. For the [practice question](question.qmd) they are $f_x=4x(x^2-1)$ and $f_y=2y$. The three solutions are $(-1,0)$, $(0,0)$ and $(1,0)$. The middle point is a saddle. The browser checks distance in the domain, with a tolerance of 0.08 for pointing.
 
-The local parent page requests only the selected coordinates through the JSXGraph assessment bridge. This demonstration does not submit grades to CTM Assessment.
+The page reads only the selected coordinates and checks them in the browser. It sends no grades.
 
-For implementation details and build instructions, see [the JSXGraph maintainer guide](maintainers.qmd).
-
-[JSXGraph licence](licenses/LICENSE.MIT.txt) · [Quarto extension licence](licenses/extension.txt)
+[Maintainer guide](maintainers.qmd) · [JSXGraph licence](licenses/LICENSE.MIT.txt) · [Quarto extension licence](licenses/extension.txt)
