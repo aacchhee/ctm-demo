@@ -103,7 +103,14 @@ jobs:
               verify "${asset#site/}" || return 1
             done
           }
-          assets=site_libs/quarto-contrib/jsxgraph-linked-1
+          # The folder name ends in a hash. Without a match the pattern stays as it is and the check fails.
+          verify_boards() {
+            for name in linked-loader.js jsxgraphcore.js jsxgraph-surface.js jsxgraph-time.js explorer.css scenes.json; do
+              for asset in site/site_libs/quarto-contrib/jsxgraph-linked-*/"$name"; do
+                verify "${asset#site/}" || return 1
+              done
+            done
+          }
           for attempt in {1..24}; do
             if verify index.html && verify build.json && verify style.css && verify lessons.html &&
               verify cube.html && verify compare.html && verify walkthrough.html &&
@@ -112,9 +119,7 @@ jobs:
               verify extensions/surface/scene.css &&
               verify signals.html && verify plot3d.html && verify gallery.html && verify optimize.html &&
               verify maintainers.html && verify authoring.html && verify question.html &&
-              verify "$assets/linked-loader.js" && verify "$assets/jsxgraphcore.js" &&
-              verify "$assets/jsxgraph-surface.js" && verify "$assets/jsxgraph-time.js" &&
-              verify "$assets/explorer.css" && verify "$assets/scenes.json" && verify_labs; then
+              verify_boards && verify_labs; then
               echo "Verified $base/ including the physics labs, STACK questions and pinned runtimes" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
