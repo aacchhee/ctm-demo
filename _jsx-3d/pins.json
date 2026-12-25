@@ -1,6 +1,6 @@
 {
-  "jsxgraph": "358ffb52bf7716bc07ed3d719af057783f9a0d1e",
-  "jsxgraph-quarto": "5d504a2dd14300f6b1f562fe0531cf09b10b1a13",
+  "jsxgraph": "8a1e4bf9a5f8526bf9bdd907b37b7eb8107fb7d0",
+  "jsxgraph-quarto": "b54066536d51d5e2a5966375b2c21bc42d53d090",
   "stack": {
     "jsxgraph-gl3d.js": "b1003e31eb659faa2c4db99f42506d06b54839f1173fdc73dd75d8ae31332064",
     "jsxgraph-3d.js": "980bc63ca98bebb471a048b51e11785117abfa7a46cfb842fcb4e34101ef3eb5"
