@@ -1,0 +1,140 @@
+---
+pagetitle: "GL3D: a short walk-through"
+search: false
+html-table-processing: none
+include-in-header:
+  text: |
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="distrib/jsxgraph.css">
+    <link rel="stylesheet" href="labs/walkthrough.css">
+---
+
+# GL3D: a short walk-through
+
+GL3D draws the surfaces of View3D with WebGL. Everything else on the board is still ordinary JSXGraph. All figures on this page are live.
+
+```{=html}
+<p id="wt-no-webgl" hidden><strong>WebGL is not available in this browser, so the surfaces are shown as wireframes.</strong></p>
+```
+
+## Drag something
+
+```{=html}
+<div class="wt-one">
+  <div id="wt-saddle" class="jxgbox"></div>
+</div>
+```
+
+Drag P, move h and turn the surface. P is an ordinary `point3d` and h an ordinary slider. The dark line turns dashed where the surface hides it. For an author, the surface is one more element:
+
+```js
+const s = view.create('glsurface3d', [(x, y) => 0.6 * (x * x - y * y) + h.Value(), [-1, 1], [-1, 1]],
+    {dataKey: () => h.Value()});
+const P = view.create('point3d', [0.4, -0.3, 0, s], {name: 'P'});
+```
+
+`dataKey` says when the surface has to be computed again.
+
+There is more in the [surface explorer](index.qmd), where it all started, and in the [gallery](gallery.qmd).
+
+## Where two surfaces cross
+
+```{=html}
+<div class="wt-two">
+  <figure><figcaption>SVG</figcaption><div id="wt-cross-svg" class="jxgbox"></div></figure>
+  <figure><figcaption>WebGL</figcaption><div id="wt-cross-gl" class="jxgbox"></div></figure>
+</div>
+```
+
+Drag one and both turn. SVG sorts whole faces, so the crossing becomes a staircase. WebGL decides for every pixel. You can [measure the speed](compare.qmd) on your own computer.
+
+## Look through them
+
+```{=html}
+<div class="wt-controls">
+  <label for="wt-shape">Shapes</label>
+  <select id="wt-shape">
+    <option value="waves">Two waves that cross</option>
+    <option value="ball">A ball cut by three planes</option>
+    <option value="tube">A saddle through a tube</option>
+    <option value="klein">Klein bottle</option>
+  </select>
+  <label for="wt-alpha">Opacity</label>
+  <input id="wt-alpha" type="range" min="0.1" max="1" step="0.05" value="0.5">
+</div>
+<div class="wt-one">
+  <div id="wt-glass" class="jxgbox"></div>
+</div>
+```
+
+Each pixel is painted from far to near, also where the surfaces cut through each other. Small errors remain where a surface cuts through itself, as in the Klein bottle.
+
+## Five small additions to the core
+
+GL3D is a separate script. It needs five small changes in the JSXGraph core, about 250 lines without tests. Boards that don't use them behave as before.
+
+**1. Box proportions** ([119 lines](https://github.com/aacchhee/jsxgraph/compare/01b1b6ddcdd41940058295b5ede814b5577ad10b...c520a0a334e07ddf9215f288a81980015d69f23a), after number 4). Useful for everyone, also with SVG. The box of $z = x^2 + y^2$ on $[-5, 5]$ is five times as tall as it is wide, so the surface leaves the board. With `boxAspect: [1, 1, 0.8]` it fits, and all coordinates stay true. Only the outline of `sphere3d` doesn't follow yet. Both boards here are ordinary SVG:
+
+```{=html}
+<div class="wt-two">
+  <figure><figcaption>Today</figcaption><div id="wt-box-today" class="jxgbox"></div></figure>
+  <figure><figcaption>With boxAspect</figcaption><div id="wt-box-aspect" class="jxgbox"></div></figure>
+</div>
+```
+
+**2. Documentation of 3D gliders** ([20 lines](https://github.com/aacchhee/jsxgraph/compare/ceeab19fd64a2a6bbbc3093e3936c8e4228647d1...c270ad3db13d6e4c9bf0cbef0a1aaed0f9cde1ac)). Today it says that `projectScreenCoords` gets pixels, but JSXGraph passes board coordinates. Only comments and tests change.
+
+**3. SVG export** ([28 lines](https://github.com/aacchhee/jsxgraph/compare/767da2a91f457cf4f8233dacdea885061d84051e...355294542258784ff026daaa68c75fcbc1e6bac5), after [#988](https://github.com/jsxgraph/jsxgraph/pull/988)). GL3D draws on a canvas inside the SVG, and this canvas is empty in the saved file. With this change an element can add its picture. It also lets you put a name or a licence on every saved picture.
+
+**4. `view.camera()`** ([67 lines](https://github.com/aacchhee/jsxgraph/compare/c270ad3db13d6e4c9bf0cbef0a1aaed0f9cde1ac...01b1b6ddcdd41940058295b5ede814b5577ad10b)). It returns a copy of the projection, in the same form for parallel and central. Extensions then don't read internal fields, and you can change those freely. So far only GL3D uses it.
+
+**5. An event when an arrowhead changes size** ([14 lines](https://github.com/aacchhee/jsxgraph/compare/c520a0a334e07ddf9215f288a81980015d69f23a...767da2a91f457cf4f8233dacdea885061d84051e)). Without it, dashed arrows in GL3D get a gap when they are highlighted. Only GL3D needs it. If nobody listens, nothing happens.
+
+## Costs and limits
+
+- GL3D uses no other library. Pages that use it load 65 kB more (compressed). The five changes make the core 0.6 kB larger.
+- GL3D has about 10,000 lines. I suggest that I look after them, wherever they live. [`picture.js`](https://github.com/aacchhee/jsxgraph/blob/preview/gl3d/extensions/surface/gl3d/picture.js) (139 lines) shows how it fits into JSXGraph.
+- For the licence I suggest the same as for JSXGraph: LGPL (version 3 or later) or MIT.
+- Ordinary points, lines and surfaces lie completely in front of a WebGL surface or completely behind it. For straight lines and axes there is an option.
+- A page shows up to six WebGL views at a time, the others as wireframes.
+
+## Run it yourself
+
+The branch is `develop` with the current `main`, #988, the five changes and GL3D. You need a full clone of JSXGraph and Node.js 20.19 or newer:
+
+```sh
+git fetch https://github.com/aacchhee/jsxgraph.git preview/gl3d && git switch -c gl3d FETCH_HEAD
+npm ci && make core gl3d
+npm run serve -- -a 127.0.0.1 -p 8123
+```
+
+Then open `http://127.0.0.1:8123/extensions/surface/gl3d.html`.
+
+## My heap of pull requests
+
+There are 29 open ones. I suggest this order, it works without conflicts:
+
+1. Into `main`: 27 of them, in any order and at any pace. The small ones are a good start.
+2. Before the next merge of `main` into `develop`: [#997](https://github.com/jsxgraph/jsxgraph/pull/997) (pointer coordinates) and then [#1001](https://github.com/jsxgraph/jsxgraph/pull/1001) into `develop`. #1001 looks big because it brings `main` along and solves the conflicts.
+3. `main` into `develop`, as usual.
+
+I also suggest merge commits instead of squash. Without step 2, step 3 has conflicts in six files. #1001 already contains #992, #1010, #1012 and most of #986 and #994, so taking it means taking those too.
+
+| Topic | Pull requests |
+| --- | --- |
+| Small ones to start with, at most six lines each | [#1006](https://github.com/jsxgraph/jsxgraph/pull/1006), [#1011](https://github.com/jsxgraph/jsxgraph/pull/1011), [#1012](https://github.com/jsxgraph/jsxgraph/pull/1012), [#1014](https://github.com/jsxgraph/jsxgraph/pull/1014) |
+| 3D | [#990](https://github.com/jsxgraph/jsxgraph/pull/990), [#991](https://github.com/jsxgraph/jsxgraph/pull/991), [#992](https://github.com/jsxgraph/jsxgraph/pull/992), [#993](https://github.com/jsxgraph/jsxgraph/pull/993), [#1009](https://github.com/jsxgraph/jsxgraph/pull/1009), [#1016](https://github.com/jsxgraph/jsxgraph/pull/1016) |
+| Pointer, keyboard and events | [#986](https://github.com/jsxgraph/jsxgraph/pull/986), [#996](https://github.com/jsxgraph/jsxgraph/pull/996), [#1008](https://github.com/jsxgraph/jsxgraph/pull/1008), [#1013](https://github.com/jsxgraph/jsxgraph/pull/1013), [#1017](https://github.com/jsxgraph/jsxgraph/pull/1017), [#1018](https://github.com/jsxgraph/jsxgraph/pull/1018) |
+| Drawing and export | [#987](https://github.com/jsxgraph/jsxgraph/pull/987), [#988](https://github.com/jsxgraph/jsxgraph/pull/988), [#995](https://github.com/jsxgraph/jsxgraph/pull/995), [#1005](https://github.com/jsxgraph/jsxgraph/pull/1005), [#1007](https://github.com/jsxgraph/jsxgraph/pull/1007), [#1015](https://github.com/jsxgraph/jsxgraph/pull/1015) |
+| Text and screen readers | [#994](https://github.com/jsxgraph/jsxgraph/pull/994), [#1010](https://github.com/jsxgraph/jsxgraph/pull/1010) |
+| Removing elements and boards | [#989](https://github.com/jsxgraph/jsxgraph/pull/989) |
+| Speed and STL files | [#1002](https://github.com/jsxgraph/jsxgraph/pull/1002), [#1003](https://github.com/jsxgraph/jsxgraph/pull/1003) |
+
+These don't have to wait for GL3D, and GL3D needs only #988. Nothing here is urgent, and GL3D can just as well stay in my repositories.
+
+```{=html}
+<noscript>The figures on this page need JavaScript.</noscript>
+<script src="distrib/jsxgraphcore.js"></script>
+<script src="distrib/jsxgraph-gl3d.js"></script>
+<script src="labs/walkthrough.js"></script>
+```

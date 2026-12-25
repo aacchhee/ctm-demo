@@ -83,7 +83,7 @@ In [Sections](lessons.qmd), open **Slope** and switch from 45° to 225°. The ge
 
 ## gl3d: a WebGL backend for View3D
 
-The folder [`gl3d/`][gl3d] is the part meant for JSXGraph itself. It knows nothing about lessons. `install(JXG)` registers elements with `JXG.registerElement` and adds methods to `JXG.View3D.prototype` only where they do not exist yet.
+The folder [`gl3d/`][gl3d] is a separate extension. It knows nothing about lessons. `install(JXG)` registers elements with `JXG.registerElement` and adds methods to `JXG.View3D.prototype` only where they do not exist yet.
 
 **Elements.** `view.create('glsurface3d', [F, [x0, x1], [y0, y1]], attrs)` draws a graph, and the five-argument form draws a parametric surface. The native `functiongraph3d` and `parametricsurface3d` creators ignore `renderer: 'webgl'`. Choose `glsurface3d` explicitly for either shape. Attributes include `resolution` (up to 250, or `'auto'`), `colorMap`, `colorRange`, `backColor` for two-sided shading, `seam` for glued edges, `fillOpacity` and `zClip`. Further elements are `glbox3d` (floor and back walls), `polyline3d`, `arrow3d` and `contour3d` (marching triangles chained into polylines, on the surface or the floor).
 

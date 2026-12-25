@@ -89,7 +89,8 @@ jobs:
           base=https://aacchhee.github.io/ctm-demo/jsx-3d
           verify() {
             file=$1
-            curl --max-time 15 -fsSL "$base/$file?revision=$GITHUB_SHA" -o remote &&
+            # A new address each time, or the cache repeats a copy from before the deployment.
+            curl --max-time 15 -fsSL "$base/$file?revision=$GITHUB_SHA-$attempt" -o remote &&
               cmp -s "site/$file" remote
           }
           verify_labs() {
@@ -105,7 +106,7 @@ jobs:
           assets=site_libs/quarto-contrib/jsxgraph-linked-1
           for attempt in {1..24}; do
             if verify index.html && verify build.json && verify style.css && verify lessons.html &&
-              verify cube.html && verify compare.html &&
+              verify cube.html && verify compare.html && verify walkthrough.html &&
               verify extensions/surface/gl3d.html && verify distrib/jsxgraph-gl3d.js &&
               verify extensions/surface/intersection.html && verify distrib/jsxgraph-scene.js &&
               verify extensions/surface/scene.css &&

@@ -563,13 +563,90 @@ def compare(page, origin):
     print('SVG and WebGL camera alignment, surface heights, measurements and resize passed')
 
 
+def walkthrough(page, origin, cpu=False):
+    """The live figures of the walk-through: a glider, two linked pairs and translucent shapes."""
+    page.goto(origin + '/walkthrough.html')
+    page.wait_for_selector('body[data-walkthrough=ready]')
+    page.evaluate("""() => {
+        window.part = (id, type) => Object.values(JXG.boards).find(b => b.container === id)
+            .objectsList.filter(o => o.elType === type);
+        window.pose = id => { const v = part(id, 'view3d')[0]; return [v.az_slide.Value(), v.el_slide.Value()]; };
+    }""")
+
+    def centre(name):
+        page.locator('#' + name).evaluate("e => e.scrollIntoView({block: 'center'})")
+        wait_frames(page)
+        return page.locator('#' + name).bounding_box()
+
+    def drag(x, y, dx, dy):
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + dx, y + dy, steps=6)
+        page.mouse.up()
+        wait_frames(page)
+
+    if not cpu:
+        for name in ('wt-saddle', 'wt-cross-gl', 'wt-glass'):
+            centre(name)
+            page.wait_for_function("id => part(id, 'view3d')[0].glLayer().mode === 'webgl2'", arg=name)
+    box = centre('wt-saddle')
+    before, at = page.evaluate("""() => { const p = part('wt-saddle', 'point3d').find(o => o.name === 'P');
+        return [p.coords.slice(1), p.element2D.coords.scrCoords.slice(1)]; }""")
+    drag(box['x'] + at[0], box['y'] + at[1], -40, 10)
+    x, y, z = page.evaluate("part('wt-saddle', 'point3d').find(o => o.name === 'P').coords.slice(1)")
+    h = page.evaluate("part('wt-saddle', 'slider')[0].Value()")
+    assert abs(x - before[0]) > 0.05 and abs(z - (0.6 * (x * x - y * y) + h)) < 1e-6, (before, x, y, z, h)
+    # P and h can be reached and moved with the keyboard.
+    page.locator('#wt-saddle').evaluate("e => { e.tabIndex = -1; e.focus(); }")
+    for name in ('Height of the saddle', 'Point P'):
+        for _ in range(4):
+            page.keyboard.press('Tab')
+            if page.evaluate('document.activeElement.ariaLabel') == name:
+                break
+        read = ("[...part('wt-saddle', 'point3d').find(o => o.name === 'P').coords, "
+                "part('wt-saddle', 'slider')[0].Value()]")
+        old = page.evaluate(read)
+        page.keyboard.press('ArrowRight')
+        wait_frames(page)
+        assert page.evaluate('document.activeElement.ariaLabel') == name and page.evaluate(read) != old, name
+    assert page.locator('#wt-no-webgl').is_visible() == cpu
+    for left, right in [('wt-cross-svg', 'wt-cross-gl'), ('wt-box-today', 'wt-box-aspect')]:
+        box = centre(right)
+        old = page.evaluate('id => pose(id)', right)
+        drag(box['x'] + box['width'] / 2, box['y'] + 15, 50, 12)
+        poses = page.evaluate('ids => ids.map(pose)', [left, right])
+        assert poses[0] == poses[1] and poses[1][0] != old[0], (left, old, poses)
+    box = centre('wt-glass')
+    drag(box['x'] + box['width'] / 2, box['y'] + 15, 60, 40)
+    turned = "['az', 'el', 'bank'].map(n => part('wt-glass', 'view3d')[0][n + '_slide'].Value())"
+    angles = page.evaluate(turned)
+    assert angles[2] != 0, angles
+    page.locator('#wt-alpha').fill('0.8')
+    for shape, count in [('ball', 4), ('tube', 2), ('klein', 1), ('waves', 2)]:
+        page.select_option('#wt-shape', shape)
+        wait_frames(page)
+        opacity = page.evaluate("part('wt-glass', 'glsurface3d').map(s => s.evalVisProp('fillopacity'))")
+        assert all(abs(a - b) < 1e-9 for a, b in zip(page.evaluate(turned), angles)), (shape, angles)
+        assert opacity == [0.8] * count and page.evaluate('Object.keys(JXG.boards).length') == 6, (shape, opacity)
+    for width in (820, 320):
+        page.set_viewport_size({'width': width, 'height': 800})
+        wait_frames(page)
+        assert page.evaluate('document.documentElement.scrollWidth') == width
+    # Reached by its address only.
+    assert page.locator('meta[name=robots]').get_attribute('content') == 'noindex'
+    for slug in ('index', 'maintainers', 'compare'):
+        page.goto(f'{origin}/{slug}.html')
+        assert page.locator('a[href*=walkthrough]').count() == 0, slug
+    print('Walk-through figures passed', 'without WebGL' if cpu else '')
+
+
 def run(site):
     with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=site)) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
         origin = f'http://127.0.0.1:{server.server_port}'
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
             args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        for test, cpu in [(lab_print, False), (page_controls, False), (missing_scripts, False), (forced_colours, False), (keyboard_scroll, False), (touches, False), (phone, False), (compare, False), (cube, False), (cube, True)]:
+        for test, cpu in [(lab_print, False), (page_controls, False), (missing_scripts, False), (forced_colours, False), (keyboard_scroll, False), (touches, False), (phone, False), (compare, False), (cube, False), (cube, True), (walkthrough, False), (walkthrough, True)]:
             device = (dict(viewport={'width': 360, 'height': 680}, is_mobile=True, device_scale_factor=2.625,
                            user_agent='Mozilla/5.0 (Linux; Android 16; wv) AppleWebKit/537.36 '
                                       'Version/4.0 Chrome/154.0.0.0 Mobile Safari/537.36')
@@ -589,6 +666,8 @@ def run(site):
                 if test == cube:
                     cube(page, origin, cpu)
                     check_print(page)
+                elif test == walkthrough:
+                    walkthrough(page, origin, cpu)
                 else:
                     test(page, origin)
                 assert not errors, errors

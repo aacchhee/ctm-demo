@@ -41,7 +41,7 @@ pins = json.loads((pages / 'pins.json').read_text())
 COUNTS = {'index': 1, 'lessons': 5, 'question': 1, 'signals': 2, 'plot3d': 2,
           'gallery': 7, 'optimize': 2, 'authoring': 0, 'maintainers': 0}
 LABS = ('pendulums', 'valley', 'bifurcation', 'springs', 'flood', 'waves', 'scan', 'knot', 'railway')
-COUNTS.update({'stack': 0, 'cube': 0, 'compare': 0, 'labs': 0, **{'lab-' + name: 0 for name in LABS}})
+COUNTS.update({'stack': 0, 'cube': 0, 'compare': 0, 'walkthrough': 0, 'labs': 0, **{'lab-' + name: 0 for name in LABS}})
 INLINE = {'lessons', 'signals', 'plot3d', 'gallery', 'optimize'}
 # One window per scene, in page order, each shared through the page address.
 WINDOWS = {'gallery': ['mobius', 'intersect', 'vectors', 'wave', 'coordinates', 'planes', 'frenet'],
