@@ -9,6 +9,8 @@
     touch-action: pan-y pinch-zoom !important }
 /* A finger moves P and h in all directions here. */
 #wt-saddle.jxgbox { touch-action: none !important }
+/* JSXGraph frames whatever was clicked, also a line that can't be dragged. Keep the frame for the keyboard only. */
+:is(.wt-one, .wt-two) :focus:not(:focus-visible) { outline: none }
 :is(.wt-one, .wt-two) :focus-visible { outline: 3px solid #11749a; outline-offset: -4px }
 .wt-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; justify-content: center; font-weight: 600 }
 .wt-controls select { font: inherit; font-weight: 500; min-height: 42px; padding: .3rem .7rem; border: 1px solid #c9d8df; border-radius: .5rem; background: #fff }
