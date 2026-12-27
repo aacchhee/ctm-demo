@@ -1,0 +1,147 @@
+---
+pagetitle: "IMAG2024 · Målinger med EV3"
+lang: nb
+format:
+  html:
+    theme: none
+    minimal: true
+    css: sheets.css
+    embed-resources: true
+    toc: false
+    section-divs: false
+---
+
+::::: {.sheet .lab}
+
+::: {.kicker}
+IMAG2024  /  BRICK STUDIO
+
+01   ·   LABORATORIUM
+:::
+
+# Fra hjulvinkel til måleserie
+
+::: {.lead}
+Hvor langt kjører roboten når begge motorene dreier en halv omdreining? Skriv ned et anslag før dere starter.
+:::
+
+## Riggen
+
+Se bakfra. Motor B driver venstre hjul og C høyre. Ultralydsensoren på 4 ser rett bakover mot en bred vegg. Kjør bort fra veggen. Mål rulleomkretsen med last. Snu fortegn i analysen hvis en motor teller nedover.
+
+::: {.box}
+**Omkrets** ______ mm   **Pådrag** ______ %   **Tur** ______
+
+**Underlag** __________________   **Anslått strekning** ______ mm
+:::
+
+## Finn klossene
+
+::: {.row}
+Hendelser
+
+når programmet starter
+:::
+
+::: {.row .move}
+Motorer
+
+nullstill gradtelleren på **BC** · grader dreid på **B** eller **C**
+:::
+
+::: {.row .move}
+Motorer
+
+start **BC** med **40** % effekt · stopp motor **BC**
+:::
+
+::: {.row .read}
+Sensorer
+
+avstand på **4** i **mm** · reflektert lys på **3** til papirforsøket
+:::
+
+::: {.row .ctrl}
+Styring
+
+gjenta **n** ganger · vent i **0.05** sekunder
+:::
+
+## Én tur, én fil
+
+1. **Sjekk** og **Simuler**. Avtal stopp. Test hjulretningen med hjulene løftet. Rydd banen. Bruk lavt pådrag først.
+2. Velg tid, begge vinkler, avstand og pådrag i måleloggen. Start mens roboten står stille. Merk tidspunktet når pådraget slås på.
+3. La motorene gå i høyst 0,7 s med egen tidsstopp. Fortsett å måle litt etter stopp. Ved problemer bruker dere Tilbake på EV3.
+4. Hent ferdig CSV via Bluetooth i Brick Studio. Lagre som for eksempel `p40_01.csv`. Sjekk filen før neste tur.
+
+::: {.probe}
+**Mål hva som skjedde.** Pådrag er en kommando. Vinkel og hastighet gjelder motorakselen. Bruk veggen og et målebånd til å kontrollere bevegelsen over gulvet. En ventetid på 50 ms garanterer ikke 20 nye målinger per sekund.
+:::
+
+::: {.foot}
+B og C  ·  grader     /     4  ·  mm     /     tid  ·  ms
+
+1 / 2
+:::
+:::::
+
+::::: {.sheet .lab}
+
+::: {.kicker}
+IMAG2024  /  VS CODE
+
+02   ·   ANALYSE
+:::
+
+# Hva betyr avviket?
+
+::: {.lead}
+Åpne råfilen først. Kontroller variabelnavn og enheter. Bruk tid fra EV3. Her er to konstruerte rader fra et forsøk, med tid 0 ved motorstart.
+:::
+
+```text
+elapsed_ms,left_deg,right_deg,range_mm,power_pct
+0,0,0,420,70
+400,180,180,501,70
+```
+
+::: {.box}
+**Regn for hånd.** Med 176 mm rulleomkrets gir to halve omdreininger 88 mm framover. Avstanden til veggen økte med 81 mm. Avviket er **+7 mm**.
+:::
+
+## Les én tur i Python
+
+Bruk en fil med kolonnene over. Fortegnet under gjelder når begge vinkler øker framover. Utelat turer med bortfall av ekko fra denne beregningen og undersøk dem separat.
+
+```text
+import numpy as np
+
+a = np.genfromtxt("p70_01.csv", delimiter=",", names=True)
+i = np.flatnonzero(a["power_pct"] > 0)[0]
+t = (a["elapsed_ms"] - a["elapsed_ms"][i]) / 1000
+b, c, d = a["left_deg"], a["right_deg"], a["range_mm"]
+hjul = 176 * ((b - b[i]) + (c - c[i])) / 720
+gulv = d - d[i]
+E = hjul - gulv
+assert np.all(np.diff(t) > 0) and t[-1] >= 0.4
+print(np.interp(0.4, t, E), "mm")
+```
+
+Bytt 176 med målt rulleomkrets. Sjekk at første rad med pådrag faktisk markerer start, og at målingene på begge sider av 0,4 s er gyldige.
+
+## Fra en kurve til en flate
+
+- Tegn hjul og gulv mot tid. Når endrer forskjellen seg raskest?
+- Hold tiden fast på 0,4 s. Finn middelavviket ved hvert pådrag. Bruk variasjonen mellom **turer** som mål på spredning.
+- Anslå endring per prosentpoeng fra 55 og 85 %. Hold så pådraget fast på 70 % og anslå endring per sekund fra 0,2 og 0,6 s.
+
+::: {.probe}
+**Prøv en ny tur.** Hva forventer dere ved 78 % etter 0,50 s? Hva ville dere målt for å skille hjulspinn fra forsinket ultralyd?
+:::
+
+::: {.foot}
+Ta vare på råfil, program, figur og egen forklaring.
+
+2 / 2
+:::
+:::::

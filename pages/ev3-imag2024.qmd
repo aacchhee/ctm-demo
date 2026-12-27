@@ -1,0 +1,100 @@
+---
+title: "EV3-prosjekter i IMAG2024"
+lang: nb
+toc: true
+toc-title: "Oppdrag"
+toc-depth: 3
+engine: markdown
+include-in-header:
+  text: |
+    <style>
+    @media screen and (max-width: 576px) {
+      #qpyodide-status-right { flex-wrap: wrap; max-width: 100%; }
+      .panel-tabset .tab-pane { overflow-x: auto; }
+    }
+    </style>
+pyodide:
+  lang: nb
+ai-feedback:
+  enabled: false
+---
+
+Hjultelleren sier at pakken er framme. Avstandsmåleren sier at det mangler to centimeter. Ville dere ha byttet dekk? I [første oppdrag](#slip) må dere finne en måling som kan avgjøre saken.
+
+**Velg ett oppdrag.** Hvert av de tolv alternativene tar omtrent tolv timer fordelt på to uker. Dere trenger én EV3, 2–4 m² gulv eller et bord, [Brick Studio](https://aacchhee.github.io/ev3-rbf/) og Python i VS Code.
+
+[Huskeark for måling og Python (PDF)](../assets/ev3/imag2024.pdf){.btn .btn-outline-primary}
+
+## Velg oppdrag {#valg}
+
+**Fellesmodul**
+
+- [F1 · Hjulspinn eller tregt ekko?](#slip) · snitt og partiellderiverte
+- [F2 · Én tank på sykkelveien?](#drain) · volum fra en målt flate
+- [F3 · Hvor skal laderen stå?](#depot) · optimering med rand
+- [F4 · Godkjenn eller mål på nytt?](#gauge) · Taylorutvikling og feilgrenser
+
+**Partielle differensialligninger**
+
+- [P1 · Hvor skal luken stå?](#plate) · Laplace og Poisson
+- [P2 · Når er delen kald nok?](#heat) · varmeligningen
+- [P3 · Stans transportbåndet?](#belt) · adveksjon
+- [P4 · Hvor skal vakten stå?](#wave) · bølgeligningen
+
+**Diskret matematikk**
+
+- [D1 · Hvilke regler må endres?](#vacuum) · utsagnslogikk og normalform
+- [D2 · Én innstilling til alle?](#threshold) · mengder og kvantorer
+- [D3 · Hvilke pakker blir glemt?](#carousel) · modulær aritmetikk og bevis
+- [D4 · Kortest eller raskest?](#routes) · grafer, BFS og DFS
+
+## Slik jobber dere {#arbeid}
+
+Lag robotprogrammet i Brick Studio. Avtal hvordan dere stopper forsøket. Prøv korte bevegelser med lav fart først. Behold program og rådata fra hver prøve. Hent CSV-filen fra EV3 over Bluetooth når dere bruker måleloggen.
+
+I fanen **Fra modell til Python** kan dere teste en liten funksjon og kjøre et eksempel i nettleseren. Kodevinduene starter hver for seg. Ta med funksjonen i egen fil i VS Code. Bruk minst én test som kan avsløre en feil selv om figuren ser riktig ut.
+
+| Tid | Dette gjør dere |
+|:--|:--|
+| 0–2 t | Bygg, avtal en test og skriv hva dere tror før dere måler. |
+| 2–4 t | Prøv et lite tilfelle for hånd. Skaff og kontroller den første serien. |
+| 4–6 t | Få første funksjon til å virke. Velg hva dere vil holde utenfor modellen. |
+| 6–9 t | Bytt roller. Fullfør programmet og prøv to forklaringer eller løsninger. |
+| 9–11 t | Lås beslutningen. Kjør en ny prøve og undersøk ett avvik. |
+| 11–12 t | Vis én figur eller tabell, egen kode og en kort anbefaling. |
+
+**Blindtest.** Legg til side en prøve før dere begynner å tilpasse modellen. Skriv ned hva dere forventer, og hva som ville fått dere til å endre mening. Bytt på å programmere og kontrollere hva instrumentet måler.
+
+**Innlevering.** Lever en kjørbar Python-fil eller notatbok, Brick Studio-programmet og ett lite datasett fra riggen. Vis ett håndregnet tilfelle, én sammenligning med tall og enheter og en beslutning fra blindtesten. Fortell også hva dere fortsatt er usikre på. En medstudent skal kunne gjenta testen uten å spørre dere om innstillingene.
+
+**Muntlig.** Hver av dere skal kunne vise hva dere selv har gjort, og forklare én avgjørelse med utgangspunkt i koden eller målingene. For det åpne problemet holder det å foreslå en hypotese og en mulig test. Videre utprøving er valgfri.
+
+## Fellesmodul
+
+{{< include ../_includes/ev3/01-slip.md >}}
+
+{{< include ../_includes/ev3/02-drain.md >}}
+
+{{< include ../_includes/ev3/03-depot.md >}}
+
+{{< include ../_includes/ev3/04-gauge.md >}}
+
+## Partielle differensialligninger
+
+{{< include ../_includes/ev3/05-plate.md >}}
+
+{{< include ../_includes/ev3/06-heat.md >}}
+
+{{< include ../_includes/ev3/07-belt.md >}}
+
+{{< include ../_includes/ev3/08-wave.md >}}
+
+## Diskret matematikk
+
+{{< include ../_includes/ev3/09-vacuum.md >}}
+
+{{< include ../_includes/ev3/10-threshold.md >}}
+
+{{< include ../_includes/ev3/11-carousel.md >}}
+
+{{< include ../_includes/ev3/12-routes.md >}}

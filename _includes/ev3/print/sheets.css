@@ -1,0 +1,53 @@
+/* A4, also readable as a single column on a phone. No site theme or web fonts. */
+* { box-sizing: border-box }
+:root { --ink:#102c39; --deep:#0d3a41; --accent:#006b64; --rule:#a7c9c6; --paper:#fff }
+html { color:var(--ink); background:#e7eeec; font: 16px/1.4 "DejaVu Sans", Arial, sans-serif }
+body { margin:0; max-width:none }
+.sheet { margin:22px auto; padding:11mm 13mm 10mm; width:min(100%,210mm); background:white; box-shadow:0 2px 14px #163f401c }
+#title-block-header, .quarto-title-block, .anchorjs-link { display:none }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { line-height:1.14; text-wrap:balance }
+h1 { font-size:2.0em; letter-spacing:-.04em; margin:.43em 0 .3em }
+h2 { font-size:1.26em; letter-spacing:-.02em; margin-top:1.1em; color:var(--deep) }
+h3 { font-size:1.05em; margin-bottom:.4em }
+p + p, h2 + p { margin-top:.4em }
+.kicker,.foot { font-size:.77em; font-weight:bold; letter-spacing:.07em; color:var(--accent); display:flex; justify-content:space-between; gap:.4em; flex-wrap:wrap }
+.kicker { border-bottom:3px solid var(--accent); padding-bottom:.6em }
+.foot { border-top:1px solid var(--rule); margin-top:1.35em; padding-top:.75em; letter-spacing:.02em }
+.foot p,.kicker p { margin:0 }
+.lead { font-size:1.05em; color:#284f56 }
+.box,.probe { margin-top:.85em; padding:.72em .9em; background:#ecf6f4; border-left:4px solid var(--accent); break-inside:avoid }
+.probe { background:#fff6df; border-color:#bc6500 }
+.box h2,.probe h2 { margin-top:0 }
+.row { padding:.58em 0; border-bottom:1px solid #cfdedc; display:grid; grid-template-columns:7.45em 1fr; gap:.5em; align-items:baseline }
+.row p { margin:0 }
+.row p:first-child { font-size:.87em; font-weight:bold; color:#0e5154 }
+.move p:first-child { color:#993265 }
+.ctrl p:first-child { color:#984506 }
+.read p:first-child { color:#00627b }
+.show p:first-child { color:#6443a3 }
+code,pre { font-family:"DejaVu Sans Mono",monospace; font-size:.92em; font-variant-ligatures:none; white-space:pre-wrap; overflow-wrap:anywhere }
+code { font-weight:bold }
+pre { background:#eef2f4; padding:.65em .8em; line-height:1.32; margin:.65em 0; font-size:.91em }
+pre code { font-weight:normal; font-size:inherit }
+ol,ul { padding-left:1.52em; margin:.55em 0 }
+li+li { margin-top:.34em }
+li::marker { color:var(--accent); font-weight:bold }
+.club { font-size:17px }
+.lab { font-size:15px }
+.chip { display:inline-block; background:#0d3a41; font-size:.92em; font-weight:bold; color:white; padding:.09em .4em; border-radius:.34em }
+@media screen and (max-width:650px) {
+ .sheet { margin:0 auto 14px; padding:21px 17px }
+ .row { display:block }
+ .row p:first-child { margin-bottom:.2em }
+ .chip { white-space:normal }
+ h1 { font-size:1.78em }
+}
+@page { size:A4; margin:0 }
+@media print {
+ html,body { background:white; margin:0; padding:0; color:#101e22; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+ .sheet { margin:0; padding:11mm 13mm 9mm; width:210mm; box-shadow:none; break-inside:avoid; break-after:page }
+ .sheet:last-child { break-after:auto }
+ .chip { color:var(--deep); background:none; border:1px solid }
+}
+.row + p,.probe + p,.box + p { margin-top:.68em }

@@ -1,0 +1,160 @@
+---
+title: "Robotklubben med EV3"
+lang: nb
+toc: true
+toc-title: "Velg robot"
+toc-depth: 2
+---
+
+Kan dere få en sumorobot til å kjøre en hel sirkel og parkere på startpila? Hva skjer hvis en venn flytter pila?
+
+[Startkort og hintkort (PDF, 2 sider)](../assets/ev3/robotklubben.pdf){.btn .btn-outline-primary}
+
+Begynn med kort 1. Spar kort 2 til dere har prøvd å lure roboten.
+
+## Klar, ferdig, sumo! {#sumo}
+
+**Stopp først.** Vis hvor Tilbake-knappen er. En voksen sjekker retning med hjulene løftet. Bruk korte bevegelser og lav fart på ryddig gulv. Hold fingrene unna hjul, tannhjul og ledd. Stopp helt før dere flytter på noe.
+
+1. **Bygg og gjett.** Åpne [Brick Studio](https://aacchhee.github.io/ev3-rbf/) og finn **Byggeveiledninger → Sumo → Simple SuGO → Vanlige deler**. Bygg trinn 1–25. La hjulene stå stille. Kan roboten se forskjell på mørk teip og lyst gulv? Kan den merke at dere flytter en eske? Prøv ett øye om gangen.
+2. **Tegn en sirkel med hjulene.** Lag en stor ring med bred, mørk teip på lyst gulv. Legg en startpil i ringen. Velg én fart for hvert hjul og hvor lenge de skal gå. Hvor stopper roboten? Bytt bare ett tall om gangen. Legg en kloss der dere tror den vil stoppe.
+3. **Prøv å lure roboten.** Be en venn velge et nytt startsted. Kjør samme program. Når havner dere utenfor? Hva skulle roboten ha visst før den kjørte over teipen? Prøv en idé og test fra tre steder.
+
+Bruk to eller tre møter på sumo. Bytt på å bygge, gjette og kjøre.
+
+## Hvilken robot vil dere ha på laget? {#valg}
+
+Bygg så en robot dere vil beholde. Finn modellen i **Byggeveiledninger** i Brick Studio. Velg ett av prosjektene som hører til modellen. Her er fire muligheter. Prosjektnavnene i fet skrift finnes i veiledningene.
+
+- [Endeavour](#patrulje) · **På patrulje**. Kan dere vokte to esker som stadig flytter seg?
+- [Color Sorter](#sorter) · **Rød mot blå**. Hvem vant når alle brikkene er telt?
+- [Puppy](#hund) · **Favorittgodbiten**. Kan en venn lære hunden noe nytt?
+- [Discovery](#lager) · **Følg linja**. Får dere pakken rundt svingen?
+
+Dere har seks møter på to timer til ett oppdrag, med bygging. Det er lov å bli ferdig tidligere. Da velger dere en ekstra prøve. La roboten stå ferdig på kontoret mellom møtene.
+
+Hver gang starter dere med å vise hva som virker. Før dere endrer noe, si hva dere tror vil skje. Bytt på å programmere og prøve. Avslutt med en tegning av neste forsøk. Lagre programmet.
+
+## Endeavour · Hvem passer på kassene? {#patrulje}
+
+En nattevakt trenger hjelp. To brede kasser står en meter fra hverandre med flatsidene mot hverandre. Merk en startsone med teip midt mellom kassene. Den første kassen flyttes ofte. Den andre står fast. Finn **På patrulje** i Brick Studio. Kan roboten dra bort til én kasse og tilbake til den andre uten å dunke borti dem?
+
+### Før dere bygger
+
+Vis med en hånd hvor dere tror roboten må begynne å bremse. Hvorfor kan den trenge mer plass til å snu enn til å stoppe?
+
+### Seks møter
+
+1. **Bygg Endeavour** fra Education 45544. Finn avstandsmåleren på 4. Lag to høye pappvegger. Gjett hva roboten ser med én av veggene litt på skrå.
+2. **Stopp én gang.** La roboten stå stille først. Flytt en kasse mot den. Velg når et lys skal skifte. Prøv deretter en kort tur med lav fart og en fast tidsgrense.
+3. **Finn plass til å snu.** Tegn robotens plass på papir. Drei den forsiktig for hånd med motorene av. Mål hvor mye av gulvet hjørnene trenger. Finn en måte å få snudd på uten å treffe kassen.
+4. **Fullfør en tur.** Start mellom kassene. Snu før den første kassen og før den andre. Stopp i startsonen etter returen. Prøv å måle hvor langt det er fra den faste kassen tilbake til sonen. Bruk hjulenes omdreininger på siste strekning. Velg selv hvordan roboten vet at jobben er gjort. Hva går galt når dere flytter starten?
+5. **La en venn flytte den første kassen.** Merk av tre mulige avstander på gulvet. Velg ett program før vennen velger merke. La vennen telle treff og vellykkede turer.
+6. **Hva ville dere lovet nattevakten?** Vis en tur hver. Vis også en situasjon der roboten må gi opp. Hva er et godt signal til den voksne da?
+
+### Prøven
+
+På tre forsøk skal roboten komme nær begge kasser og snu før hver kasse og komme tilbake til startsonen uten berøring. Bruk tidsstopp på alle turer. Bli enige om hva «nær» betyr med en LEGO-bjelke. Øv først på en tur med stopp ved hver kasse. Mål bare når hjulene står stille. Merk en besøkssone ved hver kasse med teip. Etter hver tur skriver dere ned hvilke soner roboten besøkte, om den traff noe og om den kom hjem. Hvor mange av de tre forsøkene lyktes?
+
+### Hvis dere står fast
+
+En person er robot. Den andre sier bare «nær» eller «langt unna». Hvilken beskjed mangler dere for å avslutte? Be om et hint om **gjenta** når dere vet hva dere vil gjøre flere ganger.
+
+### Åpent oppdrag
+
+Kan dere oppdage at én kasse er borte uten å kjøre ut av banen? Vis med en tegning hvordan roboten kan stoppe på egen hånd.
+
+[Tilbake til robotvalget](#valg)
+
+## Color Sorter · Hvem vant valget? {#sorter}
+
+Klassen stemmer med røde og blå brikker. Noen holder brikken under leseren veldig lenge. Andre kommer med en grønn brikke. Finn **Rød mot blå**. Kan dere bygge en stemmeteller dere selv ville stolt på?
+
+### Før dere bygger
+
+Tre røde og fire blå brikker er klare. Hva er den letteste måten å få en dårlig teller til å si at rødt vant?
+
+### Seks møter
+
+1. **Bygg Color Sorter** fra Education 45544. Finn fargesensoren på 3. Begynn med innlesingen. Prøv fargene og den tomme åpningen mens motorene står stille.
+2. **Én brikke.** La én brikke gi ett lyssignal. La den ligge i fem sekunder. Er det fremdeles én stemme? Prøv én teller først. Rød lenge, tom åpning, rød igjen. Ble det to? Bygg en enkel føring så alle holder brikken på samme sted.
+3. **To valg.** Prøv tre røde og fire blå i to ulike rekkefølger. Lag to tellere. Begynn hver avstemning på null. Velg et tegn som betyr «nå er vi ferdige». Vis begge tallene og vinneren på slutten. Pass på at programmet følger med på sluttknappen også mens det venter på en brikke. Ekstraoppgave om dere har tid er uavgjort resultat.
+4. **En gjest stemmer grønt.** Åpne **Ukjent farge**. Ingen skal få en stemme for grønt. Finn et signal for «prøv igjen». Kan den se forskjell på grønt og en tom åpning? Prøv en mørkere bakgrunn.
+5. **Test i hemmelighet.** En venn tegner sju brikker på et ark og dekker arket. Vennen velger når en brikke skal bli liggende ekstra lenge. Vennen gir roboten de samme stemmene og legger til en ukjent. Sammenlign begge tallene med arket når programmet er ferdig.
+6. **Åpne valglokalet.** Lag en kort beskjed som forklarer hvordan man stemmer. Se på mens en gjest bruker maskinen uten hjelp. Hvilken feil vil dere rette først?
+
+### Prøven
+
+En kjent brikke som blir liggende, teller én gang. To like brikker som kommer etter hverandre med et tomrom imellom, teller to. En ukjent brikke endrer ingen av tallene. Vis alle tre prøvene. Hvem vinner med tre røde og fire blå stemmer?
+
+### Hvis dere står fast
+
+Én holder en brikke i ro. Den andre sier «rød» hver gang de ser den. Hvordan vet den som lytter når det kommer en ny rød? Finn klossen **vent til**.
+
+### Åpent oppdrag
+
+Kan dere lage en fysisk sperre som bare slipper inn én brikke om gangen? Prøv **Fargesortering** med virkelige beholdere når en voksen har kontrollert motorene og fingrene er unna.
+
+[Tilbake til robotvalget](#valg)
+
+## Puppy · Kan hunden lære av deg? {#hund}
+
+En venn skal lære hunden sin å like én av to farger. Først velger dere en godbit i programmet. Deretter må vennen kunne bytte favoritt uten å åpne programmet. Finn **Favorittgodbiten** i Brick Studio.
+
+### Før dere bygger
+
+Hva er forskjellen på en hund som smiler til den røde godbiten hver gang og en som smiler til den godbiten den fikk beskjed om å huske?
+
+### Seks møter
+
+1. **Bygg Puppy** fra Education 45544. Finn fargesensoren på 4 og trykksensoren på 1. Prøv ett lys eller et ansikt på skjermen. La en voksen sjekke fri bevegelse før dere prøver motorene.
+2. **To godbiter.** Finn to farger hunden kan skille. Prøv samme farge nær og langt unna. Bygg en liten matskål som holder godbiten der hunden ser den.
+3. **En fast favoritt.** Få hunden til å smile til bare én av fargene. La en annen prøve i uventet rekkefølge. Hva viser hunden når skålen er tom?
+4. **Lær hunden noe.** Velg et tegn for «husk denne fargen». De andre gangene skal hunden bare se og svare. Kan den se en annen godbit uten å glemme favoritten?
+5. **Vennen overtar.** Vennen velger i hemmelighet en av fargene og lærer den til hunden. Prøv to av hver farge i hemmelig rekkefølge. La vennen bytte favoritt og prøve to av hver farge på nytt, uten å endre koden.
+6. **Lag en liten forestilling.** Vis at hunden kan huske. La en gjest gjette favoritten ut fra to forsøk. Spill den gamle versjonen også. Hvordan kan publikum vite hvilken som lærer?
+
+### Prøven
+
+Lag to rekker med fire ruter. Vennen tegner et smil der det skal komme et smil. En annen noterer det hunden gjør. Hvor mange av åtte ble riktige? Bruk en av fargene to ganger på rad. Gjør en egen prøve med tom skål. Kan noen få hunden til å glemme ved å holde knappen inne for lenge?
+
+### Hvis dere står fast
+
+Skriv favoritten på en lapp. Bare personen som lærer opp hunden får bytte lappen. Når skal programmet få endre sin **variabel**? Vis først med fingeren når det skal skje.
+
+### Åpent oppdrag
+
+Kan hunden kreve et hemmelig bankesignal før noen får bytte favoritt? Finn **Hemmelig bankesignal** og prøv to korte trykk og ett langt. Kan en gjest lure den?
+
+[Tilbake til robotvalget](#valg)
+
+## Discovery · Post rundt svingen {#lager}
+
+Postbudet må kjøre en pakke fra start til en stripe etter en stor sving. Ingen vet nøyaktig hvor svingen ligger. Finn **Følg linja** i Brick Studio. Dere får én sensor som ser ned. Hva må den se for å finne riktig vei?
+
+### Før dere bygger
+
+Legg en finger midt på en bred svart strek. Flytt den litt til begge sider. Hva kunne en fargesensor ha sett? Prøv det samme helt ute ved kanten.
+
+### Seks møter
+
+1. **Bygg Discovery** fra Education 45544 med én fargesensor på 3 vendt ned. Teip en bred strek med en slak sving på omtrent 1 × 2 m. Lag en lett kurv som kan tas av.
+2. **Se på kanten.** Flytt roboten for hånd med motorene av. Sammenlign tall på gulvet, på teipen og på kanten. Velg en regel for når den skal prøve å svinge hver vei.
+3. **Bare rett fram først.** Finn ut hvilken kant dere vil følge. Bruk tidsstopp fra første kjøretur. La roboten gjøre ett lite valg om gangen. Hva skjer hvis dere begynner på den andre kanten?
+4. **Rundt svingen.** Prøv en rolig fart og en litt raskere. Sammenlign antall ganger roboten mister kanten. Avtal en tidsgrense og stopp helt før dere flytter den.
+5. **Pakke om bord.** Legg i en lett pakke. La en annen gruppe velge mellom to slake svinger dere har tegnet på forhånd. Bruk samme program på begge banene. Merk første sted dere mister veien.
+6. **Posten kommer.** Vis at roboten når mål på to forskjellige baner. En voksen kan stoppe den ved mål. Som ekstra utfordring kan dere lage en egen regel for å oppdage en bred sluttstripe eller en eske med avstandssensor på 4.
+
+### Prøven
+
+På hver bane får dere tre turer. En tur teller når roboten følger kanten rundt svingen med pakken uten at noen flytter den. Snarveier tvers over teller ikke. Tegn tre ruter for hver bane. Hvilken forandring hjalp mest?
+
+### Hvis dere står fast
+
+Spill robot med to fingre som hjul. La en venn bare si «lys» eller «mørk». Hvilket hjul skal gå saktere? Bytt den ene farten i en kort bevegelse. Prøv før dere gjentar.
+
+### Åpent oppdrag
+
+Med bare én fargesensor, hvordan kan roboten se forskjell på å være midt i en sving og å ha kommet til en bred svart sluttstripe? Lag en prøve som kan lure den første ideen.
+
+[Tilbake til robotvalget](#valg)

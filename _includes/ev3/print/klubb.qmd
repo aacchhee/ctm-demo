@@ -1,0 +1,160 @@
+---
+pagetitle: "Brick Studio · Robotklubben"
+lang: nb
+format:
+  html:
+    theme: none
+    minimal: true
+    css: sheets.css
+    embed-resources: true
+    toc: false
+    section-divs: false
+---
+
+::::: {.sheet .club}
+
+::: {.kicker}
+BRICK STUDIO  /  ROBOTKLUBBEN
+
+KORT 1  ·  START
+:::
+
+# Kan du kjøre en hel sirkel?
+
+::: {.lead}
+Bygg Simple SuGO med vanlige deler. Legg en pil der roboten starter. Hvor må nesa peke når den kommer tilbake?
+:::
+
+::: {.box}
+**Finn ledningene.** Se bakfra. B er venstre motor. C er høyre motor. Sensor 3 ser ned på gulvet. Sensor 4 ser framover.
+:::
+
+## 1   Hva ser roboten?
+
+La hjulene stå stille. Finn klossene i menyene til venstre. Dra den lille sensorklossen inn der du vil ha et tall.
+
+::: {.row}
+Hendelser
+
+når programmet starter
+:::
+
+::: {.row .read}
+Sensorer
+
+reflektert lys på [3]{.chip}
+:::
+
+::: {.row .show}
+Skjerm
+
+skriv [tall]{.chip} ved x [20]{.chip} y [40]{.chip} med skrift [stor]{.chip}
+:::
+
+::: {.row .ctrl}
+Styring
+
+vent i [5]{.chip} sekunder
+:::
+
+Prøv på lyst gulv og mørk teip. Bytt så ut lysklossen med **avstand på 4 i cm**. Flytt en høy eske. Gjett tallet før dere kjører igjen.
+
+## 2   Nå skal hjulene bestemme
+
+Lag et nytt program. Start med den samme startklossen. Bruk disse to klossene under den.
+
+::: {.row .move}
+Bevegelse
+
+velg venstre motor [B]{.chip} og høyre motor [C]{.chip}
+:::
+
+::: {.row .move}
+Bevegelse
+
+kjør i [2]{.chip} sekunder med venstre [12]{.chip} og høyre [30]{.chip}
+:::
+
+::: {.probe}
+**Før dere kjører.** Rydd gulvet. Vis hverandre Tilbake-knappen på EV3. Den stopper roboten. Sjekk retningen med hjulene løftet først.
+:::
+
+To sekunder gir en bue. Bytt bare tiden. Hvor nær pila stopper roboten? Prøv igjen med fartstallene byttet om.
+
+::: {.foot}
+Sjekk  →  Kjør på roboten  →  Lagre kode
+
+1 / 2
+:::
+:::::
+
+::::: {.sheet .club}
+
+::: {.kicker}
+BRICK STUDIO  /  ROBOTKLUBBEN
+
+KORT 2  ·  HINT
+:::
+
+# Hva om vi flytter starten?
+
+::: {.lead}
+Prøv en start midt i ringen, en ved kanten og en som en venn velger. Behold samme program. Hvilken start lurer roboten?
+:::
+
+## Når dere vil se forskjell på teip og gulv
+
+::: {.row .read}
+Sensorer
+
+reflektert lys på [3]{.chip} [<]{.chip} [?]{.chip}
+:::
+
+::: {.row .show}
+Skjerm
+
+sett statuslyset til [rød]{.chip}
+:::
+
+Bytt ut spørsmålstegnet med et tall mellom de to målingene deres. Hvis teipen er mørkest, hva betyr det når testen er sann?
+
+::: {.box}
+**Våre tall**   Gulv ______    Teip ______    Vi prøver ______
+:::
+
+## Når dere vil velge mellom to ting
+
+::: {.row .ctrl}
+Styring
+
+hvis [test]{.chip} så … ellers …
+:::
+
+Legg testen i åpningen. Prøv med lys først. Kan dere få rødt lys på teipen og grønt på gulvet? Flytt roboten for hånd før hver test.
+
+## Når én titt er for lite
+
+::: {.row .ctrl}
+Styring
+
+gjenta [10]{.chip} ganger
+:::
+
+::: {.row .move}
+Bevegelse
+
+kjør i [0.2]{.chip} sekunder med venstre [12]{.chip} og høyre [12]{.chip}
+:::
+
+Tegn en ring rundt klossene som må skje på nytt. Hvor ofte ser roboten ned? Pek på øyeblikket da den kan gå glipp av teipen.
+
+::: {.probe}
+**Klar for en ny prøve?** Finn på en måte å snu inn i ringen på. Prøv alle tre startene igjen. La en venn flytte på startpila.
+:::
+
+::: {.foot}
+Bytt på å bygge, gjette og teste.
+
+2 / 2
+:::
+:::::
