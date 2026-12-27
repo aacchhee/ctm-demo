@@ -21,3 +21,14 @@ to PDF with the CSS page size (A4 landscape), backgrounds on and headers and
 footers off. Check for six pages, one story on each, then update
 `assets/ev3/robotklubben-serie.pdf`. The online hints and six-session plans stay
 off the printed sheets.
+
+## IMAG2024 start sheets
+
+After copying this folder outside the site, copy the directory
+`assets/ev3/rigg` into the copy of `startkort`. Run
+`quarto render startkort.qmd` in that directory. Use the same Chromium print
+settings as for the two-page handouts and save the result as
+`assets/ev3/imag2024-startkort.pdf`. Print page 1 for everyone and one of
+pages 2–13 for each team. Each QR code and its adjacent link should open
+the same project on the public IMAG2024 page. If a project ID changes,
+update both the link and the corresponding SVG in `startkort/qr`.

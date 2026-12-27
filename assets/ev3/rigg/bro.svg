@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 174" width="560" height="174" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" text-anchor="middle" stroke="#18364a" stroke-width="2">
+<rect width="560" height="174" rx="12" fill="#f2f7f8" stroke="none"/>
+<rect x="50" y="116" width="436" height="13" fill="white"/>
+<rect x="130" y="116" width="104" height="13" fill="#18364a"/>
+<g fill="#aee6dc">
+<path d="M286 116V33H462V116H443V52H305V116Z"/>
+<circle cx="296" cy="43" r="5" fill="white"/>
+<circle cx="452" cy="43" r="5" fill="white"/>
+</g>
+<rect x="349" y="52" width="50" height="39" rx="5" fill="white"/>
+<rect x="361" y="91" width="26" height="6"/>
+<path d="M367 98L357 115H391L381 98Z" fill="#f08a6c" stroke="none"/>
+<g fill="#18364a" stroke="none">
+<text x="374" y="22">Fargesensor</text>
+<text x="374" y="78">3</text>
+<text x="180" y="153">Mørk teip</text>
+<text x="374" y="153">Hvitt papir</text>
+<text x="140" y="53" fill="#086c74" font-size="20">Skyv arket</text></g>
+<path d="M64 77H220M205 66L220 77L205 88" fill="none" stroke="#086c74" stroke-width="4"/>
+</svg>

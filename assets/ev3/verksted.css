@@ -1,6 +1,11 @@
 .ev3-start { margin-bottom:1em; padding:.9rem 1.1rem; background:#e8f6f3; border-left:.3rem solid #00736b; }
 .ev3-start p { margin:0; }
 .ev3-start p + p { margin-top:.45em; }
+.ev3-start img.ev3-bridge { float:right; width:39%; max-width:355px; height:auto; margin:0 0 .45em 1em; }
+.ev3-start p:has(.startcode) { clear:both; }
+@media screen and (max-width: 1050px) {
+  .ev3-start img.ev3-bridge { float:none; display:block; width:100%; margin:.4em auto; }
+}
 .ev3-start .startcode { color:#fff; background:#125565; padding:.17em .5em; display:inline-block; margin:.15em 0; border-radius:.33rem; font-size:.94em; }
 .ev3-start .readout { background:#085c3d; }
 .ev3-start .waitblock { background:#714015; }

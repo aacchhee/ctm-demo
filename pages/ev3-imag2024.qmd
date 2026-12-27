@@ -12,9 +12,11 @@ ai-feedback:
 
 ::: {#valg .ev3-start}
 
-**Start her · Bygg en lysmåler**
+**Start her · Bygg en lysmåler** · [Startkort til alle oppdrag (PDF)](../assets/ev3/imag2024-startkort.pdf)
 
-Fest fargesensoren på en liten LEGO-bro med øyet ned. Koble til 3. Legg et hvitt ark under.
+![](../assets/ev3/rigg/bro.svg){.ev3-bridge alt="Skyv arket med mørk teip under fargesensoren på broen."}
+
+Fest fargesensoren på en liten LEGO-bro med øyet ned. Koble den til port 3. Legg et hvitt ark under.
 
 Åpne [Brick Studio](https://aacchhee.github.io/ev3-rbf/). Dra sensorklossen inn i tallfeltet på skriveklossen.
 

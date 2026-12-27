@@ -1,0 +1,37 @@
+/* Standalone A4 sheets, one per bench. */
+* { box-sizing:border-box; }
+html { background:#e2edeb; font:16px/1.37 "DejaVu Sans",sans-serif; color:#173647; }
+body { margin:0; }
+#title-block-header, .quarto-title-block, .anchorjs-link { display:none; }
+.card { background:white; margin:1rem auto; width:min(100%,210mm); padding:12mm 14mm; }
+.strip { display:flex; justify-content:space-between; align-items:center; color:#115852; font-size:.9em; font-weight:bold; text-transform:uppercase; letter-spacing:.05em; border-bottom:2px solid; padding-bottom:.55em; }
+.strip p { margin:0; }
+.strip strong { display:block; background:#115852; color:white; font-size:1.2em; letter-spacing:.07em; padding:.2em .8em; border-radius:6px; }
+h1,h2 { letter-spacing:-.035em; line-height:1.08; text-wrap:balance; }
+h1 { font-size:1.82em; margin:.52em 0 .37em; }
+h2 { font-size:1.27em; color:#006c65; margin:.7em 0 .25em; }
+img { display:block; width:min(100%,150mm); height:auto; margin:1em auto; }
+ol { padding-left:1.6em; margin:.6em 0; }
+li { margin:.3em 0; padding-left:.14em; }
+li::marker { color:#006c65; font-weight:bold; }
+p { margin:.32em 0 .65em; }
+.program { font-size:.85em; }
+.program span { display:inline-block; border-radius:.3em; color:white; padding:.35em; }
+.start { background:#15576b; }
+.display { background:#075940; }
+.wait { background:#763f1b; }
+.log { background:#f2f7f8; border-left:4px solid #006c65; padding:.35em 1em .65em; margin:1.25em 0 .5em; }
+.log p { border-bottom:1px solid #829999; padding-bottom:1.88em; font-size:.9em; }
+.link { border-top:1px solid #9db9b5; min-height:26mm; padding-top:2mm; margin-top:1rem; font-size:.88em; }
+.link a { color:#0a605a; }
+.link p { margin:.55em 0 0; }
+.link p:first-child { float:right; margin:0 0 0 1em; }
+.link img { margin:0; width:25mm; height:25mm; }
+@page { size:A4 portrait; margin:0; }
+@media print {
+  html { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .card { margin:0; break-inside:avoid; break-before:page; min-height:296mm; display:flex; flex-direction:column; }
+  .card > :first-child { flex-shrink:0; }
+  .log { margin-bottom:5mm; }
+  .link { margin-top:auto; }
+}

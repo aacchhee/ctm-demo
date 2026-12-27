@@ -1,0 +1,629 @@
+---
+pagetitle: "Startkort · IMAG2024"
+lang: nb
+format:
+  html:
+    theme: none
+    minimal: true
+    css: startkort.css
+    embed-resources: true
+    toc: false
+    section-divs: false
+---
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Første møte med EV3
+
+**START**
+
+:::
+
+# Ser roboten forskjell?
+
+**Finn fram** en EV3, en fargesensor, en ledning, noen bjelker, mørk teip og hvitt papir. Sett en bit teip på arket.
+
+![](rigg/bro.svg){alt="En LEGO-bro holder sensoren på port 3 over papiret. Skyv arket så sensoren ser hvitt eller mørk teip."}
+
+## Bygg en lysmåler
+
+1. Bygg en liten bro. Fest sensoren med øyet ned mot arket. Koble til **3**.
+2. Åpne Brick Studio. Sett sammen klossene under. Dra **reflektert lys på 3** inn i tallfeltet.
+3. Kjør på EV3 med hvitt under sensoren. Gjett hva som vil skje på teipen. Skyv arket og kjør på nytt.
+
+::: {.program}
+
+[Når programmet starter]{.start} → [Skriv reflektert lys på 3 med stor skrift]{.display} → [Vent 5 s]{.wait}
+
+:::
+
+## Bytt på å gjette
+
+Én velger teip eller papir i skjul. Den andre får bare se tallet. Klarer dere tre av tre? Hva skjer hvis dere løfter broen litt?
+
+::: {.log}
+
+**På hvitt papir så vi**
+
+**På mørk teip så vi**
+
+:::
+
+::: {.link}
+
+[![](qr/valg.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#valg)
+
+**[Åpne prosjektvalget](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#valg)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Fellesmodul
+
+**F1**
+
+:::
+
+# Skal vi bytte dekk?
+
+**Utstyr** · To motorer med hjul, et støttehjul, ultralydsensor og målebånd.
+
+![](rigg/slip.svg){alt="Vegg bak vogna. Sensor 4 ser bakover mens hjul B og C kjører framover."}
+
+## Bygg og prøv
+
+Bygg en vogn med støttehjul og to drivhjul, ett rett på motor B og ett på C. Fest ultralydsensoren på 4 bak på vogna, vendt mot en bred vegg.
+
+1. Sett vogna 30 cm fra veggen. La motorene være av.
+2. Vis **avstand på 4 i mm** med skriveklossen i Brick Studio. Trill vogna 10 cm fram for hånd. Kjør programmet på nytt.
+3. Prøv også **grader dreid** på B og C. Hvilke tall vokser? Snu fortegnet i regningen hvis et hjul teller nedover.
+
+## Bytt roller
+
+Velg en ny strekning. Den ene triller mens den andre ser bort. Kan dere finne lengden fra to avlesninger?
+
+::: {.log}
+
+**Før og etter i mm**
+
+**Strekning målt med linjal**
+
+:::
+
+::: {.link}
+
+[![](qr/slip.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#slip)
+
+**[Åpne F1 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#slip)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Fellesmodul
+
+**F2**
+
+:::
+
+# Holder én tank på sykkelveien?
+
+**Utstyr** · Fargesensor, fem gråtoner og et ark på bordet.
+
+![](rigg/drain.svg){alt="Sleden leser kort i et nett med tre rader og fem kolonner. Et spørsmålstegn markerer et skjult midtpunkt."}
+
+## Bygg og prøv
+
+Bygg en liten slede som holder fargesensor 3 i fast høyde over bordet. Skyv den for hånd.
+
+1. Vis **reflektert lys** fra 3 i Brick Studio. Skyv sleden fra hvitt til svart papir.
+2. Gjett hvor grått havner. Les samme kort på nytt. Hvor like ble tallene?
+
+## Bytt roller
+
+Én legger et ukjent kort på bordet. Den andre gjetter hvilket kort det er ved bare å se på tallet.
+
+::: {.log}
+
+**To avlesninger på samme kort**
+
+**To kort som er lette å blande**
+
+:::
+
+::: {.link}
+
+[![](qr/drain.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#drain)
+
+**[Åpne F2 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#drain)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Fellesmodul
+
+**F3**
+
+:::
+
+# Hvor skal laderen stå?
+
+**Utstyr** · Fargesensor og røde, blå og gule kort.
+
+![](rigg/depot.svg){alt="Tre kort passerer en leser. Tre stasjoner omgir en skravert monteringsplate på et kart."}
+
+## Bygg og prøv
+
+Bygg en holder til fargesensor 3. Lag en åpning der dere kan skyve inn ett rødt, blått eller gult kort.
+
+1. Vis fargen på EV3 i Brick Studio. Skyv inn rødt. Hva vises når dere tar det bort?
+2. Tell ett kort om gangen. Hold et kort stille i fem sekunder. Ble det én ordre? Vent på tom åpning før neste.
+
+## Bytt roller
+
+La en venn føre inn samme kort to ganger. Hvordan merker dere forskjellen på to korte besøk og ett langt?
+
+::: {.log}
+
+**Hva så vi da åpningen var tom?**
+
+**Vår idé for å unngå dobbelttelling**
+
+:::
+
+::: {.link}
+
+[![](qr/depot.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#depot)
+
+**[Åpne F3 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#depot)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Fellesmodul
+
+**F4**
+
+:::
+
+# Kan vi godkjenne sylinderen?
+
+**Utstyr** · To plater, en linjal, en motor, en snor og en trommel.
+
+![](rigg/gauge.svg){alt="En eske klemmes lett mellom to plater. En snor forbinder den flyttbare platen med trommelen på B."}
+
+## Bygg og prøv
+
+Bygg en skyvelære med én fast og én flyttbar plate. La en stram snor dreie en trommel på motor B uten pådrag.
+
+1. Vis **grader dreid** på B i Brick Studio. Skyv den løse platen 1 cm. Hva skjer med tallet?
+2. Skyv tilbake. Kommer dere til samme tall? Prøv med en LEGO-kloss mellom platene.
+
+## Bytt roller
+
+Sett en ukjent kloss mellom platene. Kan en venn gjette bredden uten å se på linjalen?
+
+::: {.log}
+
+**Vinkelendring når platen flyttes 1 cm**
+
+**Forskjell etter tur og retur**
+
+:::
+
+::: {.link}
+
+[![](qr/gauge.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#gauge)
+
+**[Åpne F4 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#gauge)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Partielle differensialligninger
+
+**P1**
+
+:::
+
+# Hvilken luke skal vi åpne?
+
+**Utstyr** · Fargesensor, hvitt, svart og tre ulike gråkort.
+
+![](rigg/plate.svg){alt="En kortleser og en plate med fem ganger fem punkter. To mulige kilder er markert i midtraden."}
+
+## Bygg og prøv
+
+Bygg et lesestativ med fargesensor på 3. Lag en kant som stopper kortet på samme sted hver gang.
+
+1. Vis **reflektert lys** i Brick Studio. Skyv inn et svart kort. Prøv så hvitt.
+2. Trekk kortet ut og sett det inn på nytt. Hvor likt blir tallet?
+
+## Bytt roller
+
+Skyv samme gråkort inn fem ganger. Finn det minste og største tallet. Kan et annet kort gi et tall imellom?
+
+::: {.log}
+
+**Måleområde på ett gråkort**
+
+**Hva endret seg da kortet lå litt på skrå?**
+
+:::
+
+::: {.link}
+
+[![](qr/plate.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#plate)
+
+**[Åpne P1 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#plate)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Partielle differensialligninger
+
+**P2**
+
+:::
+
+# Når kan porten åpne?
+
+**Utstyr** · Trykksensor, fargesensor, papir og en mørk tusj. Hele forsøket foregår ved romtemperatur.
+
+![](rigg/heat.svg){alt="Ni felt på en stripe. Ett mørkt felt viser hvor delen ble varmet. En trykksensor bekrefter lesingen."}
+
+## Bygg og prøv
+
+Bygg en port med statuslyset på EV3, trykksensor på 1 og fargesensor på 3. Bygg en føring til en papirstripe.
+
+1. Lag rødt lys ved start i Brick Studio. Trykk og slipp bryteren. Får dere grønt lys?
+2. Skyv lyst og mørkt papir under 3. Finn et tall som skiller dem. Ingen deler skal varmes opp.
+
+## Bytt roller
+
+Tegn ett mørkt felt på en papirstripe. Kan dere få lyset til å skifte bare når feltet er under sensoren og en venn trykker?
+
+::: {.log}
+
+**Lyst felt og mørkt felt**
+
+**Når fikk vi grønt lys?**
+
+:::
+
+::: {.link}
+
+[![](qr/heat.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#heat)
+
+**[Åpne P2 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#heat)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Partielle differensialligninger
+
+**P3**
+
+:::
+
+# Skal vi stanse transportbåndet?
+
+**Utstyr** · Fargesensor, papirstripe, svart tusj og grå blyant.
+
+![](rigg/belt.svg){alt="To svarte referansemerker med en grå etikett imellom passerer under en fast sensor."}
+
+## Bygg og prøv
+
+Bygg en føring på bordet med fargesensor 3 over en lang papirstripe. Trekk papiret for hånd.
+
+1. Vis **reflektert lys** i Brick Studio. Trekk en svart strek under sensoren. Se hva som skjer når dere trekker raskere.
+2. Mål hvitt og svart. Lagre tid og lys i én kort logg. Kan dere finne streken i filen?
+
+## Bytt roller
+
+Trekk samme strek sakte og raskt. Finn den dypeste dalen i hver logg. Er de like dype?
+
+::: {.log}
+
+**Laveste avlesning ved rolig fart**
+
+**Laveste avlesning ved høyere fart**
+
+:::
+
+::: {.link}
+
+[![](qr/belt.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#belt)
+
+**[Åpne P3 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#belt)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Partielle differensialligninger
+
+**P4**
+
+:::
+
+# Hvor skal vibrasjonsvakten stå?
+
+**Utstyr** · En motor, en lett viser, snor, papirklips og linjal.
+
+![](rigg/wave.svg){alt="En snor med ni målemerker og en liten papirklips. Ved siden av står en viser med gradteller på B."}
+
+## Bygg og prøv
+
+Fest en lett viser på motor B uten pådrag. Sett en linjal ved spissen. Fest en lett snor med endene like høyt, 80 cm fra hverandre.
+
+1. Vis **grader dreid** i Brick Studio. Flytt viseren for hånd 1 cm opp og ned. Kan dere finne tilbake til null?
+2. Lag en liten bøy med en løs papirklips. Hold viseren ved snora uten å dytte på den. Bruk liten spenning.
+
+## Bytt roller
+
+La en venn flytte klipsen litt. Hvilke to steder ville dere målt for å oppdage endringen?
+
+::: {.log}
+
+**Vinkel da spissen var i nullhøyde**
+
+**Vinkel da spissen var 1 cm høyere**
+
+:::
+
+::: {.link}
+
+[![](qr/wave.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#wave)
+
+**[Åpne P4 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#wave)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Diskret matematikk
+
+**D1**
+
+:::
+
+# Må støvsugeren både starte og stoppe?
+
+**Utstyr** · Trykksensor, fargesensor og et lyst og et mørkt kort.
+
+![](rigg/vacuum.svg){alt="En knapp viser full beholder. Et mørkt kort viser skittent gulv. Begge er koblet til en EV3 med statuslys."}
+
+## Bygg og prøv
+
+Bygg en kontrollpult med trykksensor 1 og en holder til fargesensor 3. La motorene være av. Lampen spiller rollen som motor.
+
+1. Få lyset til å skifte i Brick Studio når dere trykker på 1. Slipp. Hva skjer?
+2. Vis målt lys fra 3. Finn et skille mellom lyst og mørkt kort.
+
+## Bytt roller
+
+Trykk og hold mens en venn bytter kort. Vis «full» og «skittent» samtidig. Hva vil dere at roboten skal gjøre?
+
+::: {.log}
+
+**Inngangene vi valgte**
+
+**Beskjeden vi forventer**
+
+:::
+
+::: {.link}
+
+[![](qr/vacuum.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#vacuum)
+
+**[Åpne D1 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#vacuum)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Diskret matematikk
+
+**D2**
+
+:::
+
+# Virker én innstilling i alle høyder?
+
+**Utstyr** · Fargesensor, linjal og to ganske like gråkort.
+
+![](rigg/threshold.svg){alt="Samme kort leses fra tre høyder. Mål fra undersiden av sensoren til kortet."}
+
+## Bygg og prøv
+
+Bygg et stativ der fargesensor 3 kan festes i tre høyder. Lag en liten skjerm mot sidelys.
+
+1. Vis **reflektert lys** i Brick Studio. Legg ett grått kort under sensoren.
+2. Flytt sensoren ett hull opp. Gjett om tallet blir større eller mindre. Prøv.
+
+## Bytt roller
+
+La en venn velge høyde og kort uten å si hvilket. Klarer dere å kjenne igjen kortet fra ett tall?
+
+::: {.log}
+
+**Kortet i laveste høyde**
+
+**Samme kort i høyeste høyde**
+
+:::
+
+::: {.link}
+
+[![](qr/threshold.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#threshold)
+
+**[Åpne D2 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#threshold)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Diskret matematikk
+
+**D3**
+
+:::
+
+# Hvilke skuffer blir glemt?
+
+**Utstyr** · En stor motor, en lett peker, et ark og en blyant.
+
+![](rigg/carousel.svg){alt="Tolv merker rundt en skive med en lett peker på akselen til B. En plass er 30 grader."}
+
+## Bygg og prøv
+
+Tegn en papirskive med tolv like felt på et bord. Nummerer fra 0 til 11. Fest en lett peker rett på motor B.
+
+1. La motoren være av. Nullstill ved 0 i Brick Studio. Vis **grader dreid** på B.
+2. Flytt pekeren for hånd én plass. Ser dere omtrent 30°? Hvilken vei teller den opp?
+
+## Bytt roller
+
+La en venn velge en skuff. Pek for hånd fra 0 til skuffen. Kan den andre finne nummeret ved å lese vinkelen?
+
+::: {.log}
+
+**Motorvinkel i grader**
+
+**Skuffen vi gjettet og skuffen vi traff**
+
+:::
+
+::: {.link}
+
+[![](qr/carousel.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#carousel)
+
+**[Åpne D3 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#carousel)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
+
+:::: {.card}
+
+::: {.strip}
+
+IMAG2024    /    Diskret matematikk
+
+**D4**
+
+:::
+
+# Er korteste vei raskest?
+
+**Utstyr** · To motorer med hjul, støttehjul, fargesensor og mørk teip.
+
+![](rigg/routes.svg){alt="En vogn med sensor 3 kjører mot en mørk stripe. Én etappe er 45 cm."}
+
+## Bygg og prøv
+
+Bygg en vogn med to drivhjul og fargesensor 3 vendt ned. Teip én bred mørk stoppstripe på lyst gulv.
+
+1. Slå av motorpådraget. Vis **reflektert lys** i Brick Studio. Skyv vogna fra gulv til teip. Velg et tall som skiller dem.
+2. Sett vogna 45 cm unna. Kjør rolig til mørkt felt med egen tidsstopp. Klarer den å stoppe på stripa?
+
+## Bytt roller
+
+Flytt teipen og prøv verdien fra første forsøk. Kan en venn finne teipen ved å se på tallet alene?
+
+::: {.log}
+
+**Avlesning på lyst gulv**
+
+**Avlesning på stoppstripa**
+
+:::
+
+::: {.link}
+
+[![](qr/routes.svg){alt="Åpne oppdraget"}](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#routes)
+
+**[Åpne D4 i nettleseren](https://aacchhee.github.io/ctm-demo/pages/ev3-imag2024.html#routes)**
+
+Finn Tilbake på EV3 før dere starter. Bruk lav fart og tidsstopp med motor. Lagre programmet.
+
+:::
+
+::::
