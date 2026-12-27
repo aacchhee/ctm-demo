@@ -1,24 +1,36 @@
-### D3 · Hvilke pakker blir aldri hentet? {#carousel}
+::::: {.details .ev3-job #carousel title="[D3]{.nr} [Hvilke skuffer blir glemt?]{.case} [Bygg en karusell · modulær aritmetikk]{.gear}"}
 
-En karusell har tolv skuffer. Den gamle styringen hopper fire plasser hver gang. Verkstedet tilbyr ett ekstra hopp på enten fem eller seks plasser. Velg den billigste oppgraderingen som lar dere nå alle skuffer og lever en test som avslører ett mistet trinn.
+Karusellen hopper fire plasser av gangen. Dere får kjøpe ett hopp til, på fem eller seks plasser. Kan dere nå alle tolv skuffer?
 
-::: {.panel-tabset}
+:::: {.panel-tabset}
 
-#### Oppdrag og målinger {#carousel-lab}
+### 1. Bygg og prøv {#carousel-lab}
 
-##### Verksted i Brick Studio
+#### Start med EV3
 
-Legg en tolvdelt papirskive rundt en stor motor på B og fest en lett peker direkte på akselen. Dere trenger ikke flytte lasten. Nullstill én gang ved skuff 0. Bruk korte bevegelser med lav fart og les av grader. Velg nærmeste merke etter hver stans, og logg både planlagt nummer og faktisk vinkel. Marker plassene fysisk slik at en løs peker kan oppdages. Kontroller én runde med 30° per plass uten å finjustere enkelthopp. Er en avlesning halvveis, merk den som usikker. Hold fingre unna pekeren. Bordplass 50 × 50 cm.
+Tegn en papirskive med tolv like felt på et bord. Nummerer fra 0 til 11. Fest en lett peker rett på motor B.
 
-##### Før dere åpner kodevinduet
+![](../assets/ev3/rigg/carousel.svg){alt="Tolv merker rundt en skive med en lett peker på akselen til B. En plass er 30 grader." fig-align="center"}
 
-Et hopp $k$ fra $i$ på en skive med $n$ plasser ender i $(i+k)\bmod n$. List opp alle plasser dere treffer fra null med hopp på fire. Hva er forskjellen mellom å veksle fast mellom to hopp og å velge hopp fritt?
+1. La motoren være av. Nullstill ved 0 i Brick Studio. Vis **grader dreid** på B.
+2. Flytt pekeren for hånd én plass. Ser dere omtrent 30°? Hvilken vei teller den opp?
 
-#### Fra modell til Python {#carousel-code}
+#### Første tur
 
-##### Ett regnestykke om gangen
+- Sett pekeren på 0 og nullstill én gang. Hold fingrene unna. Kjør én rolig runde i korte trinn. Sjekk merkene uten å finjustere hvert hopp.
+- Prøv så hopp på fire plasser. Logg bestilling, motorvinkel og merket pekeren faktisk treffer. Marker halve treff som usikre.
 
-Fullfør `neste(i, k, n)` for et positivt antall plasser n. Returner neste plass med `%` slik at svaret er mellom 0 og n-1, også for negative k. Bruk `return` for å gi svaret tilbake. Erstatt `pass` med din egen kode.
+**Klar for Python?** Les opp skuffene dere besøkte fram til første gjentakelse. Stemmer loggen med pekeren?
+
+[Gå videre til Python](#carousel-code)
+
+### 2. Python {#carousel-code}
+
+Bytt ut `pass`. Bruk `return` og trykk **Sjekk**. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.
+
+#### Hvor havner pekeren?
+
+Et hopp på $k$ fra plass $i$ ender i $(i+k)\bmod n$. Prøv fra 11 med et hopp fram og fra 0 med et hopp bakover. Bruk `%` i funksjonen.
 
 ```{.py-exercise}
 #| label: ev3-carousel-first
@@ -33,9 +45,9 @@ check(neste(1, -4, 12), 9)
 check(neste(0, 12, 12), 0)
 ```
 
-##### Gitte prøvedata
+#### Finn en vei fra 0 til 1
 
-Hopp på fem koster to driftsenheter. Fire og seks koster én. Du kan velge fritt blant de to installerte hoppene. Finn en vei fra 0 til 1 før du kjører.
+Hopp på fire og seks koster ett poeng. Fem koster to. Gjett hvor eksemplet ender før dere kjører.
 
 ```{.pyodide-python}
 #| label: ev3-carousel-investigate
@@ -46,28 +58,33 @@ for hopp in [4, 5, 4]:
     print(plass)
 ```
 
-##### Nå eier dere beregningen
+#### Sammenlign styringer i VS Code
 
-Skriv Euklids algoritme med en løkke som erstatter $(a,b)$ med $(b,a\bmod b)$ til $b=0$. Lag deretter en funksjon som lister alle plasser ett fast hopp når før det gjentar seg. Sammenlign med $n/\gcd(n,k)$ for $n=8,\ldots,24$. Bevis formelen ved å dele $mk$ og $n$ på største felles divisor i kravet om retur til null.
+1. Skriv Euklids algoritme. Erstatt $(a,b)$ med $(b,a\bmod b)$ til $b=0$.
+2. Tell hvor mange plasser ett fast hopp besøker før gjentakelse for $n=8,\ldots,24$. Sammenlign med $n/\gcd(n,k)$. Bevis formelen fra kravet $n\mid mk$ for retur etter $m$ hopp.
+3. Start med mengden `{0}`. Legg til alle etterfølgere med de to tillatte hoppene til mengden slutter å vokse. Sammenlign tilbudene.
+4. Prøv en billig styring som veksler fast, først fire, så fem. Når har både plass og neste hopp gjentatt seg?
 
-For to hopp, start med en mengde som bare inneholder 0. Legg begge mulige etterfølgere til fra alle kjente plasser. Fortsett til mengden slutter å vokse. Vis hvorfor bare ett tilbud virker. Sammenlign fri styring med en billig timer som veksler fast mellom fire og fem, med fire først. Hva utgjør en gjentatt tilstand når neste hopplengde avhenger av turens nummer? Skriv en konkret kjøreplan som besøker alle de tolv skuffene. Lag deretter en annen gyldig plan for samme styring. Sammenlign samlet driftskostnad og største pekerfeil for planene. Må dere velge ulikt hvis presisjon betyr mer enn kostnad? Optimalitet er valgfritt.
+[Gå videre til ny prøve](#carousel-research)
 
-#### Blindtest og egen påstand {#carousel-research}
+### 3. Ny prøve {#carousel-research}
 
-##### Din påstand
+#### Klarer dere å finne feilen?
 
-La en annen student utelate nøyaktig én plass i ett av hoppene i styringen. Behold den opprinnelige bestillingslisten. La Python finne første avvik mellom bestillingen og loggen. Bruk korteste avstand rundt skiven, slik at 11 og 0 ligger én plass fra hverandre. Finn avviket fra motorloggen og sammenlign med skivemerkene. Kan dere påvise en peker som glir mens selve motoren går riktig?
+1. Velg oppgradering og lag to kjøreplaner som besøker alle skuffer. Kjør begge. Sammenlign poeng og største pekerfeil.
+2. En venn forkorter ett hopp med én plass. Behold opprinnelig bestilling. Finn første avvik i motorloggen med Python. Husk at 11 og 0 er naboer.
+3. Kontroller mot skivemerkene. Hva ville dere sett hvis bare pekeren gled?
 
-##### Minstekrav til en etterprøvbar beslutning
+**Vis** hvilke skuffer hvert tilbud når, beviset for vilkårlig $n$ og første feil ved passering av null.
 
-Vis hvilke skuffer hver styring faktisk når. Lever et argument for alle n og finn første feil i en ukjent logg, også ved passering av null.
+**Til muntlig.** Hvorfor er 17 skivestørrelser utilstrekkelig som bevis? Hvor bruker du at to tall er innbyrdes primiske?
 
-**Individuell muntlig prøve.** Hvorfor gir en test for 17 skivestørrelser ingen garanti for alle størrelser? Hvor bruker du at to tall er innbyrdes primiske? Vis til en del av programmet eller forsøket du selv har laget.
+#### Åpent problem
 
-##### Åpent problem
+Hva er billigste runde som besøker alle skuffer og ender ved start? Finn en nedre grense.
 
-Hva er billigste lukkede runde som besøker alle skuffene med valgfri rekkefølge og kostnadene over? Gi en nedre grense.
+::::
 
-:::
+[Lenke til oppdraget](#carousel) · [Velg et annet](#valg) · [Innlevering](#arbeid)
 
-[Tilbake til prosjektvalget](#valg) · [Arbeidsplan og innlevering](#arbeid)
+:::::

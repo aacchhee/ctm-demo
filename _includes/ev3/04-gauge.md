@@ -1,26 +1,44 @@
-### F4 · Kan vi godkjenne sylinderen? {#gauge}
+::::: {.details .ev3-job #gauge title="[F4]{.nr} [Kan vi godkjenne sylinderen?]{.case} [Bygg en måler · Taylor og usikkerhet]{.gear}"}
 
-En leverandør selger sylindriske emner. Hvert emne skal oppta minst 900 cm³ i en holder. En dyr kontroll krever manuell oppmåling. Lag en port som kan godkjenne, avvise eller sende videre til kontroll. Den må noen ganger tørre å velge.
+En boks må ha ytre volum på minst 900 cm³. Det koster å måle på nytt. Det koster mer å godkjenne feil boks.
 
-::: {.panel-tabset}
+:::: {.panel-tabset}
 
-#### Oppdrag og målinger {#gauge-lab}
+### 1. Bygg og prøv {#gauge-lab}
 
-##### Verksted i Brick Studio
+#### Start med EV3
 
-Bygg en liten skyvelære der en bevegelig plate trekker et bånd over et målehjul på motor B. La motoren være uten pådrag. Bruk eventuelt en lett snor uten overlapp rundt en fast trommel. En alternativ rigg er en bred, flat skyveplate foran en fast ultralydsensor. Mål avstanden til platen, aldri ekko direkte fra en rund vegg. Kontroller med linjal ved minst tre lengder. Gjenta fra begge retninger. Finn omregning til cm og en praktisk grense for avvik i forsøket.
+Bygg en skyvelære med én fast og én flyttbar plate. La en stram snor dreie en trommel på motor B uten pådrag.
 
-Hvis trommelen glipper, prøv den flate platen eller kontroller hver avlesning parallelt med linjal. Bruk samme rigg til ytre diameter og høyde på tre runde bokser eller papirsylindre. Mål hver dimensjon tre ganger. Modellér ytre volum. Et bord på 80 × 60 cm er nok.
+![](../assets/ev3/rigg/gauge.svg){alt="En eske klemmes lett mellom to plater. En snor forbinder den flyttbare platen med trommelen på B." fig-align="center"}
 
-##### Før dere åpner kodevinduet
+1. Vis **grader dreid** på B i Brick Studio. Skyv den løse platen 1 cm. Hva skjer med tallet?
+2. Skyv tilbake. Kommer dere til samme tall? Prøv med en LEGO-kloss mellom platene.
 
-Bruk $V(d,h)=\pi d^2h/4$. Hva gir størst endring ved $d=10$ cm og $h=12$ cm, én mm ekstra diameter eller én mm ekstra høyde? Finn begge partiellderiverte med enheter.
+::: {.details title="Glipper snora?"}
 
-#### Fra modell til Python {#gauge-code}
+Legg den uten overlapp. Eller la en fast ultralydsensor på 4 måle mot en bred, flat skyveplate. En rund boks kan sende ekkoet i feil retning.
 
-##### Ett regnestykke om gangen
+:::
 
-Fullfør `volum(d, h)` for en sylinder når diameter og høyde er oppgitt i cm. Bruk `math.pi` og returner cm³. Bruk `return` for å gi svaret tilbake. Erstatt `pass` med din egen kode.
+#### Fra vinkel til centimeter
+
+- Kontroller ved tre kjente lengder med linjal. Nærm dere fra begge sider. Finn omregningen og største avvik.
+- Mål diameter og høyde tre ganger på hver av tre bokser. Bruk samme rigg. Anslå feilgrensene $a$ og $b$ i cm.
+
+**Klar for Python?** Lag en rad per boks med diameter, høyde og de to feilgrensene.
+
+[Gå videre til Python](#gauge-code)
+
+### 2. Python {#gauge-code}
+
+Bytt ut `pass`. Bruk `return` og trykk **Sjekk**. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.
+
+#### Hvilken millimeter betyr mest?
+
+Bruk $V(d,h)=\pi d^2h/4$. Finn begge partiellderiverte med enheter. Ved $d=10$ og $h=12$ cm, hva gir størst utslag, 1 mm ekstra diameter eller høyde?
+
+Bruk `math.pi` og returner volum i cm³.
 
 ```{.py-exercise}
 #| label: ev3-gauge-first
@@ -36,9 +54,9 @@ check(volum(4, 3), 37.69911184307752, tol=1e-6)
 check(volum(0, 4), 0)
 ```
 
-##### Gitte prøvedata
+#### Fire prøvebokser
 
-Her er fire oppdiktede målepar. Regn først på et positivt og et negativt avvik. Hvilke endepunkter gir minste mulige volum?
+Forutsi hvilke endepunkter som gir minst volum. Sjekk særlig boks fire.
 
 ```{.pyodide-python}
 #| label: ev3-gauge-investigate
@@ -49,26 +67,35 @@ for d, h in maal:
     print("Mulig diameter", d-a, d+a, "mulig høyde", h-b, h+b)
 ```
 
-##### Nå eier dere beregningen
+#### Egen måler i VS Code
 
-Skriv en funksjon som gir det lineære Tayloranslaget ved endringer $u,v$ i diameter og høyde. Utvid deretter $V(d+u,h+v)$ og finn restleddet nøyaktig. Vis hvordan du kan binde det for $|u|\le a$ og $|v|\le b$. Lag en funksjon som klassifiserer hele intervallet med lineær del og restgrense. Sammenlign med eksakt minimum og maksimum i rektangelet. Krev positiv diameter og høyde i hele rektangelet. Grensen 900 cm³ er godkjent. Forklar hvilke målinger som kan avgjøres bare ved å se på endepunktene.
+1. Skriv en funksjon for lineært Tayloranslag når målene endres med $u,v$. Utvid $V(d+u,h+v)$ og finn det eksakte restleddet.
+2. Begrens resten når $|u|\le a$ og $|v|\le b$. Kontroller at alle mulige mål er positive.
+3. Bruk lineær del og restgrense til å finne et volumintervall. Godkjenn hvis hele intervallet er minst 900. Avvis hvis alt er under. Ellers må dere måle igjen.
+4. Sammenlign med eksakt minimum og maksimum i hjørnene. Får boks fire samme svar?
 
-#### Blindtest og egen påstand {#gauge-research}
+[Gå videre til ny prøve](#gauge-research)
 
-##### Din påstand
+### 3. Ny prøve {#gauge-research}
 
-En manuell kontroll koster 1 poeng, en feil avvisning 5 og en feil godkjenning 20. Velg sikkerhetsmargin ut fra kalibreringen og lås regelen før en annen student leverer tre ukjente bokser, minst én nær grensen. Bruk lærerens mål som referanse i spillet. Kontrollmål med linjal. Oppgi hvor ofte dere kunne treffe en avgjørelse. Sammenlign poengsummen med alltid å kontrollmåle. Oppgi også hva dere måtte anta for å kunne stole på grensen. Hvis alle blir sendt til kontroll, velg hvilken måling dere vil forbedre og test effekten numerisk.
+#### Hvor dyr er forsiktighet?
 
-##### Minstekrav til en etterprøvbar beslutning
+Riktig avgjørelse gir 0 poeng, ny kontroll 1, feil avvisning 5 og feil godkjenning 20. Lavest sum vinner.
 
-Vis minst ett eksempel på et usikkert emne. Bruk også det fjerde regneeksemplet til å sammenligne eksakt kontroll med restgrensen. Tell kontrollkostnader og feil på nye emner. Skill modellens restgrense fra usikkerheten i målingene.
+1. Velg feilmarginer før en annen gruppe kommer med tre ukjente bokser. Be om én nær grensen.
+2. Mål med EV3. Gi hver boks et svar før dere ser lærerens referansemål.
+3. Sammenlign summen med å sende alt til kontroll. Hvis dere alltid ber om kontroll, halver én målefeil i programmet. Hjelper det?
 
-**Individuell muntlig prøve.** Kan en korrekt restgrense redde en feilkalibrert skyvelære? Hvilken del av feilen er faktisk begrenset? Vis til en del av programmet eller forsøket du selv har laget.
+**Vis** en usikker boks, boks fire og poengregnskapet. Skill mellom målefeil og feilen i Tayloranslaget.
 
-##### Åpent problem
+**Til muntlig.** Kan en riktig restgrense redde en feilkalibrert måler?
 
-Hva bør dere betale mest for å forbedre, diameteren eller høyden, hvis emnene kommer i ulike proporsjoner?
+#### Åpent problem
 
-:::
+Hvilket mål bør dere forbedre først når boksene har ulike proporsjoner?
 
-[Tilbake til prosjektvalget](#valg) · [Arbeidsplan og innlevering](#arbeid)
+::::
+
+[Lenke til oppdraget](#gauge) · [Velg et annet](#valg) · [Innlevering](#arbeid)
+
+:::::

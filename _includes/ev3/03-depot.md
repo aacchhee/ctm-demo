@@ -1,24 +1,39 @@
-### F3 · Hvor skal vi sette laderen? {#depot}
+::::: {.details .ev3-job #depot title="[F3]{.nr} [Hvor skal laderen stå?]{.case} [Bygg en ordreteller · optimering med rand]{.gear}"}
 
-På et minilager går en vogn alltid tilbake til samme ladeplass. Fargede ordre viser hvor den må hente neste vare. Montøren kan bore ett hull innenfor en avgrenset plate. Drift vil ha lave gjennomsnittskostnader, mens nattskiftet frykter den lengste turen. Hvilket hull vil dere merke?
+Montøren får bore ett hull. Drift vil spare på de mange korte turene. Nattvakta vil slippe den lengste turen. Velg en ladeplass.
 
-::: {.panel-tabset}
+:::: {.panel-tabset}
 
-#### Oppdrag og målinger {#depot-lab}
+### 1. Bygg og prøv {#depot-lab}
 
-##### Verksted i Brick Studio
+#### Start med EV3
 
-Teip et kart på 1,2 × 1,2 m. Røde, blå og gule stasjoner ligger ved (0,0), (100,0), (0,100) i cm. Merk monteringsplaten med $20\le x\le60$ og $20\le y\le70$. Bygg en kortleser med fargesensor på 3. Bruk én registrering per kort og vent på tomt felt før neste ordre. Prøv også et kort som holdes i ro. La en annen gruppe forberede to bunker på 20 kort med minst én rød ordre i den første bunken. Bruk én til å velge plass og én til blindtest. Sammenlign med opptelling for hånd. Legg en LEGO-brikke ved hver aktuell ladeplass og mål avstandene med snor. Vogna kan være håndført.
+Bygg en holder til fargesensor 3. Lag en åpning der dere kan skyve inn ett rødt, blått eller gult kort.
 
-##### Før dere åpner kodevinduet
+![](../assets/ev3/rigg/depot.svg){alt="Tre kort passerer en leser. Tre stasjoner omgir en skravert monteringsplate på et kart." fig-align="center"}
 
-Bedriften priser lange turer ekstra. Avtalt poengsum er $F(x,y)=\sum_i n_i[(x-x_i)^2+(y-y_i)^2]$, der $n_i$ er antall ordre ved stasjon $i$. Dette er en kostnadsregel, ikke en fysisk energilov. Prøv først én rød og én blå ordre på en rett linje. Hvorfor er midten best?
+1. Vis fargen på EV3 i Brick Studio. Skyv inn rødt. Hva vises når dere tar det bort?
+2. Tell ett kort om gangen. Hold et kort stille i fem sekunder. Ble det én ordre? Vent på tom åpning før neste.
 
-#### Fra modell til Python {#depot-code}
+#### Lag et minilager
 
-##### Ett regnestykke om gangen
+- Teip opp et kart på 1,2 × 1,2 m. Merk rødt ved $(0,0)$, blått ved $(100,0)$ og gult ved $(0,100)$ i cm.
+- Marker området der dere får bore, $20\le x\le60$ og $20\le y\le70$.
+- Be en venn lage to bunker med 20 kort. Minst ett rødt må være med i første bunke. Spar den andre.
 
-Fullfør `kost(x, y, a, b)`. Returner kvadrert avstand fra (x,y) til (a,b) i cm². Bruk `return` for å gi svaret tilbake. Erstatt `pass` med din egen kode.
+**Klar for Python?** Les første bunke. Tell for hånd også. Har dere tre tall som summerer til 20?
+
+[Gå videre til Python](#depot-code)
+
+### 2. Python {#depot-code}
+
+Bytt ut `pass`. Bruk `return` og trykk **Sjekk**. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.
+
+#### Hva koster én tur?
+
+En rød og en blå ordre ligger på samme linje. Hvorfor er midten best når hver tur koster avstanden i andre potens?
+
+Returner kvadrert avstand fra `(x,y)` til `(a,b)` i cm².
 
 ```{.py-exercise}
 #| label: ev3-depot-first
@@ -33,9 +48,9 @@ check(kost(1, 2, 1, 2), 0)
 check(kost(2, 1, 5, 1), 9)
 ```
 
-##### Gitte prøvedata
+#### Prøv et skift
 
-Hva skjer med favorittstedet hvis to blå ordre blir gule? Undersøk først dette konstruerte skiftet.
+Bytt to blå ordre til gule. Hvor tror dere laderen bør flyttes?
 
 ```{.pyodide-python}
 #| label: ev3-depot-investigate
@@ -46,26 +61,36 @@ for i in range(3):
     print(stasjoner[i], antall[i])
 ```
 
-##### Nå eier dere beregningen
+#### Egne ordre i VS Code
 
-Skriv en funksjon som summerer kostnaden og en løkke som finner billigste hele cm på platen. Regn ut gradienten, finn det frie kritiske punktet og bruk andrederiverttesten. Finn så minimum på hver av fire kanter med endepunkter. Sjekk mot programmet. Vis nivåkurver eller et snitt gjennom valgt sted. Finn også plasseringen som minimerer største enkeltavstand på det samme cm-nettet. Ta med alle tre stasjoner i dette siste målet, selv om et skift har null besøk ved én av dem. Start med to løkker, for x in range(20,61) og for y in range(20,71). Lagre både beste verdi hittil og punktet som ga den.
+La $n_i$ være antall ordre ved stasjon $i$. Bedriften gir lange turer ekstra vekt.
 
-#### Blindtest og egen påstand {#depot-research}
+$$F(x,y)=\sum_i n_i[(x-x_i)^2+(y-y_i)^2]$$
 
-##### Din påstand
+1. Skriv en funksjon for $F$. Søk over alle hele cm på platen med to løkker. Lagre laveste verdi og punktet som ga den.
+2. Finn det frie kritiske punktet fra gradienten. Klassifiser det med andrederiverttesten. Undersøk også alle fire kanter og endepunktene. Stemmer minimum med søket? Tegn et snitt.
+3. Finn så punktet som gir kortest mulig **lengste tur** på samme rutenett. Ta med alle tre stasjoner, også de uten ordre.
 
-Velg én av plassene og oppgi hvor mye dere er villige til å betale for kortere verstefall. Åpne neste ordrebunke og beregn poengtapet sammenlignet med om dere hadde kjent denne bunken. Beregn også poengtapet for alternativet dere forkastet. Prøv å endre én feillest ordre. Endrer det anbefalingen?
+[Gå videre til ny prøve](#depot-research)
 
-##### Minstekrav til en etterprøvbar beslutning
+### 3. Ny prøve {#depot-research}
 
-Vis kostnad og lengste tur for to plasseringer på samme nye ordrebunke. Oppgi hvilket alternativ dere forkastet og hva valget kostet.
+#### Bor ett hull
 
-**Individuell muntlig prøve.** Når kan du flytte det frie minimumet rett til nærmeste punkt på platen? Hva i formelen gir denne egenskapen? Vis til en del av programmet eller forsøket du selv har laget.
+1. Legg en brikke ved hver kandidat. Kontroller lengste tur med snor. Hvor mange poeng vil dere ofre for å korte den ned?
+2. Velg plass. Les bunke to med EV3. Regn ut kostnad og lengste tur for begge kandidater.
+3. Finn det beste punktet for den nye bunken. Hva kostet det å velge på forhånd? Endre én feillest ordre og test igjen.
 
-##### Åpent problem
+**Vis** to plasseringer på kartet, prisforskjellen og valget dere vil forsvare.
 
-Hvor mange feilklassifiserte kort tåler avgjørelsen før dere ville flyttet ladeplassen?
+**Til muntlig.** Når kan dere flytte det frie minimumet til nærmeste punkt på platen? Hvorfor?
 
-:::
+#### Åpent problem
 
-[Tilbake til prosjektvalget](#valg) · [Arbeidsplan og innlevering](#arbeid)
+Hvor mange feilleste kort tåler beslutningen før dere vil flytte laderen?
+
+::::
+
+[Lenke til oppdraget](#depot) · [Velg et annet](#valg) · [Innlevering](#arbeid)
+
+:::::

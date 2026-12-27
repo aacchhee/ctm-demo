@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 174" width="560" height="174" font-family="DejaVu Sans, sans-serif" font-weight="bold">
+<rect x="0" y="0" width="560" height="174" rx="12" fill="#f2f7f8" stroke="none" stroke-width="2"/>
+<g transform="translate(104 77)">
+<rect x="-22" y="0" width="44" height="35" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<text x="0" y="24" fill="#18364a" font-size="18" text-anchor="middle">3</text>
+<rect x="-11" y="35" width="22" height="7" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<path d="M-6 43L-15 61H15L6 43Z" fill="#f9aa91" stroke="none" stroke-width="0" stroke-dasharray="none" stroke-linejoin="round"/>
+</g>
+<rect x="46" y="140" width="116" height="11" rx="4" fill="#909fa6" stroke="#18364a" stroke-width="2"/>
+<text x="104" y="63" fill="#18364a" font-size="18" text-anchor="middle">Lav</text>
+<path d="M133 119V139" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="4 2" stroke-linejoin="round"/>
+<g transform="translate(279 56)">
+<rect x="-22" y="0" width="44" height="35" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<text x="0" y="24" fill="#18364a" font-size="18" text-anchor="middle">3</text>
+<rect x="-11" y="35" width="22" height="7" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<path d="M-6 43L-15 61H15L6 43Z" fill="#f9aa91" stroke="none" stroke-width="0" stroke-dasharray="none" stroke-linejoin="round"/>
+</g>
+<rect x="221" y="140" width="116" height="11" rx="4" fill="#909fa6" stroke="#18364a" stroke-width="2"/>
+<text x="279" y="42" fill="#18364a" font-size="18" text-anchor="middle">Middels</text>
+<path d="M308 98V139" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="4 2" stroke-linejoin="round"/>
+<g transform="translate(454 35)">
+<rect x="-22" y="0" width="44" height="35" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<text x="0" y="24" fill="#18364a" font-size="18" text-anchor="middle">3</text>
+<rect x="-11" y="35" width="22" height="7" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<path d="M-6 43L-15 61H15L6 43Z" fill="#f9aa91" stroke="none" stroke-width="0" stroke-dasharray="none" stroke-linejoin="round"/>
+</g>
+<rect x="396" y="140" width="116" height="11" rx="4" fill="#909fa6" stroke="#18364a" stroke-width="2"/>
+<text x="454" y="21" fill="#18364a" font-size="18" text-anchor="middle">Høy</text>
+<path d="M483 77V139" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="4 2" stroke-linejoin="round"/>
+</svg>

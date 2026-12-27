@@ -1,16 +1,29 @@
-### F2 · Holder én tank på sykkelveien? {#drain}
+::::: {.details .ev3-job #drain title="[F2]{.nr} [Holder én tank på sykkelveien?]{.case} [Skyv en sensor over et kart · volum fra en flate]{.gear}"}
 
-Etter regn skal kommunen sende en vannsuger med 10 liters volum. To liter må være ledige som sikkerhetsmargin, så dere kan ta med 8 liter per tur. To målelag har de samme 15 høydene og kommer til ulik konklusjon. Dere har råd til fire nye avlesninger. Hvor vil dere bruke dem?
+Vannsugeren kan ta med 8 liter. Dere får fire ekstra målinger før dere må bestille én eller flere turer.
 
-::: {.panel-tabset}
+:::: {.panel-tabset}
 
-#### Oppdrag og målinger {#drain-lab}
+### 1. Bygg og prøv {#drain-lab}
 
-##### Verksted i Brick Studio
+#### Start med EV3
 
-Bruk sykkelveien fra fellesmodulen i målestokk 1 til 5 på et bord. Merk et felt på 80 × 40 cm med 20 cm avstand mellom merkene. Lag en håndført slede med fast sensorhøyde og refleksjon på 3. Lag fem referansekort fra lyst til mørkt. La et annet lag tilordne fem høyder, for eksempel 1000, 1004, 1008, 1012 og 1016 mm, og lage et skjult kart med disse gråtonene. Behold en lys og en mørk prøve for kontroll. Logg fem avlesninger per kort, velg en regel for å kjenne igjen kortene og mål 3 × 5 merker. Dersom to gråtoner overlapper, bytt papir eller bruk færre høyder.
+Bygg en liten slede som holder fargesensor 3 i fast høyde over bordet. Skyv den for hånd.
 
-Den andre gruppen legger også ett kort midt i hver av åtte ruter. De får bare vise dere fire av dem før beslutningen. Ved ett lag legger lærer kortene. For å holde beslutningen åpen kan læreren bruke disse femten kodede høydene, i mm og radvis, med flere plausible utfyllinger i midten.
+![](../assets/ev3/rigg/drain.svg){alt="Sleden leser kort i et nett med tre rader og fem kolonner. Et spørsmålstegn markerer et skjult midtpunkt." fig-align="center"}
+
+1. Vis **reflektert lys** fra 3 i Brick Studio. Skyv sleden fra hvitt til svart papir.
+2. Gjett hvor grått havner. Les samme kort på nytt. Hvor like ble tallene?
+
+#### Lag en tørr modell av dammen
+
+- La fem gråtoner bety 1000, 1004, 1008, 1012 og 1016 mm. Mål hvert kort fem ganger. Bytt papir hvis to høyder er vanskelige å skille.
+- Merk 3 × 5 punkter med 20 cm mellomrom på et bord. Det blir åtte ruter. Hver rute svarer til 1 m² på veien.
+- Bytt kart med et annet lag. Mål de 15 hjørnene med sleden. La kortene midt i rutene ligge skjult.
+
+::: {.details title="Til den som legger kartet"}
+
+Bruk gjerne disse høydene i hjørnene, i mm.
 
 ~~~text
 1016  1004  1000  1008  1016
@@ -18,17 +31,28 @@ Den andre gruppen legger også ett kort midt i hver av åtte ruter. De får bare
 1016  1016  1012  1016  1016
 ~~~
 
-La laget som lager terrenget tegne to mulige kart over midtpunktene før dere velger målinger. De skal ha samme femten hjørneverdier. Ett kart krever én tur, det andre minst to. Legg ved en regel, for eksempel at to nabomidtpunkter har høyst 4 mm høydeforskjell. Vis de to forslagene og regelen, men skjul hvilket kart som ble lagt. Mål bare fire midtpunkter. En ny avlesning kan være en kontroll av en usikker måling. De opprinnelige sykkelveitallene i kodevinduet er en egen kontroll. Gråtoner koder modellhøyder. Det er opptil dere å teste om avlesningene er gode nok.
+Tegn to mulige kart med åtte midtpunkter hver. Bruk bare de fem høydene. La nabomidtpunkter avvike med høyst 4 mm. Med vannstand 1008 mm skal ett kart gi høyst 8 liter, det andre mer. Regn 1 liter per mm dybde per rute.
 
-##### Før dere åpner kodevinduet
+Vis begge forslagene. Velg ett i hemmelighet og dekk til midtkortene. Læreren kan legge kartet hvis dere er alene.
 
-Hver rute i full størrelse er 1 m². Én mm dybde på 1 m² gir én liter. Vannstanden er 1008 mm. Et hjørne har høyde 1000 mm, de tre andre 1012 mm. Regn først ut fire dybder og ta gjennomsnittet. Prøv deretter gjennomsnittshøyden før dere regner ut dybden. Hvorfor kan dere få ulike svar?
+:::
 
-#### Fra modell til Python {#drain-code}
+**Klar for Python?** Skriv de 15 høydene i tre rader. Merk av punktene under 1008 mm.
 
-##### Ett regnestykke om gangen
+[Gå videre til Python](#drain-code)
 
-Fullfør `dybde(h, v)`. Returner vanndybden i mm ved høyde h og vannstand v. Tørre merker har dybde null. Bruk `return` for å gi svaret tilbake. Erstatt `pass` med din egen kode.
+### 2. Python {#drain-code}
+
+Bytt ut `pass`. Bruk `return` og trykk **Sjekk**. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.
+
+#### Én rute for hånd
+
+Hjørnene ligger på 1000, 1012, 1012 og 1012 mm. Vannet står på 1008 mm.
+
+- **A** Finn de fire dybdene. Ta gjennomsnittet.
+- **B** Ta gjennomsnittet av høydene. Finn dybden deretter.
+
+Blir det like mange liter? Fullfør `dybde` med `return`. Et tørt punkt har dybde null.
 
 ```{.py-exercise}
 #| label: ev3-drain-first
@@ -43,9 +67,9 @@ check(dybde(1012, 1008), 0)
 check(dybde(4, 4), 0)
 ```
 
-##### Gitte prøvedata
+#### Prøv på tallene fra fellesmodulen
 
-Dette er tallene fra sykkelveien i fellesmodulen. De er simulerte. Finn våte punkter før du kjører koden. Hvordan vil en endring på 1 mm i vannstand påvirke svaret?
+Dette er et eget regneeksempel. Finn de våte punktene. Hev vannstanden 1 mm.
 
 ```{.pyodide-python}
 #| label: ev3-drain-investigate
@@ -57,26 +81,32 @@ for rad in h:
     print(min(rad), max(rad))
 ```
 
-##### Nå eier dere beregningen
+#### Eget kart i VS Code
 
-Skriv funksjonen `rute(a,b,c,d,v)` som returnerer to volumanslag i liter fra fire hjørner. Skriv så to løkker som besøker alle åtte rutene én gang og summerer hvert anslag separat. Bruk først tallene over og deretter deres eget kart. Start med summene null og legg til bidraget fra én rute om gangen. Indeksene for en rute er (i,j), (i,j+1), (i+1,j) og (i+1,j+1). Tegn kanten av dammen for hånd. Estimer de to partiellderiverte av høyden ved et indre merke. Bruk virkelige meter i modellen. Stemmer retningen for bratteste fall med skissen?
+1. Skriv `rute(a,b,c,d,v)` som gir både A og B i liter. Sjekk mot håndregningen.
+2. Bruk to løkker over to rader og fire kolonner. Legg én rute om gangen til hver sum. Prøv eksempeltallene før egne høyder.
+3. Skisser dammen. Anslå begge partiellderiverte ved et indre punkt med 1 m mellom merkene. Stemmer retningen for bratteste fall med skissen?
 
-#### Blindtest og egen påstand {#drain-research}
+[Gå videre til ny prøve](#drain-research)
 
-##### Din påstand
+### 3. Ny prøve {#drain-research}
 
-Ranger rutene etter hvor mye de to anslagene spriker, eller lag en bedre regel. Velg fire målinger før dere ser de skjulte kortene. Hvor skiller terrengforslagene lag? Sammenlign deres regel med å velge rutene i fast rekkefølge fra venstre. Bestem på forhånd hvordan en ny måling vil erstatte et gammelt anslag. Avgjør om én tur holder. Hvis ikke, beregn hvor mange turer dere trenger. La en annen gruppe avsløre resten og bruk alle åtte midtpunktene som en ny tilnærming. Ingen av metodene kjenner hele flaten. Vis hva som skjer når ett kort leses som nabofargen.
+#### Kjøp fire målinger
 
-##### Minstekrav til en etterprøvbar beslutning
+1. Velg fire ruter. Hvor vil et nytt tall endre bestillingen? Avtal hvordan midtmålingen erstatter det gamle anslaget.
+2. Les bare de fire valgte midtkortene med EV3. Bestill turene før dere ser resten.
+3. Avdekk alle åtte. Beregn volum fra midtpunktene. Sammenlign valget deres med å ta de fire første rutene i leserekkefølge. Hva om ett kort ble lest som nabofargen?
 
-Pek ut de fire valgte rutene og begrunn hvorfor dere lot de andre vente. Oppgi to volumanslag, antall turer før avsløringen og hva dere ville ha endret etterpå.
+**Vis** begge volumanslagene, de fire valgene og om dere ville endret bestillingen.
 
-**Individuell muntlig prøve.** Hva antar dere om høyden mellom merkene? Kan en oversett grop snu bestillingen selv om alle kortene ble lest riktig? Vis til en del av programmet eller forsøket du selv har laget.
+**Til muntlig.** Hvordan kan en grop mellom merkene endre svaret når alle avlesningene er riktige?
 
-##### Åpent problem
+#### Åpent problem
 
-Hvor stort kan volumet bli hvis dere også vet at høyden ikke endrer seg mer enn 24 mm per meter? Kontroller først om denne antakelsen passer med kortene i deres eget forsøk.
+Hvor mye vann kan det være hvis høyden endres høyst 24 mm per meter? Passer kravet med målingene deres?
 
-:::
+::::
 
-[Tilbake til prosjektvalget](#valg) · [Arbeidsplan og innlevering](#arbeid)
+[Lenke til oppdraget](#drain) · [Velg et annet](#valg) · [Innlevering](#arbeid)
+
+:::::

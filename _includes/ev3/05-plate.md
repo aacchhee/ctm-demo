@@ -1,26 +1,41 @@
-### P1 · Hvor bør vi åpne inspeksjonsluken? {#plate}
+::::: {.details .ev3-job #plate title="[P1]{.nr} [Hvilken luke skal vi åpne?]{.case} [Bygg en kortleser · Laplace og Poisson]{.gear}"}
 
-En varmekilde kan ligge under venstre eller høyre side av en lukket plate. Dere kan måle langs kanten, men får bare åpne én luke i det indre. Lever en anbefaling om hvor luken skal ligge og hvilken kilde målingen støtter. Kan «midt på platen» være det dårligste valget?
+En varmekilde ligger til venstre eller høyre under en plate. Dere får én avlesning. Velg luken som best kan avsløre kilden.
 
-::: {.panel-tabset}
+:::: {.panel-tabset}
 
-#### Oppdrag og målinger {#plate-lab}
+### 1. Bygg og prøv {#plate-lab}
 
-##### Verksted i Brick Studio
+#### Start med EV3
 
-Bygg et lite lesestativ for refleksjon på port 3. Bruk hvitt og svart som kontroll av sensorhøyde og lysforhold. Bruk en stopplist slik at kortet hver gang går like langt inn. Mål alle fem kodekortene fem ganger og finn største avvik fra eget gjennomsnitt. Sensoren leser en kodet verdi. Varmefeltet er beregnet.
+Bygg et lesestativ med fargesensor på 3. Lag en kant som stopper kortet på samme sted hver gang.
 
-Tegn et 5 × 5 nett på et A3-ark. Rad og kolonne går fra 0 til 4. Kantverdien er 20 overalt. Bruk en liste med fem gråkort som representerer 20, 30, 40, 50 og 60. En annen gruppe velger i hemmelighet kilden (2,1) eller (2,3). De beregner feltet og gir dere det kortet som ligger nærmest verdien i ruten dere ber om. Ved nøyaktig lik avstand mellom to kort velges den høyere verdien. Bruk en liten avrunding til seks desimaler før dere velger kort. Sammenlign med målte refleksjonsområder for de fem kortene. Dere kan ikke anta lineær sammenheng mellom trykksverte og refleksjon. Gruppene kan bytte roller. Ved ett lag velger lærer. Kontroller før spillet om kortene faktisk kan skilles.
+![](../assets/ev3/rigg/plate.svg){alt="En kortleser og en plate med fem ganger fem punkter. To mulige kilder er markert i midtraden." fig-align="center"}
 
-##### Før dere åpner kodevinduet
+1. Vis **reflektert lys** i Brick Studio. Skyv inn et svart kort. Prøv så hvitt.
+2. Trekk kortet ut og sett det inn på nytt. Hvor likt blir tallet?
 
-Bruk $-\Delta u=f$ med avstand $h=1$ og fast rand. Hvert indre punkt gir $4u-V-H-O-N=h^2 f$, med venstre, høyre, øvre og nedre nabo. Kilden gir 80 i ett punkt og 0 ellers. I et mindre nett med bare ett indre punkt og randverdi 20, hva skjer ved en kilde på 40? Verifiser også $u=x+y$ for Laplace og $u=2-x^2-y^2$ for $f=4$ ved derivasjon med tilhørende randverdier.
+#### Lag en plate av papir
 
-#### Fra modell til Python {#plate-code}
+- Tegn 5 × 5 punkter på A3. Nummerer rader og kolonner fra 0. Kanten har verdi 20.
+- Bruk fem gråkort for verdiene 20, 30, 40, 50 og 60. EV3 leser lys. Python beregner temperatur.
+- Les hvert kort fem ganger. Finn middelverdi og største avvik for hvert kort. Bytt kort ved overlapp. Avstanden mellom gråtonene kan variere.
 
-##### Ett regnestykke om gangen
+**Klar for Python?** Legg kortene i tilfeldig rekkefølge. Kan en venn finne verdien fra måletabellen?
 
-Fullfør `sentrum(v, h, o, n, last)`. De fire første tallene er naboene. last er h² ganger kildestyrken. Returner den ukjente punktverdien. Bruk `return` for å gi svaret tilbake. Erstatt `pass` med din egen kode.
+[Gå videre til Python](#plate-code)
+
+### 2. Python {#plate-code}
+
+Bytt ut `pass`. Bruk `return` og trykk **Sjekk**. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.
+
+#### Ett punkt for hånd
+
+Med $-\Delta u=f$ og $h=1$ gir hvert indre punkt én ligning. $V,H,O,N$ er venstre, høyre, øvre og nedre nabo.
+
+$$4u-V-H-O-N=h^2 f$$
+
+Regn med fire naboer på 20 og en kilde på 40. Returner punktverdien når `last` er $h^2f$.
 
 ```{.py-exercise}
 #| label: ev3-plate-first
@@ -35,9 +50,9 @@ check(sentrum(1, 2, 3, 4, 0), 2.5)
 check(sentrum(0, 0, 0, 4, -4), 0)
 ```
 
-##### Gitte prøvedata
+#### To punkter i Python
 
-To indre punkter deler én kant og har tre kjente naboer hver. Forutsi hvilken verdi som blir høyest. Bytt plass på kilden og kontroller symmetrien.
+To punkter deler én kant og har tre kjente naboer hver. Hvilket blir varmest? Bytt plass på kilden.
 
 ```{.pyodide-python}
 #| label: ev3-plate-investigate
@@ -49,28 +64,37 @@ u = np.linalg.solve(A, b)
 print(u, A @ u - b)
 ```
 
-##### Nå eier dere beregningen
+#### Ni punkter i VS Code
 
-**Starthjelp.** Bruk nabolisten fra ukesoppgaven som hjelp til å fylle ut matrisen. Se [ukesoppgaven i PDE 3.5](https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-03-plate.html#weekly-problem).
+1. Nummerer de ni indre punktene radvis fra 0. Bygg en 9 × 9 matrise og en høyreside med én løkke. Legg hver kjent nabo til høyresiden. Sjekk et konstant felt uten kilde.
+2. Sett $f=80$ i punkt $(2,1)$ og null ellers. Løs systemet. Flytt kilden til $(2,3)$ og gjenta. Kontroller ett punkt med `sentrum`.
+3. Ranger lukene etter forskjellen mellom feltene. Gjenta etter omregning til nærmeste kort. Rund først til seks desimaler. Ved lik avstand velger dere det høyeste kortet.
 
-Nummerer de ni indre punktene radvis med k = 3*(rad-1)+kolonne-1. Start med np.zeros((9,9)) og np.zeros(9). Skriv en løkke som bygger én ligning per punkt. Legg hver kjent nabo til høyresiden, også der to kanter møtes. Sjekk en konstant løsning uten kilde. Bruk sentrum på de fire naboene til ett beregnet punkt som en uavhengig kontroll. Løs deretter begge kildetilfellene. Skriv en funksjon som rangerer lukene etter forskjellen mellom prognosene. Gjenta rangeringen etter avrunding til kort.
+**Matematisk kontroll.** Verifiser ved derivasjon at $x+y$ løser Laplace og $2-x^2-y^2$ løser Poisson med $f=4$ og tilhørende randverdier.
 
-#### Blindtest og egen påstand {#plate-research}
+**Starthjelp.** Bruk [ukesoppgaven i PDE 3.5](https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-03-plate.html#weekly-problem) som utgangspunkt.
 
-##### Din påstand
+[Gå videre til ny prøve](#plate-research)
 
-Velg luken før dere får kortet. For hver kilde, angi hvilke avlesninger som er forenlige med feilen fra kalibreringen. Dere må kunne svare «uavklart». Gjenta med den andre gruppens valg av luke på et nytt skjult tilfelle. Sammenlign med å lese i sentrum. Hva skyldes matematikken, og hva skyldes kortene?
+### 3. Ny prøve {#plate-research}
 
-##### Minstekrav til en etterprøvbar beslutning
+#### Én sjanse
 
-Lever to avlesningsprognoser for valgt luke og to for midten. Vis om gruppen kunne skille kildene etter avrunding og sensorstøy.
+1. Be en annen gruppe eller læreren velge kilde i skjul og beregne feltet.
+2. Skriv forventet måleområde for hver kilde i midten og ved favorittluken. Bruk avvikene fra kortleseren. Velg én luke.
+3. Be om kortet for luken og les det med EV3. Svar **venstre**, **høyre** eller **uavklart**. Begrunn før kilden avsløres.
+4. Prøv en ny hemmelig kilde med en luke valgt av et annet lag.
 
-**Individuell muntlig prøve.** Hvorfor kan samme rand gi to ulike løsninger her? Hvilken rolle spiller kildens plassering? Vis til en del av programmet eller forsøket du selv har laget.
+**Vis** de fire prognosene og den faktiske avlesningen. Hva mistet dere ved avrunding, og hva skyldes sensoren?
 
-##### Åpent problem
+**Til muntlig.** Hvorfor kan samme rand gi ulike felt i dette forsøket?
 
-Hvis kildestyrken også er ukjent mellom 10 og 80, kan to luker sikre et entydig svar?
+#### Åpent problem
 
-:::
+Kan to luker gi et sikkert svar når styrken også er ukjent mellom 10 og 80?
 
-[Tilbake til prosjektvalget](#valg) · [Arbeidsplan og innlevering](#arbeid)
+::::
+
+[Lenke til oppdraget](#plate) · [Velg et annet](#valg) · [Innlevering](#arbeid)
+
+:::::

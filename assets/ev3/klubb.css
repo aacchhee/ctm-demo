@@ -1,0 +1,47 @@
+/* Each illustration is a strip of three square frames, read in source order. */
+.ev3-comic, .comic-menu { --ink:#152432; --sun:#ffd759; --sea:#b5f1eb; color:var(--ink); font: 1.02rem/1.32 "DejaVu Sans", Arial, sans-serif; }
+.ev3-comic { margin:2rem 0 .6rem; scroll-margin-top:5rem; container-type:inline-size; }
+.comic-title { display:flex; align-items:center; flex-wrap:wrap; gap:.4em .9em; margin-bottom:1em; }
+.comic-title span { margin-right:auto; background:var(--sun); text-transform:uppercase; font-size:.81em; font-weight:900; letter-spacing:.04em; padding:.2em .5em; border:2px solid; transform:rotate(-2deg); }
+.comic-title strong { order:3; width:100%; font-weight:900; font-style:italic; font-size:clamp(1.65rem,4.4cqw,3rem); letter-spacing:-.05em; line-height:1.1; color:var(--ink); }
+.comic-title b { font-size:.93em; color:#085852; }
+.comic-frames,.comic-menu { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7em; }
+.comic-frame { min-width:0; display:flex; flex-direction:column; }
+.ev3-comic .art,.comic-menu .art { display:block; overflow:hidden; aspect-ratio:1; width:100%; border:2px solid var(--ink); }
+.ev3-comic .art img,.comic-menu .art img { display:block; width:300%; max-width:none; height:auto; }
+.comic-frame:nth-child(2) img { transform:translateX(-33.333333%); }
+.comic-frame:nth-child(3) img { transform:translateX(-66.666667%); }
+.comic-frame .say { background:white; font-weight:800; text-align:center; display:grid; place-items:center; position:relative; margin:0 .1em .68em; padding:.23em .4em; min-height:3.4em; border:2px solid; border-radius:48%; box-shadow:2px 2px 0 var(--ink); }
+.comic-frame .say::after { content:""; position:absolute; height:.84em; width:.84em; left:32%; background:white; border:solid var(--ink); border-width:0 2px 2px 0; bottom:-.48em; transform:skewX(-19deg) rotate(43deg); }
+.comic-frame .move { line-height:1.38; margin:.6em 0; }
+.comic-frame .move b { background:var(--sun); padding:.05em .34em; margin-right:.2em; border:1.5px solid; border-radius:50%; }
+.comic-try { padding:.52em .7em; background:var(--sea); border:2px solid; box-shadow:3px 3px 0; margin:.5em 3px .5em 0; }
+.comic-try b,.comic-stop b { margin-right:.28em; font-style:italic; }
+.comic-stop { font-size:.9em; padding:.32em 0; }
+.comic-stop b { color:#a53017; }
+.club-tip { padding:.35em 0; color:#104958; }
+.club-tip summary { font-size:.95em; }
+.comic-menu { grid-template-columns:repeat(auto-fit,minmax(min(9rem,43%),1fr)); margin:1.25em 0 2.5em; }
+.comic-menu a { text-decoration:none; color:var(--ink); font-size:.94em; }
+.comic-menu a:hover strong { text-decoration:underline; }
+.comic-menu strong { display:block; margin:.35em 0 .05em; }
+@media screen {
+  @container (max-width: 36rem) {
+    .comic-frames { grid-template-columns:1fr; }
+    .comic-frame { width:min(100%,23rem); margin:auto; }
+    .comic-frame .say { min-height:2.65em; }
+  }
+}
+@media print {
+  @page { size:A4 landscape; margin:10mm; }
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  body, #quarto-content, main.content { display:block!important; margin:0!important; padding:0!important; max-width:none!important; width:100%!important; }
+  body > :not(#quarto-content), #quarto-content > :not(main), main.content > :not(.ev3-comic):not(#valg), #valg > :not(.ev3-comic) { display:none!important; }
+  .ev3-comic { container-type:normal; display:block!important; font-size:14pt; margin:0; break-inside:avoid; break-before:page; }
+  .comic-frame .say { min-height:2.4em; font-size:1.1em; }
+  .comic-title { margin-bottom:.55em; }
+  .comic-title strong { order:0; width:auto; font-size:1.74em; }
+  .comic-title span { margin:0; transform:none; }
+  .comic-title b { margin-left:auto; }
+  .comic-try { margin:.22em 3px .35em 0; }
+}

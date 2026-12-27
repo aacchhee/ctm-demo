@@ -1,26 +1,41 @@
-### P3 · Skal vi stanse transportbåndet? {#belt}
+::::: {.details .ev3-job #belt title="[P3]{.nr} [Skal vi stanse transportbåndet?]{.case} [Trekk papir under en sensor · adveksjon]{.gear}"}
 
-En alarm skal utløses når mørkhetsgraden passerer 0,7. En operatør mener at skriveren har bleknet. En annen skylder på farten. Den tredje tror feilen ligger i programmet. Velg én kontroll som kan frikjenne minst én av dem.
+En mørk etikett passerer uten alarm. Skyldes det blekt trykk, farten eller beregningen? Finn en test som kan skille årsakene.
 
-::: {.panel-tabset}
+:::: {.panel-tabset}
 
-#### Oppdrag og målinger {#belt-lab}
+### 1. Bygg og prøv {#belt-lab}
 
-##### Verksted i Brick Studio
+#### Start med EV3
 
-Monter fargesensor 3 over et bord. Tegn to svarte felt, 14 mm brede med 24 cm mellom sentrene. Mellom dem lager dere en grå puls med en mørk, smal topp og lyse mellomrom. Marker retningen. Kalibrer lyst og svart med faste kort. Prøv ca. 2 og 4 cm/s ved 20 målinger per sekund. Bruk bare svart til referansefeltene. Sikt mot målt mørkhetsgrad 0,75–0,90 i pulstoppen og over 0,95 i merkene. Gjør farten lav nok til minst tre sammenhengende avlesninger i hvert svart felt. Kontroller på tidsserien. Trekk en lang papirstripe gjennom en føring. Logg tid og refleksjon.
+Bygg en føring på bordet med fargesensor 3 over en lang papirstripe. Trekk papiret for hånd.
 
-Gjør to tilnærmet jevne passeringer i ulik fart og én skjult prøve. I den siste velger en medstudent enten et kort rykk eller en lysere kopi av pulsen. Bruk den hvite randen og referansemerkene. Legg hvit papirhale foran og bak. Krev nøyaktig to adskilte grupper av målinger over 0,95, med lys stripe før, mellom og etter merkene. Gjenta ved tvil eller for få målinger. Bruk gjennomsnittlig tid i hver gruppe som referansetid. Merkene skal ikke utløse alarmen. Ligger største puls under terskelen allerede i den langsomme serien, lag et mørkere kort.
+![](../assets/ev3/rigg/belt.svg){alt="To svarte referansemerker med en grå etikett imellom passerer under en fast sensor." fig-align="center"}
 
-##### Før dere åpner kodevinduet
+1. Vis **reflektert lys** i Brick Studio. Trekk en svart strek under sensoren. Se hva som skjer når dere trekker raskere.
+2. Mål hvitt og svart. Lagre tid og lys i én kort logg. Kan dere finne streken i filen?
 
-Bruk $u=(R_{lys}-R)/(R_{lys}-R_{svart})$. Beregn middelhastighet fra tiden mellom midten av referansemerkene. For en fast leser i $x_s$ og jevn fart gir $u_t+cu_x=0$ løsningen $f(x_s-ct)$. Verifiser ved derivasjon for glatt $f$. En trekantpuls med topp 1 i 0 cm faller lineært til null i ±10 cm. Leseren står ved 20 cm. Når er den over 0,7 ved 10 cm/s?
+#### Gjør en etikett klar
 
-#### Fra modell til Python {#belt-code}
+- Lag to svarte merker, 14 mm brede, med 24 cm mellom sentrene. Lag en grå flekk med en mørk, smal topp mellom dem. La det være hvitt rundt hvert merke.
+- Regn om refleksjon til mørkhet med formelen under. Sikt mot 0,75–0,90 i toppen og over 0,95 i merkene.
+- Trekk jevnt ved ca. 2 og 4 cm/s. Sikt mot 20 målinger/s. Senk farten hvis et merke gir færre enn tre sammenhengende målinger.
 
-##### Ett regnestykke om gangen
+$$u=(R_{\rm lys}-R)/(R_{\rm lys}-R_{\rm svart})$$
 
-Fullfør `flytt(v, m, h, c, dt, dx)` med oppvindsmetoden. Bruk venstre nabo v ved positiv c og høyre h ved negativ c. Vekten til naboen er `abs(c)*dt/dx` og resten ligger på m. Bruk `return` for å gi svaret tilbake. Erstatt `pass` med din egen kode.
+**Klar for Python?** Finn to svarte merker og én grå topp i hver logg. Alarmgrensen er 0,7. Bare den grå flekken teller.
+
+[Gå videre til Python](#belt-code)
+
+### 2. Python {#belt-code}
+
+Bytt ut `pass`. Bruk `return` og trykk **Sjekk**. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.
+
+#### En puls på papir
+
+Vis at $u(x,t)=f(x-ct)$ løser $u_t+cu_x=0$ for glatt $f$. En trekant med topp 1 ved 0 cm faller til null ved ±10 cm. Når ser en måler ved 20 cm mer enn 0,7 ved 10 cm/s?
+
+Bruk oppvindsmetoden. Velg venstre nabo for positiv fart, høyre for negativ. Naboen får vekt `abs(c)*dt/dx` og midten resten.
 
 ```{.py-exercise}
 #| label: ev3-belt-first
@@ -35,9 +50,9 @@ check(flytt(1, 0, 0, -10, 0.1, 2), 0)
 check(flytt(0, 1, 0, 0, 1, 1), 1)
 ```
 
-##### Gitte prøvedata
+#### Regneeksempel i nettleseren
 
-Hvorfor er toppen til venstre for måleren ved start? Flytt toppen med én rute. Forutsi ny avlesning.
+Flytt toppen én rute. Forutsi målerens nye startverdi.
 
 ```{.pyodide-python}
 #| label: ev3-belt-investigate
@@ -47,15 +62,18 @@ u = [max(0, 1-abs(p)/10) for p in x]
 print("Topp", max(u), "ved måleren", u[x.index(20)])
 ```
 
-##### Nå eier dere beregningen
+#### Kan programmet viske ut toppen?
 
-**Starthjelp.** Bruk tidsløkken fra ukesoppgaven med deres egen fortegnsregel og nytt rør. Se [ukesoppgaven i PDE 5.5](https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-05-flow.html#weekly-problem).
+I VS Code lager dere en ny rad fra den gamle. Bruk null ved innløp, fri utstrømning og $|c|\Delta t/\Delta x\le1$. Bruk 10 cm/s bare i regneeksemplet.
 
-Skriv en funksjon for en ny rad med null ved innløpet og fri utstrømning ved motsatt ende. Alle naboer må komme fra gammel rad. Bruk $|c|\Delta t/\Delta x\le1$. Sammenlign avlesningen ved 2 s når $(\Delta x,\Delta t)$ er (2 cm, 0,2 s), (2 cm, 0,1 s) og (1 cm, 0,05 s). Finn også maksimum i hele tidsserien. Skriv en funksjon som finner første måling over 0,7 mellom merkene, eller melder at den mangler.
+- Prøv $(\Delta x,\Delta t)$ lik (2 cm, 0,2 s), (2 cm, 0,1 s) og (1 cm, 0,05 s).
+- Sammenlign verdien etter 2 s, høyeste verdi og om alarmen gikk.
 
-CSV-filen har kolonnene elapsed_ms og light. Del tiden i ms på 1000. Start med én liste over indeksene der signalet er over referansegrensen. To indekser med forskjell større enn én tilhører ulike grupper. Tegn inn tidene dere fant på kurven og kontroller dem visuelt.
+**Starthjelp.** Bruk [ukesoppgaven i PDE 5.5](https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-05-flow.html#weekly-problem) som utgangspunkt.
 
-I dette korte eksemplet er tidsaksen bare til testing av koden. I dette kunstige tilfellet starter målingen med hvit stripe. Pek ut de to merkene og skill dem fra selve signalet. Hva ville en alarm uten slik avgrensning rapportert?
+#### Finn merkene i en logg
+
+Kjør eksemplet. Hvilke tall ville lurt en alarm som lette på hele stripen?
 
 ```{.pyodide-python}
 #| label: ev3-belt-markers
@@ -72,7 +90,7 @@ for i in range(len(u)):
 print("Indekser per merke", grupper)
 ```
 
-Bruk samme løkke på en fil i VS Code. Erstatt 80 og 10 med egne kalibreringer. Kontroller at tiden er stigende før dere fortsetter.
+::: {.details title="Les EV3-filen i VS Code"}
 
 ```python
 import numpy as np
@@ -81,24 +99,34 @@ t = a["elapsed_ms"] / 1000
 lys = a["light"]
 ```
 
-I måledataene sammenligner dere de to regulære passeringene ved samme papirposisjon $z=24(t-t_1)/(t_2-t_1)$ cm. Behold bare intervallet fra 2 til 22 cm også når dere tester terskelen. Fjern i tillegg selve referansegruppene og overgangene til hvitt ut fra indeksene. Ved ujevn fart kan et merke ligge inne i det beregnede vinduet. Bruk 10 cm/s bare i regneeksemplet. Undersøk effekten av å beholde bare annenhver måling. Hold tidssteget i modellen fast når dere endrer måleserien.
-
-#### Blindtest og egen påstand {#belt-research}
-
-##### Din påstand
-
-Velg en diagnose og tegn inn hva som burde skje i den skjulte serien. Oppgi når én sensor gir for lite informasjon. Bruk én ekstra passering med den samme skjulte stripen ved lav, jevn fart som kontroll. Avgjør om dere vil stanse båndet, prøve på nytt eller endre beregningen.
-
-##### Minstekrav til en etterprøvbar beslutning
-
-Lever terskelutfall på de tre gitrene og på samme råserie med to utvalg av tidspunkter. Bruk kontrollpasseringen til å begrunne hva dere vet om årsaken.
-
-**Individuell muntlig prøve.** Kan et mindre tidssteg på samme romgitter fjerne et korrekt varsel? Forklar med vektene i ett steg. Vis til en del av programmet eller forsøket du selv har laget.
-
-##### Åpent problem
-
-Hvor kort mørk flekk kan dere garantere å oppdage hvis hastigheten og tidsrommet mellom gyldige målinger har kjente øvre grenser?
+Erstatt 80 og 10 i eksemplet med egne målinger. Kontroller stigende tid. Finn to atskilte grupper over 0,95 med minst tre målinger hver og hvitt før, mellom og etter. Gjenta turen ved tvil.
 
 :::
 
-[Tilbake til prosjektvalget](#valg) · [Arbeidsplan og innlevering](#arbeid)
+1. Finn gjennomsnittstidene $t_1,t_2$ i de to gruppene. Beregn middelhastigheten. Sammenlign jevne turer ved samme papirposisjon $z=24(t-t_1)/(t_2-t_1)$ cm.
+2. Bruk bare 2–22 cm. Fjern også svarte grupper og overgangene til hvitt etter indeks. Ved rykk kan de havne inne i vinduet.
+3. Finn første passering over 0,7 eller meld at den mangler. Prøv med annenhver måling fra samme fil. Hold modellen fast.
+
+[Gå videre til ny prøve](#belt-research)
+
+### 3. Ny prøve {#belt-research}
+
+#### Hva skjedde på båndet?
+
+1. En venn velger i skjul et rykk i papiret eller en lysere kopi. Tegn begge forventede kurver før dere ser loggen.
+2. Velg forklaring. Trekk den samme hemmelige stripen én gang til, sakte og jevnt.
+3. Stans båndet, endre beregningen eller be om en ny prøve. Hva kan én sensor avgjøre?
+
+**Vis** alarmutfall på tre gitter og ved to målefrekvenser. Bruk kontrollturen til å forsvare valget.
+
+**Til muntlig.** Kan et kortere tidssteg fjerne et riktig varsel på samme romgitter? Vis vektene.
+
+#### Åpent problem
+
+Hvor kort flekk oppdager dere sikkert med kjent maksimal fart og tid mellom målinger?
+
+::::
+
+[Lenke til oppdraget](#belt) · [Velg et annet](#valg) · [Innlevering](#arbeid)
+
+:::::

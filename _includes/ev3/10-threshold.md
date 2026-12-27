@@ -1,24 +1,38 @@
-### D2 · Kan vi selge én innstilling til alle? {#threshold}
+::::: {.details .ev3-job #threshold title="[D2]{.nr} [Virker én innstilling i alle høyder?]{.case} [Bygg et flyttbart lesestativ · mengder og kvantorer]{.gear}"}
 
-En leverandør vil låse én terskel i alle kortlesere. Montøren sier at én innstilling per høyde er nødvendig. Kunden godtar ingen feilsortering i en avtalt prøve. Dere må skrive nøyaktig hva dere kan love før kunden leverer nye kort.
+Kunden vil ha én innstilling for alle kortleserne. Kan dere love det, eller må montøren velge etter høyden?
 
-::: {.panel-tabset}
+:::: {.panel-tabset}
 
-#### Oppdrag og målinger {#threshold-lab}
+### 1. Bygg og prøv {#threshold-lab}
 
-##### Verksted i Brick Studio
+#### Start med EV3
 
-Bygg et stativ der sensoren på 3 kan klikkes i tre høyder. Merk høydene med LEGO-hull og mål dem med linjal. Skjerm for sidelys. Velg to klasser av grå kort som kan være vanskelige å skille. Ha tre kort i hver klasse til kalibrering og ett nytt i hver klasse til blindtest. Les alle kalibreringskort i alle høyder, to ganger i blandet rekkefølge. Lagre høyde, fasit og refleksjon. Ikke gjett fasiten fra avlesningen. Test sluttregelen på EV3 med to lysfarger og et eget signal for usikker verdi.
+Bygg et stativ der fargesensor 3 kan festes i tre høyder. Lag en liten skjerm mot sidelys.
 
-##### Før dere åpner kodevinduet
+![](../assets/ev3/rigg/threshold.svg){alt="Samme kort leses fra tre høyder. Mål fra undersiden av sensoren til kortet." fig-align="center"}
 
-Kall et kort mørkt når $R<T$ og lyst ellers. For høyde $h$ er $T(h)$ mengden av heltall fra 0 til 100 som gir riktig klasse på alle kjente kort. Prøv mørke avlesninger 12 og 18 og lyse 21 og 29. Hvor havner tallet 21? Tegn et Venn-diagram når neste høyde tillater 21, 22 og 23.
+1. Vis **reflektert lys** i Brick Studio. Legg ett grått kort under sensoren.
+2. Flytt sensoren ett hull opp. Gjett om tallet blir større eller mindre. Prøv.
 
-#### Fra modell til Python {#threshold-code}
+#### Lag et lite datasett
 
-##### Ett regnestykke om gangen
+- Mål de tre høydene. Velg fire mørke og fire lyse gråkort. Legg ett av hver type til side.
+- Les de seks andre to ganger i hver høyde. Bland rekkefølgen. Logg høyde, kjent klasse og refleksjon $R$.
 
-Fullfør `godkjent(mork, lys, t)`. mork er største mørke verdi og lys er minste lyse. Returner `True` når alle mørke er strengt under t og alle lyse minst t. Bruk `return` for å gi svaret tilbake. Erstatt `pass` med din egen kode.
+**Klar for Python?** Sjekk at dere har 36 avlesninger. Finn høyeste mørke og laveste lyse verdi i hver høyde.
+
+[Gå videre til Python](#threshold-code)
+
+### 2. Python {#threshold-code}
+
+Bytt ut `pass`. Bruk `return` og trykk **Sjekk**. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.
+
+#### Hvem får verdien på grensen?
+
+Et kort er mørkt når $R<t$, ellers lyst. Prøv mørke 12 og 18, lyse 21 og 29. Hvilke heltall $t$ fra 0 til 100 virker? Tegn et Venn-diagram med en annen høyde som tillater 21, 22 og 23.
+
+Returner `True` hvis `mork` er strengt under `t` og `lys` er minst `t`.
 
 ```{.py-exercise}
 #| label: ev3-threshold-first
@@ -33,9 +47,9 @@ check(godkjent(18, 21, 18), False)
 check(godkjent(21, 21, 21), False)
 ```
 
-##### Gitte prøvedata
+#### Prøv tre høyder
 
-Forutsi hva som er mulig ved hver høyde. Prøv så å endre den siste mørke avlesningen fra 21 til 20. Mengden set() er tom. Legg til en verdi med .add(t).
+Endre siste mørke 21 til 20. Hva skjer med mulige terskler?
 
 ```{.pyodide-python}
 #| label: ev3-threshold-investigate
@@ -45,28 +59,34 @@ for mork, lys in kort:
     print(max(mork), min(lys))
 ```
 
-##### Nå eier dere beregningen
+#### Egne kort i VS Code
 
-Skriv en funksjon som returnerer hele $T(h)$ ved hjelp av en løkke. Finn snitt og union med `&` og `|`. Lag tre forskjellige konstruerte tilfeller. I det første er én høyde umulig. I det neste virker hver høyde for seg, men intet felles tall virker. I det siste virker én felles verdi.
+1. Lag mengden $T(h)$ av alle terskler som virker i høyde $h$. Start med `set()` og bruk `.add(t)`. Finn snitt og union med `&` og `|`.
+2. Lag tre eksempler. I det første er én høyde umulig. I det andre fungerer høydene bare hver for seg. I det tredje passer én terskel for alle. Prøv også verste målefeil på ±2 prosentpoeng innenfor 0–100.
+3. La $G(h,t)$ bety at alle kort ved høyde $h$ leses riktig. Bevis én implikasjon og finn moteksempel til den omvendte.
 
-La $G(h,t)$ bety at terskelen virker på hele prøven ved høyde $h$. Sammenlign $\forall h\,\exists t\,G(h,t)$ med $\exists t\,\forall h\,G(h,t)$. Bevis én implikasjon og avkreft den omvendte med konkrete tall. Utvid funksjonen slik at den tåler feil på opptil to prosentpoeng i hver avlesning ved å prøve verste tilfelle. Hold avlesningene innenfor 0 til 100.
+$$\forall h\,\exists t\,G(h,t) \qquad\qquad \exists t\,\forall h\,G(h,t)$$
 
-#### Blindtest og egen påstand {#threshold-research}
+[Gå videre til ny prøve](#threshold-research)
 
-##### Din påstand
+### 3. Ny prøve {#threshold-research}
 
-Velg en felles terskel, en tabell eller et krav om ny måling. I siste tilfelle skal dere velge to grenser L og U med L ≤ U. Mørk betyr R < L og lys betyr R ≥ U. Resten får signalet «mål på nytt». I denne regelen kan L og U velges fra og med 0 til og med 101. Verdien 101 overgår alle mulige avlesninger. Skriv to løkker som prøver alle grensepar mot kalibreringskortene, forkaster par med feil og velger et par som avgjør flest mulig riktig. Bruk metoden som konkurrent til én terskel eller en tabell med én per høyde. Tell også avviste kort. En regel som sender alt til ny måling gir ingen nytte. Skriv ned hva som ville få dere til å trekke garantien. Test på de to nye kortene ved alle tre høyder uten etterjustering. Skill mellom en garanti for de registrerte radene og en påstand om framtidige kort.
+#### Hva tør dere love?
 
-##### Minstekrav til en etterprøvbar beslutning
+1. Velg én terskel eller en tabell med én per høyde. Sammenlign med en regel som kan be om ny måling.
+2. Prøv alle heltallspar $0\le L\le U\le101$ med to løkker. Les mørkt ved $R<L$, lyst ved $R\ge U$ og be om ny måling ellers. Forkast par med feil. Velg det som avgjør flest.
+3. Skriv garantien før dere åpner de to siste kortene. Bruk to lysfarger og et eget signal for usikkerhet på EV3. Prøv begge reglene i alle høyder uten å justere.
 
-Vis ett tilfelle som skiller kvantorene. Rapporter riktige, gale og avviste avlesninger for to regler på de samme nye kortene.
+**Vis** riktige, gale og avviste kort per regel. Hva gjelder bare for disse kortene? Vis et tilfelle som skiller kvantorene.
 
-**Individuell muntlig prøve.** Hvis unionen inneholder 30 tall, hva kan du si om snittet? Hvilket moteksempel kan du bygge med to høyder? Vis til en del av programmet eller forsøket du selv har laget.
+**Til muntlig.** Hva sier en union med 30 tall om snittet? Lag to eksempler.
 
-##### Åpent problem
+#### Åpent problem
 
-Hvor smalt kan et område for «mål på nytt» være hvis ingen kort i noen av klassene kan bli feilmerket ved ±2 prosentpoeng usikkerhet? Hvor mange må dere avvise?
+Hvor smal kan usikkerhetssonen være uten feil ved ±2 prosentpoeng? Hvor mange må dere avvise?
 
-:::
+::::
 
-[Tilbake til prosjektvalget](#valg) · [Arbeidsplan og innlevering](#arbeid)
+[Lenke til oppdraget](#threshold) · [Velg et annet](#valg) · [Innlevering](#arbeid)
+
+:::::

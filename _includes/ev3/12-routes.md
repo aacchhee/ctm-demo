@@ -1,14 +1,21 @@
-### D4 · Når er korteste vei raskest? {#routes}
+::::: {.details .ev3-job #routes title="[D4]{.nr} [Er korteste vei raskest?]{.case} [Kjør én etappe · grafer, BFS og DFS]{.gear}"}
 
-Et lager får bare én ekstra forbindelse. Skal den ligge i øvre eller nedre rad? En kunde bryr seg om levering fra 0 til 11, mens driftsleder vil bevare størst mulig sammenhengende område. Gir de to hensynene samme råd, eller gir ett av dem uavgjort? Hvilken rolle spiller antall svinger?
+Lageret får én ny forbindelse. Velg mellom øvre og nedre rad. Kunden vil ha pakken fra 0 til 11. Drift vil holde flest mulig stasjoner sammen.
 
-::: {.panel-tabset}
+:::: {.panel-tabset}
 
-#### Oppdrag og målinger {#routes-lab}
+### 1. Bygg og prøv {#routes-lab}
 
-##### Verksted i Brick Studio
+#### Start med EV3
 
-Teip tolv kryss med 45 cm mellom sentrene i tre rader og fire kolonner. Med 30 cm fri kant blir feltet 1,95 × 1,50 m. Med mindre gulv kan dere bruke 30 cm og 25 cm kant, altså 1,40 × 1,10 m, dersom roboten har plass. Ellers kan dere bruke ett fysisk strekk om igjen og vise posisjonen med en brikke på papirkartet. Start vendt fra 0 mot 1. Alle tegnede kanter går begge veier. Alternativene er å legge til 1–2 eller 9–10.
+Bygg en vogn med to drivhjul og fargesensor 3 vendt ned. Teip én bred mørk stoppstripe på lyst gulv.
+
+![](../assets/ev3/rigg/routes.svg){alt="En vogn med sensor 3 kjører mot en mørk stripe. Én etappe er 45 cm." fig-align="center"}
+
+1. Slå av motorpådraget. Vis **reflektert lys** i Brick Studio. Skyv vogna fra gulv til teip. Velg et tall som skiller dem.
+2. Sett vogna 45 cm unna. Kjør rolig til mørkt felt med egen tidsstopp. Klarer den å stoppe på stripa?
+
+#### Ett strekk er nok
 
 ~~~text
  0 ── 1    2 ── 3
@@ -18,17 +25,24 @@ Teip tolv kryss med 45 cm mellom sentrene i tre rader og fire kolonner. Med 30 c
  8 ── 9   10 ── 11
 ~~~
 
-Bruk én robot med fargesensor på 3. Kjør langs en rett strekning til en bred mørk stoppstripe. Plasser sensoren på lys flate like etter forrige stripe ved hver ny start. Bruk lav fart og fast tidsgrense. Mål tre etapper og tre retningsbytter i Brick Studio. Ved kryss kan dere løfte og sette roboten på plass med en mal. Regn tiden for å sette sensoren på lyst felt inn i hver etappe. Mål bare merkostnaden ved vending i tillegg. Unngå å telle flyttetiden to ganger. Bruk samme metode hele veien. Ingen automatisk svingkalibrering er nødvendig.
+Alle kanter går begge veier. Tilbudene er **1–2** og **9–10**. Start vendt fra 0 mot 1. Bruk en brikke på kartet og kjør samme strekk om igjen, eller teip hele kartet med 45 cm mellom kryssene og 30 cm fri kant.
 
-##### Før dere åpner kodevinduet
+- Mål tre rette etapper. Ta med tiden for å sette sensoren tilbake på lyst felt.
+- Mål tre retningsskifter med en mal. Dere kan løfte vogna når den står. Tell bare **ekstra** tid ved sving.
 
-Lag en liste over naboene til 5 og til 6. Steng så 5 uten noen ny kant. Hvor mange stasjoner kan nås fra 0? Tegn for hånd de første to nivåene av et bredde-først-tre på det åpne kartet.
+**Klar for Python?** Oppgi sekunder per etappe og tillegg per sving. Hva koster to etapper og én sving?
 
-#### Fra modell til Python {#routes-code}
+[Gå videre til Python](#routes-code)
 
-##### Ett regnestykke om gangen
+### 2. Python {#routes-code}
 
-Fullfør `naboer(v, kanter, stengt)`. Hver kant er et par heltall og går begge veier. Returner en sortert liste over naboene som fortsatt kan nås direkte. Et stengt punkt har ingen naboer. -1 betyr ingen sperring. Bruk `return` for å gi svaret tilbake. Erstatt `pass` med din egen kode.
+Bytt ut `pass`. Bruk `return` og trykk **Sjekk**. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.
+
+#### Hvem er naboer?
+
+List naboene til 5 og 6. Steng 5 på grunnkartet. Hvor mange kan dere nå fra 0? Tegn de to første nivåene i et bredde-først-tre på åpent kart.
+
+Returner sorterte naboer i begge retninger. Stengt punkt har ingen naboer. `-1` betyr åpent kart.
 
 ```{.py-exercise}
 #| label: ev3-routes-first
@@ -47,9 +61,9 @@ check(naboer(1, [(1, 3), (0, 1)], 3), [0])
 check(naboer(1, [(1, 3)], 1), [])
 ```
 
-##### Gitte prøvedata
+#### Finn broen
 
-Finn broen mellom venstre og høyre halvdel. Første liste har horisontale kanter, så kommer de vertikale. Forutsi hva som skjer hvis 6 blir borte.
+Først kommer vannrette kanter, så loddrette. Hva skjer hvis 6 forsvinner?
 
 ```{.pyodide-python}
 #| label: ev3-routes-investigate
@@ -60,9 +74,11 @@ for i in range(8):
 print(len(kanter), "kanter")
 ```
 
-##### Nå eier dere beregningen
+#### Tegn og programmer i VS Code
 
-Skriv BFS med en liste som kø og en indeks til første uleste element. Merk et punkt straks det legges i køen. Lagre første forelder slik at dere kan finne stien baklengs. Her er en start på køen. Skift ut pass med en test som sjekker om w allerede er besøkt. Ved første besøk skal dere både sette forelder[w] og legge w bakerst i køen.
+1. Skriv bredde-først-søk (BFS) med en liste som kø. Merk ved første besøk. Lagre forelderen og legg naboen bakerst.
+
+::: {.details title="Starthjelp til køen og en ferdig funksjon for å hente stien"}
 
 ~~~python
 ko = [0]
@@ -76,9 +92,7 @@ while les < len(ko):
         pass
 ~~~
 
-Etter første besøk på 0 står 1 og 4 i kø, med 0 som forelder. Ved neste besøk legger dere til 5. På grunnkartet med 5 stengt har største komponent seks punkter. Tegn DFS for hånd. Som utvidelse kan dere programmere DFS med stakk eller rekursjon. Besøk laveste ledige nabo først. Skill søkerekkefølge fra stien i treet.
-
-Her er en gitt funksjon for å hente ruten. Den forutsetter at forelder[0] er 0 og at uoppdagede punkter har verdien -1. Prøv først med et tre dere tegner selv. Ikke kall den før dere har sjekket at hver forelder ble besøkt tidligere i søket.
+Bytt `pass` med en test på om `forelder[w]` fortsatt er `-1`. Etter 0 skal 1 og 4 stå i kø. Bytt ut `-1` i kallet til `naboer` ved sperring.
 
 ```python
 def rute(forelder, maal):
@@ -90,26 +104,34 @@ def rute(forelder, maal):
     return sti[::-1]
 ```
 
-Finn størrelsen på største komponent ved å begynne et nytt søk i hvert ennå ubesøkt område. Test alle sperringer fra 1 til 10 for tre kart. Sammenlign gjennomsnitt med verstefall. Bruk så etappetid og antall retningsbytter til å sammenligne to stier. Finn også to like korte stier med ulik svingkostnad.
-
-Ved likt resultat skal dere teste en varslet dobbeltstenging. Prøv først ett par om gangen. Gi funksjonen med enkeltsperring en kantliste der dere har fjernet alle kanter inn til det andre sperrede krysset. Fjern også begge kryssene fra listen over punkter som kan telles. Det er 3 av 4 sjanse for at 4 og 5 er stengt samtidig og 1 av 4 for at 6 og 7 er stengt samtidig. Fjern begge stasjoner med tilhørende kanter før søket. Regn forventet levering som sannsynligheten for at 0 og 11 henger sammen. Regn også forventet antall åpne punkter i største komponent. Gir disse to målene samme råd? Som utvidelse kan dere finne en tredje dobbeltstenging som utfordrer kartvalget.
-
-#### Blindtest og egen påstand {#routes-research}
-
-##### Din påstand
-
-Lever et kartvalg og en regel for å avgjøre likt resultat før en annen gruppe stenger et punkt. Kjør to korte ruter på et kart som fortsatt har forbindelse. Registrer tid og sjekk modellen. Dersom kartene er like etter ett mål, vis hvorfor eller finn et annet fysisk mål som skiller dem.
-
-##### Minstekrav til en etterprøvbar beslutning
-
-Vis ett BFS-tre og ett DFS-tre. Forklar en likhet i sperretesten, sammenlign leveringssjanser ved varslet arbeid og bruk én målt tidsforskjell til å begrunne en rute.
-
-**Individuell muntlig prøve.** Hvordan kan et søketre bli brutt mens selve grafen fortsatt har en vei? Hvorfor garanterer BFS færrest kanter, og når forteller det for lite om tid? Vis til en del av programmet eller forsøket du selv har laget.
-
-##### Åpent problem
-
-Hvordan må dere endre tilstanden i søket hvis to ankomster til samme kryss kan kreve ulik tid på neste kant?
+Bruk `rute` når start har seg selv som forelder, alle andre foreldre er besøkt tidligere og uoppdagede punkter har `-1`.
 
 :::
 
-[Tilbake til prosjektvalget](#valg) · [Arbeidsplan og innlevering](#arbeid)
+2. Tegn et dybde-først-tre (DFS) for hånd. Besøk laveste ledige nabo først i begge søk. Skill besøksrekkefølge fra ruten.
+3. Test grunnkart og begge utvidelser med én sperring om gangen fra 1 til 10. Start nytt søk i hvert ubesøkt område. Tell største komponent og om 11 kan nås fra 0. Sammenlign snitt og verstefall.
+4. Finn to like korte stier med forskjellig antall svinger. Forutsi kjøretidene med egne målinger.
+
+[Gå videre til ny prøve](#routes-research)
+
+### 3. Ny prøve {#routes-research}
+
+#### Velg før noen stenger veien
+
+1. Prøv to varslede stenginger. Med sannsynlighet 3/4 er 4 og 5 stengt. Ellers er 6 og 7 stengt. Fjern begge punktene og alle tilhørende kanter.
+2. Regn ut leveringssjanse og forventet størrelse på største komponent for begge tilbud. Hvilket mål skiller dem? Velg kart og bestem hvordan dere avgjør uavgjort.
+3. La en venn stenge ett punkt. Kjør to korte ruter som fortsatt er åpne. Sammenlign målt tidsforskjell med prognosen.
+
+**Vis** ett tre fra hvert søk, én uavgjort sperretest, leveringssjanser og tidsforskjellen som påvirket rutevalget.
+
+**Til muntlig.** Hvordan kan en sperring bryte søketreet selv om grafen fortsatt har en vei? Hva garanterer BFS?
+
+#### Åpent problem
+
+Hva må dere lagre i søket når ankomstretningen endrer tiden til neste kryss?
+
+::::
+
+[Lenke til oppdraget](#routes) · [Velg et annet](#valg) · [Innlevering](#arbeid)
+
+:::::

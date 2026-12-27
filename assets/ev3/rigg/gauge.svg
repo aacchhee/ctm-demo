@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 174" width="560" height="174" font-family="DejaVu Sans, sans-serif" font-weight="bold">
+<rect x="0" y="0" width="560" height="174" rx="12" fill="#f2f7f8" stroke="none" stroke-width="2"/>
+<rect x="40" y="130" width="480" height="10" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<rect x="60" y="36" width="13" height="94" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<rect x="73" y="66" width="169" height="64" rx="4" fill="#b7eae1" stroke="#18364a" stroke-width="2"/>
+<text x="158" y="104" fill="#18364a" font-size="18" text-anchor="middle">Mål her</text>
+<rect x="242" y="36" width="14" height="94" rx="4" fill="#ffcd64" stroke="#18364a" stroke-width="2"/>
+<path d="M265 51L342 51" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<path d="M332 44l10 7 -10 7" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="291" y="32" fill="#18364a" font-size="18" text-anchor="middle">Skyv</text>
+<path d="M256 82H456" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="356" y="109" fill="#086c74" font-size="18" text-anchor="middle">Snor</text>
+<circle cx="456.0" cy="103.0" r="21" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<text x="456" y="110" fill="#18364a" font-size="18" text-anchor="middle">B</text>
+<text x="456" y="60" fill="#18364a" font-size="18" text-anchor="middle">Trommel</text>
+</svg>

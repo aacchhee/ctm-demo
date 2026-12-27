@@ -1,26 +1,41 @@
-### P2 · Når kan roboten frigjøre delen? {#heat}
+::::: {.details .ev3-job #heat title="[P2]{.nr} [Når kan porten åpne?]{.case} [Bygg et trafikklys · varmeligningen]{.gear}"}
 
-Et verksted skal sende en varm list til pakking. Porten skal åpne så tidlig som mulig etter at alle punkter er under 30 °C. Et billig tidsur sjekker bare hvert femte sekund. Et forslag er å se kun på midtpunktet. Vis når det forslaget svikter.
+Porten skal lyse grønt straks hele delen er under 30 °C. Hva kan gå galt hvis vi bare sjekker midten?
 
-::: {.panel-tabset}
+:::: {.panel-tabset}
 
-#### Oppdrag og målinger {#heat-lab}
+### 1. Bygg og prøv {#heat-lab}
 
-##### Verksted i Brick Studio
+#### Start med EV3
 
-Lag en modell av en port med rød og grønn EV3-lampe, trykksensor på 1 og ni posisjoner på en papirlinjal. En brikke markerer hvor delen ble varmet. Bruk fargesensor på 3 til å lese en mørk markør på lys bakgrunn ved ett av de sju indre punktene. La 3 cm på papir tilsvare 1 cm i modellen. Les feltene i et spor med stopp ved hvert merke. Bekreft en stillestående avlesning ved å trykke og slippe knappen. Bruk første og siste felt som lyse kontroller. Læreren velger en ny plassering til blindtesten.
+Bygg en port med statuslyset på EV3, trykksensor på 1 og fargesensor på 3. Bygg en føring til en papirstripe.
 
-Den mørke posisjonen angir 100 °C i en beregning. De andre starter ved 20 °C. Bruk en simulert list, helt uten varme. Tenk rette linjer mellom de ni startverdiene. Kravet til porten gjelder de ni beregnede gitterverdiene. Regn ut sju ventetider, én per plassering. Les alle ni feltene. Hvis dere får feil antall mørke merker eller mørk ende, skal lampen forbli rød. Velg ellers enten største beregnede ventetid hver gang, eller gjør et automatisk oppslag på posisjon i en liste med sju tider. Et eget trykk etter ferdig innlesing starter klokken og grønn lampe viser tidligste tillatte åpning. Logg tid ved start og skifte. En annen gruppe kan kontrollere med stoppeklokke.
+![](../assets/ev3/rigg/heat.svg){alt="Ni felt på en stripe. Ett mørkt felt viser hvor delen ble varmet. En trykksensor bekrefter lesingen." fig-align="center"}
 
-##### Før dere åpner kodevinduet
+1. Lag rødt lys ved start i Brick Studio. Trykk og slipp bryteren. Får dere grønt lys?
+2. Skyv lyst og mørkt papir under 3. Finn et tall som skiller dem. Ingen deler skal varmes opp.
 
-Mål overskuddstemperatur $u=T-20$. Løs $u_t=\kappa u_{xx}$ på $0\le x\le 8$ cm med null i begge ender og $\kappa=0.25$ cm²/s. Med $h=1$ cm og $\Delta t=1$ s er $r=\kappa\Delta t/h^2$. Regn ett steg på raden $[0,0,80,0,0]$. Hvilke punkter endres? Hvorfor må alle lese fra samme gamle rad?
+#### Les hvor den varme flekken ligger
 
-#### Fra modell til Python {#heat-code}
+- Merk ni felt med 3 cm mellom sentrene. Ett av de sju indre feltene er mørkt. Endene er lyse.
+- Les alle ni i ro. Bekreft hvert felt med trykk og slipp. Lagre nummeret til det mørke feltet, talt fra 0.
+- Prøv en mørk ende, ingen og to mørke felt. Alle tre feil skal holde porten rød.
 
-##### Ett regnestykke om gangen
+**Klar for Python?** Les en gyldig stripe. I modellen betyr mørkt 100 °C og lyst 20 °C. Hvilket felt er varmest?
 
-Fullfør `steg(v, m, h, r)` for én temperatur. v, m og h er venstre, midtre og høyre temperatur, r er diffusjonstallet. Bruk `m+r*(v-2*m+h)`. Bruk `return` for å gi svaret tilbake. Erstatt `pass` med din egen kode.
+[Gå videre til Python](#heat-code)
+
+### 2. Python {#heat-code}
+
+Bytt ut `pass`. Bruk `return` og trykk **Sjekk**. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.
+
+#### Ett sekund for hånd
+
+La $u=T-20$. Endene holdes på null. Papirets 3 cm svarer til $h=1$ cm på en 8 cm lang list.
+
+$$u_t=\kappa u_{xx}, \qquad r=\kappa\Delta t/h^2$$
+
+Bruk $\kappa=0{,}25$ cm²/s og $\Delta t=1$ s. Regn ett steg på `[0,0,80,0,0]`. Alle punkter skal lese fra den gamle raden. Returner `m + r*(v-2*m+h)` der `h` i koden er høyre nabo.
 
 ```{.py-exercise}
 #| label: ev3-heat-first
@@ -35,9 +50,9 @@ check(steg(20, 20, 20, 0.4), 20)
 check(steg(0, 0, 80, 0.25), 20)
 ```
 
-##### Gitte prøvedata
+#### Flytt flekken
 
-Her er en del med varm flekk utenfor midten. Vil en enkelt måler gi rett svar straks ved start? Flytt flekken og prøv på nytt.
+Ville en måler i midten gitt grønt allerede ved start?
 
 ```{.pyodide-python}
 #| label: ev3-heat-investigate
@@ -46,30 +61,38 @@ u = [0, 0, 80, 0, 0, 0, 0, 0, 0]
 print("Midten", 20+u[4], "varmest", 20+max(u))
 ```
 
-##### Nå eier dere beregningen
+#### Sju ventetider i VS Code
 
-**Starthjelp.** Gjenbruk tidsløkken fra ukesoppgaven. Pass på at testen bare skjer ved hvert femte sekund. Se [ukesoppgaven i PDE 4.5](https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-04-rod.html#weekly-problem).
+1. Skriv `neste_rad(u,r)` med en kopi og en løkke over indre punkter.
+2. Sjekk ved 0, 5, 10, …, 120 s. Returner første tidspunkt da **alle** verdiene er under 10, eller meld at tiden ikke holder. Gjenta for hver startposisjon.
+3. Sammenlign med å sjekke bare midten. Hva skjer med vektene ved $r=0{,}6$?
 
-Skriv neste_rad(u,r) med en kopi og en løkke over indre punkter. Skriv tid_til_gronn som tester tidspunktene 0, 5, 10, …, 120 s. Returner første tidspunkt der alle verdier er under 10 i overskudd. Gi et eget svar hvis ingen passer. Fem sekunder betyr fem beregningssteg med dette gitteret. Sammenlign med en egen regel for bare midten.
+**Matematisk kontroll.** Verifiser løsningen nedenfor ved derivasjon. Bruk dens startprofil. Sammenlign største feil ved 20 s for $(h,\Delta t)=(1,1)$ og $(0{,}5,0{,}25)$.
 
-Sjekk ved derivasjon at $e^{-\kappa(\pi/8)^2t}\sin(\pi x/8)$ løser ligningen med disse randverdiene. Kjør denne startprofilen med $h=1$ og $0.5$ cm og tidssteg på 1 og 0,25 s. Sammenlign største feil ved 20 s. Hva skjer med vektene for $r=0.6$?
+$$u=e^{-\kappa(\pi/8)^2t}\sin(\pi x/8)$$
 
-#### Blindtest og egen påstand {#heat-research}
+**Starthjelp.** Bruk [ukesoppgaven i PDE 4.5](https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-04-rod.html#weekly-problem) som utgangspunkt.
 
-##### Din påstand
+[Gå videre til ny prøve](#heat-research)
 
-Avtal om en fast tid for alle sju plasseringer er god nok. Velg mellom den og en tid som avhenger av markøren. Vis hvor mange sekunder dere kan spare, og test hva en feillest naboposisjon betyr. Kontroller på ukjent kort at lampen faktisk følger valgt regel. Skill usikkerhet i modellen fra feil i klokken.
+### 3. Ny prøve {#heat-research}
 
-##### Minstekrav til en etterprøvbar beslutning
+#### Nå styrer målingen lyset
 
-Vis en plassering der en ren midtmåling svikter. Oppgi valgte ventetider og logget åpningstid for ukjent markør. Demonstrer at ugyldig kort aldri gir grønt.
+1. Velg én felles ventetid eller en tabell med sju tider. Hvor mye kan dere spare? Hva koster en feillesing til nabofeltet?
+2. Legg regelen i Brick Studio. Når stripen er godkjent etter ni avlesninger, starter et eget trykk klokka. Logg start og skifte til grønt.
+3. La en venn velge en ukjent stripe. Sammenlign loggen med valgt tid og en stoppeklokke. Prøv også en ugyldig stripe.
 
-**Individuell muntlig prøve.** Hvorfor kan vi bruke maksimum som stoppkriterium når alle vektene er ikke-negative og endene holdes kalde? Vis til en del av programmet eller forsøket du selv har laget.
+**Vis** en flekk som lurer midtmåleren, og en feil som holder lyset rødt. Skill feil i klokka fra feil i modellen.
 
-##### Åpent problem
+**Til muntlig.** Hvorfor kan ikke maksimum øke når vektene er ikke-negative og endene holdes kalde?
 
-Hvor bør én ekstra måler stå hvis dere bare kan kontrollere to temperaturer og aldri vil gi grønt for tidlig?
+#### Åpent problem
 
-:::
+Hvor vil dere plassere en ekstra måler hvis dere bare får sjekke to punkter?
 
-[Tilbake til prosjektvalget](#valg) · [Arbeidsplan og innlevering](#arbeid)
+::::
+
+[Lenke til oppdraget](#heat) · [Velg et annet](#valg) · [Innlevering](#arbeid)
+
+:::::
