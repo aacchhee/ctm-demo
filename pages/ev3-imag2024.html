@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>EV3-prosjekter i IMAG2024 – CTM demo</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d2057b5b274a0cac3cb42cdf6dca2aa5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<style>
+@media screen and (max-width: 576px) {
+  #qpyodide-status-right { flex-wrap: wrap; max-width: 100%; }
+  .panel-tabset .tab-pane { overflow-x: auto; }
+}
+</style>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"tid = [0.2, 0.4, 0.6]\npaadrag = [55, 70, 85]\nE = [[2, 3, 3], [4, 7, 8], [8, 13, 16]]\nrad = 1\nfor j in range(3):\n    print(tid[j], E[rad][j])","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"53dd74ffe45ab2ca","ctm-store-id":"ev3-slip-investigate","ctm-store-save":true,"ctm-store-source":"484d126a93983d20","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-slip-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"h = [[1016, 1004, 1000, 1007, 1024],\n     [1020, 1012, 1005, 1009, 1025],\n     [1026, 1018, 1011, 1016, 1030]]\nfor rad in h:\n    print(min(rad), max(rad))","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"ac20750d276404f5","ctm-store-id":"ev3-drain-investigate","ctm-store-save":true,"ctm-store-source":"eb00c4b00dc528fe","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-drain-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"stasjoner = [(0, 0), (100, 0), (0, 100)]\nantall = [3, 15, 2]\nfor i in range(3):\n    print(stasjoner[i], antall[i])","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"1a4acc3902c97cca","ctm-store-id":"ev3-depot-investigate","ctm-store-save":true,"ctm-store-source":"61a2f17c312afc04","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-depot-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"maal = [(10.0, 12.0), (9.8, 12.0), (9.4, 12.0), (10.0, 11.9)]\na, b = 0.1, 0.2\nfor d, h in maal:\n    print(\"Mulig diameter\", d-a, d+a, \"mulig høyde\", h-b, h+b)","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"a219f58e3bed1512","ctm-store-id":"ev3-gauge-investigate","ctm-store-save":true,"ctm-store-source":"52c64e32c63a0c9c","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-gauge-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"import numpy as np\nA = np.array([[4., -1.], [-1., 4.]])\nb = np.array([60.+80, 60.])\nu = np.linalg.solve(A, b)\nprint(u, A @ u - b)","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"bf18e7d7284a3269","ctm-store-id":"ev3-plate-investigate","ctm-store-save":true,"ctm-store-source":"ae6a254a49ffa78a","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-plate-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"u = [0, 0, 80, 0, 0, 0, 0, 0, 0]\nprint(\"Midten\", 20+u[4], \"varmest\", 20+max(u))","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"856dbce192cd75bb","ctm-store-id":"ev3-heat-investigate","ctm-store-save":true,"ctm-store-source":"3010de360dce8232","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-heat-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"x = list(range(-20, 41, 2))\nu = [max(0, 1-abs(p)/10) for p in x]\nprint(\"Topp\", max(u), \"ved måleren\", u[x.index(20)])","id":7,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"3f155ff1ab4881b8","ctm-store-id":"ev3-belt-investigate","ctm-store-save":true,"ctm-store-source":"84dbf53ade53cf70","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-belt-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"t = [i*0.05 for i in range(17)]\nlys = [80,10,10,10,80,80,70,46,24,46,70,80,80,10,10,10,80]\nu = [(80-r)/70 for r in lys]\ngrupper = []\nfor i in range(len(u)):\n    if u[i] > 0.95:\n        if i == 0 or u[i-1] <= 0.95:\n            grupper.append([])\n        grupper[-1].append(i)\nprint(\"Indekser per merke\", grupper)","id":8,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"3451b1fd543491cf","ctm-store-id":"ev3-belt-markers","ctm-store-save":true,"ctm-store-source":"bd63b990120c0433","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-belt-markers","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"from math import sin, pi\nfor k in [1, 2, 3]:\n    rad = [sin(k*pi*i/8) for i in range(9)]\n    print(k, round(rad[4], 5))","id":9,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8d218cc49844a943","ctm-store-id":"ev3-wave-investigate","ctm-store-save":true,"ctm-store-source":"717a3af453ff009e","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-wave-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"from itertools import product\nrader = list(product([False, True], repeat=5))\nprint(len(rader), rader[:4])","id":10,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"20890fb3b1127c7c","ctm-store-id":"ev3-vacuum-investigate","ctm-store-save":true,"ctm-store-source":"8b79eaf4aeefb174","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-vacuum-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"kort = [([12, 18], [21, 29]), ([16, 20], [23, 28]), ([19, 21], [25, 31])]\nfor mork, lys in kort:\n    print(max(mork), min(lys))","id":11,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"af83d5548a5c66ba","ctm-store-id":"ev3-threshold-investigate","ctm-store-save":true,"ctm-store-source":"2f0567172b9a8f73","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-threshold-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"plass = 0\nfor hopp in [4, 5, 4]:\n    plass = (plass + hopp) % 12\n    print(plass)","id":12,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"a7b129899285df2b","ctm-store-id":"ev3-carousel-investigate","ctm-store-save":true,"ctm-store-source":"221dc8bfb29f1249","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-carousel-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}},{"code":"kanter = [(0,1),(2,3),(4,5),(5,6),(6,7),(8,9),(10,11)]\nfor i in range(8):\n    kanter.append((i, i+4))\nprint(len(kanter), \"kanter\")","id":13,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c53590415129687c","ctm-store-id":"ev3-routes-investigate","ctm-store-save":true,"ctm-store-source":"e26bd28a702ca0e7","dpi":72,"echo":"","eval":"","fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ev3-routes-investigate","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","read-only":"false","results":"markup","save":"","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: false,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" id="MathJax-script" async="" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/ev3-imag2024.html">EV3 · Brick Studio</a></li><li class="breadcrumb-item"><a href="../pages/ev3-imag2024.html">IMAG2024</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">CTM demo</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interactive mathematics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Your experiments here</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/ctm-workshop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CTM workshop</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">EV3 · Brick Studio</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/ev3-imag2024.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">IMAG2024</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/ev3-robotklubben.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Robotklubben</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Similar problems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/similar-problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Examples and code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/similar-problems-authoring.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Authoring guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/similar-problems-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workflow and phase 2</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/gaussian-elimination.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gaussian elimination</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/physics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fysikk</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fysikk-forkurs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fysikk-forkurs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Handwriting and AI</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/handwriting-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practice exam V2025</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/handwriting-ai-prompts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Playing with the prompts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/handskrift-ki.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prøveeksamen V2025 (bokmål)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/handskrift-ki-prompter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spill med promptene (bokmål)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/bevegelse-ii.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bevegelse II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/stack-oppgaver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">STACK-oppgaver</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Help</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/quarto-hyphen-bug.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quarto bug: hyphenated block names</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Oppdrag</h2>
+   
+  <ul>
+  <li><a href="#valg" id="toc-valg" class="nav-link active" data-scroll-target="#valg">Velg oppdrag</a></li>
+  <li><a href="#arbeid" id="toc-arbeid" class="nav-link" data-scroll-target="#arbeid">Slik jobber dere</a></li>
+  <li><a href="#fellesmodul" id="toc-fellesmodul" class="nav-link" data-scroll-target="#fellesmodul">Fellesmodul</a>
+  <ul class="collapse">
+  <li><a href="#slip" id="toc-slip" class="nav-link" data-scroll-target="#slip">F1 · Spinner hjulene, eller kommer ekkoet for sent?</a></li>
+  <li><a href="#drain" id="toc-drain" class="nav-link" data-scroll-target="#drain">F2 · Holder én tank på sykkelveien?</a></li>
+  <li><a href="#depot" id="toc-depot" class="nav-link" data-scroll-target="#depot">F3 · Hvor skal vi sette laderen?</a></li>
+  <li><a href="#gauge" id="toc-gauge" class="nav-link" data-scroll-target="#gauge">F4 · Kan vi godkjenne sylinderen?</a></li>
+  </ul></li>
+  <li><a href="#partielle-differensialligninger" id="toc-partielle-differensialligninger" class="nav-link" data-scroll-target="#partielle-differensialligninger">Partielle differensialligninger</a>
+  <ul class="collapse">
+  <li><a href="#plate" id="toc-plate" class="nav-link" data-scroll-target="#plate">P1 · Hvor bør vi åpne inspeksjonsluken?</a></li>
+  <li><a href="#heat" id="toc-heat" class="nav-link" data-scroll-target="#heat">P2 · Når kan roboten frigjøre delen?</a></li>
+  <li><a href="#belt" id="toc-belt" class="nav-link" data-scroll-target="#belt">P3 · Skal vi stanse transportbåndet?</a></li>
+  <li><a href="#wave" id="toc-wave" class="nav-link" data-scroll-target="#wave">P4 · Hvor skal vibrasjonsvakten stå?</a></li>
+  </ul></li>
+  <li><a href="#diskret-matematikk" id="toc-diskret-matematikk" class="nav-link" data-scroll-target="#diskret-matematikk">Diskret matematikk</a>
+  <ul class="collapse">
+  <li><a href="#vacuum" id="toc-vacuum" class="nav-link" data-scroll-target="#vacuum">D1 · Hvilken regel må verkstedet endre?</a></li>
+  <li><a href="#threshold" id="toc-threshold" class="nav-link" data-scroll-target="#threshold">D2 · Kan vi selge én innstilling til alle?</a></li>
+  <li><a href="#carousel" id="toc-carousel" class="nav-link" data-scroll-target="#carousel">D3 · Hvilke pakker blir aldri hentet?</a></li>
+  <li><a href="#routes" id="toc-routes" class="nav-link" data-scroll-target="#routes">D4 · Når er korteste vei raskest?</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":false,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/ev3-imag2024.html">EV3 · Brick Studio</a></li><li class="breadcrumb-item"><a href="../pages/ev3-imag2024.html">IMAG2024</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">EV3-prosjekter i IMAG2024</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Hjultelleren sier at pakken er framme. Avstandsmåleren sier at det mangler to centimeter. Ville dere ha byttet dekk? I <a href="#slip">første oppdrag</a> må dere finne en måling som kan avgjøre saken.</p>
+<p><strong>Velg ett oppdrag.</strong> Hvert av de tolv alternativene tar omtrent tolv timer fordelt på to uker. Dere trenger én EV3, 2–4 m² gulv eller et bord, <a href="https://aacchhee.github.io/ev3-rbf/">Brick Studio</a> og Python i VS Code.</p>
+<p><a href="../assets/ev3/imag2024.pdf" class="btn btn-outline-primary">Huskeark for måling og Python (PDF)</a></p>
+<section id="valg" class="level2">
+<h2 class="anchored" data-anchor-id="valg">Velg oppdrag</h2>
+<p><strong>Fellesmodul</strong></p>
+<ul>
+<li><a href="#slip">F1 · Hjulspinn eller tregt ekko?</a> · snitt og partiellderiverte</li>
+<li><a href="#drain">F2 · Én tank på sykkelveien?</a> · volum fra en målt flate</li>
+<li><a href="#depot">F3 · Hvor skal laderen stå?</a> · optimering med rand</li>
+<li><a href="#gauge">F4 · Godkjenn eller mål på nytt?</a> · Taylorutvikling og feilgrenser</li>
+</ul>
+<p><strong>Partielle differensialligninger</strong></p>
+<ul>
+<li><a href="#plate">P1 · Hvor skal luken stå?</a> · Laplace og Poisson</li>
+<li><a href="#heat">P2 · Når er delen kald nok?</a> · varmeligningen</li>
+<li><a href="#belt">P3 · Stans transportbåndet?</a> · adveksjon</li>
+<li><a href="#wave">P4 · Hvor skal vakten stå?</a> · bølgeligningen</li>
+</ul>
+<p><strong>Diskret matematikk</strong></p>
+<ul>
+<li><a href="#vacuum">D1 · Hvilke regler må endres?</a> · utsagnslogikk og normalform</li>
+<li><a href="#threshold">D2 · Én innstilling til alle?</a> · mengder og kvantorer</li>
+<li><a href="#carousel">D3 · Hvilke pakker blir glemt?</a> · modulær aritmetikk og bevis</li>
+<li><a href="#routes">D4 · Kortest eller raskest?</a> · grafer, BFS og DFS</li>
+</ul>
+</section>
+<section id="arbeid" class="level2">
+<h2 class="anchored" data-anchor-id="arbeid">Slik jobber dere</h2>
+<p>Lag robotprogrammet i Brick Studio. Avtal hvordan dere stopper forsøket. Prøv korte bevegelser med lav fart først. Behold program og rådata fra hver prøve. Hent CSV-filen fra EV3 over Bluetooth når dere bruker måleloggen.</p>
+<p>I fanen <strong>Fra modell til Python</strong> kan dere teste en liten funksjon og kjøre et eksempel i nettleseren. Kodevinduene starter hver for seg. Ta med funksjonen i egen fil i VS Code. Bruk minst én test som kan avsløre en feil selv om figuren ser riktig ut.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tid</th>
+<th style="text-align: left;">Dette gjør dere</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0–2 t</td>
+<td style="text-align: left;">Bygg, avtal en test og skriv hva dere tror før dere måler.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2–4 t</td>
+<td style="text-align: left;">Prøv et lite tilfelle for hånd. Skaff og kontroller den første serien.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4–6 t</td>
+<td style="text-align: left;">Få første funksjon til å virke. Velg hva dere vil holde utenfor modellen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6–9 t</td>
+<td style="text-align: left;">Bytt roller. Fullfør programmet og prøv to forklaringer eller løsninger.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9–11 t</td>
+<td style="text-align: left;">Lås beslutningen. Kjør en ny prøve og undersøk ett avvik.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">11–12 t</td>
+<td style="text-align: left;">Vis én figur eller tabell, egen kode og en kort anbefaling.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blindtest.</strong> Legg til side en prøve før dere begynner å tilpasse modellen. Skriv ned hva dere forventer, og hva som ville fått dere til å endre mening. Bytt på å programmere og kontrollere hva instrumentet måler.</p>
+<p><strong>Innlevering.</strong> Lever en kjørbar Python-fil eller notatbok, Brick Studio-programmet og ett lite datasett fra riggen. Vis ett håndregnet tilfelle, én sammenligning med tall og enheter og en beslutning fra blindtesten. Fortell også hva dere fortsatt er usikre på. En medstudent skal kunne gjenta testen uten å spørre dere om innstillingene.</p>
+<p><strong>Muntlig.</strong> Hver av dere skal kunne vise hva dere selv har gjort, og forklare én avgjørelse med utgangspunkt i koden eller målingene. For det åpne problemet holder det å foreslå en hypotese og en mulig test. Videre utprøving er valgfri.</p>
+</section>
+<section id="fellesmodul" class="level2">
+<h2 class="anchored" data-anchor-id="fellesmodul">Fellesmodul</h2>
+<section id="slip" class="level3">
+<h3 class="anchored" data-anchor-id="slip">F1 · Spinner hjulene, eller kommer ekkoet for sent?</h3>
+<p>Robotens hjulteller sier at pakken er framme. Veggsensoren sier at det mangler to centimeter. Verkstedet vil bytte dekk. Før dere bestiller noe, må dere velge en prøve som kan skille hjulspinn fra treg avstandsmåling. Et forsvarlig svar kan være at dataene ennå ikke skiller årsakene.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="slip-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio">Verksted i Brick Studio</h5>
+<p>Bruk en rett bane på 1 × 2 m. Drivhjul på B og C, direkte drift, ultralyd på 4 vendt bakover mot en bred vegg. Start minst 30 cm fra veggen. Kjør bort fra den. Mål rulleomkretsen <span class="math inline">\(C\)</span> i mm over flere rolige omdreininger under last. Kontroller ekko mot målebånd og tegn opp et fast startmerke.</p>
+<p>Test med hjulene løftet, så med lavt motorpådrag og fri utløpsplass. Sett en egen tidsstopp etter 0,7 s. Registrer tid, pådrag, vinkel på B og C og avstand i mm før, under og etter start. Marker start i loggen. Hold dere til direkte pådrag. Prøv 40, 55, 70, 85 og 100 prosent bare hvis det er plass til full stopp. Velg ellers fem lavere, like fordelte nivåer. Bland rekkefølgen og gjør tre serier. Bruk to serier til å danne et gjennomsnitt. Hold den tredje tilbake for å sjekke om mønsteret gjentar seg. Bruk tidspunkter med gyldig ekko. En måling hver 50 ms er et mål. Bruk alltid tidene fra filen. La bare én ultralydsensor sende i nærheten om gangen. Avvis manglende ekko og usannsynlige sprang etter kontroll med målebånd. Bruk minste og største gyldige avstand fra kalibreringen, ikke bare kontroll av filformatet.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet">Før dere åpner kodevinduet</h5>
+<p>Gjør fortegnet positivt framover. Med motorenes vinkelendringer <span class="math inline">\(b,c\)</span> i grader blir hjulveien <span class="math inline">\(C(b+c)/720\)</span>. Veggavstanden øker med <span class="math inline">\(d\)</span> mm. Definer avviket <span class="math inline">\(E(p,t)=C(b+c)/720-d\)</span>. Hva kan gi positivt avvik? Regn med <span class="math inline">\(C=176\)</span>, <span class="math inline">\(b=c=180\)</span> og <span class="math inline">\(d=81\)</span>. Tegn forventet graf helt til etter stopp for begge forklaringer.</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="slip-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>avvik(C, b, c, d)</code>. Returner hjulvei minus endring i veggavstand i mm. C er mm per omdreining, b og c er grader. Bruk gjennomsnittet av hjulene. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="ev3-slip-first" data-ctm-runtime-id="ctm-block-1" data-ctm-source="6733e427d00b0a5e" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Spinner hjulene, eller kommer ekkoet for sent?","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"ev3-slip-first","save":true,"showTestHints":true,"source":"6733e427d00b0a5e","starter":"def avvik(C, b, c, d):\n    pass","storeId":"ev3-slip-first","tests":"check(avvik(176, 180, 180, 81), 7)\ncheck(avvik(180, 360, 180, 140), -5)\ncheck(avvik(160, 0, 0, 0), 0)"});
+</script>
+</section>
+<section id="gitte-prøvedata" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata">Gitte prøvedata</h5>
+<p>Her er tre konstruerte turer. Hver rad svarer til ett pådrag. Hver kolonne svarer til ett tidspunkt. Hvor ser du raskest vekst? Prøv å bytte rad. Deretter skal du lese én kolonne.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen">Nå eier dere beregningen</h5>
+<p>I VS Code kan dere bruke dette ferdige utdraget til å lese én tur med gyldige målinger. Det forutsetter direkte drift, positive vinkler framover og en startrad med opprinnelige posisjoner når pådraget slås på. Utenfor måleintervallet gir np.interp endeverdier. Forkast turer som ikke dekker tidspunktene før bremsing.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.genfromtxt(<span class="st">"p70_01.csv"</span>, delimiter<span class="op">=</span><span class="st">","</span>, names<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> np.flatnonzero(a[<span class="st">"power_pct"</span>] <span class="op">&gt;</span> <span class="dv">0</span>)[<span class="dv">0</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (a[<span class="st">"elapsed_ms"</span>] <span class="op">-</span> a[<span class="st">"elapsed_ms"</span>][i]) <span class="op">/</span> <span class="dv">1000</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> a[<span class="st">"left_deg"</span>] <span class="op">-</span> a[<span class="st">"left_deg"</span>][i]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> a[<span class="st">"right_deg"</span>] <span class="op">-</span> a[<span class="st">"right_deg"</span>][i]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> a[<span class="st">"range_mm"</span>] <span class="op">-</span> a[<span class="st">"range_mm"</span>][i]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.interp(<span class="fl">0.4</span>, t, b))</span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Skriv en funksjon som regner ut en hel rad med avvik og en som anslår en stigning fra to punkter. Bruk nærmeste gyldige målinger rundt hvert tidspunkt og interpoler med en rett linje. Gjenta med egne data. Tegn avvik mot tid ved ett pådrag og mot pådrag ved ett tidspunkt. Tegn deretter nivåkurven for en selvvalgt grense på rutepapir eller med <code>plt.contour(paadrag, tid, np.array(E).T)</code>.</p>
+<p>Anslå <span class="math inline">\(E_p\)</span> og <span class="math inline">\(E_t\)</span> i midten med sentraldifferanser. Oppgi mm per prosentpoeng og mm/s. Forutsi avviket i et punkt mellom fire målinger med tangentplanet. Sammenlign med en ny tur ved et hittil ubrukt pådrag. Ved fem lavere nivåer bruker dere midtnivået og dets to naboer i stedet for 70, 55 og 85. Hvorfor endres gradientens tall når vi bytter fra sekunder til ms?</p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="slip-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand">Din påstand</h5>
+<p>En tidsforsinkelse kan gi et avvik omtrent lik fart ganger forsinkelse. En mulig kontroll er å føre en bred plate over en linjal ved to hastigheter. La et trykk på en bryter markere en kjent posisjon i loggen. Sammenlign tidspunktet for trykket med tidspunktet da ekkoet passerer den kalibrerte avstanden. Oppgi usikkerhet fra tidssteg og bryter. Velg en observasjon som bør endre seg forskjellig ved treg sensor og ved spinn. Et forslag er å sammenligne rett før bremsing og etter at alt har vært i ro en stund. Bruk målebånd som uavhengig kontroll av sluttposisjonen. Bremsing kan også gi glidning. Avgjør om dere vil bytte dekk, endre målemetoden eller måle mer. Vis spredning mellom turer.</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Forutsi avviket ved ett nytt pådrag og tidspunkt. Sammenlign i mm med målingen og støtt eller avvis én forklaring med et uavhengig forsøk.</p>
+<p><strong>Individuell muntlig prøve.</strong> Kan avviket være stort selv om tidsderiverten er null? Hvilken observasjon ville svekket forklaringen din? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem">Åpent problem</h5>
+<p>Kan en mykere start gi mindre varig avvik ved samme kjørte lengde? Hvordan vil dere skille effekten av start fra effekten av bremsing?</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+<section id="drain" class="level3">
+<h3 class="anchored" data-anchor-id="drain">F2 · Holder én tank på sykkelveien?</h3>
+<p>Etter regn skal kommunen sende en vannsuger med 10 liters volum. To liter må være ledige som sikkerhetsmargin, så dere kan ta med 8 liter per tur. To målelag har de samme 15 høydene og kommer til ulik konklusjon. Dere har råd til fire nye avlesninger. Hvor vil dere bruke dem?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div id="drain-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-1" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-1">Verksted i Brick Studio</h5>
+<p>Bruk sykkelveien fra fellesmodulen i målestokk 1 til 5 på et bord. Merk et felt på 80 × 40 cm med 20 cm avstand mellom merkene. Lag en håndført slede med fast sensorhøyde og refleksjon på 3. Lag fem referansekort fra lyst til mørkt. La et annet lag tilordne fem høyder, for eksempel 1000, 1004, 1008, 1012 og 1016 mm, og lage et skjult kart med disse gråtonene. Behold en lys og en mørk prøve for kontroll. Logg fem avlesninger per kort, velg en regel for å kjenne igjen kortene og mål 3 × 5 merker. Dersom to gråtoner overlapper, bytt papir eller bruk færre høyder.</p>
+<p>Den andre gruppen legger også ett kort midt i hver av åtte ruter. De får bare vise dere fire av dem før beslutningen. Ved ett lag legger lærer kortene. For å holde beslutningen åpen kan læreren bruke disse femten kodede høydene, i mm og radvis, med flere plausible utfyllinger i midten.</p>
+<pre class="text"><code>1016  1004  1000  1008  1016
+1016  1012  1004  1008  1016
+1016  1016  1012  1016  1016</code></pre>
+<p>La laget som lager terrenget tegne to mulige kart over midtpunktene før dere velger målinger. De skal ha samme femten hjørneverdier. Ett kart krever én tur, det andre minst to. Legg ved en regel, for eksempel at to nabomidtpunkter har høyst 4 mm høydeforskjell. Vis de to forslagene og regelen, men skjul hvilket kart som ble lagt. Mål bare fire midtpunkter. En ny avlesning kan være en kontroll av en usikker måling. De opprinnelige sykkelveitallene i kodevinduet er en egen kontroll. Gråtoner koder modellhøyder. Det er opptil dere å teste om avlesningene er gode nok.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-1" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-1">Før dere åpner kodevinduet</h5>
+<p>Hver rute i full størrelse er 1 m². Én mm dybde på 1 m² gir én liter. Vannstanden er 1008 mm. Et hjørne har høyde 1000 mm, de tre andre 1012 mm. Regn først ut fire dybder og ta gjennomsnittet. Prøv deretter gjennomsnittshøyden før dere regner ut dybden. Hvorfor kan dere få ulike svar?</p>
+</section>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div id="drain-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-1" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-1">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>dybde(h, v)</code>. Returner vanndybden i mm ved høyde h og vannstand v. Tørre merker har dybde null. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="ev3-drain-first" data-ctm-runtime-id="ctm-block-5" data-ctm-source="a4aafb29f99f7455" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Holder én tank på sykkelveien?","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"ev3-drain-first","save":true,"showTestHints":true,"source":"a4aafb29f99f7455","starter":"def dybde(h, v):\n    pass","storeId":"ev3-drain-first","tests":"check(dybde(1000, 1008), 8)\ncheck(dybde(1012, 1008), 0)\ncheck(dybde(4, 4), 0)"});
+</script>
+</section>
+<section id="gitte-prøvedata-1" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-1">Gitte prøvedata</h5>
+<p>Dette er tallene fra sykkelveien i fellesmodulen. De er simulerte. Finn våte punkter før du kjører koden. Hvordan vil en endring på 1 mm i vannstand påvirke svaret?</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-1" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-1">Nå eier dere beregningen</h5>
+<p>Skriv funksjonen <code>rute(a,b,c,d,v)</code> som returnerer to volumanslag i liter fra fire hjørner. Skriv så to løkker som besøker alle åtte rutene én gang og summerer hvert anslag separat. Bruk først tallene over og deretter deres eget kart. Start med summene null og legg til bidraget fra én rute om gangen. Indeksene for en rute er (i,j), (i,j+1), (i+1,j) og (i+1,j+1). Tegn kanten av dammen for hånd. Estimer de to partiellderiverte av høyden ved et indre merke. Bruk virkelige meter i modellen. Stemmer retningen for bratteste fall med skissen?</p>
+</section>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<div id="drain-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-1" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-1">Din påstand</h5>
+<p>Ranger rutene etter hvor mye de to anslagene spriker, eller lag en bedre regel. Velg fire målinger før dere ser de skjulte kortene. Hvor skiller terrengforslagene lag? Sammenlign deres regel med å velge rutene i fast rekkefølge fra venstre. Bestem på forhånd hvordan en ny måling vil erstatte et gammelt anslag. Avgjør om én tur holder. Hvis ikke, beregn hvor mange turer dere trenger. La en annen gruppe avsløre resten og bruk alle åtte midtpunktene som en ny tilnærming. Ingen av metodene kjenner hele flaten. Vis hva som skjer når ett kort leses som nabofargen.</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-1" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-1">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Pek ut de fire valgte rutene og begrunn hvorfor dere lot de andre vente. Oppgi to volumanslag, antall turer før avsløringen og hva dere ville ha endret etterpå.</p>
+<p><strong>Individuell muntlig prøve.</strong> Hva antar dere om høyden mellom merkene? Kan en oversett grop snu bestillingen selv om alle kortene ble lest riktig? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-1" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-1">Åpent problem</h5>
+<p>Hvor stort kan volumet bli hvis dere også vet at høyden ikke endrer seg mer enn 24 mm per meter? Kontroller først om denne antakelsen passer med kortene i deres eget forsøk.</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+<section id="depot" class="level3">
+<h3 class="anchored" data-anchor-id="depot">F3 · Hvor skal vi sette laderen?</h3>
+<p>På et minilager går en vogn alltid tilbake til samme ladeplass. Fargede ordre viser hvor den må hente neste vare. Montøren kan bore ett hull innenfor en avgrenset plate. Drift vil ha lave gjennomsnittskostnader, mens nattskiftet frykter den lengste turen. Hvilket hull vil dere merke?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<div id="depot-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-2" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-2">Verksted i Brick Studio</h5>
+<p>Teip et kart på 1,2 × 1,2 m. Røde, blå og gule stasjoner ligger ved (0,0), (100,0), (0,100) i cm. Merk monteringsplaten med <span class="math inline">\(20\le x\le60\)</span> og <span class="math inline">\(20\le y\le70\)</span>. Bygg en kortleser med fargesensor på 3. Bruk én registrering per kort og vent på tomt felt før neste ordre. Prøv også et kort som holdes i ro. La en annen gruppe forberede to bunker på 20 kort med minst én rød ordre i den første bunken. Bruk én til å velge plass og én til blindtest. Sammenlign med opptelling for hånd. Legg en LEGO-brikke ved hver aktuell ladeplass og mål avstandene med snor. Vogna kan være håndført.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-2" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-2">Før dere åpner kodevinduet</h5>
+<p>Bedriften priser lange turer ekstra. Avtalt poengsum er <span class="math inline">\(F(x,y)=\sum_i n_i[(x-x_i)^2+(y-y_i)^2]\)</span>, der <span class="math inline">\(n_i\)</span> er antall ordre ved stasjon <span class="math inline">\(i\)</span>. Dette er en kostnadsregel, ikke en fysisk energilov. Prøv først én rød og én blå ordre på en rett linje. Hvorfor er midten best?</p>
+</section>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<div id="depot-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-2" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-2">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>kost(x, y, a, b)</code>. Returner kvadrert avstand fra (x,y) til (a,b) i cm². Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="ev3-depot-first" data-ctm-runtime-id="ctm-block-7" data-ctm-source="ecc071f839c6cdd3" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvor skal vi sette laderen?","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"ev3-depot-first","save":true,"showTestHints":true,"source":"ecc071f839c6cdd3","starter":"def kost(x, y, a, b):\n    pass","storeId":"ev3-depot-first","tests":"check(kost(0, 0, 3, 4), 25)\ncheck(kost(1, 2, 1, 2), 0)\ncheck(kost(2, 1, 5, 1), 9)"});
+</script>
+</section>
+<section id="gitte-prøvedata-2" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-2">Gitte prøvedata</h5>
+<p>Hva skjer med favorittstedet hvis to blå ordre blir gule? Undersøk først dette konstruerte skiftet.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-2" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-2">Nå eier dere beregningen</h5>
+<p>Skriv en funksjon som summerer kostnaden og en løkke som finner billigste hele cm på platen. Regn ut gradienten, finn det frie kritiske punktet og bruk andrederiverttesten. Finn så minimum på hver av fire kanter med endepunkter. Sjekk mot programmet. Vis nivåkurver eller et snitt gjennom valgt sted. Finn også plasseringen som minimerer største enkeltavstand på det samme cm-nettet. Ta med alle tre stasjoner i dette siste målet, selv om et skift har null besøk ved én av dem. Start med to løkker, for x in range(20,61) og for y in range(20,71). Lagre både beste verdi hittil og punktet som ga den.</p>
+</section>
+</div>
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
+<div id="depot-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-2" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-2">Din påstand</h5>
+<p>Velg én av plassene og oppgi hvor mye dere er villige til å betale for kortere verstefall. Åpne neste ordrebunke og beregn poengtapet sammenlignet med om dere hadde kjent denne bunken. Beregn også poengtapet for alternativet dere forkastet. Prøv å endre én feillest ordre. Endrer det anbefalingen?</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-2" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-2">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Vis kostnad og lengste tur for to plasseringer på samme nye ordrebunke. Oppgi hvilket alternativ dere forkastet og hva valget kostet.</p>
+<p><strong>Individuell muntlig prøve.</strong> Når kan du flytte det frie minimumet rett til nærmeste punkt på platen? Hva i formelen gir denne egenskapen? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-2" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-2">Åpent problem</h5>
+<p>Hvor mange feilklassifiserte kort tåler avgjørelsen før dere ville flyttet ladeplassen?</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+<section id="gauge" class="level3">
+<h3 class="anchored" data-anchor-id="gauge">F4 · Kan vi godkjenne sylinderen?</h3>
+<p>En leverandør selger sylindriske emner. Hvert emne skal oppta minst 900 cm³ i en holder. En dyr kontroll krever manuell oppmåling. Lag en port som kan godkjenne, avvise eller sende videre til kontroll. Den må noen ganger tørre å velge.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<div id="gauge-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-3" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-3">Verksted i Brick Studio</h5>
+<p>Bygg en liten skyvelære der en bevegelig plate trekker et bånd over et målehjul på motor B. La motoren være uten pådrag. Bruk eventuelt en lett snor uten overlapp rundt en fast trommel. En alternativ rigg er en bred, flat skyveplate foran en fast ultralydsensor. Mål avstanden til platen, aldri ekko direkte fra en rund vegg. Kontroller med linjal ved minst tre lengder. Gjenta fra begge retninger. Finn omregning til cm og en praktisk grense for avvik i forsøket.</p>
+<p>Hvis trommelen glipper, prøv den flate platen eller kontroller hver avlesning parallelt med linjal. Bruk samme rigg til ytre diameter og høyde på tre runde bokser eller papirsylindre. Mål hver dimensjon tre ganger. Modellér ytre volum. Et bord på 80 × 60 cm er nok.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-3" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-3">Før dere åpner kodevinduet</h5>
+<p>Bruk <span class="math inline">\(V(d,h)=\pi d^2h/4\)</span>. Hva gir størst endring ved <span class="math inline">\(d=10\)</span> cm og <span class="math inline">\(h=12\)</span> cm, én mm ekstra diameter eller én mm ekstra høyde? Finn begge partiellderiverte med enheter.</p>
+</section>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<div id="gauge-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-3" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-3">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>volum(d, h)</code> for en sylinder når diameter og høyde er oppgitt i cm. Bruk <code>math.pi</code> og returner cm³. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="ev3-gauge-first" data-ctm-runtime-id="ctm-block-9" data-ctm-source="aa2ccfa25a4b96e0" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Kan vi godkjenne sylinderen?","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"ev3-gauge-first","save":true,"showTestHints":true,"source":"aa2ccfa25a4b96e0","starter":"def volum(d, h):\n    import math\n    pass","storeId":"ev3-gauge-first","tests":"check(volum(2, 1), 3.141592653589793, tol=1e-6)\ncheck(volum(4, 3), 37.69911184307752, tol=1e-6)\ncheck(volum(0, 4), 0)"});
+</script>
+</section>
+<section id="gitte-prøvedata-3" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-3">Gitte prøvedata</h5>
+<p>Her er fire oppdiktede målepar. Regn først på et positivt og et negativt avvik. Hvilke endepunkter gir minste mulige volum?</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-3" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-3">Nå eier dere beregningen</h5>
+<p>Skriv en funksjon som gir det lineære Tayloranslaget ved endringer <span class="math inline">\(u,v\)</span> i diameter og høyde. Utvid deretter <span class="math inline">\(V(d+u,h+v)\)</span> og finn restleddet nøyaktig. Vis hvordan du kan binde det for <span class="math inline">\(|u|\le a\)</span> og <span class="math inline">\(|v|\le b\)</span>. Lag en funksjon som klassifiserer hele intervallet med lineær del og restgrense. Sammenlign med eksakt minimum og maksimum i rektangelet. Krev positiv diameter og høyde i hele rektangelet. Grensen 900 cm³ er godkjent. Forklar hvilke målinger som kan avgjøres bare ved å se på endepunktene.</p>
+</section>
+</div>
+<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
+<div id="gauge-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-3" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-3">Din påstand</h5>
+<p>En manuell kontroll koster 1 poeng, en feil avvisning 5 og en feil godkjenning 20. Velg sikkerhetsmargin ut fra kalibreringen og lås regelen før en annen student leverer tre ukjente bokser, minst én nær grensen. Bruk lærerens mål som referanse i spillet. Kontrollmål med linjal. Oppgi hvor ofte dere kunne treffe en avgjørelse. Sammenlign poengsummen med alltid å kontrollmåle. Oppgi også hva dere måtte anta for å kunne stole på grensen. Hvis alle blir sendt til kontroll, velg hvilken måling dere vil forbedre og test effekten numerisk.</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-3" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-3">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Vis minst ett eksempel på et usikkert emne. Bruk også det fjerde regneeksemplet til å sammenligne eksakt kontroll med restgrensen. Tell kontrollkostnader og feil på nye emner. Skill modellens restgrense fra usikkerheten i målingene.</p>
+<p><strong>Individuell muntlig prøve.</strong> Kan en korrekt restgrense redde en feilkalibrert skyvelære? Hvilken del av feilen er faktisk begrenset? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-3" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-3">Åpent problem</h5>
+<p>Hva bør dere betale mest for å forbedre, diameteren eller høyden, hvis emnene kommer i ulike proporsjoner?</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+</section>
+<section id="partielle-differensialligninger" class="level2">
+<h2 class="anchored" data-anchor-id="partielle-differensialligninger">Partielle differensialligninger</h2>
+<section id="plate" class="level3">
+<h3 class="anchored" data-anchor-id="plate">P1 · Hvor bør vi åpne inspeksjonsluken?</h3>
+<p>En varmekilde kan ligge under venstre eller høyre side av en lukket plate. Dere kan måle langs kanten, men får bare åpne én luke i det indre. Lever en anbefaling om hvor luken skal ligge og hvilken kilde målingen støtter. Kan «midt på platen» være det dårligste valget?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-3" role="tab" aria-controls="tabset-5-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
+<div id="plate-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-4" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-4">Verksted i Brick Studio</h5>
+<p>Bygg et lite lesestativ for refleksjon på port 3. Bruk hvitt og svart som kontroll av sensorhøyde og lysforhold. Bruk en stopplist slik at kortet hver gang går like langt inn. Mål alle fem kodekortene fem ganger og finn største avvik fra eget gjennomsnitt. Sensoren leser en kodet verdi. Varmefeltet er beregnet.</p>
+<p>Tegn et 5 × 5 nett på et A3-ark. Rad og kolonne går fra 0 til 4. Kantverdien er 20 overalt. Bruk en liste med fem gråkort som representerer 20, 30, 40, 50 og 60. En annen gruppe velger i hemmelighet kilden (2,1) eller (2,3). De beregner feltet og gir dere det kortet som ligger nærmest verdien i ruten dere ber om. Ved nøyaktig lik avstand mellom to kort velges den høyere verdien. Bruk en liten avrunding til seks desimaler før dere velger kort. Sammenlign med målte refleksjonsområder for de fem kortene. Dere kan ikke anta lineær sammenheng mellom trykksverte og refleksjon. Gruppene kan bytte roller. Ved ett lag velger lærer. Kontroller før spillet om kortene faktisk kan skilles.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-4" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-4">Før dere åpner kodevinduet</h5>
+<p>Bruk <span class="math inline">\(-\Delta u=f\)</span> med avstand <span class="math inline">\(h=1\)</span> og fast rand. Hvert indre punkt gir <span class="math inline">\(4u-V-H-O-N=h^2 f\)</span>, med venstre, høyre, øvre og nedre nabo. Kilden gir 80 i ett punkt og 0 ellers. I et mindre nett med bare ett indre punkt og randverdi 20, hva skjer ved en kilde på 40? Verifiser også <span class="math inline">\(u=x+y\)</span> for Laplace og <span class="math inline">\(u=2-x^2-y^2\)</span> for <span class="math inline">\(f=4\)</span> ved derivasjon med tilhørende randverdier.</p>
+</section>
+</div>
+<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<div id="plate-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-4" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-4">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>sentrum(v, h, o, n, last)</code>. De fire første tallene er naboene. last er h² ganger kildestyrken. Returner den ukjente punktverdien. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="ev3-plate-first" data-ctm-runtime-id="ctm-block-11" data-ctm-source="ed297089f1d7cc78" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvor bør vi åpne inspeksjonsluken?","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"ev3-plate-first","save":true,"showTestHints":true,"source":"ed297089f1d7cc78","starter":"def sentrum(v, h, o, n, last):\n    pass","storeId":"ev3-plate-first","tests":"check(sentrum(20, 20, 20, 20, 40), 30)\ncheck(sentrum(1, 2, 3, 4, 0), 2.5)\ncheck(sentrum(0, 0, 0, 4, -4), 0)"});
+</script>
+</section>
+<section id="gitte-prøvedata-4" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-4">Gitte prøvedata</h5>
+<p>To indre punkter deler én kant og har tre kjente naboer hver. Forutsi hvilken verdi som blir høyest. Bytt plass på kilden og kontroller symmetrien.</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-4" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-4">Nå eier dere beregningen</h5>
+<p><strong>Starthjelp.</strong> Bruk nabolisten fra ukesoppgaven som hjelp til å fylle ut matrisen. Se <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-03-plate.html#weekly-problem">ukesoppgaven i PDE 3.5</a>.</p>
+<p>Nummerer de ni indre punktene radvis med k = 3*(rad-1)+kolonne-1. Start med np.zeros((9,9)) og np.zeros(9). Skriv en løkke som bygger én ligning per punkt. Legg hver kjent nabo til høyresiden, også der to kanter møtes. Sjekk en konstant løsning uten kilde. Bruk sentrum på de fire naboene til ett beregnet punkt som en uavhengig kontroll. Løs deretter begge kildetilfellene. Skriv en funksjon som rangerer lukene etter forskjellen mellom prognosene. Gjenta rangeringen etter avrunding til kort.</p>
+</section>
+</div>
+<div id="tabset-5-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-3-tab">
+<div id="plate-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-4" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-4">Din påstand</h5>
+<p>Velg luken før dere får kortet. For hver kilde, angi hvilke avlesninger som er forenlige med feilen fra kalibreringen. Dere må kunne svare «uavklart». Gjenta med den andre gruppens valg av luke på et nytt skjult tilfelle. Sammenlign med å lese i sentrum. Hva skyldes matematikken, og hva skyldes kortene?</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-4" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-4">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Lever to avlesningsprognoser for valgt luke og to for midten. Vis om gruppen kunne skille kildene etter avrunding og sensorstøy.</p>
+<p><strong>Individuell muntlig prøve.</strong> Hvorfor kan samme rand gi to ulike løsninger her? Hvilken rolle spiller kildens plassering? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-4" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-4">Åpent problem</h5>
+<p>Hvis kildestyrken også er ukjent mellom 10 og 80, kan to luker sikre et entydig svar?</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+<section id="heat" class="level3">
+<h3 class="anchored" data-anchor-id="heat">P2 · Når kan roboten frigjøre delen?</h3>
+<p>Et verksted skal sende en varm list til pakking. Porten skal åpne så tidlig som mulig etter at alle punkter er under 30 °C. Et billig tidsur sjekker bare hvert femte sekund. Et forslag er å se kun på midtpunktet. Vis når det forslaget svikter.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-3" role="tab" aria-controls="tabset-6-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div id="heat-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-5" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-5">Verksted i Brick Studio</h5>
+<p>Lag en modell av en port med rød og grønn EV3-lampe, trykksensor på 1 og ni posisjoner på en papirlinjal. En brikke markerer hvor delen ble varmet. Bruk fargesensor på 3 til å lese en mørk markør på lys bakgrunn ved ett av de sju indre punktene. La 3 cm på papir tilsvare 1 cm i modellen. Les feltene i et spor med stopp ved hvert merke. Bekreft en stillestående avlesning ved å trykke og slippe knappen. Bruk første og siste felt som lyse kontroller. Læreren velger en ny plassering til blindtesten.</p>
+<p>Den mørke posisjonen angir 100 °C i en beregning. De andre starter ved 20 °C. Bruk en simulert list, helt uten varme. Tenk rette linjer mellom de ni startverdiene. Kravet til porten gjelder de ni beregnede gitterverdiene. Regn ut sju ventetider, én per plassering. Les alle ni feltene. Hvis dere får feil antall mørke merker eller mørk ende, skal lampen forbli rød. Velg ellers enten største beregnede ventetid hver gang, eller gjør et automatisk oppslag på posisjon i en liste med sju tider. Et eget trykk etter ferdig innlesing starter klokken og grønn lampe viser tidligste tillatte åpning. Logg tid ved start og skifte. En annen gruppe kan kontrollere med stoppeklokke.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-5" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-5">Før dere åpner kodevinduet</h5>
+<p>Mål overskuddstemperatur <span class="math inline">\(u=T-20\)</span>. Løs <span class="math inline">\(u_t=\kappa u_{xx}\)</span> på <span class="math inline">\(0\le x\le 8\)</span> cm med null i begge ender og <span class="math inline">\(\kappa=0.25\)</span> cm²/s. Med <span class="math inline">\(h=1\)</span> cm og <span class="math inline">\(\Delta t=1\)</span> s er <span class="math inline">\(r=\kappa\Delta t/h^2\)</span>. Regn ett steg på raden <span class="math inline">\([0,0,80,0,0]\)</span>. Hvilke punkter endres? Hvorfor må alle lese fra samme gamle rad?</p>
+</section>
+</div>
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<div id="heat-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-5" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-5">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>steg(v, m, h, r)</code> for én temperatur. v, m og h er venstre, midtre og høyre temperatur, r er diffusjonstallet. Bruk <code>m+r*(v-2*m+h)</code>. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-6" data-ctm-component="py-exercise" data-ctm-id="ev3-heat-first" data-ctm-runtime-id="ctm-block-13" data-ctm-source="80557d6f48f6ad37" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Når kan roboten frigjøre delen?","forbiddenImports":[],"forbiddenKeywords":[],"id":6,"label":"ev3-heat-first","save":true,"showTestHints":true,"source":"80557d6f48f6ad37","starter":"def steg(v, m, h, r):\n    pass","storeId":"ev3-heat-first","tests":"check(steg(0, 80, 0, 0.25), 40)\ncheck(steg(20, 20, 20, 0.4), 20)\ncheck(steg(0, 0, 80, 0.25), 20)"});
+</script>
+</section>
+<section id="gitte-prøvedata-5" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-5">Gitte prøvedata</h5>
+<p>Her er en del med varm flekk utenfor midten. Vil en enkelt måler gi rett svar straks ved start? Flytt flekken og prøv på nytt.</p>
+<div id="qpyodide-insertion-location-6"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-5" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-5">Nå eier dere beregningen</h5>
+<p><strong>Starthjelp.</strong> Gjenbruk tidsløkken fra ukesoppgaven. Pass på at testen bare skjer ved hvert femte sekund. Se <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-04-rod.html#weekly-problem">ukesoppgaven i PDE 4.5</a>.</p>
+<p>Skriv neste_rad(u,r) med en kopi og en løkke over indre punkter. Skriv tid_til_gronn som tester tidspunktene 0, 5, 10, …, 120 s. Returner første tidspunkt der alle verdier er under 10 i overskudd. Gi et eget svar hvis ingen passer. Fem sekunder betyr fem beregningssteg med dette gitteret. Sammenlign med en egen regel for bare midten.</p>
+<p>Sjekk ved derivasjon at <span class="math inline">\(e^{-\kappa(\pi/8)^2t}\sin(\pi x/8)\)</span> løser ligningen med disse randverdiene. Kjør denne startprofilen med <span class="math inline">\(h=1\)</span> og <span class="math inline">\(0.5\)</span> cm og tidssteg på 1 og 0,25 s. Sammenlign største feil ved 20 s. Hva skjer med vektene for <span class="math inline">\(r=0.6\)</span>?</p>
+</section>
+</div>
+<div id="tabset-6-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-3-tab">
+<div id="heat-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-5" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-5">Din påstand</h5>
+<p>Avtal om en fast tid for alle sju plasseringer er god nok. Velg mellom den og en tid som avhenger av markøren. Vis hvor mange sekunder dere kan spare, og test hva en feillest naboposisjon betyr. Kontroller på ukjent kort at lampen faktisk følger valgt regel. Skill usikkerhet i modellen fra feil i klokken.</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-5" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-5">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Vis en plassering der en ren midtmåling svikter. Oppgi valgte ventetider og logget åpningstid for ukjent markør. Demonstrer at ugyldig kort aldri gir grønt.</p>
+<p><strong>Individuell muntlig prøve.</strong> Hvorfor kan vi bruke maksimum som stoppkriterium når alle vektene er ikke-negative og endene holdes kalde? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-5" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-5">Åpent problem</h5>
+<p>Hvor bør én ekstra måler stå hvis dere bare kan kontrollere to temperaturer og aldri vil gi grønt for tidlig?</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+<section id="belt" class="level3">
+<h3 class="anchored" data-anchor-id="belt">P3 · Skal vi stanse transportbåndet?</h3>
+<p>En alarm skal utløses når mørkhetsgraden passerer 0,7. En operatør mener at skriveren har bleknet. En annen skylder på farten. Den tredje tror feilen ligger i programmet. Velg én kontroll som kan frikjenne minst én av dem.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-3" role="tab" aria-controls="tabset-7-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<div id="belt-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-6" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-6">Verksted i Brick Studio</h5>
+<p>Monter fargesensor 3 over et bord. Tegn to svarte felt, 14 mm brede med 24 cm mellom sentrene. Mellom dem lager dere en grå puls med en mørk, smal topp og lyse mellomrom. Marker retningen. Kalibrer lyst og svart med faste kort. Prøv ca. 2 og 4 cm/s ved 20 målinger per sekund. Bruk bare svart til referansefeltene. Sikt mot målt mørkhetsgrad 0,75–0,90 i pulstoppen og over 0,95 i merkene. Gjør farten lav nok til minst tre sammenhengende avlesninger i hvert svart felt. Kontroller på tidsserien. Trekk en lang papirstripe gjennom en føring. Logg tid og refleksjon.</p>
+<p>Gjør to tilnærmet jevne passeringer i ulik fart og én skjult prøve. I den siste velger en medstudent enten et kort rykk eller en lysere kopi av pulsen. Bruk den hvite randen og referansemerkene. Legg hvit papirhale foran og bak. Krev nøyaktig to adskilte grupper av målinger over 0,95, med lys stripe før, mellom og etter merkene. Gjenta ved tvil eller for få målinger. Bruk gjennomsnittlig tid i hver gruppe som referansetid. Merkene skal ikke utløse alarmen. Ligger største puls under terskelen allerede i den langsomme serien, lag et mørkere kort.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-6" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-6">Før dere åpner kodevinduet</h5>
+<p>Bruk <span class="math inline">\(u=(R_{lys}-R)/(R_{lys}-R_{svart})\)</span>. Beregn middelhastighet fra tiden mellom midten av referansemerkene. For en fast leser i <span class="math inline">\(x_s\)</span> og jevn fart gir <span class="math inline">\(u_t+cu_x=0\)</span> løsningen <span class="math inline">\(f(x_s-ct)\)</span>. Verifiser ved derivasjon for glatt <span class="math inline">\(f\)</span>. En trekantpuls med topp 1 i 0 cm faller lineært til null i ±10 cm. Leseren står ved 20 cm. Når er den over 0,7 ved 10 cm/s?</p>
+</section>
+</div>
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<div id="belt-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-6" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-6">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>flytt(v, m, h, c, dt, dx)</code> med oppvindsmetoden. Bruk venstre nabo v ved positiv c og høyre h ved negativ c.&nbsp;Vekten til naboen er <code>abs(c)*dt/dx</code> og resten ligger på m. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-7" data-ctm-component="py-exercise" data-ctm-id="ev3-belt-first" data-ctm-runtime-id="ctm-block-15" data-ctm-source="d62b2c2c47428253" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Skal vi stanse transportbåndet?","forbiddenImports":[],"forbiddenKeywords":[],"id":7,"label":"ev3-belt-first","save":true,"showTestHints":true,"source":"d62b2c2c47428253","starter":"def flytt(v, m, h, c, dt, dx):\n    pass","storeId":"ev3-belt-first","tests":"check(flytt(1, 0, 0, 10, 0.1, 2), 0.5)\ncheck(flytt(1, 0, 0, -10, 0.1, 2), 0)\ncheck(flytt(0, 1, 0, 0, 1, 1), 1)"});
+</script>
+</section>
+<section id="gitte-prøvedata-6" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-6">Gitte prøvedata</h5>
+<p>Hvorfor er toppen til venstre for måleren ved start? Flytt toppen med én rute. Forutsi ny avlesning.</p>
+<div id="qpyodide-insertion-location-7"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-6" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-6">Nå eier dere beregningen</h5>
+<p><strong>Starthjelp.</strong> Bruk tidsløkken fra ukesoppgaven med deres egen fortegnsregel og nytt rør. Se <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-05-flow.html#weekly-problem">ukesoppgaven i PDE 5.5</a>.</p>
+<p>Skriv en funksjon for en ny rad med null ved innløpet og fri utstrømning ved motsatt ende. Alle naboer må komme fra gammel rad. Bruk <span class="math inline">\(|c|\Delta t/\Delta x\le1\)</span>. Sammenlign avlesningen ved 2 s når <span class="math inline">\((\Delta x,\Delta t)\)</span> er (2 cm, 0,2 s), (2 cm, 0,1 s) og (1 cm, 0,05 s). Finn også maksimum i hele tidsserien. Skriv en funksjon som finner første måling over 0,7 mellom merkene, eller melder at den mangler.</p>
+<p>CSV-filen har kolonnene elapsed_ms og light. Del tiden i ms på 1000. Start med én liste over indeksene der signalet er over referansegrensen. To indekser med forskjell større enn én tilhører ulike grupper. Tegn inn tidene dere fant på kurven og kontroller dem visuelt.</p>
+<p>I dette korte eksemplet er tidsaksen bare til testing av koden. I dette kunstige tilfellet starter målingen med hvit stripe. Pek ut de to merkene og skill dem fra selve signalet. Hva ville en alarm uten slik avgrensning rapportert?</p>
+<div id="qpyodide-insertion-location-8"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Bruk samme løkke på en fil i VS Code. Erstatt 80 og 10 med egne kalibreringer. Kontroller at tiden er stigende før dere fortsetter.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.genfromtxt(<span class="st">"stripe.csv"</span>, delimiter<span class="op">=</span><span class="st">","</span>, names<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> a[<span class="st">"elapsed_ms"</span>] <span class="op">/</span> <span class="dv">1000</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>lys <span class="op">=</span> a[<span class="st">"light"</span>]</span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
+<p>I måledataene sammenligner dere de to regulære passeringene ved samme papirposisjon <span class="math inline">\(z=24(t-t_1)/(t_2-t_1)\)</span> cm. Behold bare intervallet fra 2 til 22 cm også når dere tester terskelen. Fjern i tillegg selve referansegruppene og overgangene til hvitt ut fra indeksene. Ved ujevn fart kan et merke ligge inne i det beregnede vinduet. Bruk 10 cm/s bare i regneeksemplet. Undersøk effekten av å beholde bare annenhver måling. Hold tidssteget i modellen fast når dere endrer måleserien.</p>
+</section>
+</div>
+<div id="tabset-7-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-3-tab">
+<div id="belt-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-6" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-6">Din påstand</h5>
+<p>Velg en diagnose og tegn inn hva som burde skje i den skjulte serien. Oppgi når én sensor gir for lite informasjon. Bruk én ekstra passering med den samme skjulte stripen ved lav, jevn fart som kontroll. Avgjør om dere vil stanse båndet, prøve på nytt eller endre beregningen.</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-6" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-6">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Lever terskelutfall på de tre gitrene og på samme råserie med to utvalg av tidspunkter. Bruk kontrollpasseringen til å begrunne hva dere vet om årsaken.</p>
+<p><strong>Individuell muntlig prøve.</strong> Kan et mindre tidssteg på samme romgitter fjerne et korrekt varsel? Forklar med vektene i ett steg. Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-6" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-6">Åpent problem</h5>
+<p>Hvor kort mørk flekk kan dere garantere å oppdage hvis hastigheten og tidsrommet mellom gyldige målinger har kjente øvre grenser?</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+<section id="wave" class="level3">
+<h3 class="anchored" data-anchor-id="wave">P4 · Hvor skal vibrasjonsvakten stå?</h3>
+<p>En kabel svinger. En vakt i midten melder null. Er kabelen i ro? Teamet har råd til én sensor og én reserveplass. Lag en test der en fornuftig plassering svikter, og velg hvilke to posisjoner montøren bør merke.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-3" role="tab" aria-controls="tabset-8-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
+<div id="wave-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-7" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-7">Verksted i Brick Studio</h5>
+<p>Strekk en lett snor uten stor spenning foran et rutenett på 80 × 40 cm. Fest endene på samme høyde og lag en statisk utbøyning med en løs papirklips. Bruk en lett viser på motor B uten pådrag som manuell avleser mot en linjal. Kalibrer tuppen ved kjente høyder på hver side av null. Flytt stativet langs ni merker med 10 cm mellomrom, still tuppen ved snora uten å berøre den og registrer motorvinkelen ved hvert merke. Kontroller med linjal. Hvis akselen går tungt, bruk linjal for høydene og EV3 som valgpanel. Venstre og høyre knapp flytter en måleposisjon, midtknappen lagrer valget før testen.</p>
+<p>Bruk de ni høydene til å lage en stykkevis lineær startform i Python. Snora gir startgeometrien. Utslag etter slipp beregnes med modellen. Dere trenger ingen rask sensor eller faktisk svingende streng.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-7" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-7">Før dere åpner kodevinduet</h5>
+<p>Bruk <span class="math inline">\(u_{tt}=c^2u_{xx}\)</span>, <span class="math inline">\(L=0.8\)</span> m, <span class="math inline">\(c=0.4\)</span> m/s, faste ender. Vis at <span class="math inline">\(\sin(k\pi x/L)\cos(k\pi ct/L)\)</span> oppfyller ligningen med null starthastighet for heltall <span class="math inline">\(k\)</span>. Tegn de tre første formene. Hvor står måleren hvis den aldri ser den andre? Regn ut første verdi når naboene er null, midten er 1 cm, starthastigheten er null og r=1.</p>
+</section>
+</div>
+<div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
+<div id="wave-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-7" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-7">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>start(v, m, h, r, dt, fart)</code> for det første tidssteget. Bruk <code>m + dt*fart + r*r*(v-2*m+h)/2</code>. r er <code>c*dt/dx</code>, og fart er starthastigheten i dette punktet. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-8" data-ctm-component="py-exercise" data-ctm-id="ev3-wave-first" data-ctm-runtime-id="ctm-block-19" data-ctm-source="378b50318639b778" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvor skal vibrasjonsvakten stå?","forbiddenImports":[],"forbiddenKeywords":[],"id":8,"label":"ev3-wave-first","save":true,"showTestHints":true,"source":"378b50318639b778","starter":"def start(v, m, h, r, dt, fart):\n    pass","storeId":"ev3-wave-first","tests":"check(start(0, 1, 0, 1, 0.1, 0), 0)\ncheck(start(0, 0, 0, 1, 0.1, 2), 0.2)\ncheck(start(1, 1, 1, 0.5, 0.2, 0), 1)"});
+</script>
+</section>
+<section id="gitte-prøvedata-7" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-7">Gitte prøvedata</h5>
+<p>Forutsi hva måleren ved merke 4 viser når k er 1 og 2. Hvorfor får dere noen ganger et svært lite tall med feil fortegn?</p>
+<div id="qpyodide-insertion-location-9"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-7" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-7">Nå eier dere beregningen</h5>
+<p><strong>Starthjelp.</strong> Bruk de tre tidsradene fra ukesoppgaven som utgangspunkt. Sjekk at det første steget bruker starthastigheten. Se <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-06-string.html#weekly-problem">ukesoppgaven i PDE 6.5</a>.</p>
+<p>Skriv første rad fra startformen og starthastigheten. Deretter er ny verdi <span class="math inline">\(2m-f+r^2(v-2m+h)\)</span> der <span class="math inline">\(f\)</span> er punktets forrige utslag. Bruk tre separate rader, null i endene og <span class="math inline">\(r=c\Delta t/\Delta x\le1\)</span>. Test <span class="math inline">\(r=1\)</span> og 0,5. Sammenlign første form med eksakt løsning ved 1,5 s. Følg bevegelsen i 4 s.</p>
+<p>For hvert merke finner dere største absolutte utslag i løpet av forsøket. Del på største absolutte utslag på hele strengen gjennom samme tidsrom. Velg stedet med størst minsteandel over de tre formene. Velg også to steder der det holder at minst ett ser bevegelsen. Med én måler krever det to identiske simulerte slipp, med ny måleplass i andre forsøk. Hva kan dere love for ett enkelt slipp? Begrunn når brøken er udefinert.</p>
+</section>
+</div>
+<div id="tabset-8-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-3-tab">
+<div id="wave-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-7" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-7">Din påstand</h5>
+<p>Lås plasseringen før dere kjører den målte startformen med null starthastighet. Prøv så en rett streng med bare starthastighet på 1 cm/s i ett indre punkt. La også en annen gruppe velge én ukjent svingeform blant k = 4, 5, 6 og 7, med topphøyde 1 cm og null starthastighet. Undersøk deretter alle fire. Bruk eksakt null i endene. Varsle hvis en måler ser minst 40 prosent av største utslag. For tilfellet med rett streng og starthastighet skal dere rapportere første varslingstid for både opprinnelige og reviderte måleplasser, eventuelt at varselet uteblir. Vis til tidsserien. Finn en blind kombinasjon for minst én plassering. Får dere en bedre garanti hvis dere endrer det første paret med målere? Begrunn om reserveplassen er verdt prisen.</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-7" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-7">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Vis valgt plassering før og etter en ny svingeform. Gi et konkret tilfelle der en måler viser null under bevegelse og vis hva en reserve ville sett.</p>
+<p><strong>Individuell muntlig prøve.</strong> Hva kan ha skjedd når alle punkter er null ved ett tidspunkt? Hvilken informasjon i programmet skiller bevegelse fra ro? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-7" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-7">Åpent problem</h5>
+<p>Kan to målere på et fast rutenett være blinde for samme svingeform? Skill mellom et fysisk knutepunkt og for grov prøvetaking.</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+</section>
+<section id="diskret-matematikk" class="level2">
+<h2 class="anchored" data-anchor-id="diskret-matematikk">Diskret matematikk</h2>
+<section id="vacuum" class="level3">
+<h3 class="anchored" data-anchor-id="vacuum">D1 · Hvilken regel må verkstedet endre?</h3>
+<p>Støvsugeren er full, rommet er tomt og gulvet skittent. Ordresystemet krever rengjøring samtidig som verkstedet forbyr start. Dere får endre bare regler som pålegger start. Bevar sikkerhetskravene og sørg for at det alltid finnes nøyaktig én lovlig handling.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-3" role="tab" aria-controls="tabset-9-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
+<div id="vacuum-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-8" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-8">Verksted i Brick Studio</h5>
+<p>Bygg en stasjonær kontrollpult. På inngang 1 betyr trykk full beholder <span class="math inline">\(F\)</span>. Et trykk og slipp på venstre knapp skifter verdien for person <span class="math inline">\(P\)</span> mellom 0 og 1. Vis verdien før dere lagrer. Mørkt kort under sensor 3 betyr skittent <span class="math inline">\(S\)</span>. Nok strøm <span class="math inline">\(B\)</span> og dyr <span class="math inline">\(D\)</span> velges som testverdier. Frys de fem verdiene ved ett trykk på midtknappen. Motorene forblir av. Vis med lys om stopp, start eller ingen av dem er lovlig. Bruk et eget signal hvis begge er tillatt.</p>
+<p>La <span class="math inline">\(K\)</span> bety start. Bruk disse reglene fra kontroller A i den tidligere støvsugeroppgaven.</p>
+<ul>
+<li>Sikkerhet, regel 1, 2, 3 og 7 i denne rekkefølgen, gir <span class="math inline">\(F\Rightarrow\neg K\)</span>, <span class="math inline">\(P\Rightarrow\neg K\)</span>, <span class="math inline">\(K\Rightarrow B\)</span> og <span class="math inline">\(K\Rightarrow\neg F\)</span>.</li>
+<li>Tjeneste, regel 4 og 5, gir <span class="math inline">\((S\land\neg P)\Rightarrow K\)</span> og <span class="math inline">\((B\land\neg F)\Rightarrow K\)</span>.</li>
+<li>Utstyret forutsetter i regel 6 at <span class="math inline">\(D\Rightarrow P\)</span>. Behandle brudd som ugyldige innganger, uansett valg av <span class="math inline">\(K\)</span>.</li>
+</ul>
+</section>
+<section id="før-dere-åpner-kodevinduet-8" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-8">Før dere åpner kodevinduet</h5>
+<p>En implikasjon <span class="math inline">\(a\Rightarrow b\)</span> er usann bare når <span class="math inline">\(a\)</span> er sann og <span class="math inline">\(b\)</span> er usann. Finn to regler som sier det samme. Sett <span class="math inline">\(B=F=S=1\)</span>, <span class="math inline">\(P=D=0\)</span>. Hvilke regler brytes ved start og ved stopp?</p>
+</section>
+</div>
+<div id="tabset-9-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-9-2-tab">
+<div id="vacuum-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-8" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-8">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>impliserer(a, b)</code> for boolske verdier. Returner sannhetsverdien til hvis a så b. Husk også tilfellet med usant premiss. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-9" data-ctm-component="py-exercise" data-ctm-id="ev3-vacuum-first" data-ctm-runtime-id="ctm-block-21" data-ctm-source="75aaf879db80b1a8" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvilken regel må verkstedet endre?","forbiddenImports":[],"forbiddenKeywords":[],"id":9,"label":"ev3-vacuum-first","save":true,"showTestHints":true,"source":"75aaf879db80b1a8","starter":"def impliserer(a, b):\n    pass","storeId":"ev3-vacuum-first","tests":"check(impliserer(True, False), False)\ncheck(impliserer(False, False), True)\ncheck(impliserer(False, True), True)\ncheck(impliserer(True, True), True)"});
+</script>
+</section>
+<section id="gitte-prøvedata-8" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-8">Gitte prøvedata</h5>
+<p>Disse radene har rekkefølgen B, F, P, D, S. Velg én rad som bør utelukkes før kontrolleren prøves. Endre ett bit og forutsi om raden blir gyldig.</p>
+<div id="qpyodide-insertion-location-10"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-8" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-8">Nå eier dere beregningen</h5>
+<p>Skriv en funksjon som tar én rad og ett valg av K og returnerer numrene på alle regler som brytes. Prøv begge valg på alle 32 rader. Tell gyldige innganger med null, ett og to lovlige valg. Vis ett konkret konfliktpar på EV3.</p>
+<p>Test om utfallet endres når regel 1 eller 7 fjernes hver for seg, og deretter når begge fjernes. Behold regel 6 som forutsetning. Erstatt de to tjenestereglene. Dere kan nå også bruke K som premiss. Et egnet, ledig apparat skal starte hvis og bare hvis gulvet er skittent. Bevis at den nye kontrolleren er entydig for alle gyldige innganger. Vis mengden av startrader på disjunktiv normalform ved å skrive ett OG-ledd med alle fem variabler per lovlig startrad. Forenkle under forutsetningen om dyr. En tom liste med regelbrudd betyr at valget er lovlig.</p>
+</section>
+</div>
+<div id="tabset-9-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-9-3-tab">
+<div id="vacuum-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-8" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-8">Din påstand</h5>
+<p>La nabogruppen finne tre innganger som skiller gammel og ny kontroller. De får prøve å få grønt lys når et sikkerhetskrav er brutt. Spill av de samme avlesningene i Python og på EV3. Forsvar endringen med et argument som dekker også radene dere aldri prøvde fysisk.</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-8" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-8">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Lever en tabell over mulige valg før og etter endring, en faktisk konflikt fra pulten og et bevis som også gjelder utestede innganger.</p>
+<p><strong>Individuell muntlig prøve.</strong> En kollega vil beholde alle regler og bare legge til én. Hvorfor kan det ikke reparere en rad uten lovlig svar? Vis også en ugyldig omvending av en sikkerhetsregel. Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-8" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-8">Åpent problem</h5>
+<p>Kan dere oppdage en fastlåst trykksensor med færre enn fem kontrollerte prøver? Hva må dere vite om beholderen?</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+<section id="threshold" class="level3">
+<h3 class="anchored" data-anchor-id="threshold">D2 · Kan vi selge én innstilling til alle?</h3>
+<p>En leverandør vil låse én terskel i alle kortlesere. Montøren sier at én innstilling per høyde er nødvendig. Kunden godtar ingen feilsortering i en avtalt prøve. Dere må skrive nøyaktig hva dere kan love før kunden leverer nye kort.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-3" role="tab" aria-controls="tabset-10-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
+<div id="threshold-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-9" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-9">Verksted i Brick Studio</h5>
+<p>Bygg et stativ der sensoren på 3 kan klikkes i tre høyder. Merk høydene med LEGO-hull og mål dem med linjal. Skjerm for sidelys. Velg to klasser av grå kort som kan være vanskelige å skille. Ha tre kort i hver klasse til kalibrering og ett nytt i hver klasse til blindtest. Les alle kalibreringskort i alle høyder, to ganger i blandet rekkefølge. Lagre høyde, fasit og refleksjon. Ikke gjett fasiten fra avlesningen. Test sluttregelen på EV3 med to lysfarger og et eget signal for usikker verdi.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-9" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-9">Før dere åpner kodevinduet</h5>
+<p>Kall et kort mørkt når <span class="math inline">\(R&lt;T\)</span> og lyst ellers. For høyde <span class="math inline">\(h\)</span> er <span class="math inline">\(T(h)\)</span> mengden av heltall fra 0 til 100 som gir riktig klasse på alle kjente kort. Prøv mørke avlesninger 12 og 18 og lyse 21 og 29. Hvor havner tallet 21? Tegn et Venn-diagram når neste høyde tillater 21, 22 og 23.</p>
+</section>
+</div>
+<div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
+<div id="threshold-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-9" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-9">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>godkjent(mork, lys, t)</code>. mork er største mørke verdi og lys er minste lyse. Returner <code>True</code> når alle mørke er strengt under t og alle lyse minst t. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-10" data-ctm-component="py-exercise" data-ctm-id="ev3-threshold-first" data-ctm-runtime-id="ctm-block-23" data-ctm-source="0da8e9815053be01" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Kan vi selge én innstilling til alle?","forbiddenImports":[],"forbiddenKeywords":[],"id":10,"label":"ev3-threshold-first","save":true,"showTestHints":true,"source":"0da8e9815053be01","starter":"def godkjent(mork, lys, t):\n    pass","storeId":"ev3-threshold-first","tests":"check(godkjent(18, 21, 21), True)\ncheck(godkjent(18, 21, 18), False)\ncheck(godkjent(21, 21, 21), False)"});
+</script>
+</section>
+<section id="gitte-prøvedata-9" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-9">Gitte prøvedata</h5>
+<p>Forutsi hva som er mulig ved hver høyde. Prøv så å endre den siste mørke avlesningen fra 21 til 20. Mengden set() er tom. Legg til en verdi med .add(t).</p>
+<div id="qpyodide-insertion-location-11"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-9" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-9">Nå eier dere beregningen</h5>
+<p>Skriv en funksjon som returnerer hele <span class="math inline">\(T(h)\)</span> ved hjelp av en løkke. Finn snitt og union med <code>&amp;</code> og <code>|</code>. Lag tre forskjellige konstruerte tilfeller. I det første er én høyde umulig. I det neste virker hver høyde for seg, men intet felles tall virker. I det siste virker én felles verdi.</p>
+<p>La <span class="math inline">\(G(h,t)\)</span> bety at terskelen virker på hele prøven ved høyde <span class="math inline">\(h\)</span>. Sammenlign <span class="math inline">\(\forall h\,\exists t\,G(h,t)\)</span> med <span class="math inline">\(\exists t\,\forall h\,G(h,t)\)</span>. Bevis én implikasjon og avkreft den omvendte med konkrete tall. Utvid funksjonen slik at den tåler feil på opptil to prosentpoeng i hver avlesning ved å prøve verste tilfelle. Hold avlesningene innenfor 0 til 100.</p>
+</section>
+</div>
+<div id="tabset-10-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-3-tab">
+<div id="threshold-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-9" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-9">Din påstand</h5>
+<p>Velg en felles terskel, en tabell eller et krav om ny måling. I siste tilfelle skal dere velge to grenser L og U med L ≤ U. Mørk betyr R &lt; L og lys betyr R ≥ U. Resten får signalet «mål på nytt». I denne regelen kan L og U velges fra og med 0 til og med 101. Verdien 101 overgår alle mulige avlesninger. Skriv to løkker som prøver alle grensepar mot kalibreringskortene, forkaster par med feil og velger et par som avgjør flest mulig riktig. Bruk metoden som konkurrent til én terskel eller en tabell med én per høyde. Tell også avviste kort. En regel som sender alt til ny måling gir ingen nytte. Skriv ned hva som ville få dere til å trekke garantien. Test på de to nye kortene ved alle tre høyder uten etterjustering. Skill mellom en garanti for de registrerte radene og en påstand om framtidige kort.</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-9" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-9">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Vis ett tilfelle som skiller kvantorene. Rapporter riktige, gale og avviste avlesninger for to regler på de samme nye kortene.</p>
+<p><strong>Individuell muntlig prøve.</strong> Hvis unionen inneholder 30 tall, hva kan du si om snittet? Hvilket moteksempel kan du bygge med to høyder? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-9" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-9">Åpent problem</h5>
+<p>Hvor smalt kan et område for «mål på nytt» være hvis ingen kort i noen av klassene kan bli feilmerket ved ±2 prosentpoeng usikkerhet? Hvor mange må dere avvise?</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+<section id="carousel" class="level3">
+<h3 class="anchored" data-anchor-id="carousel">D3 · Hvilke pakker blir aldri hentet?</h3>
+<p>En karusell har tolv skuffer. Den gamle styringen hopper fire plasser hver gang. Verkstedet tilbyr ett ekstra hopp på enten fem eller seks plasser. Velg den billigste oppgraderingen som lar dere nå alle skuffer og lever en test som avslører ett mistet trinn.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-3" role="tab" aria-controls="tabset-11-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
+<div id="carousel-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-10" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-10">Verksted i Brick Studio</h5>
+<p>Legg en tolvdelt papirskive rundt en stor motor på B og fest en lett peker direkte på akselen. Dere trenger ikke flytte lasten. Nullstill én gang ved skuff 0. Bruk korte bevegelser med lav fart og les av grader. Velg nærmeste merke etter hver stans, og logg både planlagt nummer og faktisk vinkel. Marker plassene fysisk slik at en løs peker kan oppdages. Kontroller én runde med 30° per plass uten å finjustere enkelthopp. Er en avlesning halvveis, merk den som usikker. Hold fingre unna pekeren. Bordplass 50 × 50 cm.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-10" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-10">Før dere åpner kodevinduet</h5>
+<p>Et hopp <span class="math inline">\(k\)</span> fra <span class="math inline">\(i\)</span> på en skive med <span class="math inline">\(n\)</span> plasser ender i <span class="math inline">\((i+k)\bmod n\)</span>. List opp alle plasser dere treffer fra null med hopp på fire. Hva er forskjellen mellom å veksle fast mellom to hopp og å velge hopp fritt?</p>
+</section>
+</div>
+<div id="tabset-11-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-11-2-tab">
+<div id="carousel-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-10" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-10">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>neste(i, k, n)</code> for et positivt antall plasser n.&nbsp;Returner neste plass med <code>%</code> slik at svaret er mellom 0 og n-1, også for negative k. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-11" data-ctm-component="py-exercise" data-ctm-id="ev3-carousel-first" data-ctm-runtime-id="ctm-block-25" data-ctm-source="f61cb4e544563f96" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvilke pakker blir aldri hentet?","forbiddenImports":[],"forbiddenKeywords":[],"id":11,"label":"ev3-carousel-first","save":true,"showTestHints":true,"source":"f61cb4e544563f96","starter":"def neste(i, k, n):\n    pass","storeId":"ev3-carousel-first","tests":"check(neste(10, 5, 12), 3)\ncheck(neste(1, -4, 12), 9)\ncheck(neste(0, 12, 12), 0)"});
+</script>
+</section>
+<section id="gitte-prøvedata-10" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-10">Gitte prøvedata</h5>
+<p>Hopp på fem koster to driftsenheter. Fire og seks koster én. Du kan velge fritt blant de to installerte hoppene. Finn en vei fra 0 til 1 før du kjører.</p>
+<div id="qpyodide-insertion-location-12"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-10" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-10">Nå eier dere beregningen</h5>
+<p>Skriv Euklids algoritme med en løkke som erstatter <span class="math inline">\((a,b)\)</span> med <span class="math inline">\((b,a\bmod b)\)</span> til <span class="math inline">\(b=0\)</span>. Lag deretter en funksjon som lister alle plasser ett fast hopp når før det gjentar seg. Sammenlign med <span class="math inline">\(n/\gcd(n,k)\)</span> for <span class="math inline">\(n=8,\ldots,24\)</span>. Bevis formelen ved å dele <span class="math inline">\(mk\)</span> og <span class="math inline">\(n\)</span> på største felles divisor i kravet om retur til null.</p>
+<p>For to hopp, start med en mengde som bare inneholder 0. Legg begge mulige etterfølgere til fra alle kjente plasser. Fortsett til mengden slutter å vokse. Vis hvorfor bare ett tilbud virker. Sammenlign fri styring med en billig timer som veksler fast mellom fire og fem, med fire først. Hva utgjør en gjentatt tilstand når neste hopplengde avhenger av turens nummer? Skriv en konkret kjøreplan som besøker alle de tolv skuffene. Lag deretter en annen gyldig plan for samme styring. Sammenlign samlet driftskostnad og største pekerfeil for planene. Må dere velge ulikt hvis presisjon betyr mer enn kostnad? Optimalitet er valgfritt.</p>
+</section>
+</div>
+<div id="tabset-11-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-11-3-tab">
+<div id="carousel-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-10" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-10">Din påstand</h5>
+<p>La en annen student utelate nøyaktig én plass i ett av hoppene i styringen. Behold den opprinnelige bestillingslisten. La Python finne første avvik mellom bestillingen og loggen. Bruk korteste avstand rundt skiven, slik at 11 og 0 ligger én plass fra hverandre. Finn avviket fra motorloggen og sammenlign med skivemerkene. Kan dere påvise en peker som glir mens selve motoren går riktig?</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-10" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-10">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Vis hvilke skuffer hver styring faktisk når. Lever et argument for alle n og finn første feil i en ukjent logg, også ved passering av null.</p>
+<p><strong>Individuell muntlig prøve.</strong> Hvorfor gir en test for 17 skivestørrelser ingen garanti for alle størrelser? Hvor bruker du at to tall er innbyrdes primiske? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-10" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-10">Åpent problem</h5>
+<p>Hva er billigste lukkede runde som besøker alle skuffene med valgfri rekkefølge og kostnadene over? Gi en nedre grense.</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+</section>
+<section id="routes" class="level3">
+<h3 class="anchored" data-anchor-id="routes">D4 · Når er korteste vei raskest?</h3>
+<p>Et lager får bare én ekstra forbindelse. Skal den ligge i øvre eller nedre rad? En kunde bryr seg om levering fra 0 til 11, mens driftsleder vil bevare størst mulig sammenhengende område. Gir de to hensynene samme råd, eller gir ett av dem uavgjort? Hvilken rolle spiller antall svinger?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-2" role="tab" aria-controls="tabset-12-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-3" role="tab" aria-controls="tabset-12-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<div class="tab-content">
+<div id="tabset-12-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-12-1-tab">
+<div id="routes-lab" class="ctm-tab-target">
+
+</div>
+<section id="verksted-i-brick-studio-11" class="level5">
+<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-11">Verksted i Brick Studio</h5>
+<p>Teip tolv kryss med 45 cm mellom sentrene i tre rader og fire kolonner. Med 30 cm fri kant blir feltet 1,95 × 1,50 m. Med mindre gulv kan dere bruke 30 cm og 25 cm kant, altså 1,40 × 1,10 m, dersom roboten har plass. Ellers kan dere bruke ett fysisk strekk om igjen og vise posisjonen med en brikke på papirkartet. Start vendt fra 0 mot 1. Alle tegnede kanter går begge veier. Alternativene er å legge til 1–2 eller 9–10.</p>
+<pre class="text"><code> 0 ── 1    2 ── 3
+ │    │    │    │
+ 4 ── 5 ── 6 ── 7
+ │    │    │    │
+ 8 ── 9   10 ── 11</code></pre>
+<p>Bruk én robot med fargesensor på 3. Kjør langs en rett strekning til en bred mørk stoppstripe. Plasser sensoren på lys flate like etter forrige stripe ved hver ny start. Bruk lav fart og fast tidsgrense. Mål tre etapper og tre retningsbytter i Brick Studio. Ved kryss kan dere løfte og sette roboten på plass med en mal. Regn tiden for å sette sensoren på lyst felt inn i hver etappe. Mål bare merkostnaden ved vending i tillegg. Unngå å telle flyttetiden to ganger. Bruk samme metode hele veien. Ingen automatisk svingkalibrering er nødvendig.</p>
+</section>
+<section id="før-dere-åpner-kodevinduet-11" class="level5">
+<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-11">Før dere åpner kodevinduet</h5>
+<p>Lag en liste over naboene til 5 og til 6. Steng så 5 uten noen ny kant. Hvor mange stasjoner kan nås fra 0? Tegn for hånd de første to nivåene av et bredde-først-tre på det åpne kartet.</p>
+</section>
+</div>
+<div id="tabset-12-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-12-2-tab">
+<div id="routes-code" class="ctm-tab-target">
+
+</div>
+<section id="ett-regnestykke-om-gangen-11" class="level5">
+<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-11">Ett regnestykke om gangen</h5>
+<p>Fullfør <code>naboer(v, kanter, stengt)</code>. Hver kant er et par heltall og går begge veier. Returner en sortert liste over naboene som fortsatt kan nås direkte. Et stengt punkt har ingen naboer. -1 betyr ingen sperring. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<div class="py-exercise-cell" id="py-exercise-12" data-ctm-component="py-exercise" data-ctm-id="ev3-routes-first" data-ctm-runtime-id="ctm-block-28" data-ctm-source="7aba1461580d9d6f" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Når er korteste vei raskest?","forbiddenImports":[],"forbiddenKeywords":[],"id":12,"label":"ev3-routes-first","save":true,"showTestHints":true,"source":"7aba1461580d9d6f","starter":"def naboer(v, kanter, stengt):\n    svar = []\n    for a, b in kanter:\n        # Vurder begge retningene og hopp over stengt punkt.\n        pass\n    return sorted(svar)","storeId":"ev3-routes-first","tests":"check(naboer(1, [(1, 3), (0, 1)], -1), [0, 3])\ncheck(naboer(1, [(1, 3), (0, 1)], 3), [0])\ncheck(naboer(1, [(1, 3)], 1), [])"});
+</script>
+</section>
+<section id="gitte-prøvedata-11" class="level5">
+<h5 class="anchored" data-anchor-id="gitte-prøvedata-11">Gitte prøvedata</h5>
+<p>Finn broen mellom venstre og høyre halvdel. Første liste har horisontale kanter, så kommer de vertikale. Forutsi hva som skjer hvis 6 blir borte.</p>
+<div id="qpyodide-insertion-location-13"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="nå-eier-dere-beregningen-11" class="level5">
+<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-11">Nå eier dere beregningen</h5>
+<p>Skriv BFS med en liste som kø og en indeks til første uleste element. Merk et punkt straks det legges i køen. Lagre første forelder slik at dere kan finne stien baklengs. Her er en start på køen. Skift ut pass med en test som sjekker om w allerede er besøkt. Ved første besøk skal dere både sette forelder[w] og legge w bakerst i køen.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ko <span class="op">=</span> [<span class="dv">0</span>]</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>forelder <span class="op">=</span> [<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">12</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>forelder[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>les <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> les <span class="op">&lt;</span> <span class="bu">len</span>(ko):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> ko[les]</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    les <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> w <span class="kw">in</span> naboer(v, kanter, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Etter første besøk på 0 står 1 og 4 i kø, med 0 som forelder. Ved neste besøk legger dere til 5. På grunnkartet med 5 stengt har største komponent seks punkter. Tegn DFS for hånd. Som utvidelse kan dere programmere DFS med stakk eller rekursjon. Besøk laveste ledige nabo først. Skill søkerekkefølge fra stien i treet.</p>
+<p>Her er en gitt funksjon for å hente ruten. Den forutsetter at forelder[0] er 0 og at uoppdagede punkter har verdien -1. Prøv først med et tre dere tegner selv. Ikke kall den før dere har sjekket at hver forelder ble besøkt tidligere i søket.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rute(forelder, maal):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> forelder[maal] <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>:</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    sti <span class="op">=</span> [maal]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> sti[<span class="op">-</span><span class="dv">1</span>] <span class="op">!=</span> <span class="dv">0</span>:</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        sti.append(forelder[sti[<span class="op">-</span><span class="dv">1</span>]])</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sti[::<span class="op">-</span><span class="dv">1</span>]</span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Finn størrelsen på største komponent ved å begynne et nytt søk i hvert ennå ubesøkt område. Test alle sperringer fra 1 til 10 for tre kart. Sammenlign gjennomsnitt med verstefall. Bruk så etappetid og antall retningsbytter til å sammenligne to stier. Finn også to like korte stier med ulik svingkostnad.</p>
+<p>Ved likt resultat skal dere teste en varslet dobbeltstenging. Prøv først ett par om gangen. Gi funksjonen med enkeltsperring en kantliste der dere har fjernet alle kanter inn til det andre sperrede krysset. Fjern også begge kryssene fra listen over punkter som kan telles. Det er 3 av 4 sjanse for at 4 og 5 er stengt samtidig og 1 av 4 for at 6 og 7 er stengt samtidig. Fjern begge stasjoner med tilhørende kanter før søket. Regn forventet levering som sannsynligheten for at 0 og 11 henger sammen. Regn også forventet antall åpne punkter i største komponent. Gir disse to målene samme råd? Som utvidelse kan dere finne en tredje dobbeltstenging som utfordrer kartvalget.</p>
+</section>
+</div>
+<div id="tabset-12-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-12-3-tab">
+<div id="routes-research" class="ctm-tab-target">
+
+</div>
+<section id="din-påstand-11" class="level5">
+<h5 class="anchored" data-anchor-id="din-påstand-11">Din påstand</h5>
+<p>Lever et kartvalg og en regel for å avgjøre likt resultat før en annen gruppe stenger et punkt. Kjør to korte ruter på et kart som fortsatt har forbindelse. Registrer tid og sjekk modellen. Dersom kartene er like etter ett mål, vis hvorfor eller finn et annet fysisk mål som skiller dem.</p>
+</section>
+<section id="minstekrav-til-en-etterprøvbar-beslutning-11" class="level5">
+<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-11">Minstekrav til en etterprøvbar beslutning</h5>
+<p>Vis ett BFS-tre og ett DFS-tre. Forklar en likhet i sperretesten, sammenlign leveringssjanser ved varslet arbeid og bruk én målt tidsforskjell til å begrunne en rute.</p>
+<p><strong>Individuell muntlig prøve.</strong> Hvordan kan et søketre bli brutt mens selve grafen fortsatt har en vei? Hvorfor garanterer BFS færrest kanter, og når forteller det for lite om tid? Vis til en del av programmet eller forsøket du selv har laget.</p>
+</section>
+<section id="åpent-problem-11" class="level5">
+<h5 class="anchored" data-anchor-id="åpent-problem-11">Åpent problem</h5>
+<p>Hvordan må dere endre tilstanden i søket hvis to ankomster til samme kryss kan kreve ulik tid på neste kant?</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+
+
+<!--ctm-save-generated--><template class="ctm-save-holder"><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div></template>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-slip-first","order":1,"runtimeId":"ctm-block-1","save":true,"source":"6733e427d00b0a5e"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-drain-first","order":5,"runtimeId":"ctm-block-5","save":true,"source":"a4aafb29f99f7455"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-depot-first","order":7,"runtimeId":"ctm-block-7","save":true,"source":"ecc071f839c6cdd3"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-gauge-first","order":9,"runtimeId":"ctm-block-9","save":true,"source":"aa2ccfa25a4b96e0"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-plate-first","order":11,"runtimeId":"ctm-block-11","save":true,"source":"ed297089f1d7cc78"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-heat-first","order":13,"runtimeId":"ctm-block-13","save":true,"source":"80557d6f48f6ad37"},{"component":"pyodide-interaktiv","id":"ev3-slip-investigate","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"484d126a93983d20"},{"component":"pyodide-interaktiv","id":"extra:ev3-slip-investigate","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"53dd74ffe45ab2ca"},{"component":"pyodide-interaktiv","id":"ev3-drain-investigate","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"eb00c4b00dc528fe"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-belt-first","order":15,"runtimeId":"ctm-block-15","save":true,"source":"d62b2c2c47428253"},{"component":"pyodide-interaktiv","id":"extra:ev3-drain-investigate","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"ac20750d276404f5"},{"component":"pyodide-interaktiv","id":"ev3-depot-investigate","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"61a2f17c312afc04"},{"component":"pyodide-interaktiv","id":"extra:ev3-depot-investigate","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"1a4acc3902c97cca"},{"component":"pyodide-interaktiv","id":"ev3-gauge-investigate","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"52c64e32c63a0c9c"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-wave-first","order":19,"runtimeId":"ctm-block-19","save":true,"source":"378b50318639b778"},{"component":"pyodide-interaktiv","id":"extra:ev3-gauge-investigate","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"a219f58e3bed1512"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-vacuum-first","order":21,"runtimeId":"ctm-block-21","save":true,"source":"75aaf879db80b1a8"},{"component":"pyodide-interaktiv","id":"ev3-plate-investigate","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"ae6a254a49ffa78a"},{"component":"pyodide-interaktiv","id":"extra:ev3-plate-investigate","order":22,"runtimeId":"ctm-runtime-22","save":true,"source":"bf18e7d7284a3269"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-threshold-first","order":23,"runtimeId":"ctm-block-23","save":true,"source":"0da8e9815053be01"},{"component":"pyodide-interaktiv","id":"ev3-heat-investigate","order":23,"runtimeId":"ctm-runtime-23","save":true,"source":"3010de360dce8232"},{"component":"pyodide-interaktiv","id":"extra:ev3-heat-investigate","order":24,"runtimeId":"ctm-runtime-24","save":true,"source":"856dbce192cd75bb"},{"component":"pyodide-interaktiv","id":"ev3-belt-investigate","order":25,"runtimeId":"ctm-runtime-25","save":true,"source":"84dbf53ade53cf70"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-carousel-first","order":25,"runtimeId":"ctm-block-25","save":true,"source":"f61cb4e544563f96"},{"component":"pyodide-interaktiv","id":"extra:ev3-belt-investigate","order":26,"runtimeId":"ctm-runtime-26","save":true,"source":"3f155ff1ab4881b8"},{"component":"pyodide-interaktiv","id":"ev3-belt-markers","order":27,"runtimeId":"ctm-runtime-27","save":true,"source":"bd63b990120c0433"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-routes-first","order":28,"runtimeId":"ctm-block-28","save":true,"source":"7aba1461580d9d6f"},{"component":"pyodide-interaktiv","id":"extra:ev3-belt-markers","order":28,"runtimeId":"ctm-runtime-28","save":true,"source":"3451b1fd543491cf"},{"component":"pyodide-interaktiv","id":"ev3-wave-investigate","order":29,"runtimeId":"ctm-runtime-29","save":true,"source":"717a3af453ff009e"},{"component":"pyodide-interaktiv","id":"extra:ev3-wave-investigate","order":30,"runtimeId":"ctm-runtime-30","save":true,"source":"8d218cc49844a943"},{"component":"pyodide-interaktiv","id":"ev3-vacuum-investigate","order":31,"runtimeId":"ctm-runtime-31","save":true,"source":"8b79eaf4aeefb174"},{"component":"pyodide-interaktiv","id":"extra:ev3-vacuum-investigate","order":32,"runtimeId":"ctm-runtime-32","save":true,"source":"20890fb3b1127c7c"},{"component":"pyodide-interaktiv","id":"ev3-threshold-investigate","order":33,"runtimeId":"ctm-runtime-33","save":true,"source":"2f0567172b9a8f73"},{"component":"pyodide-interaktiv","id":"extra:ev3-threshold-investigate","order":34,"runtimeId":"ctm-runtime-34","save":true,"source":"af83d5548a5c66ba"},{"component":"pyodide-interaktiv","id":"ev3-carousel-investigate","order":35,"runtimeId":"ctm-runtime-35","save":true,"source":"221dc8bfb29f1249"},{"component":"pyodide-interaktiv","id":"extra:ev3-carousel-investigate","order":36,"runtimeId":"ctm-runtime-36","save":true,"source":"a7b129899285df2b"},{"component":"pyodide-interaktiv","id":"ev3-routes-investigate","order":37,"runtimeId":"ctm-runtime-37","save":true,"source":"e26bd28a702ca0e7"},{"component":"pyodide-interaktiv","id":"extra:ev3-routes-investigate","order":38,"runtimeId":"ctm-runtime-38","save":true,"source":"c53590415129687c"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["numpy"]},"packages":["numpy"],"release":"0.28.3","v":1}</script>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/aacchhee\.github\.io\/ctm-demo\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>
