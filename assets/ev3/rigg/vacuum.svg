@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 174" width="560" height="174" font-family="DejaVu Sans, sans-serif" font-weight="bold">
+<rect x="0" y="0" width="560" height="174" rx="12" fill="#f2f7f8" stroke="none" stroke-width="2"/>
+<rect x="43" y="80" width="58" height="39" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<rect x="56" y="68" width="32" height="19" rx="4" fill="#b63735" stroke="#18364a" stroke-width="2"/>
+<text x="72" y="109" fill="#18364a" font-size="18" text-anchor="middle">1</text>
+<text x="72" y="45" fill="#18364a" font-size="18" text-anchor="middle">Full?</text>
+<path d="M101 103H215M345 103H430V69H462" fill="none" stroke="#18364a" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="215" y="32" width="130" height="109" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<rect x="232" y="47" width="96" height="40" rx="4" fill="#b7eae1" stroke="#18364a" stroke-width="2"/>
+<text x="280" y="73" fill="#18364a" font-size="18" text-anchor="middle">EV3</text>
+<circle cx="280.0" cy="113.0" r="14" fill="#ffcd64" stroke="#18364a" stroke-width="2"/>
+<g transform="translate(483 45)">
+<rect x="-22" y="0" width="44" height="35" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<text x="0" y="24" fill="#18364a" font-size="18" text-anchor="middle">3</text>
+<rect x="-11" y="35" width="22" height="7" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<path d="M-6 43L-15 61H15L6 43Z" fill="#f9aa91" stroke="none" stroke-width="0" stroke-dasharray="none" stroke-linejoin="round"/>
+</g>
+<text x="483" y="27" fill="#18364a" font-size="18" text-anchor="middle">Skittent?</text>
+<rect x="438" y="108" width="96" height="18" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<text x="280" y="164" fill="#18364a" font-size="18" text-anchor="middle">Start eller stopp?</text>
+</svg>

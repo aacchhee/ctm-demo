@@ -81,13 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0/ctm-reveal.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
@@ -133,12 +134,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Søk"
   }
 }</script>
-<style>
-@media screen and (max-width: 576px) {
-  #qpyodide-status-right { flex-wrap: wrap; max-width: 100%; }
-  .panel-tabset .tab-pane { overflow-x: auto; }
-}
-</style>
 <script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
 <script src="../coi-serviceworker.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
@@ -264,9 +259,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/ev3/verksted.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -452,37 +448,7 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Oppdrag</h2>
-   
-  <ul>
-  <li><a href="#valg" id="toc-valg" class="nav-link active" data-scroll-target="#valg">Velg oppdrag</a></li>
-  <li><a href="#arbeid" id="toc-arbeid" class="nav-link" data-scroll-target="#arbeid">Slik jobber dere</a></li>
-  <li><a href="#fellesmodul" id="toc-fellesmodul" class="nav-link" data-scroll-target="#fellesmodul">Fellesmodul</a>
-  <ul class="collapse">
-  <li><a href="#slip" id="toc-slip" class="nav-link" data-scroll-target="#slip">F1 · Spinner hjulene, eller kommer ekkoet for sent?</a></li>
-  <li><a href="#drain" id="toc-drain" class="nav-link" data-scroll-target="#drain">F2 · Holder én tank på sykkelveien?</a></li>
-  <li><a href="#depot" id="toc-depot" class="nav-link" data-scroll-target="#depot">F3 · Hvor skal vi sette laderen?</a></li>
-  <li><a href="#gauge" id="toc-gauge" class="nav-link" data-scroll-target="#gauge">F4 · Kan vi godkjenne sylinderen?</a></li>
-  </ul></li>
-  <li><a href="#partielle-differensialligninger" id="toc-partielle-differensialligninger" class="nav-link" data-scroll-target="#partielle-differensialligninger">Partielle differensialligninger</a>
-  <ul class="collapse">
-  <li><a href="#plate" id="toc-plate" class="nav-link" data-scroll-target="#plate">P1 · Hvor bør vi åpne inspeksjonsluken?</a></li>
-  <li><a href="#heat" id="toc-heat" class="nav-link" data-scroll-target="#heat">P2 · Når kan roboten frigjøre delen?</a></li>
-  <li><a href="#belt" id="toc-belt" class="nav-link" data-scroll-target="#belt">P3 · Skal vi stanse transportbåndet?</a></li>
-  <li><a href="#wave" id="toc-wave" class="nav-link" data-scroll-target="#wave">P4 · Hvor skal vibrasjonsvakten stå?</a></li>
-  </ul></li>
-  <li><a href="#diskret-matematikk" id="toc-diskret-matematikk" class="nav-link" data-scroll-target="#diskret-matematikk">Diskret matematikk</a>
-  <ul class="collapse">
-  <li><a href="#vacuum" id="toc-vacuum" class="nav-link" data-scroll-target="#vacuum">D1 · Hvilken regel må verkstedet endre?</a></li>
-  <li><a href="#threshold" id="toc-threshold" class="nav-link" data-scroll-target="#threshold">D2 · Kan vi selge én innstilling til alle?</a></li>
-  <li><a href="#carousel" id="toc-carousel" class="nav-link" data-scroll-target="#carousel">D3 · Hvilke pakker blir aldri hentet?</a></li>
-  <li><a href="#routes" id="toc-routes" class="nav-link" data-scroll-target="#routes">D4 · Når er korteste vei raskest?</a></li>
-  </ul></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 <script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
@@ -517,108 +483,74 @@ window.Quarto = {
 </header>
 
 
-<p>Hjultelleren sier at pakken er framme. Avstandsmåleren sier at det mangler to centimeter. Ville dere ha byttet dekk? I <a href="#slip">første oppdrag</a> må dere finne en måling som kan avgjøre saken.</p>
-<p><strong>Velg ett oppdrag.</strong> Hvert av de tolv alternativene tar omtrent tolv timer fordelt på to uker. Dere trenger én EV3, 2–4 m² gulv eller et bord, <a href="https://aacchhee.github.io/ev3-rbf/">Brick Studio</a> og Python i VS Code.</p>
-<p><a href="../assets/ev3/imag2024.pdf" class="btn btn-outline-primary">Huskeark for måling og Python (PDF)</a></p>
-<section id="valg" class="level2">
-<h2 class="anchored" data-anchor-id="valg">Velg oppdrag</h2>
-<p><strong>Fellesmodul</strong></p>
-<ul>
-<li><a href="#slip">F1 · Hjulspinn eller tregt ekko?</a> · snitt og partiellderiverte</li>
-<li><a href="#drain">F2 · Én tank på sykkelveien?</a> · volum fra en målt flate</li>
-<li><a href="#depot">F3 · Hvor skal laderen stå?</a> · optimering med rand</li>
-<li><a href="#gauge">F4 · Godkjenn eller mål på nytt?</a> · Taylorutvikling og feilgrenser</li>
-</ul>
-<p><strong>Partielle differensialligninger</strong></p>
-<ul>
-<li><a href="#plate">P1 · Hvor skal luken stå?</a> · Laplace og Poisson</li>
-<li><a href="#heat">P2 · Når er delen kald nok?</a> · varmeligningen</li>
-<li><a href="#belt">P3 · Stans transportbåndet?</a> · adveksjon</li>
-<li><a href="#wave">P4 · Hvor skal vakten stå?</a> · bølgeligningen</li>
-</ul>
-<p><strong>Diskret matematikk</strong></p>
-<ul>
-<li><a href="#vacuum">D1 · Hvilke regler må endres?</a> · utsagnslogikk og normalform</li>
-<li><a href="#threshold">D2 · Én innstilling til alle?</a> · mengder og kvantorer</li>
-<li><a href="#carousel">D3 · Hvilke pakker blir glemt?</a> · modulær aritmetikk og bevis</li>
-<li><a href="#routes">D4 · Kortest eller raskest?</a> · grafer, BFS og DFS</li>
-</ul>
-</section>
-<section id="arbeid" class="level2">
-<h2 class="anchored" data-anchor-id="arbeid">Slik jobber dere</h2>
-<p>Lag robotprogrammet i Brick Studio. Avtal hvordan dere stopper forsøket. Prøv korte bevegelser med lav fart først. Behold program og rådata fra hver prøve. Hent CSV-filen fra EV3 over Bluetooth når dere bruker måleloggen.</p>
-<p>I fanen <strong>Fra modell til Python</strong> kan dere teste en liten funksjon og kjøre et eksempel i nettleseren. Kodevinduene starter hver for seg. Ta med funksjonen i egen fil i VS Code. Bruk minst én test som kan avsløre en feil selv om figuren ser riktig ut.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Tid</th>
-<th style="text-align: left;">Dette gjør dere</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">0–2 t</td>
-<td style="text-align: left;">Bygg, avtal en test og skriv hva dere tror før dere måler.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2–4 t</td>
-<td style="text-align: left;">Prøv et lite tilfelle for hånd. Skaff og kontroller den første serien.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">4–6 t</td>
-<td style="text-align: left;">Få første funksjon til å virke. Velg hva dere vil holde utenfor modellen.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">6–9 t</td>
-<td style="text-align: left;">Bytt roller. Fullfør programmet og prøv to forklaringer eller løsninger.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">9–11 t</td>
-<td style="text-align: left;">Lås beslutningen. Kjør en ny prøve og undersøk ett avvik.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">11–12 t</td>
-<td style="text-align: left;">Vis én figur eller tabell, egen kode og en kort anbefaling.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Blindtest.</strong> Legg til side en prøve før dere begynner å tilpasse modellen. Skriv ned hva dere forventer, og hva som ville fått dere til å endre mening. Bytt på å programmere og kontrollere hva instrumentet måler.</p>
-<p><strong>Innlevering.</strong> Lever en kjørbar Python-fil eller notatbok, Brick Studio-programmet og ett lite datasett fra riggen. Vis ett håndregnet tilfelle, én sammenligning med tall og enheter og en beslutning fra blindtesten. Fortell også hva dere fortsatt er usikre på. En medstudent skal kunne gjenta testen uten å spørre dere om innstillingene.</p>
-<p><strong>Muntlig.</strong> Hver av dere skal kunne vise hva dere selv har gjort, og forklare én avgjørelse med utgangspunkt i koden eller målingene. For det åpne problemet holder det å foreslå en hypotese og en mulig test. Videre utprøving er valgfri.</p>
-</section>
+<div id="valg" class="ev3-start">
+<p><strong>Start her · Bygg en lysmåler</strong> · <a href="../assets/ev3/imag2024-startkort.pdf">Startkort til alle oppdrag (PDF)</a></p>
+<p><img src="../assets/ev3/rigg/bro.svg" class="ev3-bridge img-fluid" alt="Skyv arket med mørk teip under fargesensoren på broen."></p>
+<p>Fest fargesensoren på en liten LEGO-bro med øyet ned. Koble den til port 3. Legg et hvitt ark under.</p>
+<p>Åpne <a href="https://aacchhee.github.io/ev3-rbf/">Brick Studio</a>. Dra sensorklossen inn i tallfeltet på skriveklossen.</p>
+<p><span class="startcode">Når programmet starter</span> → <span class="startcode readout">Skriv reflektert lys på 3 med stor skrift</span> → <span class="startcode waitblock">Vent 5 sekunder</span></p>
+<p>Kjør på EV3. Gjett hva som skjer med mørk teip under sensoren. Prøv igjen. Bytt på å gjette.</p>
+</div>
+<p><strong>Velg så ett oppdrag</strong> for to økter à seks timer. Vil dere kjøre? <a href="#slip">Prøv F1</a> · <a href="../assets/ev3/imag2024.pdf">Huskeark for F1 (PDF)</a></p>
+<p><a href="#fellesmodul">Fellesmodul</a> · <a href="#partielle-differensialligninger">PDE</a> · <a href="#diskret-matematikk">Diskret</a> · <a href="#arbeid">Innlevering</a></p>
 <section id="fellesmodul" class="level2">
 <h2 class="anchored" data-anchor-id="fellesmodul">Fellesmodul</h2>
-<section id="slip" class="level3">
-<h3 class="anchored" data-anchor-id="slip">F1 · Spinner hjulene, eller kommer ekkoet for sent?</h3>
-<p>Robotens hjulteller sier at pakken er framme. Veggsensoren sier at det mangler to centimeter. Verkstedet vil bytte dekk. Før dere bestiller noe, må dere velge en prøve som kan skille hjulspinn fra treg avstandsmåling. Et forsvarlig svar kan være at dataene ennå ikke skiller årsakene.</p>
+<details id="slip" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">F1</span> <span class="case">Skal vi bytte dekk?</span> <span class="gear">Kjør bort fra en vegg · partiellderiverte</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>Hjulene sier at pakken er framme. Ultralydmåleren sier at det mangler 2 cm. Spinner hjulene, eller kommer ekkoet for sent?</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="slip-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio">Verksted i Brick Studio</h5>
-<p>Bruk en rett bane på 1 × 2 m. Drivhjul på B og C, direkte drift, ultralyd på 4 vendt bakover mot en bred vegg. Start minst 30 cm fra veggen. Kjør bort fra den. Mål rulleomkretsen <span class="math inline">\(C\)</span> i mm over flere rolige omdreininger under last. Kontroller ekko mot målebånd og tegn opp et fast startmerke.</p>
-<p>Test med hjulene løftet, så med lavt motorpådrag og fri utløpsplass. Sett en egen tidsstopp etter 0,7 s. Registrer tid, pådrag, vinkel på B og C og avstand i mm før, under og etter start. Marker start i loggen. Hold dere til direkte pådrag. Prøv 40, 55, 70, 85 og 100 prosent bare hvis det er plass til full stopp. Velg ellers fem lavere, like fordelte nivåer. Bland rekkefølgen og gjør tre serier. Bruk to serier til å danne et gjennomsnitt. Hold den tredje tilbake for å sjekke om mønsteret gjentar seg. Bruk tidspunkter med gyldig ekko. En måling hver 50 ms er et mål. Bruk alltid tidene fra filen. La bare én ultralydsensor sende i nærheten om gangen. Avvis manglende ekko og usannsynlige sprang etter kontroll med målebånd. Bruk minste og største gyldige avstand fra kalibreringen, ikke bare kontroll av filformatet.</p>
+<section id="start-med-ev3" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3">Start med EV3</h4>
+<p>Bygg en vogn med støttehjul og to drivhjul, ett rett på motor B og ett på C. Fest ultralydsensoren på 4 bak på vogna, vendt mot en bred vegg.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/slip.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Vegg bak vogna. Sensor 4 ser bakover mens hjul B og C kjører framover."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Sett vogna 30 cm fra veggen. La motorene være av.</li>
+<li>Vis <strong>avstand på 4 i mm</strong> med skriveklossen i Brick Studio. Trill vogna 10 cm fram for hånd. Kjør programmet på nytt.</li>
+<li>Prøv også <strong>grader dreid</strong> på B og C. Hvilke tall vokser? Snu fortegnet i regningen hvis et hjul teller nedover.</li>
+</ol>
 </section>
-<section id="før-dere-åpner-kodevinduet" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet">Før dere åpner kodevinduet</h5>
-<p>Gjør fortegnet positivt framover. Med motorenes vinkelendringer <span class="math inline">\(b,c\)</span> i grader blir hjulveien <span class="math inline">\(C(b+c)/720\)</span>. Veggavstanden øker med <span class="math inline">\(d\)</span> mm. Definer avviket <span class="math inline">\(E(p,t)=C(b+c)/720-d\)</span>. Hva kan gi positivt avvik? Regn med <span class="math inline">\(C=176\)</span>, <span class="math inline">\(b=c=180\)</span> og <span class="math inline">\(d=81\)</span>. Tegn forventet graf helt til etter stopp for begge forklaringer.</p>
+<section id="første-tur-med-motor" class="level4">
+<h4 class="anchored" data-anchor-id="første-tur-med-motor">Første tur med motor</h4>
+<ul>
+<li>Rydd en bane på 1 × 2 m. Sjekk hjulretningen i lufta. Start med lavt pådrag og automatisk stopp etter 0,7 s.</li>
+<li>Trill tre hele hjulrunder med last. Del strekningen på tre for å finne omkretsen <span class="math inline">\(C\)</span> i mm. Marker start på gulvet.</li>
+<li>Logg tid, pådrag, begge hjulvinklene og avstand fra før start til etter stopp. Marker motorstart. Hent én CSV-fil via Bluetooth.</li>
+</ul>
+<details class="ctm-reveal details">
+<summary>
+Sjekk målingene før dere kjører flere turer
+</summary>
+<div class="ctm-reveal-body">
+<p>Bruk målebånd ved start og slutt. Prøv flere avstander. Forkast ekko utenfor kalibrert område og undersøk hopp. La bare én ultralydsensor sende om gangen. Sikt mot 50 ms mellom målingene. Bruk tidsstemplene fra EV3.</p>
+</div>
+</details>
+<p><strong>Klar for Python?</strong> Finn én rad ved start og én 0,4 s senere. Kan dere anslå hvor langt vogna kom på to måter?</p>
+<p><a href="#slip-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div id="slip-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>avvik(C, b, c, d)</code>. Returner hjulvei minus endring i veggavstand i mm. C er mm per omdreining, b og c er grader. Bruk gjennomsnittet av hjulene. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="hvor-mange-millimeter-mangler" class="level4">
+<h4 class="anchored" data-anchor-id="hvor-mange-millimeter-mangler">Hvor mange millimeter mangler?</h4>
+<p><span class="math inline">\(b,c\)</span> er endringer i hjulvinkel i grader. <span class="math inline">\(d\)</span> er økningen i avstand til veggen i mm. Regn for hånd med <span class="math inline">\(C=176\)</span>, <span class="math inline">\(b=c=180\)</span> og <span class="math inline">\(d=81\)</span>.</p>
+<p><span class="math display">\[E(p,t)=C(b+c)/720-d\]</span></p>
+<p>La <code>avvik</code> gi forskjellen mellom hjulvei og målt vei i mm. Hva betyr positivt fortegn?</p>
 <div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="ev3-slip-first" data-ctm-runtime-id="ctm-block-1" data-ctm-source="6733e427d00b0a5e" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -628,15 +560,22 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Spinner hjulene, eller kommer ekkoet for sent?","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"ev3-slip-first","save":true,"showTestHints":true,"source":"6733e427d00b0a5e","starter":"def avvik(C, b, c, d):\n    pass","storeId":"ev3-slip-first","tests":"check(avvik(176, 180, 180, 81), 7)\ncheck(avvik(180, 360, 180, 140), -5)\ncheck(avvik(160, 0, 0, 0), 0)"});
 </script>
 </section>
-<section id="gitte-prøvedata" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata">Gitte prøvedata</h5>
-<p>Her er tre konstruerte turer. Hver rad svarer til ett pådrag. Hver kolonne svarer til ett tidspunkt. Hvor ser du raskest vekst? Prøv å bytte rad. Deretter skal du lese én kolonne.</p>
+<section id="prøv-en-rad-og-en-kolonne" class="level4">
+<h4 class="anchored" data-anchor-id="prøv-en-rad-og-en-kolonne">Prøv en rad og en kolonne</h4>
+<p>Hver rad er ett pådrag. Hver kolonne er ett tidspunkt. Bytt rad i eksemplet. Skriv så ut én kolonne.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen">Nå eier dere beregningen</h5>
-<p>I VS Code kan dere bruke dette ferdige utdraget til å lese én tur med gyldige målinger. Det forutsetter direkte drift, positive vinkler framover og en startrad med opprinnelige posisjoner når pådraget slås på. Utenfor måleintervallet gir np.interp endeverdier. Forkast turer som ikke dekker tidspunktene før bremsing.</p>
+<section id="egne-turer-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="egne-turer-i-vs-code">Egne turer i VS Code</h4>
+<ol type="1">
+<li>Kjør fem jevnt fordelte pådrag i tilfeldig rekkefølge. Prøv 40–100 % bare med trygg stopplengde. Gjenta tre ganger. Spar siste serie til testen.</li>
+</ol>
+<details class="ctm-reveal details">
+<summary>
+Slik leser dere én tur fra CSV
+</summary>
+<div class="ctm-reveal-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.genfromtxt(<span class="st">"p70_01.csv"</span>, delimiter<span class="op">=</span><span class="st">","</span>, names<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> np.flatnonzero(a[<span class="st">"power_pct"</span>] <span class="op">&gt;</span> <span class="dv">0</span>)[<span class="dv">0</span>]</span>
@@ -645,63 +584,104 @@ window.Quarto = {
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> a[<span class="st">"right_deg"</span>] <span class="op">-</span> a[<span class="st">"right_deg"</span>][i]</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> a[<span class="st">"range_mm"</span>] <span class="op">-</span> a[<span class="st">"range_mm"</span>][i]</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.interp(<span class="fl">0.4</span>, t, b))</span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Skriv en funksjon som regner ut en hel rad med avvik og en som anslår en stigning fra to punkter. Bruk nærmeste gyldige målinger rundt hvert tidspunkt og interpoler med en rett linje. Gjenta med egne data. Tegn avvik mot tid ved ett pådrag og mot pådrag ved ett tidspunkt. Tegn deretter nivåkurven for en selvvalgt grense på rutepapir eller med <code>plt.contour(paadrag, tid, np.array(E).T)</code>.</p>
-<p>Anslå <span class="math inline">\(E_p\)</span> og <span class="math inline">\(E_t\)</span> i midten med sentraldifferanser. Oppgi mm per prosentpoeng og mm/s. Forutsi avviket i et punkt mellom fire målinger med tangentplanet. Sammenlign med en ny tur ved et hittil ubrukt pådrag. Ved fem lavere nivåer bruker dere midtnivået og dets to naboer i stedet for 70, 55 og 85. Hvorfor endres gradientens tall når vi bytter fra sekunder til ms?</p>
+<p>Kontroller kolonnenavn og at første rad med pådrag har startposisjonene. Bruk bare gyldig ekko. Interpoler mellom nabomålinger. <code>np.interp</code> gir endeverdier utenfor serien, så sjekk at turen dekker tidene før bremsing.</p>
+</div>
+</details>
+<ol start="2" type="1">
+<li>Skriv én funksjon for en rad med avvik og én for stigning mellom to punkter. Bruk gjennomsnittet av to serier ved 0,2, 0,4 og 0,6 s.</li>
+<li>Tegn to snitt og én nivåkurve. Anslå <span class="math inline">\(E_p\)</span> og <span class="math inline">\(E_t\)</span> med sentraldifferanser i midten. Bruk mm per prosentpoeng og mm/s.</li>
+<li>Bruk tangentplanet til å forutsi avviket mellom fire målepunkter ved et nytt pådrag. Tegn hva dere venter etter stopp for hver forklaring.</li>
+</ol>
+<p><a href="#slip-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div id="slip-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand">Din påstand</h5>
-<p>En tidsforsinkelse kan gi et avvik omtrent lik fart ganger forsinkelse. En mulig kontroll er å føre en bred plate over en linjal ved to hastigheter. La et trykk på en bryter markere en kjent posisjon i loggen. Sammenlign tidspunktet for trykket med tidspunktet da ekkoet passerer den kalibrerte avstanden. Oppgi usikkerhet fra tidssteg og bryter. Velg en observasjon som bør endre seg forskjellig ved treg sensor og ved spinn. Et forslag er å sammenligne rett før bremsing og etter at alt har vært i ro en stund. Bruk målebånd som uavhengig kontroll av sluttposisjonen. Bremsing kan også gi glidning. Avgjør om dere vil bytte dekk, endre målemetoden eller måle mer. Vis spredning mellom turer.</p>
+<section id="ville-dere-bestilt-nye-dekk" class="level4">
+<h4 class="anchored" data-anchor-id="ville-dere-bestilt-nye-dekk">Ville dere bestilt nye dekk?</h4>
+<ol type="1">
+<li>Kjør ved det nye pådraget. Hvor mange mm bommet dere? Se også på spredningen og serien dere sparte.</li>
+<li>Velg en kontroll som skiller forklaringene. Sammenlign f.eks. rett før bremsing med etter full stans. Mål sluttposisjonen med målebånd. Kan selve bremsingen gi glidning?</li>
+<li>Anbefal nye dekk, endret måling eller én ny prøve. Pek på tallet som avgjorde saken.</li>
+</ol>
+<p><strong>Vis</strong> en prognose, et målt avvik og en uavhengig kontroll.</p>
+<p><strong>Til muntlig.</strong> Kan avviket være stort når tidsderiverten er null?</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Forutsi avviket ved ett nytt pådrag og tidspunkt. Sammenlign i mm med målingen og støtt eller avvis én forklaring med et uavhengig forsøk.</p>
-<p><strong>Individuell muntlig prøve.</strong> Kan avviket være stort selv om tidsderiverten er null? Hvilken observasjon ville svekket forklaringen din? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem">Åpent problem</h5>
-<p>Kan en mykere start gi mindre varig avvik ved samme kjørte lengde? Hvordan vil dere skille effekten av start fra effekten av bremsing?</p>
+<section id="åpent-problem" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem">Åpent problem</h4>
+<p>Gir en mykere start mindre varig avvik ved samme kjørelengde? Hvordan isolerer dere effekten av starten?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
-<section id="drain" class="level3">
-<h3 class="anchored" data-anchor-id="drain">F2 · Holder én tank på sykkelveien?</h3>
-<p>Etter regn skal kommunen sende en vannsuger med 10 liters volum. To liter må være ledige som sikkerhetsmargin, så dere kan ta med 8 liter per tur. To målelag har de samme 15 høydene og kommer til ulik konklusjon. Dere har råd til fire nye avlesninger. Hvor vil dere bruke dem?</p>
+<p><a href="#slip">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+<details id="drain" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">F2</span> <span class="case">Holder én tank på sykkelveien?</span> <span class="gear">Skyv en sensor over et kart · volum fra en flate</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>Vannsugeren kan ta med 8 liter. Dere får fire ekstra målinger før dere må bestille én eller flere turer.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div id="drain-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-1" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-1">Verksted i Brick Studio</h5>
-<p>Bruk sykkelveien fra fellesmodulen i målestokk 1 til 5 på et bord. Merk et felt på 80 × 40 cm med 20 cm avstand mellom merkene. Lag en håndført slede med fast sensorhøyde og refleksjon på 3. Lag fem referansekort fra lyst til mørkt. La et annet lag tilordne fem høyder, for eksempel 1000, 1004, 1008, 1012 og 1016 mm, og lage et skjult kart med disse gråtonene. Behold en lys og en mørk prøve for kontroll. Logg fem avlesninger per kort, velg en regel for å kjenne igjen kortene og mål 3 × 5 merker. Dersom to gråtoner overlapper, bytt papir eller bruk færre høyder.</p>
-<p>Den andre gruppen legger også ett kort midt i hver av åtte ruter. De får bare vise dere fire av dem før beslutningen. Ved ett lag legger lærer kortene. For å holde beslutningen åpen kan læreren bruke disse femten kodede høydene, i mm og radvis, med flere plausible utfyllinger i midten.</p>
+<section id="start-med-ev3-1" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-1">Start med EV3</h4>
+<p>Bygg en liten slede som holder fargesensor 3 i fast høyde over bordet. Skyv den for hånd.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/drain.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Sleden leser kort i et nett med tre rader og fem kolonner. Et spørsmålstegn markerer et skjult midtpunkt."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Vis <strong>reflektert lys</strong> fra 3 i Brick Studio. Skyv sleden fra hvitt til svart papir.</li>
+<li>Gjett hvor grått havner. Les samme kort på nytt. Hvor like ble tallene?</li>
+</ol>
+</section>
+<section id="lag-en-tørr-modell-av-dammen" class="level4">
+<h4 class="anchored" data-anchor-id="lag-en-tørr-modell-av-dammen">Lag en tørr modell av dammen</h4>
+<ul>
+<li>La fem gråtoner bety 1000, 1004, 1008, 1012 og 1016 mm. Mål hvert kort fem ganger. Bytt papir hvis to høyder er vanskelige å skille.</li>
+<li>Merk 3 × 5 punkter med 20 cm mellomrom på et bord. Det blir åtte ruter. Hver rute svarer til 1 m² på veien.</li>
+<li>Bytt kart med et annet lag. Mål de 15 hjørnene med sleden. La kortene midt i rutene ligge skjult.</li>
+</ul>
+<details class="ctm-reveal details">
+<summary>
+Til den som legger kartet
+</summary>
+<div class="ctm-reveal-body">
+<p>Bruk gjerne disse høydene i hjørnene, i mm.</p>
 <pre class="text"><code>1016  1004  1000  1008  1016
 1016  1012  1004  1008  1016
 1016  1016  1012  1016  1016</code></pre>
-<p>La laget som lager terrenget tegne to mulige kart over midtpunktene før dere velger målinger. De skal ha samme femten hjørneverdier. Ett kart krever én tur, det andre minst to. Legg ved en regel, for eksempel at to nabomidtpunkter har høyst 4 mm høydeforskjell. Vis de to forslagene og regelen, men skjul hvilket kart som ble lagt. Mål bare fire midtpunkter. En ny avlesning kan være en kontroll av en usikker måling. De opprinnelige sykkelveitallene i kodevinduet er en egen kontroll. Gråtoner koder modellhøyder. Det er opptil dere å teste om avlesningene er gode nok.</p>
-</section>
-<section id="før-dere-åpner-kodevinduet-1" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-1">Før dere åpner kodevinduet</h5>
-<p>Hver rute i full størrelse er 1 m². Én mm dybde på 1 m² gir én liter. Vannstanden er 1008 mm. Et hjørne har høyde 1000 mm, de tre andre 1012 mm. Regn først ut fire dybder og ta gjennomsnittet. Prøv deretter gjennomsnittshøyden før dere regner ut dybden. Hvorfor kan dere få ulike svar?</p>
+<p>Tegn to mulige kart med åtte midtpunkter hver. Bruk bare de fem høydene. La nabomidtpunkter avvike med høyst 4 mm. Med vannstand 1008 mm skal ett kart gi høyst 8 liter, det andre mer. Regn 1 liter per mm dybde per rute.</p>
+<p>Vis begge forslagene. Velg ett i hemmelighet og dekk til midtkortene. Læreren kan legge kartet hvis dere er alene.</p>
+</div>
+</details>
+<p><strong>Klar for Python?</strong> Skriv de 15 høydene i tre rader. Merk av punktene under 1008 mm.</p>
+<p><a href="#drain-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div id="drain-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-1" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-1">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>dybde(h, v)</code>. Returner vanndybden i mm ved høyde h og vannstand v. Tørre merker har dybde null. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="én-rute-for-hånd" class="level4">
+<h4 class="anchored" data-anchor-id="én-rute-for-hånd">Én rute for hånd</h4>
+<p>Hjørnene ligger på 1000, 1012, 1012 og 1012 mm. Vannet står på 1008 mm.</p>
+<ul>
+<li><strong>A</strong> Finn de fire dybdene. Ta gjennomsnittet.</li>
+<li><strong>B</strong> Ta gjennomsnittet av høydene. Finn dybden deretter.</li>
+</ul>
+<p>Blir det like mange liter? Fullfør <code>dybde</code> med <code>return</code>. Et tørt punkt har dybde null.</p>
 <div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="ev3-drain-first" data-ctm-runtime-id="ctm-block-5" data-ctm-source="a4aafb29f99f7455" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -711,65 +691,92 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Holder én tank på sykkelveien?","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"ev3-drain-first","save":true,"showTestHints":true,"source":"a4aafb29f99f7455","starter":"def dybde(h, v):\n    pass","storeId":"ev3-drain-first","tests":"check(dybde(1000, 1008), 8)\ncheck(dybde(1012, 1008), 0)\ncheck(dybde(4, 4), 0)"});
 </script>
 </section>
-<section id="gitte-prøvedata-1" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-1">Gitte prøvedata</h5>
-<p>Dette er tallene fra sykkelveien i fellesmodulen. De er simulerte. Finn våte punkter før du kjører koden. Hvordan vil en endring på 1 mm i vannstand påvirke svaret?</p>
+<section id="prøv-på-tallene-fra-fellesmodulen" class="level4">
+<h4 class="anchored" data-anchor-id="prøv-på-tallene-fra-fellesmodulen">Prøv på tallene fra fellesmodulen</h4>
+<p>Dette er et eget regneeksempel. Finn de våte punktene. Hev vannstanden 1 mm.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-1" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-1">Nå eier dere beregningen</h5>
-<p>Skriv funksjonen <code>rute(a,b,c,d,v)</code> som returnerer to volumanslag i liter fra fire hjørner. Skriv så to løkker som besøker alle åtte rutene én gang og summerer hvert anslag separat. Bruk først tallene over og deretter deres eget kart. Start med summene null og legg til bidraget fra én rute om gangen. Indeksene for en rute er (i,j), (i,j+1), (i+1,j) og (i+1,j+1). Tegn kanten av dammen for hånd. Estimer de to partiellderiverte av høyden ved et indre merke. Bruk virkelige meter i modellen. Stemmer retningen for bratteste fall med skissen?</p>
+<section id="eget-kart-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="eget-kart-i-vs-code">Eget kart i VS Code</h4>
+<ol type="1">
+<li>Skriv <code>rute(a,b,c,d,v)</code> som gir både A og B i liter. Sjekk mot håndregningen.</li>
+<li>Bruk to løkker over to rader og fire kolonner. Legg én rute om gangen til hver sum. Prøv eksempeltallene før egne høyder.</li>
+<li>Skisser dammen. Anslå begge partiellderiverte ved et indre punkt med 1 m mellom merkene. Stemmer retningen for bratteste fall med skissen?</li>
+</ol>
+<p><a href="#drain-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
 <div id="drain-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-1" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-1">Din påstand</h5>
-<p>Ranger rutene etter hvor mye de to anslagene spriker, eller lag en bedre regel. Velg fire målinger før dere ser de skjulte kortene. Hvor skiller terrengforslagene lag? Sammenlign deres regel med å velge rutene i fast rekkefølge fra venstre. Bestem på forhånd hvordan en ny måling vil erstatte et gammelt anslag. Avgjør om én tur holder. Hvis ikke, beregn hvor mange turer dere trenger. La en annen gruppe avsløre resten og bruk alle åtte midtpunktene som en ny tilnærming. Ingen av metodene kjenner hele flaten. Vis hva som skjer når ett kort leses som nabofargen.</p>
+<section id="kjøp-fire-målinger" class="level4">
+<h4 class="anchored" data-anchor-id="kjøp-fire-målinger">Kjøp fire målinger</h4>
+<ol type="1">
+<li>Velg fire ruter. Hvor vil et nytt tall endre bestillingen? Avtal hvordan midtmålingen erstatter det gamle anslaget.</li>
+<li>Les bare de fire valgte midtkortene med EV3. Bestill turene før dere ser resten.</li>
+<li>Avdekk alle åtte. Beregn volum fra midtpunktene. Sammenlign valget deres med å ta de fire første rutene i leserekkefølge. Hva om ett kort ble lest som nabofargen?</li>
+</ol>
+<p><strong>Vis</strong> begge volumanslagene, de fire valgene og om dere ville endret bestillingen.</p>
+<p><strong>Til muntlig.</strong> Hvordan kan en grop mellom merkene endre svaret når alle avlesningene er riktige?</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-1" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-1">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Pek ut de fire valgte rutene og begrunn hvorfor dere lot de andre vente. Oppgi to volumanslag, antall turer før avsløringen og hva dere ville ha endret etterpå.</p>
-<p><strong>Individuell muntlig prøve.</strong> Hva antar dere om høyden mellom merkene? Kan en oversett grop snu bestillingen selv om alle kortene ble lest riktig? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-1" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-1">Åpent problem</h5>
-<p>Hvor stort kan volumet bli hvis dere også vet at høyden ikke endrer seg mer enn 24 mm per meter? Kontroller først om denne antakelsen passer med kortene i deres eget forsøk.</p>
+<section id="åpent-problem-1" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-1">Åpent problem</h4>
+<p>Hvor mye vann kan det være hvis høyden endres høyst 24 mm per meter? Passer kravet med målingene deres?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
-<section id="depot" class="level3">
-<h3 class="anchored" data-anchor-id="depot">F3 · Hvor skal vi sette laderen?</h3>
-<p>På et minilager går en vogn alltid tilbake til samme ladeplass. Fargede ordre viser hvor den må hente neste vare. Montøren kan bore ett hull innenfor en avgrenset plate. Drift vil ha lave gjennomsnittskostnader, mens nattskiftet frykter den lengste turen. Hvilket hull vil dere merke?</p>
+<p><a href="#drain">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+<details id="depot" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">F3</span> <span class="case">Hvor skal laderen stå?</span> <span class="gear">Bygg en ordreteller · optimering med rand</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>Montøren får bore ett hull. Drift vil spare på de mange korte turene. Nattvakta vil slippe den lengste turen. Velg en ladeplass.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div id="depot-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-2" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-2">Verksted i Brick Studio</h5>
-<p>Teip et kart på 1,2 × 1,2 m. Røde, blå og gule stasjoner ligger ved (0,0), (100,0), (0,100) i cm. Merk monteringsplaten med <span class="math inline">\(20\le x\le60\)</span> og <span class="math inline">\(20\le y\le70\)</span>. Bygg en kortleser med fargesensor på 3. Bruk én registrering per kort og vent på tomt felt før neste ordre. Prøv også et kort som holdes i ro. La en annen gruppe forberede to bunker på 20 kort med minst én rød ordre i den første bunken. Bruk én til å velge plass og én til blindtest. Sammenlign med opptelling for hånd. Legg en LEGO-brikke ved hver aktuell ladeplass og mål avstandene med snor. Vogna kan være håndført.</p>
+<section id="start-med-ev3-2" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-2">Start med EV3</h4>
+<p>Bygg en holder til fargesensor 3. Lag en åpning der dere kan skyve inn ett rødt, blått eller gult kort.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/depot.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Tre kort passerer en leser. Tre stasjoner omgir en skravert monteringsplate på et kart."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Vis fargen på EV3 i Brick Studio. Skyv inn rødt. Hva vises når dere tar det bort?</li>
+<li>Tell ett kort om gangen. Hold et kort stille i fem sekunder. Ble det én ordre? Vent på tom åpning før neste.</li>
+</ol>
 </section>
-<section id="før-dere-åpner-kodevinduet-2" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-2">Før dere åpner kodevinduet</h5>
-<p>Bedriften priser lange turer ekstra. Avtalt poengsum er <span class="math inline">\(F(x,y)=\sum_i n_i[(x-x_i)^2+(y-y_i)^2]\)</span>, der <span class="math inline">\(n_i\)</span> er antall ordre ved stasjon <span class="math inline">\(i\)</span>. Dette er en kostnadsregel, ikke en fysisk energilov. Prøv først én rød og én blå ordre på en rett linje. Hvorfor er midten best?</p>
+<section id="lag-et-minilager" class="level4">
+<h4 class="anchored" data-anchor-id="lag-et-minilager">Lag et minilager</h4>
+<ul>
+<li>Teip opp et kart på 1,2 × 1,2 m. Merk rødt ved <span class="math inline">\((0,0)\)</span>, blått ved <span class="math inline">\((100,0)\)</span> og gult ved <span class="math inline">\((0,100)\)</span> i cm.</li>
+<li>Marker området der dere får bore, <span class="math inline">\(20\le x\le60\)</span> og <span class="math inline">\(20\le y\le70\)</span>.</li>
+<li>Be en venn lage to bunker med 20 kort. Minst ett rødt må være med i første bunke. Spar den andre.</li>
+</ul>
+<p><strong>Klar for Python?</strong> Les første bunke. Tell for hånd også. Har dere tre tall som summerer til 20?</p>
+<p><a href="#depot-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <div id="depot-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-2" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-2">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>kost(x, y, a, b)</code>. Returner kvadrert avstand fra (x,y) til (a,b) i cm². Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="hva-koster-én-tur" class="level4">
+<h4 class="anchored" data-anchor-id="hva-koster-én-tur">Hva koster én tur?</h4>
+<p>En rød og en blå ordre ligger på samme linje. Hvorfor er midten best når hver tur koster avstanden i andre potens?</p>
+<p>Returner kvadrert avstand fra <code>(x,y)</code> til <code>(a,b)</code> i cm².</p>
 <div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="ev3-depot-first" data-ctm-runtime-id="ctm-block-7" data-ctm-source="ecc071f839c6cdd3" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -779,66 +786,101 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvor skal vi sette laderen?","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"ev3-depot-first","save":true,"showTestHints":true,"source":"ecc071f839c6cdd3","starter":"def kost(x, y, a, b):\n    pass","storeId":"ev3-depot-first","tests":"check(kost(0, 0, 3, 4), 25)\ncheck(kost(1, 2, 1, 2), 0)\ncheck(kost(2, 1, 5, 1), 9)"});
 </script>
 </section>
-<section id="gitte-prøvedata-2" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-2">Gitte prøvedata</h5>
-<p>Hva skjer med favorittstedet hvis to blå ordre blir gule? Undersøk først dette konstruerte skiftet.</p>
+<section id="prøv-et-skift" class="level4">
+<h4 class="anchored" data-anchor-id="prøv-et-skift">Prøv et skift</h4>
+<p>Bytt to blå ordre til gule. Hvor tror dere laderen bør flyttes?</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-2" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-2">Nå eier dere beregningen</h5>
-<p>Skriv en funksjon som summerer kostnaden og en løkke som finner billigste hele cm på platen. Regn ut gradienten, finn det frie kritiske punktet og bruk andrederiverttesten. Finn så minimum på hver av fire kanter med endepunkter. Sjekk mot programmet. Vis nivåkurver eller et snitt gjennom valgt sted. Finn også plasseringen som minimerer største enkeltavstand på det samme cm-nettet. Ta med alle tre stasjoner i dette siste målet, selv om et skift har null besøk ved én av dem. Start med to løkker, for x in range(20,61) og for y in range(20,71). Lagre både beste verdi hittil og punktet som ga den.</p>
+<section id="egne-ordre-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="egne-ordre-i-vs-code">Egne ordre i VS Code</h4>
+<p>La <span class="math inline">\(n_i\)</span> være antall ordre ved stasjon <span class="math inline">\(i\)</span>. Bedriften gir lange turer ekstra vekt.</p>
+<p><span class="math display">\[F(x,y)=\sum_i n_i[(x-x_i)^2+(y-y_i)^2]\]</span></p>
+<ol type="1">
+<li>Skriv en funksjon for <span class="math inline">\(F\)</span>. Søk over alle hele cm på platen med to løkker. Lagre laveste verdi og punktet som ga den.</li>
+<li>Finn det frie kritiske punktet fra gradienten. Klassifiser det med andrederiverttesten. Undersøk også alle fire kanter og endepunktene. Stemmer minimum med søket? Tegn et snitt.</li>
+<li>Finn så punktet som gir kortest mulig <strong>lengste tur</strong> på samme rutenett. Ta med alle tre stasjoner, også de uten ordre.</li>
+</ol>
+<p><a href="#depot-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
 <div id="depot-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-2" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-2">Din påstand</h5>
-<p>Velg én av plassene og oppgi hvor mye dere er villige til å betale for kortere verstefall. Åpne neste ordrebunke og beregn poengtapet sammenlignet med om dere hadde kjent denne bunken. Beregn også poengtapet for alternativet dere forkastet. Prøv å endre én feillest ordre. Endrer det anbefalingen?</p>
+<section id="bor-ett-hull" class="level4">
+<h4 class="anchored" data-anchor-id="bor-ett-hull">Bor ett hull</h4>
+<ol type="1">
+<li>Legg en brikke ved hver kandidat. Kontroller lengste tur med snor. Hvor mange poeng vil dere ofre for å korte den ned?</li>
+<li>Velg plass. Les bunke to med EV3. Regn ut kostnad og lengste tur for begge kandidater.</li>
+<li>Finn det beste punktet for den nye bunken. Hva kostet det å velge på forhånd? Endre én feillest ordre og test igjen.</li>
+</ol>
+<p><strong>Vis</strong> to plasseringer på kartet, prisforskjellen og valget dere vil forsvare.</p>
+<p><strong>Til muntlig.</strong> Når kan dere flytte det frie minimumet til nærmeste punkt på platen? Hvorfor?</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-2" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-2">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Vis kostnad og lengste tur for to plasseringer på samme nye ordrebunke. Oppgi hvilket alternativ dere forkastet og hva valget kostet.</p>
-<p><strong>Individuell muntlig prøve.</strong> Når kan du flytte det frie minimumet rett til nærmeste punkt på platen? Hva i formelen gir denne egenskapen? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-2" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-2">Åpent problem</h5>
-<p>Hvor mange feilklassifiserte kort tåler avgjørelsen før dere ville flyttet ladeplassen?</p>
+<section id="åpent-problem-2" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-2">Åpent problem</h4>
+<p>Hvor mange feilleste kort tåler beslutningen før dere vil flytte laderen?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
-<section id="gauge" class="level3">
-<h3 class="anchored" data-anchor-id="gauge">F4 · Kan vi godkjenne sylinderen?</h3>
-<p>En leverandør selger sylindriske emner. Hvert emne skal oppta minst 900 cm³ i en holder. En dyr kontroll krever manuell oppmåling. Lag en port som kan godkjenne, avvise eller sende videre til kontroll. Den må noen ganger tørre å velge.</p>
+<p><a href="#depot">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+<details id="gauge" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">F4</span> <span class="case">Kan vi godkjenne sylinderen?</span> <span class="gear">Bygg en måler · Taylor og usikkerhet</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>En boks må ha ytre volum på minst 900 cm³. Det koster å måle på nytt. Det koster mer å godkjenne feil boks.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
 <div id="gauge-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-3" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-3">Verksted i Brick Studio</h5>
-<p>Bygg en liten skyvelære der en bevegelig plate trekker et bånd over et målehjul på motor B. La motoren være uten pådrag. Bruk eventuelt en lett snor uten overlapp rundt en fast trommel. En alternativ rigg er en bred, flat skyveplate foran en fast ultralydsensor. Mål avstanden til platen, aldri ekko direkte fra en rund vegg. Kontroller med linjal ved minst tre lengder. Gjenta fra begge retninger. Finn omregning til cm og en praktisk grense for avvik i forsøket.</p>
-<p>Hvis trommelen glipper, prøv den flate platen eller kontroller hver avlesning parallelt med linjal. Bruk samme rigg til ytre diameter og høyde på tre runde bokser eller papirsylindre. Mål hver dimensjon tre ganger. Modellér ytre volum. Et bord på 80 × 60 cm er nok.</p>
+<section id="start-med-ev3-3" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-3">Start med EV3</h4>
+<p>Bygg en skyvelære med én fast og én flyttbar plate. La en stram snor dreie en trommel på motor B uten pådrag.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/gauge.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="En eske klemmes lett mellom to plater. En snor forbinder den flyttbare platen med trommelen på B."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Vis <strong>grader dreid</strong> på B i Brick Studio. Skyv den løse platen 1 cm. Hva skjer med tallet?</li>
+<li>Skyv tilbake. Kommer dere til samme tall? Prøv med en LEGO-kloss mellom platene.</li>
+</ol>
+<details class="ctm-reveal details">
+<summary>
+Glipper snora?
+</summary>
+<div class="ctm-reveal-body">
+<p>Legg den uten overlapp. Eller la en fast ultralydsensor på 4 måle mot en bred, flat skyveplate. En rund boks kan sende ekkoet i feil retning.</p>
+</div>
+</details>
 </section>
-<section id="før-dere-åpner-kodevinduet-3" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-3">Før dere åpner kodevinduet</h5>
-<p>Bruk <span class="math inline">\(V(d,h)=\pi d^2h/4\)</span>. Hva gir størst endring ved <span class="math inline">\(d=10\)</span> cm og <span class="math inline">\(h=12\)</span> cm, én mm ekstra diameter eller én mm ekstra høyde? Finn begge partiellderiverte med enheter.</p>
+<section id="fra-vinkel-til-centimeter" class="level4">
+<h4 class="anchored" data-anchor-id="fra-vinkel-til-centimeter">Fra vinkel til centimeter</h4>
+<ul>
+<li>Kontroller ved tre kjente lengder med linjal. Nærm dere fra begge sider. Finn omregningen og største avvik.</li>
+<li>Mål diameter og høyde tre ganger på hver av tre bokser. Bruk samme rigg. Anslå feilgrensene <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span> i cm.</li>
+</ul>
+<p><strong>Klar for Python?</strong> Lag en rad per boks med diameter, høyde og de to feilgrensene.</p>
+<p><a href="#gauge-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
 <div id="gauge-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-3" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-3">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>volum(d, h)</code> for en sylinder når diameter og høyde er oppgitt i cm. Bruk <code>math.pi</code> og returner cm³. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="hvilken-millimeter-betyr-mest" class="level4">
+<h4 class="anchored" data-anchor-id="hvilken-millimeter-betyr-mest">Hvilken millimeter betyr mest?</h4>
+<p>Bruk <span class="math inline">\(V(d,h)=\pi d^2h/4\)</span>. Finn begge partiellderiverte med enheter. Ved <span class="math inline">\(d=10\)</span> og <span class="math inline">\(h=12\)</span> cm, hva gir størst utslag, 1 mm ekstra diameter eller høyde?</p>
+<p>Bruk <code>math.pi</code> og returner volum i cm³.</p>
 <div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="ev3-gauge-first" data-ctm-runtime-id="ctm-block-9" data-ctm-source="aa2ccfa25a4b96e0" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -848,69 +890,98 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Kan vi godkjenne sylinderen?","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"ev3-gauge-first","save":true,"showTestHints":true,"source":"aa2ccfa25a4b96e0","starter":"def volum(d, h):\n    import math\n    pass","storeId":"ev3-gauge-first","tests":"check(volum(2, 1), 3.141592653589793, tol=1e-6)\ncheck(volum(4, 3), 37.69911184307752, tol=1e-6)\ncheck(volum(0, 4), 0)"});
 </script>
 </section>
-<section id="gitte-prøvedata-3" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-3">Gitte prøvedata</h5>
-<p>Her er fire oppdiktede målepar. Regn først på et positivt og et negativt avvik. Hvilke endepunkter gir minste mulige volum?</p>
+<section id="fire-prøvebokser" class="level4">
+<h4 class="anchored" data-anchor-id="fire-prøvebokser">Fire prøvebokser</h4>
+<p>Forutsi hvilke endepunkter som gir minst volum. Sjekk særlig boks fire.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-3" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-3">Nå eier dere beregningen</h5>
-<p>Skriv en funksjon som gir det lineære Tayloranslaget ved endringer <span class="math inline">\(u,v\)</span> i diameter og høyde. Utvid deretter <span class="math inline">\(V(d+u,h+v)\)</span> og finn restleddet nøyaktig. Vis hvordan du kan binde det for <span class="math inline">\(|u|\le a\)</span> og <span class="math inline">\(|v|\le b\)</span>. Lag en funksjon som klassifiserer hele intervallet med lineær del og restgrense. Sammenlign med eksakt minimum og maksimum i rektangelet. Krev positiv diameter og høyde i hele rektangelet. Grensen 900 cm³ er godkjent. Forklar hvilke målinger som kan avgjøres bare ved å se på endepunktene.</p>
+<section id="egen-måler-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="egen-måler-i-vs-code">Egen måler i VS Code</h4>
+<ol type="1">
+<li>Skriv en funksjon for lineært Tayloranslag når målene endres med <span class="math inline">\(u,v\)</span>. Utvid <span class="math inline">\(V(d+u,h+v)\)</span> og finn det eksakte restleddet.</li>
+<li>Begrens resten når <span class="math inline">\(|u|\le a\)</span> og <span class="math inline">\(|v|\le b\)</span>. Kontroller at alle mulige mål er positive.</li>
+<li>Bruk lineær del og restgrense til å finne et volumintervall. Godkjenn hvis hele intervallet er minst 900. Avvis hvis alt er under. Ellers må dere måle igjen.</li>
+<li>Sammenlign med eksakt minimum og maksimum i hjørnene. Får boks fire samme svar?</li>
+</ol>
+<p><a href="#gauge-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
 <div id="gauge-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-3" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-3">Din påstand</h5>
-<p>En manuell kontroll koster 1 poeng, en feil avvisning 5 og en feil godkjenning 20. Velg sikkerhetsmargin ut fra kalibreringen og lås regelen før en annen student leverer tre ukjente bokser, minst én nær grensen. Bruk lærerens mål som referanse i spillet. Kontrollmål med linjal. Oppgi hvor ofte dere kunne treffe en avgjørelse. Sammenlign poengsummen med alltid å kontrollmåle. Oppgi også hva dere måtte anta for å kunne stole på grensen. Hvis alle blir sendt til kontroll, velg hvilken måling dere vil forbedre og test effekten numerisk.</p>
+<section id="hvor-dyr-er-forsiktighet" class="level4">
+<h4 class="anchored" data-anchor-id="hvor-dyr-er-forsiktighet">Hvor dyr er forsiktighet?</h4>
+<p>Riktig avgjørelse gir 0 poeng, ny kontroll 1, feil avvisning 5 og feil godkjenning 20. Lavest sum vinner.</p>
+<ol type="1">
+<li>Velg feilmarginer før en annen gruppe kommer med tre ukjente bokser. Be om én nær grensen.</li>
+<li>Mål med EV3. Gi hver boks et svar før dere ser lærerens referansemål.</li>
+<li>Sammenlign summen med å sende alt til kontroll. Hvis dere alltid ber om kontroll, halver én målefeil i programmet. Hjelper det?</li>
+</ol>
+<p><strong>Vis</strong> en usikker boks, boks fire og poengregnskapet. Skill mellom målefeil og feilen i Tayloranslaget.</p>
+<p><strong>Til muntlig.</strong> Kan en riktig restgrense redde en feilkalibrert måler?</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-3" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-3">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Vis minst ett eksempel på et usikkert emne. Bruk også det fjerde regneeksemplet til å sammenligne eksakt kontroll med restgrensen. Tell kontrollkostnader og feil på nye emner. Skill modellens restgrense fra usikkerheten i målingene.</p>
-<p><strong>Individuell muntlig prøve.</strong> Kan en korrekt restgrense redde en feilkalibrert skyvelære? Hvilken del av feilen er faktisk begrenset? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-3" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-3">Åpent problem</h5>
-<p>Hva bør dere betale mest for å forbedre, diameteren eller høyden, hvis emnene kommer i ulike proporsjoner?</p>
+<section id="åpent-problem-3" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-3">Åpent problem</h4>
+<p>Hvilket mål bør dere forbedre først når boksene har ulike proporsjoner?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
+<p><a href="#gauge">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
 </section>
 <section id="partielle-differensialligninger" class="level2">
 <h2 class="anchored" data-anchor-id="partielle-differensialligninger">Partielle differensialligninger</h2>
-<section id="plate" class="level3">
-<h3 class="anchored" data-anchor-id="plate">P1 · Hvor bør vi åpne inspeksjonsluken?</h3>
-<p>En varmekilde kan ligge under venstre eller høyre side av en lukket plate. Dere kan måle langs kanten, men får bare åpne én luke i det indre. Lever en anbefaling om hvor luken skal ligge og hvilken kilde målingen støtter. Kan «midt på platen» være det dårligste valget?</p>
+<details id="plate" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">P1</span> <span class="case">Hvilken luke skal vi åpne?</span> <span class="gear">Bygg en kortleser · Laplace og Poisson</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>En varmekilde ligger til venstre eller høyre under en plate. Dere får én avlesning. Velg luken som best kan avsløre kilden.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-3" role="tab" aria-controls="tabset-5-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-3" role="tab" aria-controls="tabset-5-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div id="plate-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-4" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-4">Verksted i Brick Studio</h5>
-<p>Bygg et lite lesestativ for refleksjon på port 3. Bruk hvitt og svart som kontroll av sensorhøyde og lysforhold. Bruk en stopplist slik at kortet hver gang går like langt inn. Mål alle fem kodekortene fem ganger og finn største avvik fra eget gjennomsnitt. Sensoren leser en kodet verdi. Varmefeltet er beregnet.</p>
-<p>Tegn et 5 × 5 nett på et A3-ark. Rad og kolonne går fra 0 til 4. Kantverdien er 20 overalt. Bruk en liste med fem gråkort som representerer 20, 30, 40, 50 og 60. En annen gruppe velger i hemmelighet kilden (2,1) eller (2,3). De beregner feltet og gir dere det kortet som ligger nærmest verdien i ruten dere ber om. Ved nøyaktig lik avstand mellom to kort velges den høyere verdien. Bruk en liten avrunding til seks desimaler før dere velger kort. Sammenlign med målte refleksjonsområder for de fem kortene. Dere kan ikke anta lineær sammenheng mellom trykksverte og refleksjon. Gruppene kan bytte roller. Ved ett lag velger lærer. Kontroller før spillet om kortene faktisk kan skilles.</p>
+<section id="start-med-ev3-4" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-4">Start med EV3</h4>
+<p>Bygg et lesestativ med fargesensor på 3. Lag en kant som stopper kortet på samme sted hver gang.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/plate.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="En kortleser og en plate med fem ganger fem punkter. To mulige kilder er markert i midtraden."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Vis <strong>reflektert lys</strong> i Brick Studio. Skyv inn et svart kort. Prøv så hvitt.</li>
+<li>Trekk kortet ut og sett det inn på nytt. Hvor likt blir tallet?</li>
+</ol>
 </section>
-<section id="før-dere-åpner-kodevinduet-4" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-4">Før dere åpner kodevinduet</h5>
-<p>Bruk <span class="math inline">\(-\Delta u=f\)</span> med avstand <span class="math inline">\(h=1\)</span> og fast rand. Hvert indre punkt gir <span class="math inline">\(4u-V-H-O-N=h^2 f\)</span>, med venstre, høyre, øvre og nedre nabo. Kilden gir 80 i ett punkt og 0 ellers. I et mindre nett med bare ett indre punkt og randverdi 20, hva skjer ved en kilde på 40? Verifiser også <span class="math inline">\(u=x+y\)</span> for Laplace og <span class="math inline">\(u=2-x^2-y^2\)</span> for <span class="math inline">\(f=4\)</span> ved derivasjon med tilhørende randverdier.</p>
+<section id="lag-en-plate-av-papir" class="level4">
+<h4 class="anchored" data-anchor-id="lag-en-plate-av-papir">Lag en plate av papir</h4>
+<ul>
+<li>Tegn 5 × 5 punkter på A3. Nummerer rader og kolonner fra 0. Kanten har verdi 20.</li>
+<li>Bruk fem gråkort for verdiene 20, 30, 40, 50 og 60. EV3 leser lys. Python beregner temperatur.</li>
+<li>Les hvert kort fem ganger. Finn middelverdi og største avvik for hvert kort. Bytt kort ved overlapp. Avstanden mellom gråtonene kan variere.</li>
+</ul>
+<p><strong>Klar for Python?</strong> Legg kortene i tilfeldig rekkefølge. Kan en venn finne verdien fra måletabellen?</p>
+<p><a href="#plate-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
 <div id="plate-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-4" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-4">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>sentrum(v, h, o, n, last)</code>. De fire første tallene er naboene. last er h² ganger kildestyrken. Returner den ukjente punktverdien. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="ett-punkt-for-hånd" class="level4">
+<h4 class="anchored" data-anchor-id="ett-punkt-for-hånd">Ett punkt for hånd</h4>
+<p>Med <span class="math inline">\(-\Delta u=f\)</span> og <span class="math inline">\(h=1\)</span> gir hvert indre punkt én ligning. <span class="math inline">\(V,H,O,N\)</span> er venstre, høyre, øvre og nedre nabo.</p>
+<p><span class="math display">\[4u-V-H-O-N=h^2 f\]</span></p>
+<p>Regn med fire naboer på 20 og en kilde på 40. Returner punktverdien når <code>last</code> er <span class="math inline">\(h^2f\)</span>.</p>
 <div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="ev3-plate-first" data-ctm-runtime-id="ctm-block-11" data-ctm-source="ed297089f1d7cc78" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -920,67 +991,96 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvor bør vi åpne inspeksjonsluken?","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"ev3-plate-first","save":true,"showTestHints":true,"source":"ed297089f1d7cc78","starter":"def sentrum(v, h, o, n, last):\n    pass","storeId":"ev3-plate-first","tests":"check(sentrum(20, 20, 20, 20, 40), 30)\ncheck(sentrum(1, 2, 3, 4, 0), 2.5)\ncheck(sentrum(0, 0, 0, 4, -4), 0)"});
 </script>
 </section>
-<section id="gitte-prøvedata-4" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-4">Gitte prøvedata</h5>
-<p>To indre punkter deler én kant og har tre kjente naboer hver. Forutsi hvilken verdi som blir høyest. Bytt plass på kilden og kontroller symmetrien.</p>
+<section id="to-punkter-i-python" class="level4">
+<h4 class="anchored" data-anchor-id="to-punkter-i-python">To punkter i Python</h4>
+<p>To punkter deler én kant og har tre kjente naboer hver. Hvilket blir varmest? Bytt plass på kilden.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-4" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-4">Nå eier dere beregningen</h5>
-<p><strong>Starthjelp.</strong> Bruk nabolisten fra ukesoppgaven som hjelp til å fylle ut matrisen. Se <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-03-plate.html#weekly-problem">ukesoppgaven i PDE 3.5</a>.</p>
-<p>Nummerer de ni indre punktene radvis med k = 3*(rad-1)+kolonne-1. Start med np.zeros((9,9)) og np.zeros(9). Skriv en løkke som bygger én ligning per punkt. Legg hver kjent nabo til høyresiden, også der to kanter møtes. Sjekk en konstant løsning uten kilde. Bruk sentrum på de fire naboene til ett beregnet punkt som en uavhengig kontroll. Løs deretter begge kildetilfellene. Skriv en funksjon som rangerer lukene etter forskjellen mellom prognosene. Gjenta rangeringen etter avrunding til kort.</p>
+<section id="ni-punkter-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="ni-punkter-i-vs-code">Ni punkter i VS Code</h4>
+<ol type="1">
+<li>Nummerer de ni indre punktene radvis fra 0. Bygg en 9 × 9 matrise og en høyreside med én løkke. Legg hver kjent nabo til høyresiden. Sjekk et konstant felt uten kilde.</li>
+<li>Sett <span class="math inline">\(f=80\)</span> i punkt <span class="math inline">\((2,1)\)</span> og null ellers. Løs systemet. Flytt kilden til <span class="math inline">\((2,3)\)</span> og gjenta. Kontroller ett punkt med <code>sentrum</code>.</li>
+<li>Ranger lukene etter forskjellen mellom feltene. Gjenta etter omregning til nærmeste kort. Rund først til seks desimaler. Ved lik avstand velger dere det høyeste kortet.</li>
+</ol>
+<p><strong>Matematisk kontroll.</strong> Verifiser ved derivasjon at <span class="math inline">\(x+y\)</span> løser Laplace og <span class="math inline">\(2-x^2-y^2\)</span> løser Poisson med <span class="math inline">\(f=4\)</span> og tilhørende randverdier.</p>
+<p><strong>Starthjelp.</strong> Bruk <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-03-plate.html#weekly-problem">ukesoppgaven i PDE 3.5</a> som utgangspunkt.</p>
+<p><a href="#plate-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-5-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-3-tab">
 <div id="plate-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-4" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-4">Din påstand</h5>
-<p>Velg luken før dere får kortet. For hver kilde, angi hvilke avlesninger som er forenlige med feilen fra kalibreringen. Dere må kunne svare «uavklart». Gjenta med den andre gruppens valg av luke på et nytt skjult tilfelle. Sammenlign med å lese i sentrum. Hva skyldes matematikken, og hva skyldes kortene?</p>
+<section id="én-sjanse" class="level4">
+<h4 class="anchored" data-anchor-id="én-sjanse">Én sjanse</h4>
+<ol type="1">
+<li>Be en annen gruppe eller læreren velge kilde i skjul og beregne feltet.</li>
+<li>Skriv forventet måleområde for hver kilde i midten og ved favorittluken. Bruk avvikene fra kortleseren. Velg én luke.</li>
+<li>Be om kortet for luken og les det med EV3. Svar <strong>venstre</strong>, <strong>høyre</strong> eller <strong>uavklart</strong>. Begrunn før kilden avsløres.</li>
+<li>Prøv en ny hemmelig kilde med en luke valgt av et annet lag.</li>
+</ol>
+<p><strong>Vis</strong> de fire prognosene og den faktiske avlesningen. Hva mistet dere ved avrunding, og hva skyldes sensoren?</p>
+<p><strong>Til muntlig.</strong> Hvorfor kan samme rand gi ulike felt i dette forsøket?</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-4" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-4">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Lever to avlesningsprognoser for valgt luke og to for midten. Vis om gruppen kunne skille kildene etter avrunding og sensorstøy.</p>
-<p><strong>Individuell muntlig prøve.</strong> Hvorfor kan samme rand gi to ulike løsninger her? Hvilken rolle spiller kildens plassering? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-4" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-4">Åpent problem</h5>
-<p>Hvis kildestyrken også er ukjent mellom 10 og 80, kan to luker sikre et entydig svar?</p>
+<section id="åpent-problem-4" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-4">Åpent problem</h4>
+<p>Kan to luker gi et sikkert svar når styrken også er ukjent mellom 10 og 80?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
-<section id="heat" class="level3">
-<h3 class="anchored" data-anchor-id="heat">P2 · Når kan roboten frigjøre delen?</h3>
-<p>Et verksted skal sende en varm list til pakking. Porten skal åpne så tidlig som mulig etter at alle punkter er under 30 °C. Et billig tidsur sjekker bare hvert femte sekund. Et forslag er å se kun på midtpunktet. Vis når det forslaget svikter.</p>
+<p><a href="#plate">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+<details id="heat" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">P2</span> <span class="case">Når kan porten åpne?</span> <span class="gear">Bygg et trafikklys · varmeligningen</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>Porten skal lyse grønt straks hele delen er under 30 °C. Hva kan gå galt hvis vi bare sjekker midten?</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-3" role="tab" aria-controls="tabset-6-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-3" role="tab" aria-controls="tabset-6-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div id="heat-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-5" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-5">Verksted i Brick Studio</h5>
-<p>Lag en modell av en port med rød og grønn EV3-lampe, trykksensor på 1 og ni posisjoner på en papirlinjal. En brikke markerer hvor delen ble varmet. Bruk fargesensor på 3 til å lese en mørk markør på lys bakgrunn ved ett av de sju indre punktene. La 3 cm på papir tilsvare 1 cm i modellen. Les feltene i et spor med stopp ved hvert merke. Bekreft en stillestående avlesning ved å trykke og slippe knappen. Bruk første og siste felt som lyse kontroller. Læreren velger en ny plassering til blindtesten.</p>
-<p>Den mørke posisjonen angir 100 °C i en beregning. De andre starter ved 20 °C. Bruk en simulert list, helt uten varme. Tenk rette linjer mellom de ni startverdiene. Kravet til porten gjelder de ni beregnede gitterverdiene. Regn ut sju ventetider, én per plassering. Les alle ni feltene. Hvis dere får feil antall mørke merker eller mørk ende, skal lampen forbli rød. Velg ellers enten største beregnede ventetid hver gang, eller gjør et automatisk oppslag på posisjon i en liste med sju tider. Et eget trykk etter ferdig innlesing starter klokken og grønn lampe viser tidligste tillatte åpning. Logg tid ved start og skifte. En annen gruppe kan kontrollere med stoppeklokke.</p>
+<section id="start-med-ev3-5" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-5">Start med EV3</h4>
+<p>Bygg en port med statuslyset på EV3, trykksensor på 1 og fargesensor på 3. Bygg en føring til en papirstripe.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/heat.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Ni felt på en stripe. Ett mørkt felt viser hvor delen ble varmet. En trykksensor bekrefter lesingen."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Lag rødt lys ved start i Brick Studio. Trykk og slipp bryteren. Får dere grønt lys?</li>
+<li>Skyv lyst og mørkt papir under 3. Finn et tall som skiller dem. Ingen deler skal varmes opp.</li>
+</ol>
 </section>
-<section id="før-dere-åpner-kodevinduet-5" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-5">Før dere åpner kodevinduet</h5>
-<p>Mål overskuddstemperatur <span class="math inline">\(u=T-20\)</span>. Løs <span class="math inline">\(u_t=\kappa u_{xx}\)</span> på <span class="math inline">\(0\le x\le 8\)</span> cm med null i begge ender og <span class="math inline">\(\kappa=0.25\)</span> cm²/s. Med <span class="math inline">\(h=1\)</span> cm og <span class="math inline">\(\Delta t=1\)</span> s er <span class="math inline">\(r=\kappa\Delta t/h^2\)</span>. Regn ett steg på raden <span class="math inline">\([0,0,80,0,0]\)</span>. Hvilke punkter endres? Hvorfor må alle lese fra samme gamle rad?</p>
+<section id="les-hvor-den-varme-flekken-ligger" class="level4">
+<h4 class="anchored" data-anchor-id="les-hvor-den-varme-flekken-ligger">Les hvor den varme flekken ligger</h4>
+<ul>
+<li>Merk ni felt med 3 cm mellom sentrene. Ett av de sju indre feltene er mørkt. Endene er lyse.</li>
+<li>Les alle ni i ro. Bekreft hvert felt med trykk og slipp. Lagre nummeret til det mørke feltet, talt fra 0.</li>
+<li>Prøv en mørk ende, ingen og to mørke felt. Alle tre feil skal holde porten rød.</li>
+</ul>
+<p><strong>Klar for Python?</strong> Les en gyldig stripe. I modellen betyr mørkt 100 °C og lyst 20 °C. Hvilket felt er varmest?</p>
+<p><a href="#heat-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
 <div id="heat-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-5" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-5">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>steg(v, m, h, r)</code> for én temperatur. v, m og h er venstre, midtre og høyre temperatur, r er diffusjonstallet. Bruk <code>m+r*(v-2*m+h)</code>. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="ett-sekund-for-hånd" class="level4">
+<h4 class="anchored" data-anchor-id="ett-sekund-for-hånd">Ett sekund for hånd</h4>
+<p>La <span class="math inline">\(u=T-20\)</span>. Endene holdes på null. Papirets 3 cm svarer til <span class="math inline">\(h=1\)</span> cm på en 8 cm lang list.</p>
+<p><span class="math display">\[u_t=\kappa u_{xx}, \qquad r=\kappa\Delta t/h^2\]</span></p>
+<p>Bruk <span class="math inline">\(\kappa=0{,}25\)</span> cm²/s og <span class="math inline">\(\Delta t=1\)</span> s. Regn ett steg på <code>[0,0,80,0,0]</code>. Alle punkter skal lese fra den gamle raden. Returner <code>m + r*(v-2*m+h)</code> der <code>h</code> i koden er høyre nabo.</p>
 <div class="py-exercise-cell" id="py-exercise-6" data-ctm-component="py-exercise" data-ctm-id="ev3-heat-first" data-ctm-runtime-id="ctm-block-13" data-ctm-source="80557d6f48f6ad37" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -990,68 +1090,96 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Når kan roboten frigjøre delen?","forbiddenImports":[],"forbiddenKeywords":[],"id":6,"label":"ev3-heat-first","save":true,"showTestHints":true,"source":"80557d6f48f6ad37","starter":"def steg(v, m, h, r):\n    pass","storeId":"ev3-heat-first","tests":"check(steg(0, 80, 0, 0.25), 40)\ncheck(steg(20, 20, 20, 0.4), 20)\ncheck(steg(0, 0, 80, 0.25), 20)"});
 </script>
 </section>
-<section id="gitte-prøvedata-5" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-5">Gitte prøvedata</h5>
-<p>Her er en del med varm flekk utenfor midten. Vil en enkelt måler gi rett svar straks ved start? Flytt flekken og prøv på nytt.</p>
+<section id="flytt-flekken" class="level4">
+<h4 class="anchored" data-anchor-id="flytt-flekken">Flytt flekken</h4>
+<p>Ville en måler i midten gitt grønt allerede ved start?</p>
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-5" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-5">Nå eier dere beregningen</h5>
-<p><strong>Starthjelp.</strong> Gjenbruk tidsløkken fra ukesoppgaven. Pass på at testen bare skjer ved hvert femte sekund. Se <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-04-rod.html#weekly-problem">ukesoppgaven i PDE 4.5</a>.</p>
-<p>Skriv neste_rad(u,r) med en kopi og en løkke over indre punkter. Skriv tid_til_gronn som tester tidspunktene 0, 5, 10, …, 120 s. Returner første tidspunkt der alle verdier er under 10 i overskudd. Gi et eget svar hvis ingen passer. Fem sekunder betyr fem beregningssteg med dette gitteret. Sammenlign med en egen regel for bare midten.</p>
-<p>Sjekk ved derivasjon at <span class="math inline">\(e^{-\kappa(\pi/8)^2t}\sin(\pi x/8)\)</span> løser ligningen med disse randverdiene. Kjør denne startprofilen med <span class="math inline">\(h=1\)</span> og <span class="math inline">\(0.5\)</span> cm og tidssteg på 1 og 0,25 s. Sammenlign største feil ved 20 s. Hva skjer med vektene for <span class="math inline">\(r=0.6\)</span>?</p>
+<section id="sju-ventetider-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="sju-ventetider-i-vs-code">Sju ventetider i VS Code</h4>
+<ol type="1">
+<li>Skriv <code>neste_rad(u,r)</code> med en kopi og en løkke over indre punkter.</li>
+<li>Sjekk ved 0, 5, 10, …, 120 s. Returner første tidspunkt da <strong>alle</strong> verdiene er under 10, eller meld at tiden ikke holder. Gjenta for hver startposisjon.</li>
+<li>Sammenlign med å sjekke bare midten. Hva skjer med vektene ved <span class="math inline">\(r=0{,}6\)</span>?</li>
+</ol>
+<p><strong>Matematisk kontroll.</strong> Verifiser løsningen nedenfor ved derivasjon. Bruk dens startprofil. Sammenlign største feil ved 20 s for <span class="math inline">\((h,\Delta t)=(1,1)\)</span> og <span class="math inline">\((0{,}5,0{,}25)\)</span>.</p>
+<p><span class="math display">\[u=e^{-\kappa(\pi/8)^2t}\sin(\pi x/8)\]</span></p>
+<p><strong>Starthjelp.</strong> Bruk <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-04-rod.html#weekly-problem">ukesoppgaven i PDE 4.5</a> som utgangspunkt.</p>
+<p><a href="#heat-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-6-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-3-tab">
 <div id="heat-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-5" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-5">Din påstand</h5>
-<p>Avtal om en fast tid for alle sju plasseringer er god nok. Velg mellom den og en tid som avhenger av markøren. Vis hvor mange sekunder dere kan spare, og test hva en feillest naboposisjon betyr. Kontroller på ukjent kort at lampen faktisk følger valgt regel. Skill usikkerhet i modellen fra feil i klokken.</p>
+<section id="nå-styrer-målingen-lyset" class="level4">
+<h4 class="anchored" data-anchor-id="nå-styrer-målingen-lyset">Nå styrer målingen lyset</h4>
+<ol type="1">
+<li>Velg én felles ventetid eller en tabell med sju tider. Hvor mye kan dere spare? Hva koster en feillesing til nabofeltet?</li>
+<li>Legg regelen i Brick Studio. Når stripen er godkjent etter ni avlesninger, starter et eget trykk klokka. Logg start og skifte til grønt.</li>
+<li>La en venn velge en ukjent stripe. Sammenlign loggen med valgt tid og en stoppeklokke. Prøv også en ugyldig stripe.</li>
+</ol>
+<p><strong>Vis</strong> en flekk som lurer midtmåleren, og en feil som holder lyset rødt. Skill feil i klokka fra feil i modellen.</p>
+<p><strong>Til muntlig.</strong> Hvorfor kan ikke maksimum øke når vektene er ikke-negative og endene holdes kalde?</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-5" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-5">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Vis en plassering der en ren midtmåling svikter. Oppgi valgte ventetider og logget åpningstid for ukjent markør. Demonstrer at ugyldig kort aldri gir grønt.</p>
-<p><strong>Individuell muntlig prøve.</strong> Hvorfor kan vi bruke maksimum som stoppkriterium når alle vektene er ikke-negative og endene holdes kalde? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-5" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-5">Åpent problem</h5>
-<p>Hvor bør én ekstra måler stå hvis dere bare kan kontrollere to temperaturer og aldri vil gi grønt for tidlig?</p>
+<section id="åpent-problem-5" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-5">Åpent problem</h4>
+<p>Hvor vil dere plassere en ekstra måler hvis dere bare får sjekke to punkter?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
-<section id="belt" class="level3">
-<h3 class="anchored" data-anchor-id="belt">P3 · Skal vi stanse transportbåndet?</h3>
-<p>En alarm skal utløses når mørkhetsgraden passerer 0,7. En operatør mener at skriveren har bleknet. En annen skylder på farten. Den tredje tror feilen ligger i programmet. Velg én kontroll som kan frikjenne minst én av dem.</p>
+<p><a href="#heat">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+<details id="belt" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">P3</span> <span class="case">Skal vi stanse transportbåndet?</span> <span class="gear">Trekk papir under en sensor · adveksjon</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>En mørk etikett passerer uten alarm. Skyldes det blekt trykk, farten eller beregningen? Finn en test som kan skille årsakene.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-3" role="tab" aria-controls="tabset-7-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-3" role="tab" aria-controls="tabset-7-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <div id="belt-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-6" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-6">Verksted i Brick Studio</h5>
-<p>Monter fargesensor 3 over et bord. Tegn to svarte felt, 14 mm brede med 24 cm mellom sentrene. Mellom dem lager dere en grå puls med en mørk, smal topp og lyse mellomrom. Marker retningen. Kalibrer lyst og svart med faste kort. Prøv ca. 2 og 4 cm/s ved 20 målinger per sekund. Bruk bare svart til referansefeltene. Sikt mot målt mørkhetsgrad 0,75–0,90 i pulstoppen og over 0,95 i merkene. Gjør farten lav nok til minst tre sammenhengende avlesninger i hvert svart felt. Kontroller på tidsserien. Trekk en lang papirstripe gjennom en føring. Logg tid og refleksjon.</p>
-<p>Gjør to tilnærmet jevne passeringer i ulik fart og én skjult prøve. I den siste velger en medstudent enten et kort rykk eller en lysere kopi av pulsen. Bruk den hvite randen og referansemerkene. Legg hvit papirhale foran og bak. Krev nøyaktig to adskilte grupper av målinger over 0,95, med lys stripe før, mellom og etter merkene. Gjenta ved tvil eller for få målinger. Bruk gjennomsnittlig tid i hver gruppe som referansetid. Merkene skal ikke utløse alarmen. Ligger største puls under terskelen allerede i den langsomme serien, lag et mørkere kort.</p>
+<section id="start-med-ev3-6" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-6">Start med EV3</h4>
+<p>Bygg en føring på bordet med fargesensor 3 over en lang papirstripe. Trekk papiret for hånd.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/belt.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="To svarte referansemerker med en grå etikett imellom passerer under en fast sensor."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Vis <strong>reflektert lys</strong> i Brick Studio. Trekk en svart strek under sensoren. Se hva som skjer når dere trekker raskere.</li>
+<li>Mål hvitt og svart. Lagre tid og lys i én kort logg. Kan dere finne streken i filen?</li>
+</ol>
 </section>
-<section id="før-dere-åpner-kodevinduet-6" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-6">Før dere åpner kodevinduet</h5>
-<p>Bruk <span class="math inline">\(u=(R_{lys}-R)/(R_{lys}-R_{svart})\)</span>. Beregn middelhastighet fra tiden mellom midten av referansemerkene. For en fast leser i <span class="math inline">\(x_s\)</span> og jevn fart gir <span class="math inline">\(u_t+cu_x=0\)</span> løsningen <span class="math inline">\(f(x_s-ct)\)</span>. Verifiser ved derivasjon for glatt <span class="math inline">\(f\)</span>. En trekantpuls med topp 1 i 0 cm faller lineært til null i ±10 cm. Leseren står ved 20 cm. Når er den over 0,7 ved 10 cm/s?</p>
+<section id="gjør-en-etikett-klar" class="level4">
+<h4 class="anchored" data-anchor-id="gjør-en-etikett-klar">Gjør en etikett klar</h4>
+<ul>
+<li>Lag to svarte merker, 14 mm brede, med 24 cm mellom sentrene. Lag en grå flekk med en mørk, smal topp mellom dem. La det være hvitt rundt hvert merke.</li>
+<li>Regn om refleksjon til mørkhet med formelen under. Sikt mot 0,75–0,90 i toppen og over 0,95 i merkene.</li>
+<li>Trekk jevnt ved ca. 2 og 4 cm/s. Sikt mot 20 målinger/s. Senk farten hvis et merke gir færre enn tre sammenhengende målinger.</li>
+</ul>
+<p><span class="math display">\[u=(R_{\rm lys}-R)/(R_{\rm lys}-R_{\rm svart})\]</span></p>
+<p><strong>Klar for Python?</strong> Finn to svarte merker og én grå topp i hver logg. Alarmgrensen er 0,7. Bare den grå flekken teller.</p>
+<p><a href="#belt-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
 <div id="belt-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-6" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-6">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>flytt(v, m, h, c, dt, dx)</code> med oppvindsmetoden. Bruk venstre nabo v ved positiv c og høyre h ved negativ c.&nbsp;Vekten til naboen er <code>abs(c)*dt/dx</code> og resten ligger på m. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="en-puls-på-papir" class="level4">
+<h4 class="anchored" data-anchor-id="en-puls-på-papir">En puls på papir</h4>
+<p>Vis at <span class="math inline">\(u(x,t)=f(x-ct)\)</span> løser <span class="math inline">\(u_t+cu_x=0\)</span> for glatt <span class="math inline">\(f\)</span>. En trekant med topp 1 ved 0 cm faller til null ved ±10 cm. Når ser en måler ved 20 cm mer enn 0,7 ved 10 cm/s?</p>
+<p>Bruk oppvindsmetoden. Velg venstre nabo for positiv fart, høyre for negativ. Naboen får vekt <code>abs(c)*dt/dx</code> og midten resten.</p>
 <div class="py-exercise-cell" id="py-exercise-7" data-ctm-component="py-exercise" data-ctm-id="ev3-belt-first" data-ctm-runtime-id="ctm-block-15" data-ctm-source="d62b2c2c47428253" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -1061,77 +1189,116 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Skal vi stanse transportbåndet?","forbiddenImports":[],"forbiddenKeywords":[],"id":7,"label":"ev3-belt-first","save":true,"showTestHints":true,"source":"d62b2c2c47428253","starter":"def flytt(v, m, h, c, dt, dx):\n    pass","storeId":"ev3-belt-first","tests":"check(flytt(1, 0, 0, 10, 0.1, 2), 0.5)\ncheck(flytt(1, 0, 0, -10, 0.1, 2), 0)\ncheck(flytt(0, 1, 0, 0, 1, 1), 1)"});
 </script>
 </section>
-<section id="gitte-prøvedata-6" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-6">Gitte prøvedata</h5>
-<p>Hvorfor er toppen til venstre for måleren ved start? Flytt toppen med én rute. Forutsi ny avlesning.</p>
+<section id="regneeksempel-i-nettleseren" class="level4">
+<h4 class="anchored" data-anchor-id="regneeksempel-i-nettleseren">Regneeksempel i nettleseren</h4>
+<p>Flytt toppen én rute. Forutsi målerens nye startverdi.</p>
 <div id="qpyodide-insertion-location-7"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-6" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-6">Nå eier dere beregningen</h5>
-<p><strong>Starthjelp.</strong> Bruk tidsløkken fra ukesoppgaven med deres egen fortegnsregel og nytt rør. Se <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-05-flow.html#weekly-problem">ukesoppgaven i PDE 5.5</a>.</p>
-<p>Skriv en funksjon for en ny rad med null ved innløpet og fri utstrømning ved motsatt ende. Alle naboer må komme fra gammel rad. Bruk <span class="math inline">\(|c|\Delta t/\Delta x\le1\)</span>. Sammenlign avlesningen ved 2 s når <span class="math inline">\((\Delta x,\Delta t)\)</span> er (2 cm, 0,2 s), (2 cm, 0,1 s) og (1 cm, 0,05 s). Finn også maksimum i hele tidsserien. Skriv en funksjon som finner første måling over 0,7 mellom merkene, eller melder at den mangler.</p>
-<p>CSV-filen har kolonnene elapsed_ms og light. Del tiden i ms på 1000. Start med én liste over indeksene der signalet er over referansegrensen. To indekser med forskjell større enn én tilhører ulike grupper. Tegn inn tidene dere fant på kurven og kontroller dem visuelt.</p>
-<p>I dette korte eksemplet er tidsaksen bare til testing av koden. I dette kunstige tilfellet starter målingen med hvit stripe. Pek ut de to merkene og skill dem fra selve signalet. Hva ville en alarm uten slik avgrensning rapportert?</p>
+<section id="kan-programmet-viske-ut-toppen" class="level4">
+<h4 class="anchored" data-anchor-id="kan-programmet-viske-ut-toppen">Kan programmet viske ut toppen?</h4>
+<p>I VS Code lager dere en ny rad fra den gamle. Bruk null ved innløp, fri utstrømning og <span class="math inline">\(|c|\Delta t/\Delta x\le1\)</span>. Bruk 10 cm/s bare i regneeksemplet.</p>
+<ul>
+<li>Prøv <span class="math inline">\((\Delta x,\Delta t)\)</span> lik (2 cm, 0,2 s), (2 cm, 0,1 s) og (1 cm, 0,05 s).</li>
+<li>Sammenlign verdien etter 2 s, høyeste verdi og om alarmen gikk.</li>
+</ul>
+<p><strong>Starthjelp.</strong> Bruk <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-05-flow.html#weekly-problem">ukesoppgaven i PDE 5.5</a> som utgangspunkt.</p>
+</section>
+<section id="finn-merkene-i-en-logg" class="level4">
+<h4 class="anchored" data-anchor-id="finn-merkene-i-en-logg">Finn merkene i en logg</h4>
+<p>Kjør eksemplet. Hvilke tall ville lurt en alarm som lette på hele stripen?</p>
 <div id="qpyodide-insertion-location-8"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p>Bruk samme løkke på en fil i VS Code. Erstatt 80 og 10 med egne kalibreringer. Kontroller at tiden er stigende før dere fortsetter.</p>
+<details class="ctm-reveal details">
+<summary>
+Les EV3-filen i VS Code
+</summary>
+<div class="ctm-reveal-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.genfromtxt(<span class="st">"stripe.csv"</span>, delimiter<span class="op">=</span><span class="st">","</span>, names<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> a[<span class="st">"elapsed_ms"</span>] <span class="op">/</span> <span class="dv">1000</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>lys <span class="op">=</span> a[<span class="st">"light"</span>]</span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
-<p>I måledataene sammenligner dere de to regulære passeringene ved samme papirposisjon <span class="math inline">\(z=24(t-t_1)/(t_2-t_1)\)</span> cm. Behold bare intervallet fra 2 til 22 cm også når dere tester terskelen. Fjern i tillegg selve referansegruppene og overgangene til hvitt ut fra indeksene. Ved ujevn fart kan et merke ligge inne i det beregnede vinduet. Bruk 10 cm/s bare i regneeksemplet. Undersøk effekten av å beholde bare annenhver måling. Hold tidssteget i modellen fast når dere endrer måleserien.</p>
+<p>Erstatt 80 og 10 i eksemplet med egne målinger. Kontroller stigende tid. Finn to atskilte grupper over 0,95 med minst tre målinger hver og hvitt før, mellom og etter. Gjenta turen ved tvil.</p>
+</div>
+</details>
+<ol type="1">
+<li>Finn gjennomsnittstidene <span class="math inline">\(t_1,t_2\)</span> i de to gruppene. Beregn middelhastigheten. Sammenlign jevne turer ved samme papirposisjon <span class="math inline">\(z=24(t-t_1)/(t_2-t_1)\)</span> cm.</li>
+<li>Bruk bare 2–22 cm. Fjern også svarte grupper og overgangene til hvitt etter indeks. Ved rykk kan de havne inne i vinduet.</li>
+<li>Finn første passering over 0,7 eller meld at den mangler. Prøv med annenhver måling fra samme fil. Hold modellen fast.</li>
+</ol>
+<p><a href="#belt-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-7-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-3-tab">
 <div id="belt-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-6" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-6">Din påstand</h5>
-<p>Velg en diagnose og tegn inn hva som burde skje i den skjulte serien. Oppgi når én sensor gir for lite informasjon. Bruk én ekstra passering med den samme skjulte stripen ved lav, jevn fart som kontroll. Avgjør om dere vil stanse båndet, prøve på nytt eller endre beregningen.</p>
+<section id="hva-skjedde-på-båndet" class="level4">
+<h4 class="anchored" data-anchor-id="hva-skjedde-på-båndet">Hva skjedde på båndet?</h4>
+<ol type="1">
+<li>En venn velger i skjul et rykk i papiret eller en lysere kopi. Tegn begge forventede kurver før dere ser loggen.</li>
+<li>Velg forklaring. Trekk den samme hemmelige stripen én gang til, sakte og jevnt.</li>
+<li>Stans båndet, endre beregningen eller be om en ny prøve. Hva kan én sensor avgjøre?</li>
+</ol>
+<p><strong>Vis</strong> alarmutfall på tre gitter og ved to målefrekvenser. Bruk kontrollturen til å forsvare valget.</p>
+<p><strong>Til muntlig.</strong> Kan et kortere tidssteg fjerne et riktig varsel på samme romgitter? Vis vektene.</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-6" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-6">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Lever terskelutfall på de tre gitrene og på samme råserie med to utvalg av tidspunkter. Bruk kontrollpasseringen til å begrunne hva dere vet om årsaken.</p>
-<p><strong>Individuell muntlig prøve.</strong> Kan et mindre tidssteg på samme romgitter fjerne et korrekt varsel? Forklar med vektene i ett steg. Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-6" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-6">Åpent problem</h5>
-<p>Hvor kort mørk flekk kan dere garantere å oppdage hvis hastigheten og tidsrommet mellom gyldige målinger har kjente øvre grenser?</p>
+<section id="åpent-problem-6" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-6">Åpent problem</h4>
+<p>Hvor kort flekk oppdager dere sikkert med kjent maksimal fart og tid mellom målinger?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
-<section id="wave" class="level3">
-<h3 class="anchored" data-anchor-id="wave">P4 · Hvor skal vibrasjonsvakten stå?</h3>
-<p>En kabel svinger. En vakt i midten melder null. Er kabelen i ro? Teamet har råd til én sensor og én reserveplass. Lag en test der en fornuftig plassering svikter, og velg hvilke to posisjoner montøren bør merke.</p>
+<p><a href="#belt">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+<details id="wave" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">P4</span> <span class="case">Hvor skal vibrasjonsvakten stå?</span> <span class="gear">Mål formen på en snor · bølgeligningen</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>En måler i midten viser null. Kan kabelen likevel svinge? Finn én god plass og vurder om det lønner seg å ha en reserve.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-3" role="tab" aria-controls="tabset-8-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-3" role="tab" aria-controls="tabset-8-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
 <div id="wave-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-7" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-7">Verksted i Brick Studio</h5>
-<p>Strekk en lett snor uten stor spenning foran et rutenett på 80 × 40 cm. Fest endene på samme høyde og lag en statisk utbøyning med en løs papirklips. Bruk en lett viser på motor B uten pådrag som manuell avleser mot en linjal. Kalibrer tuppen ved kjente høyder på hver side av null. Flytt stativet langs ni merker med 10 cm mellomrom, still tuppen ved snora uten å berøre den og registrer motorvinkelen ved hvert merke. Kontroller med linjal. Hvis akselen går tungt, bruk linjal for høydene og EV3 som valgpanel. Venstre og høyre knapp flytter en måleposisjon, midtknappen lagrer valget før testen.</p>
-<p>Bruk de ni høydene til å lage en stykkevis lineær startform i Python. Snora gir startgeometrien. Utslag etter slipp beregnes med modellen. Dere trenger ingen rask sensor eller faktisk svingende streng.</p>
+<section id="start-med-ev3-7" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-7">Start med EV3</h4>
+<p>Fest en lett viser på motor B uten pådrag. Sett en linjal ved spissen. Fest en lett snor med endene like høyt, 80 cm fra hverandre.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/wave.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="En snor med ni målemerker og en liten papirklips. Ved siden av står en viser med gradteller på B."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Vis <strong>grader dreid</strong> i Brick Studio. Flytt viseren for hånd 1 cm opp og ned. Kan dere finne tilbake til null?</li>
+<li>Lag en liten bøy med en løs papirklips. Hold viseren ved snora uten å dytte på den. Bruk liten spenning.</li>
+</ol>
 </section>
-<section id="før-dere-åpner-kodevinduet-7" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-7">Før dere åpner kodevinduet</h5>
-<p>Bruk <span class="math inline">\(u_{tt}=c^2u_{xx}\)</span>, <span class="math inline">\(L=0.8\)</span> m, <span class="math inline">\(c=0.4\)</span> m/s, faste ender. Vis at <span class="math inline">\(\sin(k\pi x/L)\cos(k\pi ct/L)\)</span> oppfyller ligningen med null starthastighet for heltall <span class="math inline">\(k\)</span>. Tegn de tre første formene. Hvor står måleren hvis den aldri ser den andre? Regn ut første verdi når naboene er null, midten er 1 cm, starthastigheten er null og r=1.</p>
+<section id="mål-en-form-i-ro" class="level4">
+<h4 class="anchored" data-anchor-id="mål-en-form-i-ro">Mål en form i ro</h4>
+<ul>
+<li>Kalibrer viseren mot kjente høyder på begge sider av null. Flytt stativet langs ni merker med 10 cm mellom. Logg vinkel og høyde. Sjekk med linjal.</li>
+<li>Går akselen tungt? Mål med linjal. Bruk venstre og høyre knapp på EV3 til å velge måleplass og midtknappen til å lagre valget.</li>
+</ul>
+<p><strong>Klar for Python?</strong> Tegn de ni høydene med rette streker mellom. Dette er startformen. Bevegelsen etter slipp skal dere simulere.</p>
+<p><a href="#wave-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
 <div id="wave-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-7" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-7">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>start(v, m, h, r, dt, fart)</code> for det første tidssteget. Bruk <code>m + dt*fart + r*r*(v-2*m+h)/2</code>. r er <code>c*dt/dx</code>, og fart er starthastigheten i dette punktet. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="hvor-er-strengen-stille" class="level4">
+<h4 class="anchored" data-anchor-id="hvor-er-strengen-stille">Hvor er strengen stille?</h4>
+<p>Bruk faste ender, <span class="math inline">\(L=0{,}8\)</span> m og <span class="math inline">\(c=0{,}4\)</span> m/s. Verifiser ved derivasjon at formen under løser <span class="math inline">\(u_{tt}=c^2u_{xx}\)</span> og har startfart null.</p>
+<p><span class="math display">\[u=\sin(k\pi x/L)\cos(k\pi ct/L)\]</span></p>
+<p>Sett <code>r = c*dt/dx</code>. Første steg er <code>m + dt*fart + r*r*(v-2*m+h)/2</code>. Regn for hånd med midten 1 cm, naboer og startfart null og <code>r=1</code>.</p>
 <div class="py-exercise-cell" id="py-exercise-8" data-ctm-component="py-exercise" data-ctm-id="ev3-wave-first" data-ctm-runtime-id="ctm-block-19" data-ctm-source="378b50318639b778" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -1141,76 +1308,158 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvor skal vibrasjonsvakten stå?","forbiddenImports":[],"forbiddenKeywords":[],"id":8,"label":"ev3-wave-first","save":true,"showTestHints":true,"source":"378b50318639b778","starter":"def start(v, m, h, r, dt, fart):\n    pass","storeId":"ev3-wave-first","tests":"check(start(0, 1, 0, 1, 0.1, 0), 0)\ncheck(start(0, 0, 0, 1, 0.1, 2), 0.2)\ncheck(start(1, 1, 1, 0.5, 0.2, 0), 1)"});
 </script>
 </section>
-<section id="gitte-prøvedata-7" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-7">Gitte prøvedata</h5>
-<p>Forutsi hva måleren ved merke 4 viser når k er 1 og 2. Hvorfor får dere noen ganger et svært lite tall med feil fortegn?</p>
+<section id="tegn-formene-for-k-1-2-og-3" class="level4">
+<h4 class="anchored" data-anchor-id="tegn-formene-for-k-1-2-og-3">Tegn formene for k = 1, 2 og 3</h4>
+<p>Gjett hva merke 4 ser. Hvorfor kan et nesten-null få feil fortegn?</p>
 <div id="qpyodide-insertion-location-9"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-7" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-7">Nå eier dere beregningen</h5>
-<p><strong>Starthjelp.</strong> Bruk de tre tidsradene fra ukesoppgaven som utgangspunkt. Sjekk at det første steget bruker starthastigheten. Se <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-06-string.html#weekly-problem">ukesoppgaven i PDE 6.5</a>.</p>
-<p>Skriv første rad fra startformen og starthastigheten. Deretter er ny verdi <span class="math inline">\(2m-f+r^2(v-2m+h)\)</span> der <span class="math inline">\(f\)</span> er punktets forrige utslag. Bruk tre separate rader, null i endene og <span class="math inline">\(r=c\Delta t/\Delta x\le1\)</span>. Test <span class="math inline">\(r=1\)</span> og 0,5. Sammenlign første form med eksakt løsning ved 1,5 s. Følg bevegelsen i 4 s.</p>
-<p>For hvert merke finner dere største absolutte utslag i løpet av forsøket. Del på største absolutte utslag på hele strengen gjennom samme tidsrom. Velg stedet med størst minsteandel over de tre formene. Velg også to steder der det holder at minst ett ser bevegelsen. Med én måler krever det to identiske simulerte slipp, med ny måleplass i andre forsøk. Hva kan dere love for ett enkelt slipp? Begrunn når brøken er udefinert.</p>
+<section id="sammenlign-måleplasser-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="sammenlign-måleplasser-i-vs-code">Sammenlign måleplasser i VS Code</h4>
+<ol type="1">
+<li>Bruk tre separate tidsrader. Neste verdi er <span class="math inline">\(2m-f+r^2(v-2m+h)\)</span> der <span class="math inline">\(f\)</span> er forrige utslag i punktet. Hold endene på null.</li>
+<li>Kjør 4 s med <span class="math inline">\(r=1\)</span> og <span class="math inline">\(0{,}5\)</span>. Sammenlign første form med eksakt løsning ved 1,5 s.</li>
+<li>Del største absolutte utslag ved hvert merke på det største på hele snora i samme tidsrom. Når er brøken udefinert?</li>
+<li>Velg merket med høyest minsteandel over de tre formene. Velg deretter et par der beste merke teller for hver form.</li>
+</ol>
+<p><strong>Starthjelp.</strong> Bruk <a href="https://aacchhee.github.io/ingmat2_ntnu/imag2024/pages/pde-06-string.html#weekly-problem">ukesoppgaven i PDE 6.5</a> som utgangspunkt.</p>
+<p><a href="#wave-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-8-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-3-tab">
 <div id="wave-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-7" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-7">Din påstand</h5>
-<p>Lås plasseringen før dere kjører den målte startformen med null starthastighet. Prøv så en rett streng med bare starthastighet på 1 cm/s i ett indre punkt. La også en annen gruppe velge én ukjent svingeform blant k = 4, 5, 6 og 7, med topphøyde 1 cm og null starthastighet. Undersøk deretter alle fire. Bruk eksakt null i endene. Varsle hvis en måler ser minst 40 prosent av største utslag. For tilfellet med rett streng og starthastighet skal dere rapportere første varslingstid for både opprinnelige og reviderte måleplasser, eventuelt at varselet uteblir. Vis til tidsserien. Finn en blind kombinasjon for minst én plassering. Får dere en bedre garanti hvis dere endrer det første paret med målere? Begrunn om reserveplassen er verdt prisen.</p>
+<section id="kan-en-venn-lure-vakten" class="level4">
+<h4 class="anchored" data-anchor-id="kan-en-venn-lure-vakten">Kan en venn lure vakten?</h4>
+<ol type="1">
+<li>Merk av valget på riggen. Kjør den målte startformen med null startfart. Varsel krever minst 40 % av største utslag i forsøket.</li>
+<li>La en venn velge én skjult form blant <span class="math inline">\(k=4,5,6,7\)</span> med amplitude 1 cm og null startfart. Prøv så alle fire. Finn en blind plass og velg på nytt.</li>
+<li>Start med rett snor og 1 cm/s i ett indre punkt. Rapporter første varslingstid for gammelt og nytt valg, eller at varsel uteblir.</li>
+</ol>
+<p><strong>Vis</strong> en tidsserie der reserven hjelper eller svikter. Én flyttbar måler krever to identiske slipp for å teste et par. Hva lover dere ved ett slipp?</p>
+<p><strong>Til muntlig.</strong> Kan alle punkter vise null samtidig under bevegelse? Hva i koden skiller det fra ro?</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-7" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-7">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Vis valgt plassering før og etter en ny svingeform. Gi et konkret tilfelle der en måler viser null under bevegelse og vis hva en reserve ville sett.</p>
-<p><strong>Individuell muntlig prøve.</strong> Hva kan ha skjedd når alle punkter er null ved ett tidspunkt? Hvilken informasjon i programmet skiller bevegelse fra ro? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-7" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-7">Åpent problem</h5>
-<p>Kan to målere på et fast rutenett være blinde for samme svingeform? Skill mellom et fysisk knutepunkt og for grov prøvetaking.</p>
+<section id="åpent-problem-7" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-7">Åpent problem</h4>
+<p>Kan to målere overse samme form? Skill et knutepunkt fra for grov prøvetaking.</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
+<p><a href="#wave">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
 </section>
 <section id="diskret-matematikk" class="level2">
 <h2 class="anchored" data-anchor-id="diskret-matematikk">Diskret matematikk</h2>
-<section id="vacuum" class="level3">
-<h3 class="anchored" data-anchor-id="vacuum">D1 · Hvilken regel må verkstedet endre?</h3>
-<p>Støvsugeren er full, rommet er tomt og gulvet skittent. Ordresystemet krever rengjøring samtidig som verkstedet forbyr start. Dere får endre bare regler som pålegger start. Bevar sikkerhetskravene og sørg for at det alltid finnes nøyaktig én lovlig handling.</p>
+<details id="vacuum" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">D1</span> <span class="case">Må støvsugeren både starte og stoppe?</span> <span class="gear">Bygg en kontrollpult · utsagnslogikk</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>Beholderen er full, gulvet er skittent og rommet er tomt. To regler gir motsatt beskjed. Reparer styringen uten å svekke sikkerheten.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-3" role="tab" aria-controls="tabset-9-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-3" role="tab" aria-controls="tabset-9-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
 <div id="vacuum-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-8" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-8">Verksted i Brick Studio</h5>
-<p>Bygg en stasjonær kontrollpult. På inngang 1 betyr trykk full beholder <span class="math inline">\(F\)</span>. Et trykk og slipp på venstre knapp skifter verdien for person <span class="math inline">\(P\)</span> mellom 0 og 1. Vis verdien før dere lagrer. Mørkt kort under sensor 3 betyr skittent <span class="math inline">\(S\)</span>. Nok strøm <span class="math inline">\(B\)</span> og dyr <span class="math inline">\(D\)</span> velges som testverdier. Frys de fem verdiene ved ett trykk på midtknappen. Motorene forblir av. Vis med lys om stopp, start eller ingen av dem er lovlig. Bruk et eget signal hvis begge er tillatt.</p>
-<p>La <span class="math inline">\(K\)</span> bety start. Bruk disse reglene fra kontroller A i den tidligere støvsugeroppgaven.</p>
-<ul>
-<li>Sikkerhet, regel 1, 2, 3 og 7 i denne rekkefølgen, gir <span class="math inline">\(F\Rightarrow\neg K\)</span>, <span class="math inline">\(P\Rightarrow\neg K\)</span>, <span class="math inline">\(K\Rightarrow B\)</span> og <span class="math inline">\(K\Rightarrow\neg F\)</span>.</li>
-<li>Tjeneste, regel 4 og 5, gir <span class="math inline">\((S\land\neg P)\Rightarrow K\)</span> og <span class="math inline">\((B\land\neg F)\Rightarrow K\)</span>.</li>
-<li>Utstyret forutsetter i regel 6 at <span class="math inline">\(D\Rightarrow P\)</span>. Behandle brudd som ugyldige innganger, uansett valg av <span class="math inline">\(K\)</span>.</li>
-</ul>
+<section id="start-med-ev3-8" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-8">Start med EV3</h4>
+<p>Bygg en kontrollpult med trykksensor 1 og en holder til fargesensor 3. La motorene være av. Lampen spiller rollen som motor.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/vacuum.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="En knapp viser full beholder. Et mørkt kort viser skittent gulv. Begge er koblet til en EV3 med statuslys."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Få lyset til å skifte i Brick Studio når dere trykker på 1. Slipp. Hva skjer?</li>
+<li>Vis målt lys fra 3. Finn et skille mellom lyst og mørkt kort.</li>
+</ol>
 </section>
-<section id="før-dere-åpner-kodevinduet-8" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-8">Før dere åpner kodevinduet</h5>
-<p>En implikasjon <span class="math inline">\(a\Rightarrow b\)</span> er usann bare når <span class="math inline">\(a\)</span> er sann og <span class="math inline">\(b\)</span> er usann. Finn to regler som sier det samme. Sett <span class="math inline">\(B=F=S=1\)</span>, <span class="math inline">\(P=D=0\)</span>. Hvilke regler brytes ved start og ved stopp?</p>
+<section id="spill-en-situasjon" class="level4">
+<h4 class="anchored" data-anchor-id="spill-en-situasjon">Spill en situasjon</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tegn</th>
+<th style="text-align: left;">Hva betyr sann?</th>
+<th style="text-align: left;">Hvordan velger dere?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">Nok strøm</td>
+<td style="text-align: left;">Testverdi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">Full beholder</td>
+<td style="text-align: left;">Hold 1 inne</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">Person i rommet</td>
+<td style="text-align: left;">Venstre knapp bytter verdi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;">Dyr i rommet</td>
+<td style="text-align: left;">Testverdi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(S\)</span></td>
+<td style="text-align: left;">Skittent gulv</td>
+<td style="text-align: left;">Mørkt kort på 3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Klar for Python?</strong> Lag <span class="math inline">\(B=F=S=1\)</span>, <span class="math inline">\(P=D=0\)</span>. Lagre alle fem ved ett trykk på midtknappen. Hvilken beskjed bør pulten gi?</p>
+<p><a href="#vacuum-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-9-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-9-2-tab">
 <div id="vacuum-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-8" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-8">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>impliserer(a, b)</code> for boolske verdier. Returner sannhetsverdien til hvis a så b. Husk også tilfellet med usant premiss. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="prøv-begge-valg-for-hånd" class="level4">
+<h4 class="anchored" data-anchor-id="prøv-begge-valg-for-hånd">Prøv begge valg for hånd</h4>
+<p><span class="math inline">\(K\)</span> betyr start. En pil er usann bare når venstresiden er sann og høyresiden usann. Hvilke regler bryter dere ved start og ved stopp i situasjonen fra pulten?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Regler</th>
+<th style="text-align: left;">Krav</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Sikkerhet</td>
+<td style="text-align: left;">1. <span class="math inline">\(F\Rightarrow\neg K\)</span> og 2. <span class="math inline">\(P\Rightarrow\neg K\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sikkerhet</td>
+<td style="text-align: left;">3. <span class="math inline">\(K\Rightarrow B\)</span> og 7. <span class="math inline">\(K\Rightarrow\neg F\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Oppdrag</td>
+<td style="text-align: left;">4. <span class="math inline">\((S\land\neg P)\Rightarrow K\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oppdrag</td>
+<td style="text-align: left;">5. <span class="math inline">\((B\land\neg F)\Rightarrow K\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gyldig inngang</td>
+<td style="text-align: left;">6. <span class="math inline">\(D\Rightarrow P\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Fullfør <code>impliserer</code>. Husk usant premiss.</p>
 <div class="py-exercise-cell" id="py-exercise-9" data-ctm-component="py-exercise" data-ctm-id="ev3-vacuum-first" data-ctm-runtime-id="ctm-block-21" data-ctm-source="75aaf879db80b1a8" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -1220,66 +1469,92 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvilken regel må verkstedet endre?","forbiddenImports":[],"forbiddenKeywords":[],"id":9,"label":"ev3-vacuum-first","save":true,"showTestHints":true,"source":"75aaf879db80b1a8","starter":"def impliserer(a, b):\n    pass","storeId":"ev3-vacuum-first","tests":"check(impliserer(True, False), False)\ncheck(impliserer(False, False), True)\ncheck(impliserer(False, True), True)\ncheck(impliserer(True, True), True)"});
 </script>
 </section>
-<section id="gitte-prøvedata-8" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-8">Gitte prøvedata</h5>
-<p>Disse radene har rekkefølgen B, F, P, D, S. Velg én rad som bør utelukkes før kontrolleren prøves. Endre ett bit og forutsi om raden blir gyldig.</p>
+<section id="finn-en-ugyldig-rad" class="level4">
+<h4 class="anchored" data-anchor-id="finn-en-ugyldig-rad">Finn en ugyldig rad</h4>
+<p>Rekkefølgen er <code>B,F,P,D,S</code>. Hva endres hvis dere snur ett bit?</p>
 <div id="qpyodide-insertion-location-10"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-8" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-8">Nå eier dere beregningen</h5>
-<p>Skriv en funksjon som tar én rad og ett valg av K og returnerer numrene på alle regler som brytes. Prøv begge valg på alle 32 rader. Tell gyldige innganger med null, ett og to lovlige valg. Vis ett konkret konfliktpar på EV3.</p>
-<p>Test om utfallet endres når regel 1 eller 7 fjernes hver for seg, og deretter når begge fjernes. Behold regel 6 som forutsetning. Erstatt de to tjenestereglene. Dere kan nå også bruke K som premiss. Et egnet, ledig apparat skal starte hvis og bare hvis gulvet er skittent. Bevis at den nye kontrolleren er entydig for alle gyldige innganger. Vis mengden av startrader på disjunktiv normalform ved å skrive ett OG-ledd med alle fem variabler per lovlig startrad. Forenkle under forutsetningen om dyr. En tom liste med regelbrudd betyr at valget er lovlig.</p>
+<section id="reparer-reglene-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="reparer-reglene-i-vs-code">Reparer reglene i VS Code</h4>
+<ol type="1">
+<li>Returner numrene på brutte regler for én rad og ett valg av <span class="math inline">\(K\)</span>. Skill ut brudd på 6. Tell gyldige rader med null, ett og to lovlige valg.</li>
+<li>Hvilke to regler sier det samme? Prøv uten 1, uten 7 og uten begge.</li>
+<li>Gjeninnfør all sikkerhet. Endre bare 4 og 5. Dere kan bruke <span class="math inline">\(K\)</span> som premiss. Maskinen skal starte akkurat når den har strøm, beholderen har plass, rommet er tomt og gulvet er skittent.</li>
+<li>Skriv ett OG-ledd med alle fem variabler per gyldig startrad. Kombiner med ELLER til disjunktiv normalform og forenkle ved hjelp av 6.</li>
+</ol>
+<p><a href="#vacuum-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-9-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-9-3-tab">
 <div id="vacuum-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-8" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-8">Din påstand</h5>
-<p>La nabogruppen finne tre innganger som skiller gammel og ny kontroller. De får prøve å få grønt lys når et sikkerhetskrav er brutt. Spill av de samme avlesningene i Python og på EV3. Forsvar endringen med et argument som dekker også radene dere aldri prøvde fysisk.</p>
+<section id="utfordre-en-annen-gruppe" class="level4">
+<h4 class="anchored" data-anchor-id="utfordre-en-annen-gruppe">Utfordre en annen gruppe</h4>
+<ol type="1">
+<li>Vis begge versjoner på EV3. Velg egne signaler for start, stopp, begge, ingen og ugyldig inngang.</li>
+<li>La en venn velge tre rader som skiller versjonene. Klarer vennen å få startsignal med full beholder?</li>
+<li>Kjør de samme radene i Python og sammenlign med pulten.</li>
+</ol>
+<p><strong>Vis</strong> én fysisk konflikt og en før-og-etter-tabell. Bevis at alle gyldige innganger nå gir nøyaktig ett valg.</p>
+<p><strong>Til muntlig.</strong> Kan én ekstra regel alene reparere en konflikt? Gi et eksempel på en ugyldig omvending av en sikkerhetsregel.</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-8" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-8">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Lever en tabell over mulige valg før og etter endring, en faktisk konflikt fra pulten og et bevis som også gjelder utestede innganger.</p>
-<p><strong>Individuell muntlig prøve.</strong> En kollega vil beholde alle regler og bare legge til én. Hvorfor kan det ikke reparere en rad uten lovlig svar? Vis også en ugyldig omvending av en sikkerhetsregel. Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-8" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-8">Åpent problem</h5>
-<p>Kan dere oppdage en fastlåst trykksensor med færre enn fem kontrollerte prøver? Hva må dere vite om beholderen?</p>
+<section id="åpent-problem-8" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-8">Åpent problem</h4>
+<p>Kan dere avsløre en fastlåst trykksensor med under fem prøver? Hva må dere vite om beholderen?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
-<section id="threshold" class="level3">
-<h3 class="anchored" data-anchor-id="threshold">D2 · Kan vi selge én innstilling til alle?</h3>
-<p>En leverandør vil låse én terskel i alle kortlesere. Montøren sier at én innstilling per høyde er nødvendig. Kunden godtar ingen feilsortering i en avtalt prøve. Dere må skrive nøyaktig hva dere kan love før kunden leverer nye kort.</p>
+<p><a href="#vacuum">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+<details id="threshold" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">D2</span> <span class="case">Virker én innstilling i alle høyder?</span> <span class="gear">Bygg et flyttbart lesestativ · mengder og kvantorer</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>Kunden vil ha én innstilling for alle kortleserne. Kan dere love det, eller må montøren velge etter høyden?</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-3" role="tab" aria-controls="tabset-10-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-3" role="tab" aria-controls="tabset-10-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
 <div id="threshold-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-9" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-9">Verksted i Brick Studio</h5>
-<p>Bygg et stativ der sensoren på 3 kan klikkes i tre høyder. Merk høydene med LEGO-hull og mål dem med linjal. Skjerm for sidelys. Velg to klasser av grå kort som kan være vanskelige å skille. Ha tre kort i hver klasse til kalibrering og ett nytt i hver klasse til blindtest. Les alle kalibreringskort i alle høyder, to ganger i blandet rekkefølge. Lagre høyde, fasit og refleksjon. Ikke gjett fasiten fra avlesningen. Test sluttregelen på EV3 med to lysfarger og et eget signal for usikker verdi.</p>
+<section id="start-med-ev3-9" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-9">Start med EV3</h4>
+<p>Bygg et stativ der fargesensor 3 kan festes i tre høyder. Lag en liten skjerm mot sidelys.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/threshold.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Samme kort leses fra tre høyder. Mål fra undersiden av sensoren til kortet."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Vis <strong>reflektert lys</strong> i Brick Studio. Legg ett grått kort under sensoren.</li>
+<li>Flytt sensoren ett hull opp. Gjett om tallet blir større eller mindre. Prøv.</li>
+</ol>
 </section>
-<section id="før-dere-åpner-kodevinduet-9" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-9">Før dere åpner kodevinduet</h5>
-<p>Kall et kort mørkt når <span class="math inline">\(R&lt;T\)</span> og lyst ellers. For høyde <span class="math inline">\(h\)</span> er <span class="math inline">\(T(h)\)</span> mengden av heltall fra 0 til 100 som gir riktig klasse på alle kjente kort. Prøv mørke avlesninger 12 og 18 og lyse 21 og 29. Hvor havner tallet 21? Tegn et Venn-diagram når neste høyde tillater 21, 22 og 23.</p>
+<section id="lag-et-lite-datasett" class="level4">
+<h4 class="anchored" data-anchor-id="lag-et-lite-datasett">Lag et lite datasett</h4>
+<ul>
+<li>Mål de tre høydene. Velg fire mørke og fire lyse gråkort. Legg ett av hver type til side.</li>
+<li>Les de seks andre to ganger i hver høyde. Bland rekkefølgen. Logg høyde, kjent klasse og refleksjon <span class="math inline">\(R\)</span>.</li>
+</ul>
+<p><strong>Klar for Python?</strong> Sjekk at dere har 36 avlesninger. Finn høyeste mørke og laveste lyse verdi i hver høyde.</p>
+<p><a href="#threshold-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
 <div id="threshold-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-9" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-9">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>godkjent(mork, lys, t)</code>. mork er største mørke verdi og lys er minste lyse. Returner <code>True</code> når alle mørke er strengt under t og alle lyse minst t. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="hvem-får-verdien-på-grensen" class="level4">
+<h4 class="anchored" data-anchor-id="hvem-får-verdien-på-grensen">Hvem får verdien på grensen?</h4>
+<p>Et kort er mørkt når <span class="math inline">\(R&lt;t\)</span>, ellers lyst. Prøv mørke 12 og 18, lyse 21 og 29. Hvilke heltall <span class="math inline">\(t\)</span> fra 0 til 100 virker? Tegn et Venn-diagram med en annen høyde som tillater 21, 22 og 23.</p>
+<p>Returner <code>True</code> hvis <code>mork</code> er strengt under <code>t</code> og <code>lys</code> er minst <code>t</code>.</p>
 <div class="py-exercise-cell" id="py-exercise-10" data-ctm-component="py-exercise" data-ctm-id="ev3-threshold-first" data-ctm-runtime-id="ctm-block-23" data-ctm-source="0da8e9815053be01" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -1289,66 +1564,91 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Kan vi selge én innstilling til alle?","forbiddenImports":[],"forbiddenKeywords":[],"id":10,"label":"ev3-threshold-first","save":true,"showTestHints":true,"source":"0da8e9815053be01","starter":"def godkjent(mork, lys, t):\n    pass","storeId":"ev3-threshold-first","tests":"check(godkjent(18, 21, 21), True)\ncheck(godkjent(18, 21, 18), False)\ncheck(godkjent(21, 21, 21), False)"});
 </script>
 </section>
-<section id="gitte-prøvedata-9" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-9">Gitte prøvedata</h5>
-<p>Forutsi hva som er mulig ved hver høyde. Prøv så å endre den siste mørke avlesningen fra 21 til 20. Mengden set() er tom. Legg til en verdi med .add(t).</p>
+<section id="prøv-tre-høyder" class="level4">
+<h4 class="anchored" data-anchor-id="prøv-tre-høyder">Prøv tre høyder</h4>
+<p>Endre siste mørke 21 til 20. Hva skjer med mulige terskler?</p>
 <div id="qpyodide-insertion-location-11"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-9" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-9">Nå eier dere beregningen</h5>
-<p>Skriv en funksjon som returnerer hele <span class="math inline">\(T(h)\)</span> ved hjelp av en løkke. Finn snitt og union med <code>&amp;</code> og <code>|</code>. Lag tre forskjellige konstruerte tilfeller. I det første er én høyde umulig. I det neste virker hver høyde for seg, men intet felles tall virker. I det siste virker én felles verdi.</p>
-<p>La <span class="math inline">\(G(h,t)\)</span> bety at terskelen virker på hele prøven ved høyde <span class="math inline">\(h\)</span>. Sammenlign <span class="math inline">\(\forall h\,\exists t\,G(h,t)\)</span> med <span class="math inline">\(\exists t\,\forall h\,G(h,t)\)</span>. Bevis én implikasjon og avkreft den omvendte med konkrete tall. Utvid funksjonen slik at den tåler feil på opptil to prosentpoeng i hver avlesning ved å prøve verste tilfelle. Hold avlesningene innenfor 0 til 100.</p>
+<section id="egne-kort-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="egne-kort-i-vs-code">Egne kort i VS Code</h4>
+<ol type="1">
+<li>Lag mengden <span class="math inline">\(T(h)\)</span> av alle terskler som virker i høyde <span class="math inline">\(h\)</span>. Start med <code>set()</code> og bruk <code>.add(t)</code>. Finn snitt og union med <code>&amp;</code> og <code>|</code>.</li>
+<li>Lag tre eksempler. I det første er én høyde umulig. I det andre fungerer høydene bare hver for seg. I det tredje passer én terskel for alle. Prøv også verste målefeil på ±2 prosentpoeng innenfor 0–100.</li>
+<li>La <span class="math inline">\(G(h,t)\)</span> bety at alle kort ved høyde <span class="math inline">\(h\)</span> leses riktig. Bevis én implikasjon og finn moteksempel til den omvendte.</li>
+</ol>
+<p><span class="math display">\[\forall h\,\exists t\,G(h,t) \qquad\qquad \exists t\,\forall h\,G(h,t)\]</span></p>
+<p><a href="#threshold-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-10-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-3-tab">
 <div id="threshold-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-9" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-9">Din påstand</h5>
-<p>Velg en felles terskel, en tabell eller et krav om ny måling. I siste tilfelle skal dere velge to grenser L og U med L ≤ U. Mørk betyr R &lt; L og lys betyr R ≥ U. Resten får signalet «mål på nytt». I denne regelen kan L og U velges fra og med 0 til og med 101. Verdien 101 overgår alle mulige avlesninger. Skriv to løkker som prøver alle grensepar mot kalibreringskortene, forkaster par med feil og velger et par som avgjør flest mulig riktig. Bruk metoden som konkurrent til én terskel eller en tabell med én per høyde. Tell også avviste kort. En regel som sender alt til ny måling gir ingen nytte. Skriv ned hva som ville få dere til å trekke garantien. Test på de to nye kortene ved alle tre høyder uten etterjustering. Skill mellom en garanti for de registrerte radene og en påstand om framtidige kort.</p>
+<section id="hva-tør-dere-love" class="level4">
+<h4 class="anchored" data-anchor-id="hva-tør-dere-love">Hva tør dere love?</h4>
+<ol type="1">
+<li>Velg én terskel eller en tabell med én per høyde. Sammenlign med en regel som kan be om ny måling.</li>
+<li>Prøv alle heltallspar <span class="math inline">\(0\le L\le U\le101\)</span> med to løkker. Les mørkt ved <span class="math inline">\(R&lt;L\)</span>, lyst ved <span class="math inline">\(R\ge U\)</span> og be om ny måling ellers. Forkast par med feil. Velg det som avgjør flest.</li>
+<li>Skriv garantien før dere åpner de to siste kortene. Bruk to lysfarger og et eget signal for usikkerhet på EV3. Prøv begge reglene i alle høyder uten å justere.</li>
+</ol>
+<p><strong>Vis</strong> riktige, gale og avviste kort per regel. Hva gjelder bare for disse kortene? Vis et tilfelle som skiller kvantorene.</p>
+<p><strong>Til muntlig.</strong> Hva sier en union med 30 tall om snittet? Lag to eksempler.</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-9" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-9">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Vis ett tilfelle som skiller kvantorene. Rapporter riktige, gale og avviste avlesninger for to regler på de samme nye kortene.</p>
-<p><strong>Individuell muntlig prøve.</strong> Hvis unionen inneholder 30 tall, hva kan du si om snittet? Hvilket moteksempel kan du bygge med to høyder? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-9" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-9">Åpent problem</h5>
-<p>Hvor smalt kan et område for «mål på nytt» være hvis ingen kort i noen av klassene kan bli feilmerket ved ±2 prosentpoeng usikkerhet? Hvor mange må dere avvise?</p>
+<section id="åpent-problem-9" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-9">Åpent problem</h4>
+<p>Hvor smal kan usikkerhetssonen være uten feil ved ±2 prosentpoeng? Hvor mange må dere avvise?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
-<section id="carousel" class="level3">
-<h3 class="anchored" data-anchor-id="carousel">D3 · Hvilke pakker blir aldri hentet?</h3>
-<p>En karusell har tolv skuffer. Den gamle styringen hopper fire plasser hver gang. Verkstedet tilbyr ett ekstra hopp på enten fem eller seks plasser. Velg den billigste oppgraderingen som lar dere nå alle skuffer og lever en test som avslører ett mistet trinn.</p>
+<p><a href="#threshold">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+<details id="carousel" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">D3</span> <span class="case">Hvilke skuffer blir glemt?</span> <span class="gear">Bygg en karusell · modulær aritmetikk</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>Karusellen hopper fire plasser av gangen. Dere får kjøpe ett hopp til, på fem eller seks plasser. Kan dere nå alle tolv skuffer?</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-3" role="tab" aria-controls="tabset-11-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-3" role="tab" aria-controls="tabset-11-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
 <div id="carousel-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-10" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-10">Verksted i Brick Studio</h5>
-<p>Legg en tolvdelt papirskive rundt en stor motor på B og fest en lett peker direkte på akselen. Dere trenger ikke flytte lasten. Nullstill én gang ved skuff 0. Bruk korte bevegelser med lav fart og les av grader. Velg nærmeste merke etter hver stans, og logg både planlagt nummer og faktisk vinkel. Marker plassene fysisk slik at en løs peker kan oppdages. Kontroller én runde med 30° per plass uten å finjustere enkelthopp. Er en avlesning halvveis, merk den som usikker. Hold fingre unna pekeren. Bordplass 50 × 50 cm.</p>
+<section id="start-med-ev3-10" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-10">Start med EV3</h4>
+<p>Tegn en papirskive med tolv like felt på et bord. Nummerer fra 0 til 11. Fest en lett peker rett på motor B.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/carousel.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Tolv merker rundt en skive med en lett peker på akselen til B. En plass er 30 grader."></p>
+</figure>
+</div>
+<ol type="1">
+<li>La motoren være av. Nullstill ved 0 i Brick Studio. Vis <strong>grader dreid</strong> på B.</li>
+<li>Flytt pekeren for hånd én plass. Ser dere omtrent 30°? Hvilken vei teller den opp?</li>
+</ol>
 </section>
-<section id="før-dere-åpner-kodevinduet-10" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-10">Før dere åpner kodevinduet</h5>
-<p>Et hopp <span class="math inline">\(k\)</span> fra <span class="math inline">\(i\)</span> på en skive med <span class="math inline">\(n\)</span> plasser ender i <span class="math inline">\((i+k)\bmod n\)</span>. List opp alle plasser dere treffer fra null med hopp på fire. Hva er forskjellen mellom å veksle fast mellom to hopp og å velge hopp fritt?</p>
+<section id="første-tur" class="level4">
+<h4 class="anchored" data-anchor-id="første-tur">Første tur</h4>
+<ul>
+<li>Sett pekeren på 0 og nullstill én gang. Hold fingrene unna. Kjør én rolig runde i korte trinn. Sjekk merkene uten å finjustere hvert hopp.</li>
+<li>Prøv så hopp på fire plasser. Logg bestilling, motorvinkel og merket pekeren faktisk treffer. Marker halve treff som usikre.</li>
+</ul>
+<p><strong>Klar for Python?</strong> Les opp skuffene dere besøkte fram til første gjentakelse. Stemmer loggen med pekeren?</p>
+<p><a href="#carousel-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-11-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-11-2-tab">
 <div id="carousel-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-10" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-10">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>neste(i, k, n)</code> for et positivt antall plasser n.&nbsp;Returner neste plass med <code>%</code> slik at svaret er mellom 0 og n-1, også for negative k. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="hvor-havner-pekeren" class="level4">
+<h4 class="anchored" data-anchor-id="hvor-havner-pekeren">Hvor havner pekeren?</h4>
+<p>Et hopp på <span class="math inline">\(k\)</span> fra plass <span class="math inline">\(i\)</span> ender i <span class="math inline">\((i+k)\bmod n\)</span>. Prøv fra 11 med et hopp fram og fra 0 med et hopp bakover. Bruk <code>%</code> i funksjonen.</p>
 <div class="py-exercise-cell" id="py-exercise-11" data-ctm-component="py-exercise" data-ctm-id="ev3-carousel-first" data-ctm-runtime-id="ctm-block-25" data-ctm-source="f61cb4e544563f96" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -1358,72 +1658,98 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvilke pakker blir aldri hentet?","forbiddenImports":[],"forbiddenKeywords":[],"id":11,"label":"ev3-carousel-first","save":true,"showTestHints":true,"source":"f61cb4e544563f96","starter":"def neste(i, k, n):\n    pass","storeId":"ev3-carousel-first","tests":"check(neste(10, 5, 12), 3)\ncheck(neste(1, -4, 12), 9)\ncheck(neste(0, 12, 12), 0)"});
 </script>
 </section>
-<section id="gitte-prøvedata-10" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-10">Gitte prøvedata</h5>
-<p>Hopp på fem koster to driftsenheter. Fire og seks koster én. Du kan velge fritt blant de to installerte hoppene. Finn en vei fra 0 til 1 før du kjører.</p>
+<section id="finn-en-vei-fra-0-til-1" class="level4">
+<h4 class="anchored" data-anchor-id="finn-en-vei-fra-0-til-1">Finn en vei fra 0 til 1</h4>
+<p>Hopp på fire og seks koster ett poeng. Fem koster to. Gjett hvor eksemplet ender før dere kjører.</p>
 <div id="qpyodide-insertion-location-12"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-10" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-10">Nå eier dere beregningen</h5>
-<p>Skriv Euklids algoritme med en løkke som erstatter <span class="math inline">\((a,b)\)</span> med <span class="math inline">\((b,a\bmod b)\)</span> til <span class="math inline">\(b=0\)</span>. Lag deretter en funksjon som lister alle plasser ett fast hopp når før det gjentar seg. Sammenlign med <span class="math inline">\(n/\gcd(n,k)\)</span> for <span class="math inline">\(n=8,\ldots,24\)</span>. Bevis formelen ved å dele <span class="math inline">\(mk\)</span> og <span class="math inline">\(n\)</span> på største felles divisor i kravet om retur til null.</p>
-<p>For to hopp, start med en mengde som bare inneholder 0. Legg begge mulige etterfølgere til fra alle kjente plasser. Fortsett til mengden slutter å vokse. Vis hvorfor bare ett tilbud virker. Sammenlign fri styring med en billig timer som veksler fast mellom fire og fem, med fire først. Hva utgjør en gjentatt tilstand når neste hopplengde avhenger av turens nummer? Skriv en konkret kjøreplan som besøker alle de tolv skuffene. Lag deretter en annen gyldig plan for samme styring. Sammenlign samlet driftskostnad og største pekerfeil for planene. Må dere velge ulikt hvis presisjon betyr mer enn kostnad? Optimalitet er valgfritt.</p>
+<section id="sammenlign-styringer-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="sammenlign-styringer-i-vs-code">Sammenlign styringer i VS Code</h4>
+<ol type="1">
+<li>Skriv Euklids algoritme. Erstatt <span class="math inline">\((a,b)\)</span> med <span class="math inline">\((b,a\bmod b)\)</span> til <span class="math inline">\(b=0\)</span>.</li>
+<li>Tell hvor mange plasser ett fast hopp besøker før gjentakelse for <span class="math inline">\(n=8,\ldots,24\)</span>. Sammenlign med <span class="math inline">\(n/\gcd(n,k)\)</span>. Bevis formelen fra kravet <span class="math inline">\(n\mid mk\)</span> for retur etter <span class="math inline">\(m\)</span> hopp.</li>
+<li>Start med mengden <code>{0}</code>. Legg til alle etterfølgere med de to tillatte hoppene til mengden slutter å vokse. Sammenlign tilbudene.</li>
+<li>Prøv en billig styring som veksler fast, først fire, så fem. Når har både plass og neste hopp gjentatt seg?</li>
+</ol>
+<p><a href="#carousel-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-11-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-11-3-tab">
 <div id="carousel-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-10" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-10">Din påstand</h5>
-<p>La en annen student utelate nøyaktig én plass i ett av hoppene i styringen. Behold den opprinnelige bestillingslisten. La Python finne første avvik mellom bestillingen og loggen. Bruk korteste avstand rundt skiven, slik at 11 og 0 ligger én plass fra hverandre. Finn avviket fra motorloggen og sammenlign med skivemerkene. Kan dere påvise en peker som glir mens selve motoren går riktig?</p>
+<section id="klarer-dere-å-finne-feilen" class="level4">
+<h4 class="anchored" data-anchor-id="klarer-dere-å-finne-feilen">Klarer dere å finne feilen?</h4>
+<ol type="1">
+<li>Velg oppgradering og lag to kjøreplaner som besøker alle skuffer. Kjør begge. Sammenlign poeng og største pekerfeil.</li>
+<li>En venn forkorter ett hopp med én plass. Behold opprinnelig bestilling. Finn første avvik i motorloggen med Python. Husk at 11 og 0 er naboer.</li>
+<li>Kontroller mot skivemerkene. Hva ville dere sett hvis bare pekeren gled?</li>
+</ol>
+<p><strong>Vis</strong> hvilke skuffer hvert tilbud når, beviset for vilkårlig <span class="math inline">\(n\)</span> og første feil ved passering av null.</p>
+<p><strong>Til muntlig.</strong> Hvorfor er 17 skivestørrelser utilstrekkelig som bevis? Hvor bruker du at to tall er innbyrdes primiske?</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-10" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-10">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Vis hvilke skuffer hver styring faktisk når. Lever et argument for alle n og finn første feil i en ukjent logg, også ved passering av null.</p>
-<p><strong>Individuell muntlig prøve.</strong> Hvorfor gir en test for 17 skivestørrelser ingen garanti for alle størrelser? Hvor bruker du at to tall er innbyrdes primiske? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-10" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-10">Åpent problem</h5>
-<p>Hva er billigste lukkede runde som besøker alle skuffene med valgfri rekkefølge og kostnadene over? Gi en nedre grense.</p>
+<section id="åpent-problem-10" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-10">Åpent problem</h4>
+<p>Hva er billigste runde som besøker alle skuffer og ender ved start? Finn en nedre grense.</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
-</section>
-<section id="routes" class="level3">
-<h3 class="anchored" data-anchor-id="routes">D4 · Når er korteste vei raskest?</h3>
-<p>Et lager får bare én ekstra forbindelse. Skal den ligge i øvre eller nedre rad? En kunde bryr seg om levering fra 0 til 11, mens driftsleder vil bevare størst mulig sammenhengende område. Gir de to hensynene samme råd, eller gir ett av dem uavgjort? Hvilken rolle spiller antall svinger?</p>
+<p><a href="#carousel">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+<details id="routes" class="ctm-reveal details ev3-job">
+<summary>
+<span class="nr">D4</span> <span class="case">Er korteste vei raskest?</span> <span class="gear">Kjør én etappe · grafer, BFS og DFS</span>
+</summary>
+<div class="ctm-reveal-body">
+<p>Lageret får én ny forbindelse. Velg mellom øvre og nedre rad. Kunden vil ha pakken fra 0 til 11. Drift vil holde flest mulig stasjoner sammen.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true" href="">Oppdrag og målinger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-2" role="tab" aria-controls="tabset-12-2" aria-selected="false" href="">Fra modell til Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-3" role="tab" aria-controls="tabset-12-3" aria-selected="false" href="">Blindtest og egen påstand</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true" href="">1. Bygg og prøv</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-2" role="tab" aria-controls="tabset-12-2" aria-selected="false" href="">2. Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-3" role="tab" aria-controls="tabset-12-3" aria-selected="false" href="">3. Ny prøve</a></li></ul>
 <div class="tab-content">
 <div id="tabset-12-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-12-1-tab">
 <div id="routes-lab" class="ctm-tab-target">
 
 </div>
-<section id="verksted-i-brick-studio-11" class="level5">
-<h5 class="anchored" data-anchor-id="verksted-i-brick-studio-11">Verksted i Brick Studio</h5>
-<p>Teip tolv kryss med 45 cm mellom sentrene i tre rader og fire kolonner. Med 30 cm fri kant blir feltet 1,95 × 1,50 m. Med mindre gulv kan dere bruke 30 cm og 25 cm kant, altså 1,40 × 1,10 m, dersom roboten har plass. Ellers kan dere bruke ett fysisk strekk om igjen og vise posisjonen med en brikke på papirkartet. Start vendt fra 0 mot 1. Alle tegnede kanter går begge veier. Alternativene er å legge til 1–2 eller 9–10.</p>
+<section id="start-med-ev3-11" class="level4">
+<h4 class="anchored" data-anchor-id="start-med-ev3-11">Start med EV3</h4>
+<p>Bygg en vogn med to drivhjul og fargesensor 3 vendt ned. Teip én bred mørk stoppstripe på lyst gulv.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/ev3/rigg/routes.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="En vogn med sensor 3 kjører mot en mørk stripe. Én etappe er 45 cm."></p>
+</figure>
+</div>
+<ol type="1">
+<li>Slå av motorpådraget. Vis <strong>reflektert lys</strong> i Brick Studio. Skyv vogna fra gulv til teip. Velg et tall som skiller dem.</li>
+<li>Sett vogna 45 cm unna. Kjør rolig til mørkt felt med egen tidsstopp. Klarer den å stoppe på stripa?</li>
+</ol>
+</section>
+<section id="ett-strekk-er-nok" class="level4">
+<h4 class="anchored" data-anchor-id="ett-strekk-er-nok">Ett strekk er nok</h4>
 <pre class="text"><code> 0 ── 1    2 ── 3
  │    │    │    │
  4 ── 5 ── 6 ── 7
  │    │    │    │
  8 ── 9   10 ── 11</code></pre>
-<p>Bruk én robot med fargesensor på 3. Kjør langs en rett strekning til en bred mørk stoppstripe. Plasser sensoren på lys flate like etter forrige stripe ved hver ny start. Bruk lav fart og fast tidsgrense. Mål tre etapper og tre retningsbytter i Brick Studio. Ved kryss kan dere løfte og sette roboten på plass med en mal. Regn tiden for å sette sensoren på lyst felt inn i hver etappe. Mål bare merkostnaden ved vending i tillegg. Unngå å telle flyttetiden to ganger. Bruk samme metode hele veien. Ingen automatisk svingkalibrering er nødvendig.</p>
-</section>
-<section id="før-dere-åpner-kodevinduet-11" class="level5">
-<h5 class="anchored" data-anchor-id="før-dere-åpner-kodevinduet-11">Før dere åpner kodevinduet</h5>
-<p>Lag en liste over naboene til 5 og til 6. Steng så 5 uten noen ny kant. Hvor mange stasjoner kan nås fra 0? Tegn for hånd de første to nivåene av et bredde-først-tre på det åpne kartet.</p>
+<p>Alle kanter går begge veier. Tilbudene er <strong>1–2</strong> og <strong>9–10</strong>. Start vendt fra 0 mot 1. Bruk en brikke på kartet og kjør samme strekk om igjen, eller teip hele kartet med 45 cm mellom kryssene og 30 cm fri kant.</p>
+<ul>
+<li>Mål tre rette etapper. Ta med tiden for å sette sensoren tilbake på lyst felt.</li>
+<li>Mål tre retningsskifter med en mal. Dere kan løfte vogna når den står. Tell bare <strong>ekstra</strong> tid ved sving.</li>
+</ul>
+<p><strong>Klar for Python?</strong> Oppgi sekunder per etappe og tillegg per sving. Hva koster to etapper og én sving?</p>
+<p><a href="#routes-code">Gå videre til Python</a></p>
 </section>
 </div>
 <div id="tabset-12-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-12-2-tab">
 <div id="routes-code" class="ctm-tab-target">
 
 </div>
-<section id="ett-regnestykke-om-gangen-11" class="level5">
-<h5 class="anchored" data-anchor-id="ett-regnestykke-om-gangen-11">Ett regnestykke om gangen</h5>
-<p>Fullfør <code>naboer(v, kanter, stengt)</code>. Hver kant er et par heltall og går begge veier. Returner en sortert liste over naboene som fortsatt kan nås direkte. Et stengt punkt har ingen naboer. -1 betyr ingen sperring. Bruk <code>return</code> for å gi svaret tilbake. Erstatt <code>pass</code> med din egen kode.</p>
+<p>Bytt ut <code>pass</code>. Bruk <code>return</code> og trykk <strong>Sjekk</strong>. Kodevinduene starter hver for seg. Ta med funksjonen til VS Code.</p>
+<section id="hvem-er-naboer" class="level4">
+<h4 class="anchored" data-anchor-id="hvem-er-naboer">Hvem er naboer?</h4>
+<p>List naboene til 5 og 6. Steng 5 på grunnkartet. Hvor mange kan dere nå fra 0? Tegn de to første nivåene i et bredde-først-tre på åpent kart.</p>
+<p>Returner sorterte naboer i begge retninger. Stengt punkt har ingen naboer. <code>-1</code> betyr åpent kart.</p>
 <div class="py-exercise-cell" id="py-exercise-12" data-ctm-component="py-exercise" data-ctm-id="ev3-routes-first" data-ctm-runtime-id="ctm-block-28" data-ctm-source="7aba1461580d9d6f" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
@@ -1433,15 +1759,22 @@ window.Quarto = {
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Når er korteste vei raskest?","forbiddenImports":[],"forbiddenKeywords":[],"id":12,"label":"ev3-routes-first","save":true,"showTestHints":true,"source":"7aba1461580d9d6f","starter":"def naboer(v, kanter, stengt):\n    svar = []\n    for a, b in kanter:\n        # Vurder begge retningene og hopp over stengt punkt.\n        pass\n    return sorted(svar)","storeId":"ev3-routes-first","tests":"check(naboer(1, [(1, 3), (0, 1)], -1), [0, 3])\ncheck(naboer(1, [(1, 3), (0, 1)], 3), [0])\ncheck(naboer(1, [(1, 3)], 1), [])"});
 </script>
 </section>
-<section id="gitte-prøvedata-11" class="level5">
-<h5 class="anchored" data-anchor-id="gitte-prøvedata-11">Gitte prøvedata</h5>
-<p>Finn broen mellom venstre og høyre halvdel. Første liste har horisontale kanter, så kommer de vertikale. Forutsi hva som skjer hvis 6 blir borte.</p>
+<section id="finn-broen" class="level4">
+<h4 class="anchored" data-anchor-id="finn-broen">Finn broen</h4>
+<p>Først kommer vannrette kanter, så loddrette. Hva skjer hvis 6 forsvinner?</p>
 <div id="qpyodide-insertion-location-13"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="nå-eier-dere-beregningen-11" class="level5">
-<h5 class="anchored" data-anchor-id="nå-eier-dere-beregningen-11">Nå eier dere beregningen</h5>
-<p>Skriv BFS med en liste som kø og en indeks til første uleste element. Merk et punkt straks det legges i køen. Lagre første forelder slik at dere kan finne stien baklengs. Her er en start på køen. Skift ut pass med en test som sjekker om w allerede er besøkt. Ved første besøk skal dere både sette forelder[w] og legge w bakerst i køen.</p>
+<section id="tegn-og-programmer-i-vs-code" class="level4">
+<h4 class="anchored" data-anchor-id="tegn-og-programmer-i-vs-code">Tegn og programmer i VS Code</h4>
+<ol type="1">
+<li>Skriv bredde-først-søk (BFS) med en liste som kø. Merk ved første besøk. Lagre forelderen og legg naboen bakerst.</li>
+</ol>
+<details class="ctm-reveal details">
+<summary>
+Starthjelp til køen og en ferdig funksjon for å hente stien
+</summary>
+<div class="ctm-reveal-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ko <span class="op">=</span> [<span class="dv">0</span>]</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>forelder <span class="op">=</span> [<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">12</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>forelder[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">0</span></span>
@@ -1451,8 +1784,7 @@ window.Quarto = {
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    les <span class="op">+=</span> <span class="dv">1</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> w <span class="kw">in</span> naboer(v, kanter, <span class="op">-</span><span class="dv">1</span>):</span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Etter første besøk på 0 står 1 og 4 i kø, med 0 som forelder. Ved neste besøk legger dere til 5. På grunnkartet med 5 stengt har største komponent seks punkter. Tegn DFS for hånd. Som utvidelse kan dere programmere DFS med stakk eller rekursjon. Besøk laveste ledige nabo først. Skill søkerekkefølge fra stien i treet.</p>
-<p>Her er en gitt funksjon for å hente ruten. Den forutsetter at forelder[0] er 0 og at uoppdagede punkter har verdien -1. Prøv først med et tre dere tegner selv. Ikke kall den før dere har sjekket at hver forelder ble besøkt tidligere i søket.</p>
+<p>Bytt <code>pass</code> med en test på om <code>forelder[w]</code> fortsatt er <code>-1</code>. Etter 0 skal 1 og 4 stå i kø. Bytt ut <code>-1</code> i kallet til <code>naboer</code> ved sperring.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rute(forelder, maal):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> forelder[maal] <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>:</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
@@ -1460,31 +1792,51 @@ window.Quarto = {
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> sti[<span class="op">-</span><span class="dv">1</span>] <span class="op">!=</span> <span class="dv">0</span>:</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        sti.append(forelder[sti[<span class="op">-</span><span class="dv">1</span>]])</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sti[::<span class="op">-</span><span class="dv">1</span>]</span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Finn størrelsen på største komponent ved å begynne et nytt søk i hvert ennå ubesøkt område. Test alle sperringer fra 1 til 10 for tre kart. Sammenlign gjennomsnitt med verstefall. Bruk så etappetid og antall retningsbytter til å sammenligne to stier. Finn også to like korte stier med ulik svingkostnad.</p>
-<p>Ved likt resultat skal dere teste en varslet dobbeltstenging. Prøv først ett par om gangen. Gi funksjonen med enkeltsperring en kantliste der dere har fjernet alle kanter inn til det andre sperrede krysset. Fjern også begge kryssene fra listen over punkter som kan telles. Det er 3 av 4 sjanse for at 4 og 5 er stengt samtidig og 1 av 4 for at 6 og 7 er stengt samtidig. Fjern begge stasjoner med tilhørende kanter før søket. Regn forventet levering som sannsynligheten for at 0 og 11 henger sammen. Regn også forventet antall åpne punkter i største komponent. Gir disse to målene samme råd? Som utvidelse kan dere finne en tredje dobbeltstenging som utfordrer kartvalget.</p>
+<p>Bruk <code>rute</code> når start har seg selv som forelder, alle andre foreldre er besøkt tidligere og uoppdagede punkter har <code>-1</code>.</p>
+</div>
+</details>
+<ol start="2" type="1">
+<li>Tegn et dybde-først-tre (DFS) for hånd. Besøk laveste ledige nabo først i begge søk. Skill besøksrekkefølge fra ruten.</li>
+<li>Test grunnkart og begge utvidelser med én sperring om gangen fra 1 til 10. Start nytt søk i hvert ubesøkt område. Tell største komponent og om 11 kan nås fra 0. Sammenlign snitt og verstefall.</li>
+<li>Finn to like korte stier med forskjellig antall svinger. Forutsi kjøretidene med egne målinger.</li>
+</ol>
+<p><a href="#routes-research">Gå videre til ny prøve</a></p>
 </section>
 </div>
 <div id="tabset-12-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-12-3-tab">
 <div id="routes-research" class="ctm-tab-target">
 
 </div>
-<section id="din-påstand-11" class="level5">
-<h5 class="anchored" data-anchor-id="din-påstand-11">Din påstand</h5>
-<p>Lever et kartvalg og en regel for å avgjøre likt resultat før en annen gruppe stenger et punkt. Kjør to korte ruter på et kart som fortsatt har forbindelse. Registrer tid og sjekk modellen. Dersom kartene er like etter ett mål, vis hvorfor eller finn et annet fysisk mål som skiller dem.</p>
+<section id="velg-før-noen-stenger-veien" class="level4">
+<h4 class="anchored" data-anchor-id="velg-før-noen-stenger-veien">Velg før noen stenger veien</h4>
+<ol type="1">
+<li>Prøv to varslede stenginger. Med sannsynlighet 3/4 er 4 og 5 stengt. Ellers er 6 og 7 stengt. Fjern begge punktene og alle tilhørende kanter.</li>
+<li>Regn ut leveringssjanse og forventet størrelse på største komponent for begge tilbud. Hvilket mål skiller dem? Velg kart og bestem hvordan dere avgjør uavgjort.</li>
+<li>La en venn stenge ett punkt. Kjør to korte ruter som fortsatt er åpne. Sammenlign målt tidsforskjell med prognosen.</li>
+</ol>
+<p><strong>Vis</strong> ett tre fra hvert søk, én uavgjort sperretest, leveringssjanser og tidsforskjellen som påvirket rutevalget.</p>
+<p><strong>Til muntlig.</strong> Hvordan kan en sperring bryte søketreet selv om grafen fortsatt har en vei? Hva garanterer BFS?</p>
 </section>
-<section id="minstekrav-til-en-etterprøvbar-beslutning-11" class="level5">
-<h5 class="anchored" data-anchor-id="minstekrav-til-en-etterprøvbar-beslutning-11">Minstekrav til en etterprøvbar beslutning</h5>
-<p>Vis ett BFS-tre og ett DFS-tre. Forklar en likhet i sperretesten, sammenlign leveringssjanser ved varslet arbeid og bruk én målt tidsforskjell til å begrunne en rute.</p>
-<p><strong>Individuell muntlig prøve.</strong> Hvordan kan et søketre bli brutt mens selve grafen fortsatt har en vei? Hvorfor garanterer BFS færrest kanter, og når forteller det for lite om tid? Vis til en del av programmet eller forsøket du selv har laget.</p>
-</section>
-<section id="åpent-problem-11" class="level5">
-<h5 class="anchored" data-anchor-id="åpent-problem-11">Åpent problem</h5>
-<p>Hvordan må dere endre tilstanden i søket hvis to ankomster til samme kryss kan kreve ulik tid på neste kant?</p>
+<section id="åpent-problem-11" class="level4">
+<h4 class="anchored" data-anchor-id="åpent-problem-11">Åpent problem</h4>
+<p>Hva må dere lagre i søket når ankomstretningen endrer tiden til neste kryss?</p>
 </section>
 </div>
 </div>
 </div>
-<p><a href="#valg">Tilbake til prosjektvalget</a> · <a href="#arbeid">Arbeidsplan og innlevering</a></p>
+<p><a href="#routes">Lenke til oppdraget</a> · <a href="#valg">Velg et annet</a> · <a href="#arbeid">Innlevering</a></p>
+</div>
+</details>
+</section>
+<section id="arbeid" class="level2">
+<h2 class="anchored" data-anchor-id="arbeid">Innlevering og muntlig prøve</h2>
+<ul>
+<li><strong>Bygg.</strong> Ta vare på Brick Studio-programmet. Bruk lav fart og tidsstopp ved motorkjøring. Finn Tilbake på EV3 før dere starter.</li>
+<li><strong>Mål.</strong> Behold rådata. Hent eventuelle CSV-filer via Bluetooth og åpne dem i VS Code. Noter hva dere forventer før den siste prøven.</li>
+<li><strong>Vis.</strong> Lever programmet, en kjørbar Python-fil eller notatbok og et lite datasett. Vis én håndregning og én figur eller tabell med enheter. Hva fikk dere til å endre eller beholde valget?</li>
+</ul>
+<p>Bytt roller underveis. Til muntlig skal hver av dere kunne vise eget bidrag og forklare én feilkilde. For det åpne problemet holder det å foreslå en hypotese og en mulig test.</p>
+<p><a href="#valg">Tilbake til oppdragene</a></p>
 
 
 <!--ctm-save-generated--><template class="ctm-save-holder"><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
@@ -1494,7 +1846,6 @@ window.Quarto = {
 <!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-slip-first","order":1,"runtimeId":"ctm-block-1","save":true,"source":"6733e427d00b0a5e"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-drain-first","order":5,"runtimeId":"ctm-block-5","save":true,"source":"a4aafb29f99f7455"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-depot-first","order":7,"runtimeId":"ctm-block-7","save":true,"source":"ecc071f839c6cdd3"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-gauge-first","order":9,"runtimeId":"ctm-block-9","save":true,"source":"aa2ccfa25a4b96e0"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-plate-first","order":11,"runtimeId":"ctm-block-11","save":true,"source":"ed297089f1d7cc78"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-heat-first","order":13,"runtimeId":"ctm-block-13","save":true,"source":"80557d6f48f6ad37"},{"component":"pyodide-interaktiv","id":"ev3-slip-investigate","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"484d126a93983d20"},{"component":"pyodide-interaktiv","id":"extra:ev3-slip-investigate","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"53dd74ffe45ab2ca"},{"component":"pyodide-interaktiv","id":"ev3-drain-investigate","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"eb00c4b00dc528fe"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-belt-first","order":15,"runtimeId":"ctm-block-15","save":true,"source":"d62b2c2c47428253"},{"component":"pyodide-interaktiv","id":"extra:ev3-drain-investigate","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"ac20750d276404f5"},{"component":"pyodide-interaktiv","id":"ev3-depot-investigate","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"61a2f17c312afc04"},{"component":"pyodide-interaktiv","id":"extra:ev3-depot-investigate","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"1a4acc3902c97cca"},{"component":"pyodide-interaktiv","id":"ev3-gauge-investigate","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"52c64e32c63a0c9c"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-wave-first","order":19,"runtimeId":"ctm-block-19","save":true,"source":"378b50318639b778"},{"component":"pyodide-interaktiv","id":"extra:ev3-gauge-investigate","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"a219f58e3bed1512"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-vacuum-first","order":21,"runtimeId":"ctm-block-21","save":true,"source":"75aaf879db80b1a8"},{"component":"pyodide-interaktiv","id":"ev3-plate-investigate","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"ae6a254a49ffa78a"},{"component":"pyodide-interaktiv","id":"extra:ev3-plate-investigate","order":22,"runtimeId":"ctm-runtime-22","save":true,"source":"bf18e7d7284a3269"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-threshold-first","order":23,"runtimeId":"ctm-block-23","save":true,"source":"0da8e9815053be01"},{"component":"pyodide-interaktiv","id":"ev3-heat-investigate","order":23,"runtimeId":"ctm-runtime-23","save":true,"source":"3010de360dce8232"},{"component":"pyodide-interaktiv","id":"extra:ev3-heat-investigate","order":24,"runtimeId":"ctm-runtime-24","save":true,"source":"856dbce192cd75bb"},{"component":"pyodide-interaktiv","id":"ev3-belt-investigate","order":25,"runtimeId":"ctm-runtime-25","save":true,"source":"84dbf53ade53cf70"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-carousel-first","order":25,"runtimeId":"ctm-block-25","save":true,"source":"f61cb4e544563f96"},{"component":"pyodide-interaktiv","id":"extra:ev3-belt-investigate","order":26,"runtimeId":"ctm-runtime-26","save":true,"source":"3f155ff1ab4881b8"},{"component":"pyodide-interaktiv","id":"ev3-belt-markers","order":27,"runtimeId":"ctm-runtime-27","save":true,"source":"bd63b990120c0433"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"ev3-routes-first","order":28,"runtimeId":"ctm-block-28","save":true,"source":"7aba1461580d9d6f"},{"component":"pyodide-interaktiv","id":"extra:ev3-belt-markers","order":28,"runtimeId":"ctm-runtime-28","save":true,"source":"3451b1fd543491cf"},{"component":"pyodide-interaktiv","id":"ev3-wave-investigate","order":29,"runtimeId":"ctm-runtime-29","save":true,"source":"717a3af453ff009e"},{"component":"pyodide-interaktiv","id":"extra:ev3-wave-investigate","order":30,"runtimeId":"ctm-runtime-30","save":true,"source":"8d218cc49844a943"},{"component":"pyodide-interaktiv","id":"ev3-vacuum-investigate","order":31,"runtimeId":"ctm-runtime-31","save":true,"source":"8b79eaf4aeefb174"},{"component":"pyodide-interaktiv","id":"extra:ev3-vacuum-investigate","order":32,"runtimeId":"ctm-runtime-32","save":true,"source":"20890fb3b1127c7c"},{"component":"pyodide-interaktiv","id":"ev3-threshold-investigate","order":33,"runtimeId":"ctm-runtime-33","save":true,"source":"2f0567172b9a8f73"},{"component":"pyodide-interaktiv","id":"extra:ev3-threshold-investigate","order":34,"runtimeId":"ctm-runtime-34","save":true,"source":"af83d5548a5c66ba"},{"component":"pyodide-interaktiv","id":"ev3-carousel-investigate","order":35,"runtimeId":"ctm-runtime-35","save":true,"source":"221dc8bfb29f1249"},{"component":"pyodide-interaktiv","id":"extra:ev3-carousel-investigate","order":36,"runtimeId":"ctm-runtime-36","save":true,"source":"a7b129899285df2b"},{"component":"pyodide-interaktiv","id":"ev3-routes-investigate","order":37,"runtimeId":"ctm-runtime-37","save":true,"source":"e26bd28a702ca0e7"},{"component":"pyodide-interaktiv","id":"extra:ev3-routes-investigate","order":38,"runtimeId":"ctm-runtime-38","save":true,"source":"c53590415129687c"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["numpy"]},"packages":["numpy"],"release":"0.28.3","v":1}</script>
-</section>
 </section>
 
 </main> <!-- /main -->

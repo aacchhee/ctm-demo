@@ -45,12 +45,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0/ctm-reveal.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
@@ -114,9 +117,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/ev3/klubb.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -302,20 +306,7 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Velg robot</h2>
-   
-  <ul class="collapse">
-  <li><a href="#sumo" id="toc-sumo" class="nav-link active" data-scroll-target="#sumo">Klar, ferdig, sumo!</a></li>
-  <li><a href="#valg" id="toc-valg" class="nav-link" data-scroll-target="#valg">Hvilken robot vil dere ha på laget?</a></li>
-  <li><a href="#patrulje" id="toc-patrulje" class="nav-link" data-scroll-target="#patrulje">Endeavour · Hvem passer på kassene?</a></li>
-  <li><a href="#sorter" id="toc-sorter" class="nav-link" data-scroll-target="#sorter">Color Sorter · Hvem vant valget?</a></li>
-  <li><a href="#hund" id="toc-hund" class="nav-link" data-scroll-target="#hund">Puppy · Kan hunden lære av deg?</a></li>
-  <li><a href="#lager" id="toc-lager" class="nav-link" data-scroll-target="#lager">Discovery · Post rundt svingen</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 <script>window.__aiFeedbackPolicies = {"layers":[],"pageLayers":[]};</script>
@@ -341,40 +332,181 @@ window.Quarto = {
 </header>
 
 
-<p>Kan dere få en sumorobot til å kjøre en hel sirkel og parkere på startpila? Hva skjer hvis en venn flytter pila?</p>
-<p><a href="../assets/ev3/robotklubben.pdf" class="btn btn-outline-primary">Startkort og hintkort (PDF, 2 sider)</a></p>
-<p>Begynn med kort 1. Spar kort 2 til dere har prøvd å lure roboten.</p>
-<section id="sumo" class="level2">
-<h2 class="anchored" data-anchor-id="sumo">Klar, ferdig, sumo!</h2>
-<p><strong>Stopp først.</strong> Vis hvor Tilbake-knappen er. En voksen sjekker retning med hjulene løftet. Bruk korte bevegelser og lav fart på ryddig gulv. Hold fingrene unna hjul, tannhjul og ledd. Stopp helt før dere flytter på noe.</p>
-<ol type="1">
-<li><strong>Bygg og gjett.</strong> Åpne <a href="https://aacchhee.github.io/ev3-rbf/">Brick Studio</a> og finn <strong>Byggeveiledninger → Sumo → Simple SuGO → Vanlige deler</strong>. Bygg trinn 1–25. La hjulene stå stille. Kan roboten se forskjell på mørk teip og lyst gulv? Kan den merke at dere flytter en eske? Prøv ett øye om gangen.</li>
-<li><strong>Tegn en sirkel med hjulene.</strong> Lag en stor ring med bred, mørk teip på lyst gulv. Legg en startpil i ringen. Velg én fart for hvert hjul og hvor lenge de skal gå. Hvor stopper roboten? Bytt bare ett tall om gangen. Legg en kloss der dere tror den vil stoppe.</li>
-<li><strong>Prøv å lure roboten.</strong> Be en venn velge et nytt startsted. Kjør samme program. Når havner dere utenfor? Hva skulle roboten ha visst før den kjørte over teipen? Prøv en idé og test fra tre steder.</li>
-</ol>
-<p>Bruk to eller tre møter på sumo. Bytt på å bygge, gjette og kjøre.</p>
-</section>
+<p><a href="../assets/ev3/robotklubben-serie.pdf" class="btn btn-primary">Les eller skriv ut tegneserien (PDF)</a> <a href="../assets/ev3/robotklubben.pdf">Huskeark</a> · <a href="#valg">Velg robot</a></p>
+<p>Åpne <a href="https://aacchhee.github.io/ev3-rbf/">Brick Studio</a>. Begynn med hjulene. Bytt på å bygge og vise.</p>
+<div id="bygg" class="ev3-comic">
+<div class="comic-title">
+<span>Robotklubben · 1/6</span><strong>Hei, lille robot!</strong><b>Sumo → Simple SuGO → Vanlige deler</b>
+</div>
+<div class="comic-frames">
+<div class="comic-frame">
+<p class="say">
+Jeg fant hjulene!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/bygg.webp" alt="To barn finner hjul og byggeklosser." width="2172" height="724">
+</div>
+<p class="move">
+<b>1</b> Åpne Byggeveiledninger i Brick Studio. Finn Simple SuGO.
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Klikk! Din tur.
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/bygg.webp" alt="De fester et hjul sammen." width="2172" height="724">
+</div>
+<p class="move">
+<b>2</b> Bygg trinn 1–25 sammen. Bytt på å bygge og vise.
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Hei! Jeg lyser!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/bygg.webp" alt="Lyset på EV3 blir grønt." width="2172" height="724">
+</div>
+<p class="move">
+<b>3</b> Prøv disse klossene i Brick Studio. Start → sett statuslyset til grønn → vent i 5 sekunder.
+</p>
+</div>
+</div>
+<div class="comic-try">
+<b>Prøv selv!</b> Velg en hemmelig farge. Kan en venn få roboten til å lyse akkurat slik?
+</div>
+<div class="comic-stop">
+<b>Stopp!</b> Finn Tilbake på EV3. Den stopper roboten. La motorene være av mens dere bygger.
+</div>
+</div>
+<details class="ctm-reveal details club-tip">
+<summary>
+Et lite hint
+</summary>
+<div class="ctm-reveal-body">
+<p>I Brick Studio velger dere <strong>når programmet starter → sett statuslyset til grønn → vent i 5 sekunder</strong>. Kjør på EV3. Prøv en annen farge. Lagre sammen.</p>
+</div>
+</details>
+<div id="sumo" class="ev3-comic">
+<div class="comic-title">
+<span>Robotklubben · 2/6</span><strong>Oi! Hvor ble det av ringen?</strong><b>Simple SuGO · B venstre · C høyre</b>
+</div>
+<div class="comic-frames">
+<div class="comic-frame">
+<p class="say">
+Ser du esken?
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/sumo.webp" alt="Roboten ser en eske og den mørke kanten." width="2172" height="724">
+</div>
+<p class="move">
+<b>1</b> Vis avstand fra 4 i cm. Flytt esken. Vis så lys fra 3. Prøv gulv og teip.
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Rundt og rundt!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/sumo.webp" alt="Den kjører i en bue." width="2172" height="724">
+</div>
+<p class="move">
+<b>2</b> Teip en stor ring og ei startpil. Kjør i 2 sekunder med venstre 12 og høyre 30.
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Hvem flyttet pila?
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/sumo.webp" alt="Etter flytting havner den utenfor ringen." width="2172" height="724">
+</div>
+<p class="move">
+<b>3</b> Prøv en hel runde. Endre bare tiden. La en venn flytte starten. Kjør igjen!
+</p>
+</div>
+</div>
+<div class="comic-try">
+<b>Prøv selv!</b> Hva må roboten oppdage for å bli i ringen? Tegn en idé. Prøv fra tre steder.
+</div>
+<div class="comic-stop">
+<b>Stopp!</b> Rydd gulvet. En voksen sjekker hjulene i lufta først. Stopp med Tilbake.
+</div>
+</div>
+<details class="ctm-reveal details club-tip">
+<summary>
+Et lite hint
+</summary>
+<div class="ctm-reveal-body">
+<p>Prøv kort 1 på huskearket. Gjett hvor roboten stopper. Legg en kloss ved siden av stedet. Prøv å bytte om fartene. <strong>Kort 2</strong> er et hint når dere vil få roboten til å se etter kanten selv.</p>
+</div>
+</details>
 <section id="valg" class="level2">
-<h2 class="anchored" data-anchor-id="valg">Hvilken robot vil dere ha på laget?</h2>
-<p>Bygg så en robot dere vil beholde. Finn modellen i <strong>Byggeveiledninger</strong> i Brick Studio. Velg ett av prosjektene som hører til modellen. Her er fire muligheter. Prosjektnavnene i fet skrift finnes i veiledningene.</p>
-<ul>
-<li><a href="#patrulje">Endeavour</a> · <strong>På patrulje</strong>. Kan dere vokte to esker som stadig flytter seg?</li>
-<li><a href="#sorter">Color Sorter</a> · <strong>Rød mot blå</strong>. Hvem vant når alle brikkene er telt?</li>
-<li><a href="#hund">Puppy</a> · <strong>Favorittgodbiten</strong>. Kan en venn lære hunden noe nytt?</li>
-<li><a href="#lager">Discovery</a> · <strong>Følg linja</strong>. Får dere pakken rundt svingen?</li>
-</ul>
-<p>Dere har seks møter på to timer til ett oppdrag, med bygging. Det er lov å bli ferdig tidligere. Da velger dere en ekstra prøve. La roboten stå ferdig på kontoret mellom møtene.</p>
-<p>Hver gang starter dere med å vise hva som virker. Før dere endrer noe, si hva dere tror vil skje. Bytt på å programmere og prøve. Avslutt med en tegning av neste forsøk. Lagre programmet.</p>
-</section>
-<section id="patrulje" class="level2">
-<h2 class="anchored" data-anchor-id="patrulje">Endeavour · Hvem passer på kassene?</h2>
-<p>En nattevakt trenger hjelp. To brede kasser står en meter fra hverandre med flatsidene mot hverandre. Merk en startsone med teip midt mellom kassene. Den første kassen flyttes ofte. Den andre står fast. Finn <strong>På patrulje</strong> i Brick Studio. Kan roboten dra bort til én kasse og tilbake til den andre uten å dunke borti dem?</p>
-<section id="før-dere-bygger" class="level3">
-<h3 class="anchored" data-anchor-id="før-dere-bygger">Før dere bygger</h3>
-<p>Vis med en hånd hvor dere tror roboten må begynne å bremse. Hvorfor kan den trenge mer plass til å snu enn til å stoppe?</p>
-</section>
-<section id="seks-møter" class="level3">
-<h3 class="anchored" data-anchor-id="seks-møter">Seks møter</h3>
+<h2 class="anchored" data-anchor-id="valg">Velg en robot dere vil beholde</h2>
+<p>Etter to eller tre sumomøter velger dere <strong>én</strong> robot. Finn modellen i <strong>Byggeveiledninger</strong> i Brick Studio. Dere får seks møter med den.</p>
+<div class="comic-menu">
+<p><a href="#patrulje"><span class="art"><img src="../assets/ev3/klubb/patrulje.webp" alt="" width="2172" height="724"></span><strong>Endeavour</strong>På patrulje</a> <a href="#sorter"><span class="art"><img src="../assets/ev3/klubb/sorter.webp" alt="" width="2172" height="724"></span><strong>Color Sorter</strong>Rød mot blå</a> <a href="#hund"><span class="art"><img src="../assets/ev3/klubb/hund.webp" alt="" width="2172" height="724"></span><strong>Puppy</strong>Favorittgodbiten</a> <a href="#lager"><span class="art"><img src="../assets/ev3/klubb/lager.webp" alt="" width="2172" height="724"></span><strong>Discovery</strong>Følg linja</a></p>
+</div>
+<div id="patrulje" class="ev3-comic">
+<div class="comic-title">
+<span>Robotklubben · 3/6</span><strong>Nattevakten</strong><b>Endeavour · På patrulje</b>
+</div>
+<div class="comic-frames">
+<div class="comic-frame">
+<p class="say">
+Kom litt nærmere!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/patrulje.webp" alt="En eske nærmer seg avstandsmåleren." width="2172" height="724">
+</div>
+<p class="move">
+<b>1</b> Bygg Endeavour. Flytt én eske mens roboten står. Hva ser øynene på 4?
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Stopp! Snu!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/patrulje.webp" alt="Roboten snur ved esken." width="2172" height="724">
+</div>
+<p class="move">
+<b>2</b> Sett to esker en meter fra hverandre. Kan roboten snu før den treffer den første?
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Hjemme igjen!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/patrulje.webp" alt="Roboten er tilbake mellom to esker." width="2172" height="724">
+</div>
+<p class="move">
+<b>3</b> Start i en teipet rute i midten. Besøk begge eskene og kom tilbake i ruta.
+</p>
+</div>
+</div>
+<div class="comic-try">
+<b>Prøv selv!</b> En venn flytter én eske. Samme program, tre forsøk. Hvor ofte kommer dere hjem uten et dunk?
+</div>
+<div class="comic-stop">
+<b>Stopp!</b> Kjør sakte på ryddig gulv. Sett en tidsstopp. Flytt eskene mens roboten står.
+</div>
+</div>
+<details class="ctm-reveal details club-tip">
+<summary>
+Et lite hint
+</summary>
+<div class="ctm-reveal-body">
+<p>Spill robot. En venn får bare si «nær» og «langt unna». Hvilken beskjed trenger du for å finne veien hjem?</p>
+</div>
+</details>
+<details class="ctm-reveal details club-tip">
+<summary>
+Plan for seks møter og en ekstra utfordring
+</summary>
+<div class="ctm-reveal-body">
 <ol type="1">
 <li><strong>Bygg Endeavour</strong> fra Education 45544. Finn avstandsmåleren på 4. Lag to høye pappvegger. Gjett hva roboten ser med én av veggene litt på skrå.</li>
 <li><strong>Stopp én gang.</strong> La roboten stå stille først. Flytt en kasse mot den. Velg når et lys skal skifte. Prøv deretter en kort tur med lav fart og en fast tidsgrense.</li>
@@ -383,30 +515,69 @@ window.Quarto = {
 <li><strong>La en venn flytte den første kassen.</strong> Merk av tre mulige avstander på gulvet. Velg ett program før vennen velger merke. La vennen telle treff og vellykkede turer.</li>
 <li><strong>Hva ville dere lovet nattevakten?</strong> Vis en tur hver. Vis også en situasjon der roboten må gi opp. Hva er et godt signal til den voksne da?</li>
 </ol>
-</section>
-<section id="prøven" class="level3">
-<h3 class="anchored" data-anchor-id="prøven">Prøven</h3>
-<p>På tre forsøk skal roboten komme nær begge kasser og snu før hver kasse og komme tilbake til startsonen uten berøring. Bruk tidsstopp på alle turer. Bli enige om hva «nær» betyr med en LEGO-bjelke. Øv først på en tur med stopp ved hver kasse. Mål bare når hjulene står stille. Merk en besøkssone ved hver kasse med teip. Etter hver tur skriver dere ned hvilke soner roboten besøkte, om den traff noe og om den kom hjem. Hvor mange av de tre forsøkene lyktes?</p>
-</section>
-<section id="hvis-dere-står-fast" class="level3">
-<h3 class="anchored" data-anchor-id="hvis-dere-står-fast">Hvis dere står fast</h3>
-<p>En person er robot. Den andre sier bare «nær» eller «langt unna». Hvilken beskjed mangler dere for å avslutte? Be om et hint om <strong>gjenta</strong> når dere vet hva dere vil gjøre flere ganger.</p>
-</section>
-<section id="åpent-oppdrag" class="level3">
-<h3 class="anchored" data-anchor-id="åpent-oppdrag">Åpent oppdrag</h3>
-<p>Kan dere oppdage at én kasse er borte uten å kjøre ut av banen? Vis med en tegning hvordan roboten kan stoppe på egen hånd.</p>
-<p><a href="#valg">Tilbake til robotvalget</a></p>
-</section>
-</section>
-<section id="sorter" class="level2">
-<h2 class="anchored" data-anchor-id="sorter">Color Sorter · Hvem vant valget?</h2>
-<p>Klassen stemmer med røde og blå brikker. Noen holder brikken under leseren veldig lenge. Andre kommer med en grønn brikke. Finn <strong>Rød mot blå</strong>. Kan dere bygge en stemmeteller dere selv ville stolt på?</p>
-<section id="før-dere-bygger-1" class="level3">
-<h3 class="anchored" data-anchor-id="før-dere-bygger-1">Før dere bygger</h3>
-<p>Tre røde og fire blå brikker er klare. Hva er den letteste måten å få en dårlig teller til å si at rødt vant?</p>
-</section>
-<section id="seks-møter-1" class="level3">
-<h3 class="anchored" data-anchor-id="seks-møter-1">Seks møter</h3>
+<p><strong>Ekstra.</strong> Kan dere oppdage at én kasse er borte uten å kjøre ut av banen? Vis med en tegning hvordan roboten kan stoppe på egen hånd.</p>
+</div>
+</details>
+<p><a href="#valg">Tilbake til robotene</a></p>
+<div id="sorter" class="ev3-comic">
+<div class="comic-title">
+<span>Robotklubben · 4/6</span><strong>Én brikke, én stemme!</strong><b>Color Sorter · Rød mot blå</b>
+</div>
+<div class="comic-frames">
+<div class="comic-frame">
+<p class="say">
+Rød eller blå?
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/sorter.webp" alt="Røde og blå brikker ved stemmetelleren." width="2172" height="724">
+</div>
+<p class="move">
+<b>1</b> Bygg Color Sorter. Vis én brikke om gangen til sensor 3. La den lyse for rødt.
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Jeg ligger her ennå!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/sorter.webp" alt="Én rød brikke ligger stille ved sensoren." width="2172" height="724">
+</div>
+<p class="move">
+<b>2</b> La rødt ligge i fem sekunder. Det er én stemme. Ta den bort. Legg den tilbake. Nå er det to!
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Hva med grønn?
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/sorter.webp" alt="En venn kommer med en grønn brikke." width="2172" height="724">
+</div>
+<p class="move">
+<b>3</b> En venn sniker inn en grønn brikke. Kan roboten si fra uten å telle den?
+</p>
+</div>
+</div>
+<div class="comic-try">
+<b>Prøv selv!</b> Bland tre røde og fire blå. Legg inn én grønn også. Kan roboten vise begge tallene og vinneren?
+</div>
+<div class="comic-stop">
+<b>Stopp!</b> Test med motorene av. Vent til alt står stille før dere endrer maskinen.
+</div>
+</div>
+<details class="ctm-reveal details club-tip">
+<summary>
+Et lite hint
+</summary>
+<div class="ctm-reveal-body">
+<p>Si «rød» hver gang du ser brikken. Hvordan vet vennen din når det kommer en ny rød? Hva ser sensoren imellom?</p>
+</div>
+</details>
+<details class="ctm-reveal details club-tip">
+<summary>
+Plan for seks møter og en ekstra utfordring
+</summary>
+<div class="ctm-reveal-body">
 <ol type="1">
 <li><strong>Bygg Color Sorter</strong> fra Education 45544. Finn fargesensoren på 3. Begynn med innlesingen. Prøv fargene og den tomme åpningen mens motorene står stille.</li>
 <li><strong>Én brikke.</strong> La én brikke gi ett lyssignal. La den ligge i fem sekunder. Er det fremdeles én stemme? Prøv én teller først. Rød lenge, tom åpning, rød igjen. Ble det to? Bygg en enkel føring så alle holder brikken på samme sted.</li>
@@ -415,30 +586,69 @@ window.Quarto = {
 <li><strong>Test i hemmelighet.</strong> En venn tegner sju brikker på et ark og dekker arket. Vennen velger når en brikke skal bli liggende ekstra lenge. Vennen gir roboten de samme stemmene og legger til en ukjent. Sammenlign begge tallene med arket når programmet er ferdig.</li>
 <li><strong>Åpne valglokalet.</strong> Lag en kort beskjed som forklarer hvordan man stemmer. Se på mens en gjest bruker maskinen uten hjelp. Hvilken feil vil dere rette først?</li>
 </ol>
-</section>
-<section id="prøven-1" class="level3">
-<h3 class="anchored" data-anchor-id="prøven-1">Prøven</h3>
-<p>En kjent brikke som blir liggende, teller én gang. To like brikker som kommer etter hverandre med et tomrom imellom, teller to. En ukjent brikke endrer ingen av tallene. Vis alle tre prøvene. Hvem vinner med tre røde og fire blå stemmer?</p>
-</section>
-<section id="hvis-dere-står-fast-1" class="level3">
-<h3 class="anchored" data-anchor-id="hvis-dere-står-fast-1">Hvis dere står fast</h3>
-<p>Én holder en brikke i ro. Den andre sier «rød» hver gang de ser den. Hvordan vet den som lytter når det kommer en ny rød? Finn klossen <strong>vent til</strong>.</p>
-</section>
-<section id="åpent-oppdrag-1" class="level3">
-<h3 class="anchored" data-anchor-id="åpent-oppdrag-1">Åpent oppdrag</h3>
-<p>Kan dere lage en fysisk sperre som bare slipper inn én brikke om gangen? Prøv <strong>Fargesortering</strong> med virkelige beholdere når en voksen har kontrollert motorene og fingrene er unna.</p>
-<p><a href="#valg">Tilbake til robotvalget</a></p>
-</section>
-</section>
-<section id="hund" class="level2">
-<h2 class="anchored" data-anchor-id="hund">Puppy · Kan hunden lære av deg?</h2>
-<p>En venn skal lære hunden sin å like én av to farger. Først velger dere en godbit i programmet. Deretter må vennen kunne bytte favoritt uten å åpne programmet. Finn <strong>Favorittgodbiten</strong> i Brick Studio.</p>
-<section id="før-dere-bygger-2" class="level3">
-<h3 class="anchored" data-anchor-id="før-dere-bygger-2">Før dere bygger</h3>
-<p>Hva er forskjellen på en hund som smiler til den røde godbiten hver gang og en som smiler til den godbiten den fikk beskjed om å huske?</p>
-</section>
-<section id="seks-møter-2" class="level3">
-<h3 class="anchored" data-anchor-id="seks-møter-2">Seks møter</h3>
+<p><strong>Ekstra.</strong> Kan dere lage en fysisk sperre som bare slipper inn én brikke om gangen? Prøv <strong>Fargesortering</strong> med virkelige beholdere når en voksen har kontrollert motorene og fingrene er unna.</p>
+</div>
+</details>
+<p><a href="#valg">Tilbake til robotene</a></p>
+<div id="hund" class="ev3-comic">
+<div class="comic-title">
+<span>Robotklubben · 5/6</span><strong>Hva husker valpen?</strong><b>Puppy · Favorittgodbiten</b>
+</div>
+<div class="comic-frames">
+<div class="comic-frame">
+<p class="say">
+Vil du ha en godbit?
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/hund.webp" alt="Valpen får velge mellom to farger." width="2172" height="724">
+</div>
+<p class="move">
+<b>1</b> Bygg Puppy og en liten skål. Prøv rødt, blått og tom skål. Hva ser sensor 4?
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Husk den røde!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/hund.webp" alt="Et knappetrykk lærer den rødt." width="2172" height="724">
+</div>
+<p class="move">
+<b>2</b> Velg én godbit. Trykk og slipp knappen på 1. Kan valpen smile når den ser favoritten?
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Nå liker jeg blå!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/hund.webp" alt="En venn har lært den blått." width="2172" height="724">
+</div>
+<p class="move">
+<b>3</b> La en venn lære valpen en ny favoritt. La koden være i fred!
+</p>
+</div>
+</div>
+<div class="comic-try">
+<b>Prøv selv!</b> Prøv fire godbiter. Bytt favoritt. Prøv fire til. Hvor mange av åtte svar blir riktige?
+</div>
+<div class="comic-stop">
+<b>Stopp!</b> Begynn med et smil på skjermen. En voksen sjekker beina før dere bruker motorene.
+</div>
+</div>
+<details class="ctm-reveal details club-tip">
+<summary>
+Et lite hint
+</summary>
+<div class="ctm-reveal-body">
+<p>Skriv favorittfargen på en lapp. Hvem får bytte lappen? Når får programmet bytte fargen i minnet?</p>
+</div>
+</details>
+<details class="ctm-reveal details club-tip">
+<summary>
+Plan for seks møter og en ekstra utfordring
+</summary>
+<div class="ctm-reveal-body">
 <ol type="1">
 <li><strong>Bygg Puppy</strong> fra Education 45544. Finn fargesensoren på 4 og trykksensoren på 1. Prøv ett lys eller et ansikt på skjermen. La en voksen sjekke fri bevegelse før dere prøver motorene.</li>
 <li><strong>To godbiter.</strong> Finn to farger hunden kan skille. Prøv samme farge nær og langt unna. Bygg en liten matskål som holder godbiten der hunden ser den.</li>
@@ -447,30 +657,69 @@ window.Quarto = {
 <li><strong>Vennen overtar.</strong> Vennen velger i hemmelighet en av fargene og lærer den til hunden. Prøv to av hver farge i hemmelig rekkefølge. La vennen bytte favoritt og prøve to av hver farge på nytt, uten å endre koden.</li>
 <li><strong>Lag en liten forestilling.</strong> Vis at hunden kan huske. La en gjest gjette favoritten ut fra to forsøk. Spill den gamle versjonen også. Hvordan kan publikum vite hvilken som lærer?</li>
 </ol>
-</section>
-<section id="prøven-2" class="level3">
-<h3 class="anchored" data-anchor-id="prøven-2">Prøven</h3>
-<p>Lag to rekker med fire ruter. Vennen tegner et smil der det skal komme et smil. En annen noterer det hunden gjør. Hvor mange av åtte ble riktige? Bruk en av fargene to ganger på rad. Gjør en egen prøve med tom skål. Kan noen få hunden til å glemme ved å holde knappen inne for lenge?</p>
-</section>
-<section id="hvis-dere-står-fast-2" class="level3">
-<h3 class="anchored" data-anchor-id="hvis-dere-står-fast-2">Hvis dere står fast</h3>
-<p>Skriv favoritten på en lapp. Bare personen som lærer opp hunden får bytte lappen. Når skal programmet få endre sin <strong>variabel</strong>? Vis først med fingeren når det skal skje.</p>
-</section>
-<section id="åpent-oppdrag-2" class="level3">
-<h3 class="anchored" data-anchor-id="åpent-oppdrag-2">Åpent oppdrag</h3>
-<p>Kan hunden kreve et hemmelig bankesignal før noen får bytte favoritt? Finn <strong>Hemmelig bankesignal</strong> og prøv to korte trykk og ett langt. Kan en gjest lure den?</p>
-<p><a href="#valg">Tilbake til robotvalget</a></p>
-</section>
-</section>
-<section id="lager" class="level2">
-<h2 class="anchored" data-anchor-id="lager">Discovery · Post rundt svingen</h2>
-<p>Postbudet må kjøre en pakke fra start til en stripe etter en stor sving. Ingen vet nøyaktig hvor svingen ligger. Finn <strong>Følg linja</strong> i Brick Studio. Dere får én sensor som ser ned. Hva må den se for å finne riktig vei?</p>
-<section id="før-dere-bygger-3" class="level3">
-<h3 class="anchored" data-anchor-id="før-dere-bygger-3">Før dere bygger</h3>
-<p>Legg en finger midt på en bred svart strek. Flytt den litt til begge sider. Hva kunne en fargesensor ha sett? Prøv det samme helt ute ved kanten.</p>
-</section>
-<section id="seks-møter-3" class="level3">
-<h3 class="anchored" data-anchor-id="seks-møter-3">Seks møter</h3>
+<p><strong>Ekstra.</strong> Kan hunden kreve et hemmelig bankesignal før noen får bytte favoritt? Finn <strong>Hemmelig bankesignal</strong> og prøv to korte trykk og ett langt. Kan en gjest lure den?</p>
+</div>
+</details>
+<p><a href="#valg">Tilbake til robotene</a></p>
+<div id="lager" class="ev3-comic">
+<div class="comic-title">
+<span>Robotklubben · 6/6</span><strong>Post rundt svingen</strong><b>Discovery · Følg linja</b>
+</div>
+<div class="comic-frames">
+<div class="comic-frame">
+<p class="say">
+Pakken er klar!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/lager.webp" alt="To barn legger en liten pakke i kurven." width="2172" height="724">
+</div>
+<p class="move">
+<b>1</b> Bygg Discovery. Lag en kurv til en lett pakke. Legg en bred, svart teipstripe på gulvet.
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Der er kanten!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/lager.webp" alt="Lyset fra sensoren treffer kanten av teipen." width="2172" height="724">
+</div>
+<p class="move">
+<b>2</b> Flytt roboten for hånd med motorene av. Prøv gulv, teip og kanten. Hva ser sensor 3?
+</p>
+</div>
+<div class="comic-frame">
+<p class="say">
+Framme!
+</p>
+<div class="art">
+<img src="../assets/ev3/klubb/lager.webp" alt="Roboten når mål med pakken." width="2172" height="724">
+</div>
+<p class="move">
+<b>3</b> Kjør først langs en rett kant. Legg til en slak sving. Klarer dere den med pakken på?
+</p>
+</div>
+</div>
+<div class="comic-try">
+<b>Prøv selv!</b> En venn velger mellom to svinger. Prøv hver bane tre ganger. Teller det hvis roboten tar en snarvei?
+</div>
+<div class="comic-stop">
+<b>Stopp!</b> Bruk lav fart og en tidsstopp. En voksen kan stoppe ved mål. Løft først når hjulene står.
+</div>
+</div>
+<details class="ctm-reveal details club-tip">
+<summary>
+Et lite hint
+</summary>
+<div class="ctm-reveal-body">
+<p>Bruk to fingre som hjul. Vennen får bare si «lyst» eller «mørkt». Hvilken finger må gå saktere for å svinge?</p>
+</div>
+</details>
+<details class="ctm-reveal details club-tip">
+<summary>
+Plan for seks møter og en ekstra utfordring
+</summary>
+<div class="ctm-reveal-body">
 <ol type="1">
 <li><strong>Bygg Discovery</strong> fra Education 45544 med én fargesensor på 3 vendt ned. Teip en bred strek med en slak sving på omtrent 1 × 2 m. Lag en lett kurv som kan tas av.</li>
 <li><strong>Se på kanten.</strong> Flytt roboten for hånd med motorene av. Sammenlign tall på gulvet, på teipen og på kanten. Velg en regel for når den skal prøve å svinge hver vei.</li>
@@ -479,23 +728,13 @@ window.Quarto = {
 <li><strong>Pakke om bord.</strong> Legg i en lett pakke. La en annen gruppe velge mellom to slake svinger dere har tegnet på forhånd. Bruk samme program på begge banene. Merk første sted dere mister veien.</li>
 <li><strong>Posten kommer.</strong> Vis at roboten når mål på to forskjellige baner. En voksen kan stoppe den ved mål. Som ekstra utfordring kan dere lage en egen regel for å oppdage en bred sluttstripe eller en eske med avstandssensor på 4.</li>
 </ol>
-</section>
-<section id="prøven-3" class="level3">
-<h3 class="anchored" data-anchor-id="prøven-3">Prøven</h3>
-<p>På hver bane får dere tre turer. En tur teller når roboten følger kanten rundt svingen med pakken uten at noen flytter den. Snarveier tvers over teller ikke. Tegn tre ruter for hver bane. Hvilken forandring hjalp mest?</p>
-</section>
-<section id="hvis-dere-står-fast-3" class="level3">
-<h3 class="anchored" data-anchor-id="hvis-dere-står-fast-3">Hvis dere står fast</h3>
-<p>Spill robot med to fingre som hjul. La en venn bare si «lys» eller «mørk». Hvilket hjul skal gå saktere? Bytt den ene farten i en kort bevegelse. Prøv før dere gjentar.</p>
-</section>
-<section id="åpent-oppdrag-3" class="level3">
-<h3 class="anchored" data-anchor-id="åpent-oppdrag-3">Åpent oppdrag</h3>
-<p>Med bare én fargesensor, hvordan kan roboten se forskjell på å være midt i en sving og å ha kommet til en bred svart sluttstripe? Lag en prøve som kan lure den første ideen.</p>
-<p><a href="#valg">Tilbake til robotvalget</a></p>
+<p><strong>Ekstra.</strong> Med bare én fargesensor, hvordan kan roboten se forskjell på å være midt i en sving og å ha kommet til en bred svart sluttstripe? Lag en prøve som kan lure den første ideen.</p>
+</div>
+</details>
+<p><a href="#valg">Tilbake til robotene</a></p>
 
 
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
-</section>
 </section>
 
 </main> <!-- /main -->

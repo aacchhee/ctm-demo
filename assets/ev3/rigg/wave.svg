@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 174" width="560" height="174" font-family="DejaVu Sans, sans-serif" font-weight="bold">
+<rect x="0" y="0" width="560" height="174" rx="12" fill="#f2f7f8" stroke="none" stroke-width="2"/>
+<path d="M30 30V140" fill="none" stroke="#9dafb5" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<text x="30" y="156" fill="#18364a" font-size="15" text-anchor="middle">0</text>
+<path d="M72 30V140" fill="none" stroke="#9dafb5" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<text x="72" y="156" fill="#18364a" font-size="15" text-anchor="middle">1</text>
+<path d="M114 30V140" fill="none" stroke="#9dafb5" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<text x="114" y="156" fill="#18364a" font-size="15" text-anchor="middle">2</text>
+<path d="M156 30V140" fill="none" stroke="#9dafb5" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<text x="156" y="156" fill="#18364a" font-size="15" text-anchor="middle">3</text>
+<path d="M198 30V140" fill="none" stroke="#9dafb5" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<text x="198" y="156" fill="#18364a" font-size="15" text-anchor="middle">4</text>
+<path d="M240 30V140" fill="none" stroke="#9dafb5" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<text x="240" y="156" fill="#18364a" font-size="15" text-anchor="middle">5</text>
+<path d="M282 30V140" fill="none" stroke="#9dafb5" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<text x="282" y="156" fill="#18364a" font-size="15" text-anchor="middle">6</text>
+<path d="M324 30V140" fill="none" stroke="#9dafb5" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<text x="324" y="156" fill="#18364a" font-size="15" text-anchor="middle">7</text>
+<path d="M366 30V140" fill="none" stroke="#9dafb5" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<text x="366" y="156" fill="#18364a" font-size="15" text-anchor="middle">8</text>
+<path d="M30 43H366" fill="none" stroke="#98acb5" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<path d="M30 43L156 110L366 43" fill="none" stroke="#086c74" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="30.0" cy="43.0" r="7" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<circle cx="366.0" cy="43.0" r="7" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<rect x="151" y="110" width="10" height="20" rx="4" fill="#ffcd64" stroke="#18364a" stroke-width="2"/>
+<text x="195" y="28" fill="#18364a" font-size="18" text-anchor="middle">80 cm</text>
+<circle cx="478.0" cy="115.0" r="25" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<text x="478" y="122" fill="#fff" font-size="18" text-anchor="middle">B</text>
+<path d="M472 101L432 46" fill="none" stroke="#086c74" stroke-width="7" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="465" y="27" fill="#18364a" font-size="18" text-anchor="middle">Viser</text>
+</svg>

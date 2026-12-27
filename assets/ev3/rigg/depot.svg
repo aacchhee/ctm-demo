@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 174" width="560" height="174" font-family="DejaVu Sans, sans-serif" font-weight="bold">
+<rect x="0" y="0" width="560" height="174" rx="12" fill="#f2f7f8" stroke="none" stroke-width="2"/>
+<rect x="36" y="42" width="16" height="87" rx="4" fill="#e3eef1" stroke="#18364a" stroke-width="2"/>
+<rect x="36" y="33" width="94" height="14" rx="4" fill="#e3eef1" stroke="#18364a" stroke-width="2"/>
+<g transform="translate(124 48)">
+<rect x="-22" y="0" width="44" height="35" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<text x="0" y="24" fill="#18364a" font-size="18" text-anchor="middle">3</text>
+<rect x="-11" y="35" width="22" height="7" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<path d="M-6 43L-15 61H15L6 43Z" fill="#f9aa91" stroke="none" stroke-width="0" stroke-dasharray="none" stroke-linejoin="round"/>
+</g>
+<rect x="24" y="129" width="219" height="9" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<rect x="65" y="110" width="165" height="16" rx="4" fill="#91acac" stroke="#18364a" stroke-width="2"/>
+<text x="124" y="22" fill="#18364a" font-size="18" text-anchor="middle">Sensor 3</text>
+<text x="135" y="160" fill="#18364a" font-size="18" text-anchor="middle">Kort i fast høyde</text>
+<rect x="178" y="17" width="44" height="22" rx="4" fill="#b63735" stroke="#18364a" stroke-width="2"/>
+<rect x="178" y="45" width="44" height="22" rx="4" fill="#2677ab" stroke="#18364a" stroke-width="2"/>
+<rect x="178" y="73" width="44" height="22" rx="4" fill="#ffcd64" stroke="#18364a" stroke-width="2"/>
+<path d="M320 32V139H490" fill="none" stroke="#18364a" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="320.0" cy="139.0" r="10" fill="#b63735" stroke="#18364a" stroke-width="2"/>
+<circle cx="490.0" cy="139.0" r="10" fill="#2677ab" stroke="#18364a" stroke-width="2"/>
+<circle cx="320.0" cy="32.0" r="10" fill="#ffcd64" stroke="#18364a" stroke-width="2"/>
+<rect x="354" y="64" width="68" height="54" rx="4" fill="#b7eae1" stroke="#086c74" stroke-width="2"/>
+<text x="388" y="97" fill="#18364a" font-size="23" text-anchor="middle">?</text>
+<text x="437" y="45" fill="#18364a" font-size="18" text-anchor="middle">Borefelt</text>
+<text x="315" y="166" fill="#18364a" font-size="18" text-anchor="middle">Rød</text>
+<text x="490" y="166" fill="#18364a" font-size="18" text-anchor="middle">Blå</text>
+<text x="290" y="20" fill="#18364a" font-size="18" text-anchor="middle">Gul</text>
+</svg>

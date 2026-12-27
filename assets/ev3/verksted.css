@@ -1,0 +1,35 @@
+.ev3-start { margin-bottom:1em; padding:.9rem 1.1rem; background:#e8f6f3; border-left:.3rem solid #00736b; }
+.ev3-start p { margin:0; }
+.ev3-start p + p { margin-top:.45em; }
+.ev3-start img.ev3-bridge { float:right; width:39%; max-width:355px; height:auto; margin:0 0 .45em 1em; }
+.ev3-start p:has(.startcode) { clear:both; }
+@media screen and (max-width: 1050px) {
+  .ev3-start img.ev3-bridge { float:none; display:block; width:100%; margin:.4em auto; }
+}
+.ev3-start .startcode { color:#fff; background:#125565; padding:.17em .5em; display:inline-block; margin:.15em 0; border-radius:.33rem; font-size:.94em; }
+.ev3-start .readout { background:#085c3d; }
+.ev3-start .waitblock { background:#714015; }
+details.ctm-reveal.details.ev3-job > summary::before { display:none; }
+details.ctm-reveal.details.ev3-job > summary { color:#17374c; font-weight:700; }
+details.ctm-reveal.details.ev3-job { margin:0; padding:0; border-left:none; scroll-margin-top:4rem; border-bottom:1px solid #ccdade; }
+.ev3-job > summary { padding:.67em .48em; display:grid; gap:.1em .7em; grid-template-columns:2.5rem 1fr 1.4rem; align-items:center; color:#17374c; }
+.ev3-job > summary::-webkit-details-marker { display:none; }
+.ev3-job > summary:hover,.ev3-job[open] > summary { background:#e8f6f3; }
+.ev3-job > summary::after { content:"+"; color:#085f5b; font-size:1.3em; grid-column:3; grid-row:1 / span 2; }
+.ev3-job[open] > summary::after { content:"−"; }
+.ev3-job .nr { grid-column:1; grid-row:1 / span 2; border:1px solid #aad7cc; color:#00554e; background:#e0f4ef; text-align:center; border-radius:.35rem; padding:.35rem 0; }
+.ev3-job .gear { grid-column:2; color:#395962; font-size:.9em; font-weight:400; }
+.ev3-job > .ctm-reveal-body { margin:1em 0 2em; }
+.ev3-job .tab-pane > section:first-of-type > h4 { margin-top:.3rem; }
+.ev3-job .tab-pane img { display:block; margin:0 auto; max-width:100%; height:auto; }
+.ev3-job li + li { margin-top:.32em; }
+.ev3-job .tab-pane details { margin:.8em 0; padding:.5em .8em; border-left:3px solid #71aaa6; background:#f5f8fa; }
+.ev3-job .tab-pane details summary { color:#135452; }
+.ev3-job .tab-pane details[open] summary { margin-bottom:.7em; }
+@media screen and (max-width: 576px) {
+  #qpyodide-status-right { flex-wrap:wrap; max-width:100%; }
+  .ev3-job .tab-pane { overflow-x:auto; }
+  .ev3-job .nav-tabs .nav-link { padding:.65em .38em; font-size:.78rem; }
+  .ev3-job .tab-content { padding:.65em; }
+  .ev3-job > summary { padding:.7em .1em; column-gap:.4em; }
+}

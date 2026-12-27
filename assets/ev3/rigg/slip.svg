@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 174" width="560" height="174" font-family="DejaVu Sans, sans-serif" font-weight="bold">
+<rect x="0" y="0" width="560" height="174" rx="12" fill="#f2f7f8" stroke="none" stroke-width="2"/>
+<rect x="28" y="30" width="15" height="125" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<text x="36" y="22" fill="#18364a" font-size="15" text-anchor="middle">Vegg</text>
+<g transform="translate(272 88)">
+<rect x="-54" y="-25" width="108" height="50" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<rect x="-27" y="-16" width="37" height="32" rx="4" fill="#b7eae1" stroke="#18364a" stroke-width="2"/>
+<text x="-8" y="5" fill="#18364a" font-size="14" text-anchor="middle">EV3</text>
+<rect x="18" y="-6" width="14" height="12" rx="4" fill="#ffcd64" stroke="#18364a" stroke-width="2"/>
+<rect x="-28" y="-43" width="56" height="20" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<text x="0" y="-28" fill="#fff" font-size="15" text-anchor="middle">B</text>
+<rect x="-28" y="23" width="56" height="20" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<text x="0" y="38" fill="#fff" font-size="15" text-anchor="middle">C</text>
+<rect x="-70" y="-21" width="22" height="42" rx="4" fill="#ffcd64" stroke="#18364a" stroke-width="2"/>
+<circle cx="-60.0" cy="-11.0" r="6" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<circle cx="-60.0" cy="11.0" r="6" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+</g>
+<text x="125" y="59" fill="#18364a" font-size="18" text-anchor="middle">Ultralyd 4</text>
+<path d="M47 87H200" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<text x="124" y="119" fill="#18364a" font-size="18" text-anchor="middle">Minst 30 cm</text>
+<path d="M346 87L515 87" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<path d="M505 80l10 7 -10 7" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="433" y="67" fill="#086c74" font-size="21" text-anchor="middle">Kjør bort</text>
+<text x="433" y="119" fill="#18364a" font-size="16" text-anchor="middle">Stopp etter 0,7 s</text>
+</svg>

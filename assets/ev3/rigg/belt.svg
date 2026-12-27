@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 174" width="560" height="174" font-family="DejaVu Sans, sans-serif" font-weight="bold">
+<rect x="0" y="0" width="560" height="174" rx="12" fill="#f2f7f8" stroke="none" stroke-width="2"/>
+<rect x="22" y="89" width="516" height="40" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<rect x="83" y="89" width="20" height="40" rx="0" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<rect x="457" y="89" width="20" height="40" rx="0" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<path d="M202 128L280 89L358 128Z" fill="#627c89" stroke="none" stroke-width="0" stroke-dasharray="none" stroke-linejoin="round"/>
+<g transform="translate(280 27)">
+<rect x="-22" y="0" width="44" height="35" rx="4" fill="#fff" stroke="#18364a" stroke-width="2"/>
+<text x="0" y="24" fill="#18364a" font-size="18" text-anchor="middle">3</text>
+<rect x="-11" y="35" width="22" height="7" rx="4" fill="#18364a" stroke="#18364a" stroke-width="2"/>
+<path d="M-6 43L-15 61H15L6 43Z" fill="#f9aa91" stroke="none" stroke-width="0" stroke-dasharray="none" stroke-linejoin="round"/>
+</g>
+<text x="93" y="70" fill="#18364a" font-size="18" text-anchor="middle">Merke</text>
+<text x="467" y="70" fill="#18364a" font-size="18" text-anchor="middle">Merke</text>
+<path d="M93 134v10h374v-10" fill="none" stroke="#18364a" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="280" y="165" fill="#18364a" font-size="18" text-anchor="middle">24 cm</text>
+<path d="M33 29L180 29" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<path d="M170 22l10 7 -10 7" fill="none" stroke="#086c74" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="390" y="32" fill="#086c74" font-size="18" text-anchor="middle">Trekk jevnt</text>
+</svg>
