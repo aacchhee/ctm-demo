@@ -18,16 +18,12 @@ Its `similar-problems` Quarto profile limits the standalone sidebar to these thr
 pages and provides a working guide home link. The normal course sidebar is retained
 for full-site builds.
 
-`.github/workflows/similar-problems-preview.yml` rebuilds all three pages on every
-pull request (including forks), without path/branch filters. Its PR jobs have
-read-only permissions and upload `similar-problems-guide` as an Actions artifact.
-The action does not use `pull_request_target` or publish PR code with a write token.
-
-Pushes to `main` publish the dedicated guide at:
+`.github/workflows/similar-problems-preview.yml` runs only when started by hand
+(**Build Similar problems guide → Run workflow**); pull requests and pushes do
+not trigger it. A run on `main` publishes the dedicated guide at:
 https://aacchhee.github.io/ctm-demo/similar-problems/pages/similar-problems.html
 
-To publish a branch before merge, manually run **Build Similar problems guide**
-on that branch. The shared manual preview is:
+A run on another branch publishes the shared preview:
 https://aacchhee.github.io/ctm-demo/similar-problems-preview/pages/similar-problems.html
 
 The full-site action also renders these pages and records provenance. Both

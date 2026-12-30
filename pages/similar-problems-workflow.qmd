@@ -219,18 +219,17 @@ This guide documents phase 2 without implementing or enabling it.
 
 ## Rebuilding and sharing this guide
 
-Every pull request in `ctm-demo` rebuilds all three pages, without path or branch
-filters. PR builds use read-only permissions and upload the rendered site as an
-Actions artifact. They do not publish automatically with a write token.
+The standalone guide is rebuilt only on demand: run
+**Build Similar problems guide → Run workflow**. Pull requests and pushes do not
+trigger it. A run on `main` publishes the guide under `/similar-problems/`;
+a run on another branch publishes `/similar-problems-preview/`. That preview
+address is shared between runs; the provenance file identifies the published
+revision.
 
 An upstream component PR does not silently change this guide's dependencies.
-After review, update the exact package/component pins and the demo's package pin;
-that demo PR rebuilds the guide with the newly selected sources.
+After review, update the exact package/component pins and the demo's package pin,
+then run the workflow to rebuild the guide with the newly selected sources.
 
-Pushes to `main` rebuild and publish the guide under `/similar-problems/`.
-A maintainer can run **Build Similar problems guide → Run workflow** on a branch
-to publish `/similar-problems-preview/` before merging. That preview address is
-shared between manual runs; the provenance file identifies the published revision.
 The regular full-site action also renders these pages at their normal course
 addresses. Publication jobs share the site's concurrency group and preserve
 existing course pages. No workflow merges a PR or creates a tag.
