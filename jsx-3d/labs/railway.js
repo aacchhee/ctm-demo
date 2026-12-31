@@ -33,7 +33,9 @@ function buildRibbon(twists) {
         const u = i * TURN / 40;
         sleepers.push(ribbonPoint(u, -0.34, twists), ribbonPoint(u, 0.34, twists), null);
     }
-    const ends = [-HALF_WIDTH, HALF_WIDTH].map(v => coordinatePath(v, twists));
+    // The parameters after x, y and z tell where each point lies on the ribbon.
+    const ends = [-HALF_WIDTH, HALF_WIDTH].map(v =>
+        coordinatePath(v, twists).map((point, i) => [...point, i * TURN / 120, v]));
     const edges = twists ? [[...ends[0], ...ends[1]]] : ends;
     return {
         surface: {
@@ -54,7 +56,7 @@ function buildRibbon(twists) {
             key: `railway-${twists}`
         },
         lines: [
-            ...edges.map(points => ({ points, color: TEAL, width: 2 })),
+            ...edges.map(points => ({ points, color: TEAL, width: 2, edgeOf: 0 })),
             { points: sleepers, color: "#578388", width: 0.9 },
             { points: coordinatePath(-RAIL_WIDTH, twists), color: INK, width: 1.55 },
             { points: coordinatePath(RAIL_WIDTH, twists), color: INK, width: 1.55 }

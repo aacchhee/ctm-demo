@@ -20,6 +20,12 @@ function torusPoint(longitude, meridian, radius = MINOR) {
     return [distance * Math.cos(longitude), distance * Math.sin(longitude), radius * Math.sin(meridian)];
 }
 
+// Direction out of the torus at a point near it.
+export function torusNormal([x, y, z]) {
+    const scale = 1 - MAJOR / Math.hypot(x, y);
+    return [x * scale, y * scale, z];
+}
+
 export function threadPoint(p, q, progress, component = 0, lift = 0) {
     const [around, through] = phaseTurns(p, q, progress, component);
     return torusPoint(TURN * around, TURN * through, MINOR + lift);
@@ -234,9 +240,10 @@ export default {
                                 points: loop.points,
                                 color: i === 0 ? "#619a99" : loop.color,
                                 width: i === 0 ? 1.2 : 3.3,
-                                dash: i > 0
+                                dash: i > 0,
+                                normal: torusNormal
                             })),
-                            { points: trace(p, q, progress, 0), color: TRACED, width: 4 }
+                            { points: trace(p, q, progress, 0), color: TRACED, width: 4, normal: torusNormal }
                         ],
                         points: [{ xyz: threadPoint(p, q, progress, 0, 0.018), color: TRACED, size: 6 }]
                     },

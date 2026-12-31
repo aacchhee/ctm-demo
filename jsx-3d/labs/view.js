@@ -167,12 +167,35 @@ export function createView(root, isPlaying = () => false) {
         if (changed && !drag?.active) previewDepth();
     }
 
+    // At the far edge of a surface, each pixel of the surface is a little nearer
+    // than its edge. The depth alone would hide the edge behind its own surface.
+    // Ask also whether the surface shows these parameters at that place.
+    function edgeTest(index) {
+        return (context, { p, uv }, hidden) => hidden(p, { bias: 0.001 }) &&
+            (!uv || !surfaces[index] || hidden(p, { on: surfaces[index].el, uv }));
+    }
+
+    // A line on a closed surface is hidden where the surface faces away. Depth cannot
+    // tell the two sides apart near the outline, where they meet. On the side facing
+    // the viewer, test a point 1.5 px above the surface, clear of its own pixels.
+    function skinTest(normal) {
+        return ({ m64: m, W }, { p }, hidden) => {
+            const n = normal(p), length = Math.hypot(...n);
+            // The line of sight keeps screen x and y (first two rows of the matrix).
+            const sight = [m[4] * m[9] - m[8] * m[5], m[8] * m[1] - m[0] * m[9], m[0] * m[5] - m[4] * m[1]];
+            const away = m[2] * sight[0] + m[6] * sight[1] + m[10] * sight[2];
+            if ((n[0] * sight[0] + n[1] * sight[1] + n[2] * sight[2]) * away >= 0) return true;
+            const lift = 3 / (W * Math.hypot(m[0], m[4], m[8]) * length);
+            return hidden(p.map((x, i) => x + lift * n[i]), { bias: 0.001 });
+        };
+    }
+
     // Coordinates can change on every frame. Keep the existing elements and
     // their SVG nodes unless a slot disappears or its appearance changes.
     function sync(pool, items = [], create) {
         while (pool.length > items.length) view.removeObject(pool.pop().el);
         items.forEach((item, i) => {
-            const style = [item.color, item.width, item.dash, item.size, item.label].join('|');
+            const style = [item.color, item.width, item.dash, item.size, item.label, item.edgeOf, item.cover, !!item.normal].join('|');
             const old = pool[i];
             if (old?.style === style) return;
             if (old) view.removeObject(old.el);
@@ -203,10 +226,13 @@ export function createView(root, isPlaying = () => false) {
             if (changeAxes) axes = scene.axes === false ? null : createAxes();
             syncSurfaces(scene.surfaces);
             const occlusion = { bias: 0.001, opacity: 0.45, width: 0.7, dash: [3, 4] };
-            sync(lines, scene.lines, ({ color, width, dash }, i) =>
-                view.create('polyline3d', [() => scene.lines[i].points], {
-                    strokeColor: color ?? ink, strokeWidth: width ?? 3, dash: dash ? [6, 4] : 0, occlusion
-                }));
+            sync(lines, scene.lines, ({ color, width, dash, edgeOf, cover, normal }, i) => {
+                const test = normal ? skinTest(normal) : edgeOf == null ? null : edgeTest(edgeOf);
+                return view.create('polyline3d', [() => scene.lines[i].points], {
+                    strokeColor: color ?? ink, strokeWidth: width ?? 3, dash: dash ? [6, 4] : 0,
+                    occlusion: cover === false ? false : { ...occlusion, test }
+                });
+            });
             sync(arrows, scene.arrows, ({ color, width }, i) =>
                 view.create('arrow3d', [() => scene.arrows[i].from, () => scene.arrows[i].to], {
                     strokeColor: color ?? ink, strokeWidth: width ?? 3, occlusion
