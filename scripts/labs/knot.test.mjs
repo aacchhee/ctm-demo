@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import knot, { gcd, phaseSegments, phaseTurns, threadPoint } from "../../_jsx-3d/labs/knot.js";
+import knot, { gcd, phaseSegments, phaseTurns, threadPoint, torusNormal } from "../../_jsx-3d/labs/knot.js";
 
 function close(a, b) {
     assert.ok(Math.abs(a - b) < 1e-10, `${a} should equal ${b}`);
@@ -128,4 +128,14 @@ test("new links outside the controls distinguish a count with a reason from turn
     assert.equal(turns.answer, phaseTurns(8, 6, 1)[1]);
     assert.notEqual(gcd(12, 8), turns.answer);
     for (const question of knot.transfer) assert.match(question.method, /on paper/i);
+});
+
+test("the normal at the thread points straight out of the torus", () => {
+    for (const progress of [0, 0.13, 0.4, 0.77]) {
+        const inner = threadPoint(2, 3, progress);
+        const outer = threadPoint(2, 3, progress, 0, 0.1);
+        const normal = torusNormal(inner);
+        const length = Math.hypot(...normal);
+        normal.forEach((value, i) => close(value / length, (outer[i] - inner[i]) / 0.1));
+    }
 });

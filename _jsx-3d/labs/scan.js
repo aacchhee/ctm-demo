@@ -111,8 +111,10 @@ function scene(sample, r, z, radius, layers, reveal) {
             { points: frame, color: '#2562b9', width: 1.5 },
             { points: trace, color: teal, width: 1.4 },
             { points: focus ? ring(Math.sqrt(focus.area / Math.PI), focus.z) : [], color: violet, width: 3 },
-            { points: radius ? ring(radius, z) : [], color: orange, width: 3 },
-            { points: triangle ? [[0, 0, 0], ...section, [0, 0, 0]] : section, color: ink, width: 2.5 }
+            // The rim and the radius lie in the slice, so the slice cannot cover them.
+            { points: radius ? ring(radius, z) : [], color: orange, width: 3, cover: false },
+            { points: triangle ? [[0, 0, 0], ...section, [0, 0, 0]] : [], color: ink, width: 2.5 },
+            { points: section, color: ink, width: 2.5, cover: false }
         ],
         points: [{ xyz: [0, 0, z], color: ink, size: 3 }]
     };

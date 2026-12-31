@@ -119,6 +119,25 @@ def check_depth_refresh(lab, value, *, occluding):
     lab.measure_time(value)
 
 
+def solid_pieces(lab, color, width):
+    """Pieces of the solid line and whether any part of it is dashed, from eight sides."""
+    views = []
+    for _ in range(8):
+        lab.page.wait_for_timeout(200)
+        views.append(lab.board.evaluate('''(board, [color, width]) => {
+            const drawn = [...board.querySelectorAll('svg path')].filter(p => {
+                const style = getComputedStyle(p);
+                return style.stroke === color && style.display !== 'none' && p.getTotalLength() > 0;
+            });
+            const shape = w => drawn.filter(p => Math.abs(parseFloat(getComputedStyle(p).strokeWidth) - w) < 0.01)
+                .map(p => p.getAttribute('d')).join('');
+            return [(shape(width).match(/M/g) ?? []).length, shape(0.7 * width) !== ''];
+        }''', [color, width]))
+        for _ in range(4):
+            lab.board.press('ArrowLeft')
+    return views
+
+
 def check_playback_depth(lab, *, hold=False):
     # A slow frame can outlast the 150 ms depth preview. Recover full depth
     # on pause, or when a second tick moves only the bead on a static surface.
@@ -321,10 +340,16 @@ def knot(lab):
     assert lab.metric('Guide on map (θ, φ)') == '(0°, 180°)'
     lab.clock.press('End')
     expect(lab.plot.locator('path[stroke-dasharray="6 4"]')).to_have_count(0)
+    # The thread runs along the outline of the torus. It must not flicker there
+    # between solid and dashed.
+    views = solid_pieces(lab, 'rgb(0, 121, 111)', 4)
+    assert all(1 <= pieces <= 6 and dashed for pieces, dashed in views), views
 
 
 def railway(lab):
     lab.choose('ribbon', 'mobius')
+    views = solid_pieces(lab, 'rgb(0, 121, 111)', 2)
+    assert all(1 <= pieces <= 8 for pieces, _ in views), views
     near(lab.plot_value('circle[data-rail]', 'cy'), 33.5, 0.01)
     before = lab.scene()
     lab.click_plot(191.5, 146)
@@ -378,6 +403,9 @@ def scan(lab):
     expect(lab.plot.locator('rect[fill="#bce5de"]')).to_have_count(12)
     near(lab.plot_value('circle[r="4"]', 'cy'), 162 - 117 / 4, 1)
     assert lab.scene() != before, 'moving the scanner did not move the section'
+    # Nothing lies above the slice, so its rim is one solid line from every side.
+    views = solid_pieces(lab, 'rgb(198, 72, 40)', 3)
+    assert views == [[1, False]] * 8, views
     lab.clock.press('End')
     near(lab.number('Slice area'), 0, 0.001)
     near(lab.number('Estimated total mass'), 8 * pi * (1 - 1 / (4 * 12 ** 2)), 0.005)
