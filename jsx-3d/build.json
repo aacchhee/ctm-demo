@@ -1,19 +1,19 @@
 {
-  "jsxgraph": "8a1e4bf9a5f8526bf9bdd907b37b7eb8107fb7d0",
-  "jsxgraph-quarto": "b54066536d51d5e2a5966375b2c21bc42d53d090",
+  "jsxgraph": "dafad931414e5201914b6a6895816ecdd6d8b92b",
+  "jsxgraph-quarto": "3b24bf16f1f9d7c7aa686286ea449297b242dcb0",
   "runtime": {
     "jsxgraphcore.js": "87dd45cf5a1fea600f5ca75cee23ceb8329b04a01c3f2a15bfd8f209a333f26e",
     "jsxgraph.css": "03899cf509a058c131b898f3ffaf01e99f26bd91c681515647c76ded470562ee",
-    "jsxgraph-surface.js": "84e6dac8ea89a40c7cb8e9896452fa5fb9b88d30181199163188a2c5368d9432",
+    "jsxgraph-surface.js": "c929acf1dca5125c51c9c8bf737260bc602944555f4bf5c1d6f58bc674ddb848",
     "jsxgraph-time.js": "74152c16e33526fa39304105d2272f583c510cf9421750916a493b72e6d1fc71"
   },
   "standalone": {
-    "jsxgraph-gl3d.js": "b1003e31eb659faa2c4db99f42506d06b54839f1173fdc73dd75d8ae31332064",
+    "jsxgraph-gl3d.js": "d260be08e468ec3820b70b7f43cd5bddb3dd8014faa0393dd5e1c75fc77dee0a",
     "jsxgraph-scene.js": "814977a9c95b03e42acd3ee153e542800e878817bb0282ec2962e6def8f029fd"
   },
   "stack": {
-    "jsxgraph-3d.js": "980bc63ca98bebb471a048b51e11785117abfa7a46cfb842fcb4e34101ef3eb5",
-    "build.json": "30e4b31f1adec1e8611d3ddfb4354d47dbc4db2f2148d1cd6c258e5cd7d49a7e",
+    "jsxgraph-3d.js": "5351937992f202435514ceffed9cbd1cf174050fba7aebb644502a77a896df92",
+    "build.json": "501be0c84808659225144b40a2681377fb608afa37c9af7246173dea7876147d",
     "flood.xml": "26ac02b580991a183fb3a1aebf812fccf9a7c8a1d03360090146004c04d91b0d",
     "fold.xml": "135e99a62f61d421713009b25a290d57b055de77b42c7397ca5a85db843593c5",
     "moodle/flood.xml": "ee360cf82a31fd09d016f50974e8562e8803f81f3c87fece04bc7f624820b869",
